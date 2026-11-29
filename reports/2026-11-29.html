@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>开源技术雷达日报 2026-11-29</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root {
+  --bg: #ffffff; --surface: #f7f7f5; --text: #1a1a1a; --muted: #666666;
+  --border: #e5e5e0; --accent: #378ADD; --accent-bg: #E6F1FB;
+  --teal: #0F6E56; --teal-bg: #E1F5EE; --amber: #854F0B; --amber-bg: #FAEEDA;
+  --red: #A32D2D; --red-bg: #FCEBEB;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 2rem; background: var(--bg); color: var(--text);
+  font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; line-height: 1.65; }
+.container { max-width: 860px; margin: 0 auto; }
+h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+.subtitle { color: var(--muted); font-size: 13px; margin: 0 0 1.5rem; }
+.section-title { font-size: 16px; font-weight: 600; margin: 2rem 0 1rem;
+  padding-left: 10px; border-left: 3px solid var(--accent); }
+.card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+  padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+.card-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.repo-name { font-size: 16px; font-weight: 600; color: var(--accent); }
+.repo-name a { color: inherit; text-decoration: none; }
+.repo-name a:hover { text-decoration: underline; }
+.tag { font-size: 11px; padding: 1px 8px; border-radius: 10px;
+  background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px; margin: 0.9rem 0; }
+.metric { background: var(--surface); border-radius: 8px; padding: 0.6rem 0.8rem; }
+.metric .label { font-size: 11px; color: var(--muted); }
+.metric .value { font-size: 18px; font-weight: 600; }
+.field { margin: 0.5rem 0; font-size: 14px; }
+.field .key { font-weight: 600; color: var(--text); }
+.interp { margin: 0.5rem 0; font-size: 14px; }
+.interp .i-title { font-weight: 600; color: var(--teal); }
+.interp .i-title::before { content: ""; display: inline-block; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--teal); margin-right: 6px; vertical-align: middle; }
+.interp .i-body { color: var(--text); margin: 0.2rem 0 0.6rem; }
+.flow-title { font-size: 13px; font-weight: 600; margin: 1rem 0 0.5rem; color: var(--teal); }
+.mermaid-box { background: var(--surface); border-radius: 8px; padding: 1rem; overflow-x: auto; }
+.action-box { background: var(--amber-bg); color: var(--amber); border-radius: 8px;
+  padding: 0.6rem 0.9rem; margin-top: 0.8rem; font-size: 13px; }
+.degraded-note { background: var(--red-bg); color: var(--red); border-radius: 8px;
+  padding: 0.6rem 0.9rem; margin: 0.8rem 0 1.5rem; font-size: 13px; }
+.mermaid-box svg { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>开源技术雷达日报 <span style="font-weight:400;color:var(--muted)">2026-11-29</span></h1>
+<p class="subtitle">每条动态附带「技术解读 + 架构流程图 + 建议动作」</p>
+<p>今日无值得关注的新动态。</p>
+</div>
+<script>
+mermaid.initialize({ startOnLoad: true, theme: 'default', flowchart: { curve: 'basis' } });
+</script>
+</body>
+</html>
