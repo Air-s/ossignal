@@ -1,38 +1,63 @@
 repos:
-  # —— 大模型推理 / 框架 ——
-  - vllm-project/vllm
-  - ollama/ollama
-  - langchain-ai/langchain
-  - huggingface/transformers
-  - modelscope/modelscope
-  - sgl-project/sglang
-  - ggml-org/llama.cpp
-  - lm-sys/FastChat
-  # —— 深度学习框架 ——
-  - pytorch/pytorch
-  - tensorflow/tensorflow
-  - apache/mxnet
-  - jax-ml/jax
-  # —— 基础设施 / 数据库 ——
-  - kubernetes/kubernetes
-  - envoyproxy/envoy
-  - istio/istio
-  - redis/redis
-  - valkey-io/valkey
-  - mongodb/mongo
-  - grafana/grafana
-  - prometheus/prometheus
-  - milvus-io/milvus
-  - pingcap/tidb
-  # —— 前端 / 工具链 ——
-  - facebook/react-native
-  - vuejs/core
-  - sveltejs/svelte
-  - vitejs/vite
-  - denoland/deno
-  - oven-sh/bun
-  - biomejs/biome
-  # —— 安全 / 其他 ——
-  - getsentry/sentry
-  - grafana/loki
-  - containerd/containerd
+- 4lwayz/portwatch-vi
+- AFK-surf/xnulinux
+- Avaneesh-Inamdar/Stream-Tube-Desktop
+- Codelab781/windows-clipboard-sync-manager
+- DeadInternetStudios/100x-engineer-skill
+- EL4CTEO/fast-anything
+- INK-Q/agy-fast
+- Leaf82770/windows-mica-backdrop-customizer
+- Lemxy/WinRust
+- Marvisak/VIctory
+- ProjectLeonida/mandy
+- Quill400/windows-image-viewer
+- R0Y00/Xbox2Windows
+- RMvdesi/obsidian-prism
+- Reukix/Reloc
+- ZigZagBoi1/ScarlettPort
+- alesha-pro/llm.asm
+- apache/mxnet
+- biomejs/biome
+- containerd/containerd
+- crhywun/g1-acq
+- denoland/deno
+- envoyproxy/envoy
+- facebook/react-native
+- fxceless/victory-fork
+- gary23w/f-ck_data_brokers
+- getsentry/sentry
+- ggml-org/llama.cpp
+- grafana/grafana
+- grafana/loki
+- hollow-445/windows-keyboard-manager
+- huggingface/transformers
+- iamajmeena/neonclipping
+- istio/istio
+- jax-ml/jax
+- kubernetes/kubernetes
+- langchain-ai/langchain
+- lm-sys/FastChat
+- milvus-io/milvus
+- modelscope/modelscope
+- mongodb/mongo
+- nexu-io/opengame
+- ollama/ollama
+- omonkeyz/xbox-emulator
+- os6/nospeaker
+- oven-sh/bun
+- pingcap/tidb
+- prometheus/prometheus
+- pytorch/pytorch
+- qianyiai/KuroCat
+- quartzdev666/windows-pdf-editor
+- redis/redis
+- sgl-project/sglang
+- sveltejs/svelte
+- tensorflow/tensorflow
+- trustno1-coder/VIctory-NVIDIA
+- valkey-io/valkey
+- vitejs/vite
+- vllm-project/vllm
+- vuejs/core
+- xcl-dev/xcl
+- xikhar/papercraft

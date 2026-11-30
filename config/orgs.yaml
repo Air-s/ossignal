@@ -1,53 +1,78 @@
 orgs:
-  # —— 大厂 AI / 云 ——
-  - google
-  - google-deepmind
-  - google-ai-edge
-  - googleapis
-  - microsoft
-  - azure
-  - meta
-  - facebookresearch
-  - openai
-  - anthropics
-  - xai-org
-  - cohere-ai
-  - mistralai
-  - NVIDIA
-  - aws
-  - amazon-web-services
-  - alibaba
-  - tencent
-  - bytedance
-  - antgroup
-  - baidu
-  - deepseek-ai
-  - QwenLM
-  - Stability-AI
-  - huggingface
-  - modelscope
-  - apple
-  - togethercomputer
-  - lm-sys
-  # —— 开源基础设施 / 基金会 ——
-  - apache
-  - cncf
-  - kubernetes
-  - kubernetes-sigs
-  - tensorflow
-  - pytorch
-  - rust-lang
-  - golang
-  - nodejs
-  - redis
-  - mongodb
-  - elastic
-  - grafana
-  - prometheus
-  - istio
-  - envoyproxy
+- EpicGames
+- GoogleCloudPlatform
+- Microsoft-corp
+- NVIDIA
+- PacktPublishing
+- QwenLM
+- ReVanced
+- Stability-AI
+- TheAlgorithms
+- Visual-Studio-Code
+- alibaba
+- amazon-web-services
+- android
+- antgroup
+- anthropics
+- apache
+- apple
+- aws
+- azure
+- baidu
+- brahmGAN
+- bytedance
+- cncf
+- cohere-ai
+- community
+- cs50
+- datawhalechina
+- deepseek-ai
+- dotnet
+- elastic
+- envoyproxy
+- facebookresearch
+- flutter
+- freeCodeCamp
+- github
+- golang
+- google
+- google-ai-edge
+- google-deepmind
+- googleapis
+- grafana
+- home-assistant
+- huggingface
+- istio
+- kubernetes
+- kubernetes-sigs
+- langchain-ai
+- lm-sys
+- meta
+- microsoft
+- mistralai
+- modelcontextprotocol
+- modelscope
+- mongodb
+- nodejs
+- openai
+- openclaw
+- prometheus
+- python
+- pytorch
+- redis
+- rust-lang
+- storytold
+- tachiyomiorg
+- tencent
+- tensorflow
+- termux
+- togethercomputer
+- unicitynetwork
+- vercel
+- vuejs
+- xai-org
 new_repo:
-  max_age_days: 7           # 创建 7 天内视为新仓库
-  min_stars: 50             # 且 star 达到该阈值才关注
+  max_age_days: 7
+  min_stars: 50
 updates:
-  star_spike_threshold: 200 # 距上次快照 star 增长超过此值视为激增
+  star_spike_threshold: 200
