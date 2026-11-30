@@ -186,9 +186,10 @@ def _post_json(url: str, payload: dict, headers: dict, timeout: int = REQUEST_TI
 
 
 def _backoff(attempt: int) -> None:
-    # 指数退避，上限 30s：429/503 需要比 1~2s 更长的等待
+    # 指数退避，上限 90s：Gemini 免费层的 429/503 常需较长恢复时间（"high demand"
+    # 的 503 尤其如此），30s 不够，故提高到 90s。attempt=0 时约 2s，逐级翻倍。
     if attempt < MAX_RETRIES:
-        time.sleep(min(2 ** (attempt + 1), 30))
+        time.sleep(min(2 ** (attempt + 1), 90))
 
 
 def _sanitize_request_error(e: requests.RequestException) -> Exception:
