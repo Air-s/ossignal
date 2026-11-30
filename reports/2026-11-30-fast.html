@@ -57,26 +57,25 @@ h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
 <div class="degraded-note">以下条目因 LLM 分析失败，仅保留原始信息，未做技术解读。</div>
 <div class="card">
 <div class="card-head">
-<span class="repo-name"><a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.7" target="_blank" rel="noopener">milvus-io/milvus</a></span>
+<span class="repo-name"><a href="https://github.com/tensorflow/tensorflow/releases/tag/v2.22.0" target="_blank" rel="noopener">tensorflow/tensorflow</a></span>
 <span class="tag">新发布</span>
 <span class="tag">未分类</span>
 </div>
 <div class="metrics">
-<div class="metric"><div class="label">Stars</div><div class="value">46757</div></div>
-<div class="metric" style="grid-column:1/-1"><div class="label">动态</div><div class="value" style="font-size:14px">milvus-io/milvus 发布 v3.0.7</div></div>
+<div class="metric"><div class="label">Stars</div><div class="value">201877</div></div>
+<div class="metric" style="grid-column:1/-1"><div class="label">动态</div><div class="value" style="font-size:14px">tensorflow/tensorflow 发布 v2.22.0</div></div>
 </div>
-<div class="field"><span class="key">定位：</span>milvus-io/milvus 发布 v3.0.7</div>
-<div class="field"><span class="key">亮点：</span>Release note is coming soon...</div>
+<div class="field"><span class="key">定位：</span>tensorflow/tensorflow 发布 v2.22.0</div>
+<div class="field"><span class="key">亮点：</span># Release 2.22.0
+
+## TensorFlow
+
+### Breaking Changes
+
+* The TensorBoard dependency is no longer included by default. If you use `tf.summary.*` APIs or `tf.keras.callbacks.TensorBoard`, please i</div>
 </div>
 <h2 class="section-title">分析降级说明</h2>
-<div class="card"><ul><li>LLM 请求失败（重试 3 次后）: HTTP 503 | body: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-    "status": "UNAVAILABLE"
-  }
-}
-</li></ul></div>
+<div class="card"><ul><li>LLM 请求失败（重试 3 次后）: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=120)</li></ul></div>
 </div>
 <script>
 mermaid.initialize({ startOnLoad: true, theme: 'default', flowchart: { curve: 'basis' } });
