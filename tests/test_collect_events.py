@@ -301,3 +301,26 @@ def test_parse_trending_html_extracts_repos():
     assert repos[0]["language"] == "Python"
     assert repos[1]["full_name"] == "owner/repo2"
     assert repos[1]["stargazers_count"] == 12300
+
+
+def test_quality_gate_blocks_ai_farm_windows_repos():
+    """AI 批量刷星的「Free Windows 工具」仓库应被拦下。"""
+    from src.collector import passes_quality_gate
+    # 今天 Trending 榜抓到的刷星潮，命名/描述模板化
+    assert passes_quality_gate({
+        "full_name": "Leaf82770/windows-mica-backdrop-customizer",
+        "description": "Free Windows 11 desktop app to customize Mica, Acrylic, and system backdrop effects",
+    }) is False
+    assert passes_quality_gate({
+        "full_name": "quartzdev666/windows-pdf-editor",
+        "description": "Free open-source Windows PDF editor to merge, split, rotate, crop",
+    }) is False
+    # 正经项目不误伤（owner 含数字但描述不含 windows，或描述含 windows 但 owner 无数字）
+    assert passes_quality_gate({
+        "full_name": "trustno1-coder/VIctory-NVIDIA",
+        "description": "VIctory (Xbox Series compatibility layer) tuned for NVIDIA RTX cards",
+    }) is True
+    assert passes_quality_gate({
+        "full_name": "microsoft/PowerToys",
+        "description": "Windows system utilities to maximize productivity",
+    }) is True

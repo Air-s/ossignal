@@ -51,6 +51,23 @@ class Event:
     stars: int = 0
 
 
+def _is_ai_farm_repo(item: dict) -> bool:
+    """识别 AI 批量刷星仓库（GitHub Trending 榜常见的「Free Windows 工具」刷星潮）。
+
+    特征组合（三重同时命中才拦截，避免误伤正常仓库）：
+    1. 描述以 free / fast 开头（SEO 味模板）
+    2. 描述含 windows（这些刷星仓库几乎全是 Windows 小工具）
+    3. owner 名含数字后缀（AI 生成账号典型命名：Leaf82770 / Quill400 / mist-8659）
+    """
+    desc = (item.get("description") or "").strip().lower()
+    full_name = (item.get("full_name") or "").strip()
+    owner = full_name.split("/", 1)[0] if "/" in full_name else ""
+    desc_starts_free = desc.startswith(("free", "fast"))
+    has_windows = "windows" in desc
+    owner_has_digit = bool(re.search(r"\d", owner))
+    return desc_starts_free and has_windows and owner_has_digit
+
+
 def passes_quality_gate(item: dict) -> bool:
     """判断一个仓库是否值得进入日报（过滤镜像/fork/archived/空描述/灰产外挂）。
 
@@ -68,6 +85,9 @@ def passes_quality_gate(item: dict) -> bool:
         return False
     desc = (item.get("description") or "").strip().lower()
     if not desc:
+        return False
+    # AI 批量刷星仓库（Free Windows 工具潮）
+    if _is_ai_farm_repo(item):
         return False
     # 综合检查文本：描述 + 仓库全名（后者用小写，含 owner/name 与 - 连字符）
     full_name = (item.get("full_name") or "").strip().lower()

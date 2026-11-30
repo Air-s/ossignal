@@ -14,12 +14,18 @@ CATEGORY_ORDER = ["AI基础设施", "大模型", "数据库", "DevOps", "前端"
 # 真实密钥都有明确前缀（AIza/ghp_/sk- 等），精确匹配这些前缀已足够，不会误伤仓库名。
 _SECRET_PREFIXES = ("AIza", "GOCSPX", "ya29.", "ghp_", "gho_", "ghu_", "github_pat_", "sk-", "AKIA", "ASIA")
 
+# 前缀太短会误伤普通单词里的子串：如 "gitdesk-windows" 里的 "sk-windows" 会被 sk- 前缀
+# 误判为密钥。对这些短前缀要求「前缀后至少跟 N 位字符」才视为密钥（真实 sk- 密钥后面
+# 是 20+ 位随机串），短前缀（<8 字符）一律加最小长度约束。
+_SECRET_MIN_TAIL = {p: (20 if len(p) < 8 else 0) for p in _SECRET_PREFIXES}
+
 
 def _redact(text: str) -> str:
     """把带已知前缀的密钥串打码，防止 GitHub 推送保护误报阻断日报提交。
 
     注意：跳过 URL（http/https）与 Markdown 链接，避免破坏仓库链接；
-    只匹配已知密钥前缀，不再用宽泛长串规则，避免误伤 GitHub 仓库全名。
+    只匹配已知密钥前缀，不再用宽泛长串规则，避免误伤 GitHub 仓库全名；
+    短前缀（如 sk-）要求后面跟足够长的随机串，避免误伤 desk-/disk-/task- 等单词。
     """
     def _redact_one(segment: str) -> str:
         # 保护 URL：把 http(s)://... 拆出来，不脱敏
@@ -30,11 +36,21 @@ def _redact(text: str) -> str:
                 out.append(p)  # URL 原样保留
                 continue
             for prefix in _SECRET_PREFIXES:
-                p = re.sub(
-                    rf"{re.escape(prefix)}[A-Za-z0-9_.\-]+",
-                    lambda m: m.group(0)[:4] + "…[已脱敏]",
-                    p,
-                )
+                min_tail = _SECRET_MIN_TAIL[prefix]
+                if min_tail > 0:
+                    # 短前缀：要求前缀后至少 min_tail 位字符才脱敏
+                    p = re.sub(
+                        rf"{re.escape(prefix)}(?=[A-Za-z0-9_.\-]{{{min_tail},}})"
+                        rf"[A-Za-z0-9_.\-]+",
+                        lambda m: m.group(0)[:4] + "…[已脱敏]",
+                        p,
+                    )
+                else:
+                    p = re.sub(
+                        rf"{re.escape(prefix)}[A-Za-z0-9_.\-]+",
+                        lambda m: m.group(0)[:4] + "…[已脱敏]",
+                        p,
+                    )
             out.append(p)
         return "".join(out)
 

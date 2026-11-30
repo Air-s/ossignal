@@ -15,6 +15,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # 常超 20 字符），把日报标题打成无意义的 "schm…[已脱敏]"。真实密钥都有明确前缀，精确匹配即可。
 _SECRET_PREFIXES = ("AIza", "GOCSPX", "ya29.", "ghp_", "gho_", "ghu_", "github_pat_", "sk-", "AKIA", "ASIA")
 
+# 短前缀（<8 字符，如 sk-）会误伤普通单词子串（desk-/disk-/task- 等），要求后面至少跟 20 位
+# 随机串才视为密钥。真实 sk- 密钥后面是 20+ 位字母数字，此约束不会漏掉真密钥。
+_SECRET_MIN_TAIL = {p: (20 if len(p) < 8 else 0) for p in _SECRET_PREFIXES}
+
 
 def redact_text(text: str) -> str:
     def _redact_one(segment: str) -> str:
@@ -25,7 +29,16 @@ def redact_text(text: str) -> str:
                 out.append(p)
                 continue
             for prefix in _SECRET_PREFIXES:
-                p = re.sub(rf"{re.escape(prefix)}[A-Za-z0-9_.\-]+", lambda m: m.group(0)[:4] + "…[已脱敏]", p)
+                min_tail = _SECRET_MIN_TAIL[prefix]
+                if min_tail > 0:
+                    p = re.sub(
+                        rf"{re.escape(prefix)}(?=[A-Za-z0-9_.\-]{{{min_tail},}})"
+                        rf"[A-Za-z0-9_.\-]+",
+                        lambda m: m.group(0)[:4] + "…[已脱敏]",
+                        p,
+                    )
+                else:
+                    p = re.sub(rf"{re.escape(prefix)}[A-Za-z0-9_.\-]+", lambda m: m.group(0)[:4] + "…[已脱敏]", p)
             out.append(p)
         return "".join(out)
 

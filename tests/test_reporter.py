@@ -124,6 +124,16 @@ def test_redact_preserves_repo_full_name():
     assert "已脱敏" in _redact("sk-abcdefghijklmnopqrstuvwxyz1234567890ABCD")
 
 
+def test_redact_short_prefix_sk_does_not_break_words():
+    """sk- 前缀不能误伤 desk-/disk-/task- 等普通单词（gitdesk-windows 案例）。"""
+    from src.reporter import _redact
+    assert _redact("gitdesk-windows") == "gitdesk-windows"
+    assert _redact("flint63-code/gitdesk-windows") == "flint63-code/gitdesk-windows"
+    assert _redact("a desktop disk task tool") == "a desktop disk task tool"
+    # 真实 sk- 密钥（后面 20+ 位随机串）仍要脱敏
+    assert "已脱敏" in _redact("sk-abcdefghijklmnopqrstuvwxyz1234567890")
+
+
 def test_redact_output_preserves_repo_name():
     """redact_output 兜底脚本同样不能误伤仓库名。"""
     from src.redact_output import redact_text
