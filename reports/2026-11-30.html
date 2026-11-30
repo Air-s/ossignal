@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>开源技术雷达日报 2026-11-30</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root {
+  --bg: #ffffff; --surface: #f7f7f5; --text: #1a1a1a; --muted: #666666;
+  --border: #e5e5e0; --accent: #378ADD; --accent-bg: #E6F1FB;
+  --teal: #0F6E56; --teal-bg: #E1F5EE; --amber: #854F0B; --amber-bg: #FAEEDA;
+  --red: #A32D2D; --red-bg: #FCEBEB;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 2rem; background: var(--bg); color: var(--text);
+  font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; line-height: 1.65; }
+.container { max-width: 860px; margin: 0 auto; }
+h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+.subtitle { color: var(--muted); font-size: 13px; margin: 0 0 1.5rem; }
+.section-title { font-size: 16px; font-weight: 600; margin: 2rem 0 1rem;
+  padding-left: 10px; border-left: 3px solid var(--accent); }
+.card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+  padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+.card-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.repo-name { font-size: 16px; font-weight: 600; color: var(--accent); }
+.repo-name a { color: inherit; text-decoration: none; }
+.repo-name a:hover { text-decoration: underline; }
+.tag { font-size: 11px; padding: 1px 8px; border-radius: 10px;
+  background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px; margin: 0.9rem 0; }
+.metric { background: var(--surface); border-radius: 8px; padding: 0.6rem 0.8rem; }
+.metric .label { font-size: 11px; color: var(--muted); }
+.metric .value { font-size: 18px; font-weight: 600; }
+.field { margin: 0.5rem 0; font-size: 14px; }
+.field .key { font-weight: 600; color: var(--text); }
+.interp { margin: 0.5rem 0; font-size: 14px; }
+.interp .i-title { font-weight: 600; color: var(--teal); }
+.interp .i-title::before { content: ""; display: inline-block; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--teal); margin-right: 6px; vertical-align: middle; }
+.interp .i-body { color: var(--text); margin: 0.2rem 0 0.6rem; }
+.flow-title { font-size: 13px; font-weight: 600; margin: 1rem 0 0.5rem; color: var(--teal); }
+.mermaid-box { background: var(--surface); border-radius: 8px; padding: 1rem; overflow-x: auto; }
+.action-box { background: var(--amber-bg); color: var(--amber); border-radius: 8px;
+  padding: 0.6rem 0.9rem; margin-top: 0.8rem; font-size: 13px; }
+.degraded-note { background: var(--red-bg); color: var(--red); border-radius: 8px;
+  padding: 0.6rem 0.9rem; margin: 0.8rem 0 1.5rem; font-size: 13px; }
+.mermaid-box svg { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>开源技术雷达日报 <span style="font-weight:400;color:var(--muted)">2026-11-30</span></h1>
+<p class="subtitle">每条动态附带「技术解读 + 架构流程图 + 建议动作」</p>
+<h2 class="section-title">降级条目</h2>
+<div class="degraded-note">以下条目因 LLM 分析失败，仅保留原始信息，未做技术解读。</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank" rel="noopener">elementalsouls/Claude-BugHunter</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">28745</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>elementalsouls/Claude-BugHunter</div>
+<div class="field"><span class="key">亮点：</span>A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identi</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">obra/superpowers</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">329969</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>obra/superpowers</div>
+<div class="field"><span class="key">亮点：</span>An agentic skills framework &amp; software development methodology that works.</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/HKUDS/CLI-Anything" target="_blank" rel="noopener">HKUDS/CLI-Anything</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">68271</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>HKUDS/CLI-Anything</div>
+<div class="field"><span class="key">亮点：</span>"CLI-Anything: Making ALL Software Agent-Native" -- CLI-Hub: https://clianything.cc/</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/jingyaogong/minimind" target="_blank" rel="noopener">jingyaogong/minimind</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">73072</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>jingyaogong/minimind</div>
+<div class="field"><span class="key">亮点：</span>🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/cursor/plugins" target="_blank" rel="noopener">cursor/plugins</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">20411</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>cursor/plugins</div>
+<div class="field"><span class="key">亮点：</span>Cursor plugin specification and official plugins</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/firecrawl/firecrawl" target="_blank" rel="noopener">firecrawl/firecrawl</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">213059</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>firecrawl/firecrawl</div>
+<div class="field"><span class="key">亮点：</span>Knowledge infrastructure to make your agents smarter. Search, scrape and access 550+ data providers through one API.</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/nginx/nginx" target="_blank" rel="noopener">nginx/nginx</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">33884</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>nginx/nginx</div>
+<div class="field"><span class="key">亮点：</span>The official NGINX Open Source repository.</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/openvinotoolkit/openvino" target="_blank" rel="noopener">openvinotoolkit/openvino</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">13179</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>openvinotoolkit/openvino</div>
+<div class="field"><span class="key">亮点：</span>OpenVINO™ is an open source toolkit for optimizing and deploying AI inference</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/cathrynlavery/diagram-design" target="_blank" rel="noopener">cathrynlavery/diagram-design</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">75566</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>cathrynlavery/diagram-design</div>
+<div class="field"><span class="key">亮点：</span>Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 52 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noopener">mvanhorn/last30days-skill</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">77574</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>mvanhorn/last30days-skill</div>
+<div class="field"><span class="key">亮点：</span>AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/google-labs-code/stitch-skills" target="_blank" rel="noopener">google-labs-code/stitch-skills</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">14385</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>google-labs-code/stitch-skills</div>
+<div class="field"><span class="key">亮点：</span>A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude C</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/mjmirza/app-store-compliance" target="_blank" rel="noopener">mjmirza/app-store-compliance</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">9234</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>mjmirza/app-store-compliance</div>
+<div class="field"><span class="key">亮点：</span>Avoid common App Store and Google Play rejections. Open playbook and pre-submission guard with 128 documented rejection patterns and fixes, privacy manifest and Data safety checks, 117 tracked deadlin</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/Tracer-Cloud/opensre" target="_blank" rel="noopener">Tracer-Cloud/opensre</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">16741</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>Tracer-Cloud/opensre</div>
+<div class="field"><span class="key">亮点：</span>The open-source agent for CI/CD reliability.</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/toeverything/AFFiNE" target="_blank" rel="noopener">toeverything/AFFiNE</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">80411</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>toeverything/AFFiNE</div>
+<div class="field"><span class="key">亮点：</span>There can be more than Notion and Miro. AFFiNE(pronounced [ə‘fain]) is a next-gen knowledge base that brings planning, sorting and creating all together. Privacy first, open-source, customizable and r</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/XiaoYouChR/Ghost-Downloader-3" target="_blank" rel="noopener">XiaoYouChR/Ghost-Downloader-3</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">21230</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>XiaoYouChR/Ghost-Downloader-3</div>
+<div class="field"><span class="key">亮点：</span>The only downloader you need. 下载器的集大成者。</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/zhouxiaoka/autoclip" target="_blank" rel="noopener">zhouxiaoka/autoclip</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">18759</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>zhouxiaoka/autoclip</div>
+<div class="field"><span class="key">亮点：</span>AutoClip｜The open-source OpusClip alternative — local-first AI clipping &amp; MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Sho</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/backnotprop/plannotator" target="_blank" rel="noopener">backnotprop/plannotator</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">15707</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>backnotprop/plannotator</div>
+<div class="field"><span class="key">亮点：</span>The workspace to stay in the loop and on top of agents - shape, decide, plan, annotate, review code, share with team, and send all feedback to agents with one click.</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/GoogleChrome/modern-web-guidance-src" target="_blank" rel="noopener">GoogleChrome/modern-web-guidance-src</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">11797</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>GoogleChrome/modern-web-guidance-src</div>
+<div class="field"><span class="key">亮点：</span>Keep your coding agent up to date with the latest web best practices</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/n8n-io/nod" target="_blank" rel="noopener">n8n-io/nod</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">5288</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>n8n-io/nod</div>
+<div class="field"><span class="key">亮点：</span>Open source personal agent with its own computer. It chases invoices, preps your calls and cancels trials on real websites, and asks before it acts. Runs on your machine with the model you choose. By </div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/alibaba/open-code-review" target="_blank" rel="noopener">alibaba/open-code-review</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">57275</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>alibaba/open-code-review</div>
+<div class="field"><span class="key">亮点：</span>Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE,</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener">ChromeDevTools/chrome-devtools-mcp</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">59848</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>ChromeDevTools/chrome-devtools-mcp</div>
+<div class="field"><span class="key">亮点：</span>Chrome DevTools for coding agents</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/tradermonty/claude-trading-skills" target="_blank" rel="noopener">tradermonty/claude-trading-skills</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">9082</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>tradermonty/claude-trading-skills</div>
+<div class="field"><span class="key">亮点：</span>Claude Code skills for equity investors and traders — market analysis, technical charting, economic calendars, screeners, and trading strategy development.</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/ag-ui-protocol/ag-ui" target="_blank" rel="noopener">ag-ui-protocol/ag-ui</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">22176</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>ag-ui-protocol/ag-ui</div>
+<div class="field"><span class="key">亮点：</span>AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications.</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/meta/astryx" target="_blank" rel="noopener">meta/astryx</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">33896</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>meta/astryx</div>
+<div class="field"><span class="key">亮点：</span>An open source design system that's fully customizable and agent ready</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/pookjw/HermesEnabler" target="_blank" rel="noopener">pookjw/HermesEnabler</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">2640</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>pookjw/HermesEnabler</div>
+<div class="field"><span class="key">亮点：</span>Enable Hermès Watch Faces on any Apple Watch devices</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/we-promise/sure" target="_blank" rel="noopener">we-promise/sure</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">18466</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>we-promise/sure</div>
+<div class="field"><span class="key">亮点：</span>The personal finance app for everyone (by everyone)</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/obsidianmd/obsidian-skills" target="_blank" rel="noopener">obsidianmd/obsidian-skills</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">55080</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>obsidianmd/obsidian-skills</div>
+<div class="field"><span class="key">亮点：</span>Teach your agent to use Obsidian and open formats including Markdown, Bases, JSON Canvas.</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/dream-num/univer" target="_blank" rel="noopener">dream-num/univer</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">32162</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>dream-num/univer</div>
+<div class="field"><span class="key">亮点：</span>Build your own AI office with Univer Office SDK. Bring editing, calculation, collaboration, and file processing into your product for people and AI agents. Built on an extensible open-source core.</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/kajisho5/ffmpeg-skill" target="_blank" rel="noopener">kajisho5/ffmpeg-skill</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">12703</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>kajisho5/ffmpeg-skill</div>
+<div class="field"><span class="key">亮点：</span>Local video editor for coding agents: 42 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No clou</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/trustno1-coder/VIctory-NVIDIA" target="_blank" rel="noopener">trustno1-coder/VIctory-NVIDIA</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">9581</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>trustno1-coder/VIctory-NVIDIA</div>
+<div class="field"><span class="key">亮点：</span>VIctory (Xbox Series compatibility layer) tuned for NVIDIA RTX cards: Series X at 2560x1440 with DLSS, about 26-30 fps on an RTX 5070, DLSS frame generation 2x-6x, an F1 settings menu and F3 stats pan</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/nexu-io/opengame" target="_blank" rel="noopener">nexu-io/opengame</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">3674</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>nexu-io/opengame</div>
+<div class="field"><span class="key">亮点：</span>The Super Game Agent — the Unity &amp; Unreal for AI agents, with 100+ viral games to remix. Turn 20+ coding agents (Claude Code, Codex, DeepSeek, etc.) into a full-stack AI game studio. Build and publish</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/Reukix/Reloc" target="_blank" rel="noopener">Reukix/Reloc</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">3466</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>Reukix/Reloc</div>
+<div class="field"><span class="key">亮点：</span>iOS accessory-level location simulator(iAP2 / MFi-v3 / NMEA)</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/gary23w/f-ck_data_brokers" target="_blank" rel="noopener">gary23w/f-ck_data_brokers</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">2056</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>gary23w/f-ck_data_brokers</div>
+<div class="field"><span class="key">亮点：</span>f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/Leaf82770/windows-mica-backdrop-customizer" target="_blank" rel="noopener">Leaf82770/windows-mica-backdrop-customizer</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">1853</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>Leaf82770/windows-mica-backdrop-customizer</div>
+<div class="field"><span class="key">亮点：</span>Free Windows 11 desktop app to customize Mica, Acrylic, and system backdrop effects for Win32 applications.</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/quartzdev666/windows-pdf-editor" target="_blank" rel="noopener">quartzdev666/windows-pdf-editor</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">1817</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>quartzdev666/windows-pdf-editor</div>
+<div class="field"><span class="key">亮点：</span>Free open-source Windows PDF editor to merge, split, rotate, crop, reorder and organize PDF pages with a visual interface.</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/Codelab781/windows-clipboard-sync-manager" target="_blank" rel="noopener">Codelab781/windows-clipboard-sync-manager</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">1782</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>Codelab781/windows-clipboard-sync-manager</div>
+<div class="field"><span class="key">亮点：</span>Free open-source clipboard manager for Windows with cross-device sync, clipboard history, and text, image &amp; file sharing.</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/ZigZagBoi1/ScarlettPort" target="_blank" rel="noopener">ZigZagBoi1/ScarlettPort</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">1735</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>ZigZagBoi1/ScarlettPort</div>
+<div class="field"><span class="key">亮点：</span>Native PC port layer for an Xbox Series X|S title: the game's x64 code runs on your CPU and its RDNA2 GPU code is recompiled for your graphics card. Bring your own files.</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/hollow-445/windows-keyboard-manager" target="_blank" rel="noopener">hollow-445/windows-keyboard-manager</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">1717</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>hollow-445/windows-keyboard-manager</div>
+<div class="field"><span class="key">亮点：</span>Free open-source keyboard remapping software for Windows with custom layouts, programmable keys, layers and tap-hold actions.</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/Quill400/windows-image-viewer" target="_blank" rel="noopener">Quill400/windows-image-viewer</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">1664</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>Quill400/windows-image-viewer</div>
+<div class="field"><span class="key">亮点：</span>Fast, free Windows image viewer with photo browsing, editing, folder management, and optional video playback.</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/riveran0226/windows-explorer-blur-mica" target="_blank" rel="noopener">riveran0226/windows-explorer-blur-mica</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">1617</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>riveran0226/windows-explorer-blur-mica</div>
+<div class="field"><span class="key">亮点：</span>Free Windows 10 &amp; 11 Explorer customization tool for Acrylic, Mica, transparency and background blur effects.</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/mist-8659/windows-mouse-keyboard-sharing-kvm" target="_blank" rel="noopener">mist-8659/windows-mouse-keyboard-sharing-kvm</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">1607</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>mist-8659/windows-mouse-keyboard-sharing-kvm</div>
+<div class="field"><span class="key">亮点：</span>Free open-source KVM software to share one keyboard and mouse across multiple Windows, macOS and Linux computers.</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/flint63-code/gitdesk-windows" target="_blank" rel="noopener">flint63-code/gitdesk-windows</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">1487</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>flint63-code/gitdesk-w…[已脱敏]</div>
+<div class="field"><span class="key">亮点：</span>Free open-source Git GUI client for Windows with visual commit history, branch management, SSH, Git LFS and more.</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/nocta1554/windows-video-downloader-gui" target="_blank" rel="noopener">nocta1554/windows-video-downloader-gui</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">1381</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>nocta1554/windows-video-downloader-gui</div>
+<div class="field"><span class="key">亮点：</span>Free open-source Windows video downloader GUI for YouTube and 1,000+ websites, powered by yt-dlp.</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/Loris-593/notebook-fan-control-windows" target="_blank" rel="noopener">Loris-593/notebook-fan-control-windows</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">1350</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>Loris-593/notebook-fan-control-windows</div>
+<div class="field"><span class="key">亮点：</span>Free open-source Windows laptop fan control software with custom cooling profiles and notebook temperature management.</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/Riven-639/windows-dwm-blur-glass-customizer" target="_blank" rel="noopener">Riven-639/windows-dwm-blur-glass-customizer</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">1314</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>Riven-639/windows-dwm-blur-glass-customizer</div>
+<div class="field"><span class="key">亮点：</span>Free Windows 10 &amp; 11 DWM customization tool for Aero, Acrylic, Mica, blur and transparent title bar effects.</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/sol1560/Captae" target="_blank" rel="noopener">sol1560/Captae</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">1235</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>sol1560/Captae</div>
+<div class="field"><span class="key">亮点：</span>Local media downloader and library for macOS, Windows and Linux, with a browser extension and an MCP server for AI assistants</div>
+</div>
+<div class="card">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/Ash793318/windows-hardware-monitor" target="_blank" rel="noopener">Ash793318/windows-hardware-monitor</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">1231</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>Ash793318/windows-hardware-monitor</div>
+<div class="field"><span class="key">亮点：</span>Free open-source Windows hardware monitoring app for CPU, GPU, RAM, SSD temperatures, fan speeds and system performance.</div>
+</div>
+<h2 class="section-title">分析降级说明</h2>
+<div class="card"><ul><li>LLM 请求失败（重试 3 次后）: HTTP 503 | body: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+</li><li>LLM 请求失败（重试 3 次后）: HTTP 503 | body: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+</li><li>LLM 请求失败（重试 3 次后）: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=120)</li></ul></div>
+</div>
+<script>
+mermaid.initialize({ startOnLoad: true, theme: 'default', flowchart: { curve: 'basis' } });
+</script>
+</body>
+</html>
