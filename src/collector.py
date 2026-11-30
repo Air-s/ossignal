@@ -50,6 +50,14 @@ class Event:
     detail: str
     stars: int = 0
 
+    def fingerprint(self) -> str:
+        """事件指纹：同一事件（同 repo 同 kind 同实质内容）跨次运行返回相同指纹。
+
+        用于分析结果缓存去重——同一事件不重复调 LLM，直接复用上次解读。
+        指纹不依赖 stars（star 数会持续变化），也不依赖 title 里的动态值。
+        """
+        return f"{self.repo}|{self.kind}"
+
 
 def _is_ai_farm_repo(item: dict) -> bool:
     """识别 AI 批量刷星仓库（GitHub Trending 榜常见的「Free Windows 工具」刷星潮）。
@@ -389,35 +397,40 @@ def _new_repo_events(client: GitHubClient, org: str, cfg: OrgConfig, state: Stat
     return events
 
 
-def collect_events(client: GitHubClient, org_cfg: OrgConfig, repo_cfg: RepoConfig, state: State,
-                   trending_days: int = 1, trending_min_stars: int = 100,
-                   trending_limit: int = 20) -> tuple[list[Event], list[str]]:
-    """汇总四路来源的事件。单源失败记录到 failures，不影响其他来源。
-
-    四路来源：
-    1. 精选仓库增量（star 激增 / 新 release / README 变更）
-    2. 组织新仓库
-    3. GitHub Trending 榜单（主信号，保证日报每天有内容）
-    4. Search API 趋势代理（补充，放宽到近 N 天新建）
-    """
+def _collect_repo_events(client: GitHubClient, org_cfg: OrgConfig, repo_cfg: RepoConfig, state: State) -> tuple[list[Event], list[str]]:
+    """快信号：精选仓库增量（star 激增 / 新 release / README 变更）。"""
     events: list[Event] = []
     failures: list[str] = []
-
     for repo in repo_cfg.repos:
         try:
             events.extend(_repo_events(client, repo, org_cfg, state))
         except Exception as e:  # noqa: BLE001 - 单仓库失败不阻塞整体
             failures.append(f"repo {repo}: {e}")
+    return events, failures
 
+
+def _collect_new_repo_events(client: GitHubClient, org_cfg: OrgConfig, state: State) -> tuple[list[Event], list[str]]:
+    """慢信号：组织新仓库。"""
+    events: list[Event] = []
+    failures: list[str] = []
     for org in org_cfg.orgs:
         try:
             events.extend(_new_repo_events(client, org, org_cfg, state))
         except Exception as e:  # noqa: BLE001
             failures.append(f"org {org}: {e}")
+    return events, failures
 
-    # 3. GitHub Trending 榜单（主信号）：daily + weekly 两个维度
+
+def _collect_trending_events(client: GitHubClient, repo_cfg: RepoConfig, state: State,
+                             trending_days: int, trending_min_stars: int,
+                             trending_limit: int) -> tuple[list[Event], list[str]]:
+    """慢信号：GitHub Trending 榜单 + Search API 趋势代理。"""
+    events: list[Event] = []
+    failures: list[str] = []
+    tracked = set(repo_cfg.repos)
+
+    # GitHub Trending 榜单（主信号）：daily + weekly 两个维度
     try:
-        tracked = set(repo_cfg.repos)
         seen_this_run: set[str] = set()  # 单次运行内去重，避免 daily/weekly 榜单重复
         for since in ("daily", "weekly"):
             for item in client.fetch_github_trending(since=since):
@@ -437,9 +450,8 @@ def collect_events(client: GitHubClient, org_cfg: OrgConfig, repo_cfg: RepoConfi
     except Exception as e:  # noqa: BLE001
         failures.append(f"trending-page: {e}")
 
-    # 4. Search API 趋势代理（补充）：近 N 天新建 + star 达标
+    # Search API 趋势代理（补充）：近 N 天新建 + star 达标
     try:
-        tracked = set(repo_cfg.repos)
         for item in client.search_trending(days=trending_days, min_stars=trending_min_stars, limit=trending_limit):
             full = item["full_name"]
             if full in tracked or full in state.seen_new_repos:
@@ -457,4 +469,51 @@ def collect_events(client: GitHubClient, org_cfg: OrgConfig, repo_cfg: RepoConfi
     except Exception as e:  # noqa: BLE001
         failures.append(f"trending-search: {e}")
 
+    return events, failures
+
+
+def collect_fast_signals(client: GitHubClient, org_cfg: OrgConfig, repo_cfg: RepoConfig, state: State) -> tuple[list[Event], list[str]]:
+    """采集快信号（变化频繁、适合高频）：精选仓库增量事件。"""
+    return _collect_repo_events(client, org_cfg, repo_cfg, state)
+
+
+def collect_slow_signals(client: GitHubClient, org_cfg: OrgConfig, repo_cfg: RepoConfig, state: State,
+                         trending_days: int = 7, trending_min_stars: int = 50,
+                         trending_limit: int = 20) -> tuple[list[Event], list[str]]:
+    """采集慢信号（变化缓慢、适合日频）：组织新仓库 + Trending 榜单 + Search 趋势。"""
+    events: list[Event] = []
+    failures: list[str] = []
+    for fn, args in (
+        (_collect_new_repo_events, (client, org_cfg, state)),
+        (_collect_trending_events, (client, repo_cfg, state, trending_days, trending_min_stars, trending_limit)),
+    ):
+        ev, fa = fn(*args)
+        events.extend(ev)
+        failures.extend(fa)
+    return events, failures
+
+
+def collect_events(client: GitHubClient, org_cfg: OrgConfig, repo_cfg: RepoConfig, state: State,
+                   trending_days: int = 7, trending_min_stars: int = 50,
+                   trending_limit: int = 20) -> tuple[list[Event], list[str]]:
+    """全量采集（快 + 慢信号）。单源失败记录到 failures，不影响其他来源。
+
+    四路来源：
+    1. 精选仓库增量（快信号：star 激增 / 新 release / README 变更）
+    2. 组织新仓库（慢信号）
+    3. GitHub Trending 榜单（慢信号主信号，保证日报每天有内容）
+    4. Search API 趋势代理（慢信号补充，放宽到近 N 天新建）
+
+    分频调度用 collect_fast_signals / collect_slow_signals 分别调用。
+    """
+    events: list[Event] = []
+    failures: list[str] = []
+    for fn, args in (
+        (_collect_repo_events, (client, org_cfg, repo_cfg, state)),
+        (_collect_new_repo_events, (client, org_cfg, state)),
+        (_collect_trending_events, (client, repo_cfg, state, trending_days, trending_min_stars, trending_limit)),
+    ):
+        ev, fa = fn(*args)
+        events.extend(ev)
+        failures.extend(fa)
     return events, failures

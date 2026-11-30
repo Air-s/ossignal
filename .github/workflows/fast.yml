@@ -1,0 +1,51 @@
+name: fast-radar
+
+# 快信号高频采集：每 6 小时跑一次精选仓库增量（release/star 激增/README 变更）。
+# 借鉴 newsnow 的分频思路——快信号变化频繁需高频，慢信号（榜单/新仓库）变化慢保持日频。
+# 无增量时静默退出，不产出文件、不推送，避免噪音。
+on:
+  schedule:
+    - cron: '0 */6 * * *'   # 每 6 小时（UTC 00/06/12/18）
+  workflow_dispatch:
+
+permissions:
+  contents: write           # 提交 reports/ archive/ data/
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        run: python -m pytest tests/ -q
+
+      - name: Run fast radar
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
+          OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
+        run: python -m src.main --signal fast
+
+      - name: Redact secrets before commit
+        run: python -m src.redact_output
+
+      - name: Commit results
+        run: |
+          git config user.name "oss-radar-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git pull --rebase --autostash origin main || true
+          git add reports archive data
+          git diff --cached --quiet || git commit -m "docs: fast report $(date -u +%F) $(date -u +%H:%M)"
+          git push

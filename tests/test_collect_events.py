@@ -1,6 +1,11 @@
 from datetime import datetime, timedelta, timezone
 
-from src.collector import Event, collect_events
+from src.collector import (
+    Event,
+    collect_events,
+    collect_fast_signals,
+    collect_slow_signals,
+)
 from src.config_loader import OrgConfig, RepoConfig
 from src.state import State
 
@@ -324,3 +329,49 @@ def test_quality_gate_blocks_ai_farm_windows_repos():
         "full_name": "microsoft/PowerToys",
         "description": "Windows system utilities to maximize productivity",
     }) is True
+
+
+# ---- 分频采集 ----
+
+def test_fast_signals_only_collects_repo_events():
+    """快信号只采集精选仓库增量，不含慢信号（Trending/新仓库）。"""
+    state = State()
+    state.update_repo("a/b", stars=100, release="v1", readme_sha="s1")
+    client = StubClient(
+        repos_meta={"a/b": meta(150)},
+        releases={"a/b": {"tag_name": "v2", "html_url": "http://r", "body": "notes"}},
+        readmes={"a/b": ("readme", "s1")},
+        trending=[{"full_name": "x/new", "html_url": "h", "description": "d", "stargazers_count": 300}],
+        trending_page=[{"full_name": "x/hot", "html_url": "h", "description": "d", "stargazers_count": 500}],
+    )
+    events, failures = collect_fast_signals(client, ORG_CFG, REPO_CFG, state)
+    assert [e.kind for e in events] == ["new_release"]
+    assert failures == []
+
+
+def test_slow_signals_excludes_repo_events():
+    """慢信号只采集 Trending/新仓库，不含精选仓库增量。"""
+    state = State()
+    state.update_repo("a/b", stars=100, release="v1", readme_sha="s1")
+    client = StubClient(
+        repos_meta={"a/b": meta(150)},
+        releases={"a/b": {"tag_name": "v2", "html_url": "http://r", "body": "notes"}},
+        readmes={"a/b": ("readme", "s1")},
+        trending=[{"full_name": "x/new", "html_url": "h", "description": "d", "stargazers_count": 300}],
+        trending_page=[{"full_name": "x/hot", "html_url": "h", "description": "d", "stargazers_count": 500}],
+    )
+    events, failures = collect_slow_signals(client, ORG_CFG, REPO_CFG, state)
+    kinds = [e.kind for e in events]
+    assert "new_release" not in kinds          # 精选仓库增量不进慢信号
+    assert "trending" in kinds                  # Trending 榜单/搜索进慢信号
+
+
+def test_event_fingerprint_stable_across_runs():
+    """同一事件（同 repo 同 kind）指纹应稳定，star 变化不影响指纹。"""
+    e1 = Event(kind="trending", repo="x/y", title="t", url="u", detail="d", stars=100)
+    e2 = Event(kind="trending", repo="x/y", title="t2", url="u2", detail="d2", stars=5000)
+    assert e1.fingerprint() == e2.fingerprint() == "x/y|trending"
+    # 不同 kind 指纹不同
+    e3 = Event(kind="new_release", repo="x/y", title="t", url="u", detail="d", stars=100)
+    assert e3.fingerprint() == "x/y|new_release"
+    assert e1.fingerprint() != e3.fingerprint()

@@ -4,15 +4,18 @@ import pytest
 
 from src.analyzer import (
     Analysis,
+    BaseAnalyzer,
     GitHubModelsAnalyzer,
     NoopAnalyzer,
     _parse_analyses,
     _strip_code_fence,
     _strip_mermaid_fence,
+    analyze_with_cache,
     create_analyzer,
 )
 from src.collector import Event
 from src.config_loader import Settings
+from src.state import State
 
 
 def ev(repo="a/b", kind="new_release"):
@@ -247,3 +250,69 @@ def test_github_models_analyzer_retries_then_degrades(monkeypatch):
     assert calls["n"] >= 2  # 至少重试过
     assert len(result) == 1
     assert result[0].degraded is True
+
+
+# ---- 分析缓存复用 ----
+
+class CountingAnalyzer(BaseAnalyzer):
+    """记录 analyze 调用次数的假 analyzer，用于验证缓存命中不重复调 LLM。"""
+
+    def __init__(self):
+        super().__init__()
+        self.calls = 0
+
+    def analyze(self, events):
+        self.calls += 1
+        return [
+            Analysis(event=e, summary=f"解读-{e.repo}", category="其他",
+                     highlights="h", recommendation="r", interpretation="i", diagram="")
+            for e in events
+        ]
+
+
+def test_analyze_with_cache_reuses_previous_analysis():
+    """同一事件第二次分析应命中缓存，不再调 LLM。"""
+    state = State()
+    events = [ev("x/y", "trending")]
+    a = CountingAnalyzer()
+
+    r1 = analyze_with_cache(a, events, state)
+    assert a.calls == 1
+    assert r1[0].summary == "解读-x/y"
+
+    # 第二次：同指纹事件，应命中缓存，不调 LLM
+    r2 = analyze_with_cache(a, [ev("x/y", "trending")], state)
+    assert a.calls == 1                      # 仍只有 1 次 LLM 调用
+    assert r2[0].summary == "解读-x/y"       # 复用上次解读
+    assert r2[0].degraded is False
+
+
+def test_analyze_with_cache_calls_llm_for_new_events():
+    """新事件（未命中缓存）应调 LLM。"""
+    state = State()
+    a = CountingAnalyzer()
+    analyze_with_cache(a, [ev("x/y", "trending")], state)
+    analyze_with_cache(a, [ev("x/z", "new_release")], state)
+    assert a.calls == 2
+
+
+def test_analyze_with_cache_preserves_input_order():
+    """缓存命中与未命中混合时，输出顺序应与输入一致。"""
+    state = State()
+    a = CountingAnalyzer()
+    # 先缓存 x/y
+    analyze_with_cache(a, [ev("x/y", "trending")], state)
+    # 混合：x/y 命中缓存，x/z 未命中
+    r = analyze_with_cache(a, [ev("x/y", "trending"), ev("x/z", "new_release")], state)
+    assert [x.event.repo for x in r] == ["x/y", "x/z"]
+    assert r[0].summary == "解读-x/y"   # 缓存
+    assert r[1].summary == "解读-x/z"   # 新分析
+
+
+def test_analyze_with_cache_does_not_cache_degraded():
+    """降级产物不写缓存，下次仍会重试 LLM。"""
+    state = State()
+    a = NoopAnalyzer()  # 全部降级
+    events = [ev("x/y", "trending")]
+    analyze_with_cache(a, events, state)
+    assert state.get_cached_analysis("x/y|trending") is None  # 降级不缓存

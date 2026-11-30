@@ -135,9 +135,9 @@ def _render_item(lines: list[str], a: Analysis) -> None:
     lines.append("")
 
 
-def write_report(content: str, reports_dir: Path, day: date) -> Path:
+def write_report(content: str, reports_dir: Path, day: date, suffix: str = "") -> Path:
     reports_dir.mkdir(parents=True, exist_ok=True)
-    path = reports_dir / f"{day.isoformat()}.md"
+    path = reports_dir / f"{day.isoformat()}{suffix}.md"
     path.write_text(content, encoding="utf-8")
     return path
 
@@ -343,8 +343,8 @@ def _render_html_item(a: Analysis) -> str:
     return "\n".join(pieces)
 
 
-def write_html_report(content: str, reports_dir: Path, day: date) -> Path:
+def write_html_report(content: str, reports_dir: Path, day: date, suffix: str = "") -> Path:
     reports_dir.mkdir(parents=True, exist_ok=True)
-    path = reports_dir / f"{day.isoformat()}.html"
+    path = reports_dir / f"{day.isoformat()}{suffix}.html"
     path.write_text(content, encoding="utf-8")
     return path

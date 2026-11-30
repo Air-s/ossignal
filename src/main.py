@@ -4,8 +4,13 @@ import os
 from datetime import date
 from pathlib import Path
 
-from .analyzer import NoopAnalyzer, create_analyzer
-from .collector import GitHubClient, collect_events
+from .analyzer import NoopAnalyzer, analyze_with_cache, create_analyzer
+from .collector import (
+    GitHubClient,
+    collect_events,
+    collect_fast_signals,
+    collect_slow_signals,
+)
 from .config_loader import load_orgs, load_repos, load_settings
 from .notifier import build_summary, send_webhook
 from .reporter import (
@@ -20,30 +25,47 @@ from .state import State
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-def run_daily(dry_run: bool = False) -> int:
+def run_daily(dry_run: bool = False, signal: str = "all") -> int:
     settings = load_settings()
     org_cfg = load_orgs()
     repo_cfg = load_repos()
     state = State.load()
 
     client = GitHubClient(cache=state.http_cache)
-    events, failures = collect_events(
-        client, org_cfg, repo_cfg, state,
-        trending_days=settings.trending_days,
-        trending_min_stars=settings.trending_min_stars,
-        trending_limit=settings.trending_limit,
-    )
+    if signal == "fast":
+        events, failures = collect_fast_signals(client, org_cfg, repo_cfg, state)
+    elif signal == "slow":
+        events, failures = collect_slow_signals(
+            client, org_cfg, repo_cfg, state,
+            trending_days=settings.trending_days,
+            trending_min_stars=settings.trending_min_stars,
+            trending_limit=settings.trending_limit,
+        )
+    else:
+        events, failures = collect_events(
+            client, org_cfg, repo_cfg, state,
+            trending_days=settings.trending_days,
+            trending_min_stars=settings.trending_min_stars,
+            trending_limit=settings.trending_limit,
+        )
 
     analyzer = create_analyzer(settings)
     llm_errors: list[str] = []
     try:
-        analyses = analyzer.analyze(events)
+        analyses = analyze_with_cache(analyzer, events, state)
         llm_errors = getattr(analyzer, "last_errors", [])
     except Exception as e:  # noqa: BLE001 - LLM 失败降级，日报照常产出
         llm_errors.append(f"LLM 分析失败，已降级为原始信息: {e}")
         analyses = NoopAnalyzer().analyze(events)
 
     today = date.today()
+
+    # 快报模式（signal=fast）：无增量时不产出文件、不推送，避免高频噪音。
+    if signal == "fast" and not events:
+        state.save()
+        print("快信号无新动态，跳过产出")
+        return 0
+
     report = render_daily_report(today, analyses, failures, llm_errors)
     html_report = render_daily_html(today, analyses, failures, llm_errors)
 
@@ -51,15 +73,24 @@ def run_daily(dry_run: bool = False) -> int:
         print(report)
         return 0
 
-    write_report(report, BASE_DIR / "reports", today)
-    html_path = write_html_report(html_report, BASE_DIR / "reports", today)
+    # 快报（signal=fast）写独立的 -fast 文件，不覆盖每日日报
+    if signal == "fast":
+        write_report(report, BASE_DIR / "reports", today, suffix="-fast")
+        html_path = write_html_report(html_report, BASE_DIR / "reports", today, suffix="-fast")
+        report_kind = "fast"
+    else:
+        write_report(report, BASE_DIR / "reports", today)
+        html_path = write_html_report(html_report, BASE_DIR / "reports", today)
+        report_kind = "daily"
+
     archive_docs(analyses, BASE_DIR / "archive", today)
     state.save()
 
     webhook = os.environ.get("WEBHOOK_URL")
     if settings.notifier_enabled and webhook:
         repo_slug = os.environ.get("GITHUB_REPOSITORY", "")
-        report_url = f"https://github.com/{repo_slug}/blob/main/reports/{today.isoformat()}.md" if repo_slug else ""
+        suffix = "-fast" if report_kind == "fast" else ""
+        report_url = f"https://github.com/{repo_slug}/blob/main/reports/{today.isoformat()}{suffix}.md" if repo_slug else ""
         try:
             send_webhook(
                 webhook,
@@ -106,11 +137,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(prog="oss-radar")
     parser.add_argument("--dry-run", action="store_true", help="只打印结果，不写文件、不推送、不改配置")
     parser.add_argument("--discover", action="store_true", help="列表自动维护模式")
+    parser.add_argument("--signal", choices=["all", "fast", "slow"], default="all",
+                        help="采集信号范围：all=全量，fast=快信号(精选仓库增量)，slow=慢信号(榜单/新仓库)")
     args = parser.parse_args()
 
     if args.discover:
         raise SystemExit(run_discover(dry_run=args.dry_run))
-    raise SystemExit(run_daily(dry_run=args.dry_run))
+    raise SystemExit(run_daily(dry_run=args.dry_run, signal=args.signal))
 
 
 if __name__ == "__main__":

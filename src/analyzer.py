@@ -159,6 +159,66 @@ def _noop_analysis(e: Event) -> Analysis:
     )
 
 
+def _analysis_to_cache(a: Analysis) -> dict:
+    """把 Analysis 转成可缓存的字段字典（不含 event，event 每次重新采集）。"""
+    return {
+        "summary": a.summary,
+        "category": a.category,
+        "highlights": a.highlights,
+        "recommendation": a.recommendation,
+        "interpretation": a.interpretation,
+        "diagram": a.diagram,
+        "degraded": a.degraded,
+    }
+
+
+def _analysis_from_cache(e: Event, cached: dict) -> Analysis:
+    """从缓存字段字典还原 Analysis（绑定本次采集到的 event）。"""
+    return Analysis(
+        event=e,
+        summary=cached.get("summary", ""),
+        category=cached.get("category", "其他"),
+        highlights=cached.get("highlights", ""),
+        recommendation=cached.get("recommendation", ""),
+        interpretation=cached.get("interpretation", ""),
+        diagram=cached.get("diagram", ""),
+        degraded=cached.get("degraded", False),
+    )
+
+
+def analyze_with_cache(analyzer: "BaseAnalyzer", events: list[Event], state) -> list[Analysis]:
+    """带缓存的分析：命中缓存的 event 直接复用上次解读，未命中才调 LLM。
+
+    这是分频调度的关键——同一事件（同 repo 同 kind）在多次运行间不重复分析，
+    避免高频下重复烧 LLM 配额。缓存由 State.analysis_cache 持久化。
+
+    注意：降级产物（degraded=True）不写缓存，下次仍会重试 LLM，避免「一旦
+    LLM 临时失败就永久锁定降级结果」。
+    """
+    cached_analyses: list[Analysis] = []
+    to_analyze: list[Event] = []
+
+    for e in events:
+        cached = state.get_cached_analysis(e.fingerprint())
+        if cached is not None and not cached.get("degraded"):
+            cached_analyses.append(_analysis_from_cache(e, cached))
+        else:
+            to_analyze.append(e)
+
+    # 未命中的才调 LLM 分析（空列表时跳过，避免无谓的 LLM 调用）
+    fresh = analyzer.analyze(to_analyze) if to_analyze else []
+
+    # 回写缓存：成功的分析结果写入缓存，降级的不写
+    for a in fresh:
+        if not a.degraded:
+            state.cache_analysis(a.event.fingerprint(), _analysis_to_cache(a))
+
+    # 合并：按原 events 顺序输出，保证与输入顺序一致
+    fresh_map = {a.event.fingerprint(): a for a in fresh}
+    cached_map = {a.event.fingerprint(): a for a in cached_analyses}
+    return [fresh_map.get(e.fingerprint()) or cached_map[e.fingerprint()] for e in events]
+
+
 class BaseAnalyzer:
     def __init__(self):
         self.last_errors: list[str] = []

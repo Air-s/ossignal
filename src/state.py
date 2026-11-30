@@ -19,6 +19,8 @@ class State:
         # 已见仓库 → 首次记录时间（ISO 字符串）。老数据无时间戳时视为当前时间。
         self.seen_since: dict[str, str] = data.get("seen_since", {})
         self.http_cache: dict = data.get("http_cache", {})
+        # 分析结果缓存：事件指纹 → 上次 Analysis 各字段（用于高频下复用解读，避免重复调 LLM）。
+        self.analysis_cache: dict[str, dict] = data.get("analysis_cache", {})
 
     @classmethod
     def load(cls, path: Path = STATE_PATH) -> "State":
@@ -67,11 +69,13 @@ class State:
     def save(self, path: Path = STATE_PATH) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         self.prune_seen()
+        self.prune_analysis_cache()
         payload = {
             "repos": self.repos,
             "seen_new_repos": sorted(self.seen_new_repos),
             "seen_since": self.seen_since,
             "http_cache": self.http_cache,
+            "analysis_cache": self.analysis_cache,
             "last_run": datetime.now(timezone.utc).isoformat(),
         }
         with open(path, "w", encoding="utf-8") as f:
@@ -82,3 +86,22 @@ class State:
 
     def update_repo(self, repo: str, *, stars: int, release: str | None, readme_sha: str | None) -> None:
         self.repos[repo] = {"stars": stars, "last_release": release, "readme_sha": readme_sha}
+
+    def get_cached_analysis(self, fingerprint: str) -> dict | None:
+        """取事件指纹对应的上次分析结果；无则返回 None。"""
+        return self.analysis_cache.get(fingerprint)
+
+    def cache_analysis(self, fingerprint: str, fields: dict) -> None:
+        """缓存一条分析结果（summary/category/highlights/recommendation/interpretation/diagram）。"""
+        self.analysis_cache[fingerprint] = fields
+
+    def prune_analysis_cache(self, max_items: int = 2000) -> None:
+        """治理分析缓存：超过上限时清空最旧的一半，避免 state.json 无限膨胀。"""
+        if len(self.analysis_cache) <= max_items:
+            return
+        # 简单策略：超限时保留最近一半（按插入顺序近似）。Python dict 保持插入序，
+        # 这里直接裁剪前半段（最旧）。
+        keys = list(self.analysis_cache.keys())
+        drop = keys[: len(keys) // 2]
+        for k in drop:
+            del self.analysis_cache[k]
