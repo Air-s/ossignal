@@ -1,6 +1,8 @@
 """GitHub API 客户端与增量事件采集。"""
 import base64
+import html as html_lib
 import os
+import re
 import time
 import urllib.parse
 from dataclasses import dataclass
@@ -93,6 +95,66 @@ class CachedResponse:
 
     def raise_for_status(self) -> None:
         return None
+
+
+def _parse_star_count(text: str) -> int:
+    """把 '28,739' / '12.3k' 形式的 star 文本解析为整数。"""
+    text = text.strip().lower().replace(",", "")
+    if text.endswith("k"):
+        try:
+            return int(float(text[:-1]) * 1000)
+        except ValueError:
+            return 0
+    try:
+        return int(text)
+    except ValueError:
+        return 0
+
+
+def _parse_trending_html(html_text: str) -> list[dict]:
+    """解析 GitHub Trending 页面的仓库条目为 dict 列表。
+
+    GitHub Trending 页面是服务端渲染的旧式 HTML（非 React），结构稳定：
+    - 每个仓库是一个 <article class="Box-row">，标题在 <h2 class="h3 lh-condensed"> 里的 <a>
+    - 描述在 <p class="col-9 color-fg-muted...">
+    - 语言在 <span itemprop="programmingLanguage">
+    - star 数在 <a href=".../stargazers"> 后的文本（形如 '28,739' / '12.3k'）
+
+    返回的 dict 与 Search API 仓库对象对齐（含 full_name/description/stargazers_count/
+    language/html_url），便于复用 passes_quality_gate。
+    """
+    repos: list[dict] = []
+    for block in re.split(r"<article\b", html_text)[1:]:
+        # 标题 h2 块（<h2 class="h3 lh-condensed">...</h2>），在其中找仓库链接 href="/owner/name"
+        h2_m = re.search(r'<h2[^>]*>(.*?)</h2>', block, re.DOTALL)
+        if not h2_m:
+            continue
+        title_m = re.search(r'href="/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)"', h2_m.group(1))
+        if not title_m:
+            continue
+        full_name = title_m.group(1).strip()
+        # 只接受 owner/name 两级；过滤掉 trending 页里的 sponsors/trending 等其它链接
+        if full_name.startswith(("sponsors/", "trending/", "settings/", "apps/")):
+            continue
+        # 描述：<p class="col-9 color-fg-muted...">...</p>
+        desc_m = re.search(r'<p\s+class="col-9[^"]*"[^>]*>(.*?)</p>', block, re.DOTALL)
+        description = re.sub(r"<[^>]+>", "", desc_m.group(1)).strip() if desc_m else ""
+        description = html_lib.unescape(description)
+        # 语言
+        lang_m = re.search(r'itemprop="programmingLanguage">([^<]+)<', block)
+        language = lang_m.group(1).strip() if lang_m else ""
+        # star 数：stargazers 链接 </svg> 后的文本
+        star_m = re.search(r'/stargazers"[^>]*>.*?</svg>\s*([^<]+)<', block, re.DOTALL)
+        stars = _parse_star_count(star_m.group(1)) if star_m else 0
+
+        repos.append({
+            "full_name": full_name,
+            "description": description,
+            "stargazers_count": stars,
+            "language": language,
+            "html_url": f"https://github.com/{full_name}",
+        })
+    return repos
 
 
 class GitHubClient:
@@ -198,6 +260,41 @@ class GitHubClient:
         resp.raise_for_status()
         return resp.json().get("items", [])
 
+    def fetch_github_trending(self, since: str = "daily", language: str = "") -> list[dict]:
+        """抓取 GitHub Trending 页面（当前热门榜单），返回仓库 dict 列表。
+
+        借鉴 newsnow 的思路：Trending 榜单天然每天有内容（今天谁涨星快谁上榜），
+        不依赖「最近 N 天新建」这类增量条件，可有效避免日报为空。
+        走网页抓取而非 API，无速率限制、无需额外 token。
+
+        since: daily | weekly | monthly；language: 空表示不限语言。
+        返回的 dict 含 full_name / description / stars / language 等字段，
+        结构与 Search API 的仓库对象对齐，便于复用 passes_quality_gate。
+        """
+        params = {"since": since}
+        if language:
+            params["spoken_language_code"] = ""
+            # 语言子页路径形如 /trending/python?since=daily
+            url = f"https://github.com/trending/{urllib.parse.quote(language)}"
+        else:
+            url = "https://github.com/trending"
+        # 浏览器 UA 提高成功率；简单重试应对网络抖动
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                          "(KHTML, like Gecko) Chrome/120.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml",
+        }
+        last_exc: Exception | None = None
+        for _ in range(2):
+            try:
+                resp = requests.get(url, params=params, timeout=30, headers=headers)
+                resp.raise_for_status()
+                return _parse_trending_html(resp.text)
+            except requests.RequestException as e:  # noqa: BLE001 - 网络抖动重试一次
+                last_exc = e
+                time.sleep(2)
+        raise RuntimeError(f"GitHub Trending 抓取失败: {last_exc}")
+
 
 def _repo_events(client: GitHubClient, repo: str, cfg: OrgConfig, state: State) -> list[Event]:
     """单个精选仓库的增量事件：star 激增 / 新 release / README 变更。首次运行只记基线。"""
@@ -275,7 +372,14 @@ def _new_repo_events(client: GitHubClient, org: str, cfg: OrgConfig, state: Stat
 def collect_events(client: GitHubClient, org_cfg: OrgConfig, repo_cfg: RepoConfig, state: State,
                    trending_days: int = 1, trending_min_stars: int = 100,
                    trending_limit: int = 20) -> tuple[list[Event], list[str]]:
-    """汇总三路来源的事件。单源失败记录到 failures，不影响其他来源。"""
+    """汇总四路来源的事件。单源失败记录到 failures，不影响其他来源。
+
+    四路来源：
+    1. 精选仓库增量（star 激增 / 新 release / README 变更）
+    2. 组织新仓库
+    3. GitHub Trending 榜单（主信号，保证日报每天有内容）
+    4. Search API 趋势代理（补充，放宽到近 N 天新建）
+    """
     events: list[Event] = []
     failures: list[str] = []
 
@@ -291,6 +395,29 @@ def collect_events(client: GitHubClient, org_cfg: OrgConfig, repo_cfg: RepoConfi
         except Exception as e:  # noqa: BLE001
             failures.append(f"org {org}: {e}")
 
+    # 3. GitHub Trending 榜单（主信号）：daily + weekly 两个维度
+    try:
+        tracked = set(repo_cfg.repos)
+        seen_this_run: set[str] = set()  # 单次运行内去重，避免 daily/weekly 榜单重复
+        for since in ("daily", "weekly"):
+            for item in client.fetch_github_trending(since=since):
+                full = item["full_name"]
+                if full in tracked or full in seen_this_run or full in state.seen_new_repos:
+                    continue
+                if not passes_quality_gate(item):
+                    continue  # 镜像/搬运/灰产等，拦下不进日报
+                seen_this_run.add(full)
+                events.append(Event(
+                    kind="trending", repo=full,
+                    title=full,  # 标题直接用仓库全名
+                    url=item["html_url"],
+                    detail=(item.get("description") or "")[:500],
+                    stars=item["stargazers_count"],
+                ))
+    except Exception as e:  # noqa: BLE001
+        failures.append(f"trending-page: {e}")
+
+    # 4. Search API 趋势代理（补充）：近 N 天新建 + star 达标
     try:
         tracked = set(repo_cfg.repos)
         for item in client.search_trending(days=trending_days, min_stars=trending_min_stars, limit=trending_limit):
@@ -308,6 +435,6 @@ def collect_events(client: GitHubClient, org_cfg: OrgConfig, repo_cfg: RepoConfi
                 stars=item["stargazers_count"],
             ))
     except Exception as e:  # noqa: BLE001
-        failures.append(f"trending: {e}")
+        failures.append(f"trending-search: {e}")
 
     return events, failures

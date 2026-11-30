@@ -12,12 +12,14 @@ def iso(days_ago: int) -> str:
 class StubClient:
     """按测试需要预置数据的假客户端。"""
 
-    def __init__(self, repos_meta=None, releases=None, readmes=None, org_repos=None, trending=None):
+    def __init__(self, repos_meta=None, releases=None, readmes=None, org_repos=None, trending=None,
+                 trending_page=None):
         self.repos_meta = repos_meta or {}
         self.releases = releases or {}
         self.readmes = readmes or {}
         self.org_repos = org_repos or {}
         self.trending = trending or []
+        self.trending_page = trending_page or []
 
     def get_repo(self, repo):
         return self.repos_meta[repo]
@@ -33,6 +35,9 @@ class StubClient:
 
     def search_trending(self, days=1, min_stars=100, limit=20):
         return self.trending
+
+    def fetch_github_trending(self, since="daily", language=""):
+        return self.trending_page
 
 
 ORG_CFG = OrgConfig(orgs=["bigtech"], new_repo_max_age_days=7, new_repo_min_stars=50, star_spike_threshold=200)
@@ -212,3 +217,87 @@ def test_quality_gate_checks_full_name_for_spam():
         "description": "High-performance LLM inference engine",
         "full_name": "vllm-project/vllm",
     }) is True
+
+
+# ---- GitHub Trending 页面采集 ----
+
+def test_trending_page_emits_events_as_main_signal():
+    """GitHub Trending 榜单应作为主信号产出事件，且不写 seen（榜单每日滚动）。"""
+    state = State()
+    client = StubClient(
+        repos_meta={"a/b": meta(0)},
+        trending_page=[
+            {"full_name": "x/hot1", "html_url": "https://github.com/x/hot1", "description": "A hot new tool", "stargazers_count": 5000, "language": "Python"},
+            {"full_name": "x/hot2", "html_url": "https://github.com/x/hot2", "description": "Another hot tool", "stargazers_count": 3000, "language": "Go"},
+        ],
+    )
+    events, failures = collect_events(client, ORG_CFG, REPO_CFG, state)
+    trending_events = [e for e in events if e.kind == "trending"]
+    assert [e.repo for e in trending_events] == ["x/hot1", "x/hot2"]
+    # 榜单每日滚动，不写 seen，避免第二天漏报仍在榜上的仓库
+    assert "x/hot1" not in state.seen_new_repos
+    assert failures == []
+
+
+def test_trending_page_dedupes_daily_and_weekly():
+    """daily 与 weekly 榜单可能重叠，同一仓库只报一次。"""
+    state = State()
+    item = {"full_name": "x/dup", "html_url": "h", "description": "dup tool", "stargazers_count": 100, "language": "Rust"}
+    client = StubClient(repos_meta={"a/b": meta(0)}, trending_page=[item])  # daily 和 weekly 都返回同一条
+    events, _ = collect_events(client, ORG_CFG, REPO_CFG, state)
+    assert [e.repo for e in events] == ["x/dup"]  # 只出现一次
+
+
+def test_trending_page_filters_spam():
+    """Trending 榜单里的灰产仓库也应被质量闸门拦下。"""
+    state = State()
+    client = StubClient(
+        repos_meta={"a/b": meta(0)},
+        trending_page=[
+            {"full_name": "x/cheat-tool", "html_url": "h", "description": "CS2 external cheat", "stargazers_count": 999},
+            {"full_name": "x/real", "html_url": "h", "description": "A useful library", "stargazers_count": 500},
+        ],
+    )
+    events, _ = collect_events(client, ORG_CFG, REPO_CFG, state)
+    assert [e.repo for e in events] == ["x/real"]
+
+
+def test_parse_star_count():
+    from src.collector import _parse_star_count
+    assert _parse_star_count("28,739") == 28739
+    assert _parse_star_count("12.3k") == 12300
+    assert _parse_star_count("1,024") == 1024
+    assert _parse_star_count("0") == 0
+    assert _parse_star_count("") == 0
+
+
+def test_parse_trending_html_extracts_repos():
+    from src.collector import _parse_trending_html
+    html = """
+    <article class="Box-row">
+      <h2 class="h3 lh-condensed">
+        <a data-hydro-click="..." href="/owner/repo1" class="...">owner / repo1</a>
+      </h2>
+      <p class="col-9 color-fg-muted my-1 tmp-pr-4">A &amp; B description</p>
+      <span itemprop="programmingLanguage">Python</span>
+      <a href="/owner/repo1/stargazers" class="..."><svg aria-label="star">...</svg>
+        28,739</a>
+    </article>
+    <article class="Box-row">
+      <h2 class="h3 lh-condensed">
+        <a data-hydro-click="..." href="/owner/repo2" class="...">owner / repo2</a>
+      </h2>
+      <p class="col-9 color-fg-muted my-1 tmp-pr-4">Second tool</p>
+      <span itemprop="programmingLanguage">Go</span>
+      <a href="/owner/repo2/stargazers" class="..."><svg aria-label="star">...</svg>
+        12.3k</a>
+    </article>
+    """
+    repos = _parse_trending_html(html)
+    assert len(repos) == 2
+    assert repos[0]["full_name"] == "owner/repo1"
+    assert repos[0]["description"] == "A & B description"  # HTML 实体已解码
+    assert repos[0]["stargazers_count"] == 28739
+    assert repos[0]["language"] == "Python"
+    assert repos[1]["full_name"] == "owner/repo2"
+    assert repos[1]["stargazers_count"] == 12300
