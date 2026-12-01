@@ -1,10 +1,13 @@
 name: daily-radar
 
-# 日频全量日报：每天北京时间 07:00 跑全量（快信号 + 慢信号），生成完整日报。
+# 日频全量日报：每天北京时间 07:15 跑全量（快信号 + 慢信号），生成完整日报。
 # 快信号（release/star 激增）另有 fast.yml 每 6 小时跑，两者共享 state 基线避免重复上报。
+# 分钟用 15 而非 0：GitHub Actions 整点(分钟=0)是高峰，schedule 会被延迟甚至丢弃，
+# 官方建议用非整点分钟避开。
 on:
   schedule:
-    - cron: '0 23 * * *'   # UTC 23:00 = 北京时间 07:00
+    - cron: '15 7 * * *'
+      timezone: 'Asia/Shanghai'
   workflow_dispatch:        # 支持手动触发验证
 
 permissions:

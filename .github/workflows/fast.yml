@@ -3,9 +3,11 @@ name: fast-radar
 # 快信号高频采集：每 6 小时跑一次精选仓库增量（release/star 激增/README 变更）。
 # 借鉴 newsnow 的分频思路——快信号变化频繁需高频，慢信号（榜单/新仓库）变化慢保持日频。
 # 无增量时静默退出，不产出文件、不推送，避免噪音。
+# 分钟用 15 而非 0：GitHub Actions 整点(分钟=0)是高峰，schedule 会被延迟甚至丢弃。
 on:
   schedule:
-    - cron: '0 */6 * * *'   # 每 6 小时（UTC 00/06/12/18）
+    - cron: '15 */6 * * *'
+      timezone: 'Asia/Shanghai'
   workflow_dispatch:
 
 permissions:
