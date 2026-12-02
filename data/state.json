@@ -1,7 +1,7 @@
 {
   "repos": {
     "vllm-project/vllm": {
-      "stars": 97995,
+      "stars": 97994,
       "last_release": "v0.34.0",
       "readme_sha": "d01261427d0535d9e8f2494f1fc6704e6488bbf4"
     },
@@ -249,95 +249,95 @@
     "ziosatya/rob-run-aim"
   ],
   "seen_since": {
-    "agarnier471/base-uniswap-sniper-bot": "2026-11-28T04:30:54.711882+00:00",
     "tylerk9406/forsaken-roblox-script": "2026-11-28T04:30:54.711864+00:00",
-    "ndamase107/robrun-mod-trainer": "2026-11-27T11:32:42.523477+00:00",
-    "DoubleGhosty/cool_fox": "2026-12-02T02:42:17.691195+00:00",
-    "ryu61903/rust-cheat": "2026-11-28T04:30:54.711852+00:00",
-    "dazacode/vilauncher": "2026-11-27T11:32:42.523502+00:00",
-    "MisaWagner/swbf2-star-wars-battlefront-ii-trainer-mod-menu": "2026-11-28T10:59:54.432031+00:00",
-    "beautifulrem/tdl-next": "2026-12-01T10:05:15.671522+00:00",
-    "rJain655/apex-legends-cheat": "2026-11-28T04:30:54.711922+00:00",
-    "sblanchard352/overwatch-2-cheat": "2026-11-28T04:30:54.711931+00:00",
-    "NarongWalker839/skyrim-special-edition-trainer-mod-menu": "2026-11-28T10:59:54.432057+00:00",
-    "nWatanabe8281/horizon-forbidden-west-trainer-mod-menu": "2026-11-28T10:59:54.432035+00:00",
-    "sara75512/wave-luau-workspace": "2026-11-28T10:59:54.432018+00:00",
-    "SanaZawadzki/r6-cheat": "2026-11-28T04:30:54.711926+00:00",
-    "sergeijang/windows-11-activator": "2026-11-28T04:30:54.711790+00:00",
-    "ZiZc3/VI-Patch": "2026-12-02T02:42:17.691248+00:00",
-    "Arekejoker/sprite-turntable": "2026-11-27T11:32:42.523481+00:00",
-    "riveran0226/windows-explorer-blur-mica": "2026-11-30T03:04:13.140437+00:00",
-    "EchoStretch/kstuff-ng": "2026-12-02T02:42:17.691280+00:00",
-    "baidu/Unlimited-SVG": "2026-12-01T10:04:40.384778+00:00",
     "Scholz53/pump-fun-bot": "2026-11-28T04:30:54.711897+00:00",
-    "Loris-593/notebook-fan-control-windows": "2026-11-30T03:04:13.140479+00:00",
-    "mikaelsiekiera/dressmaker-trainer-mod-menu": "2026-11-28T10:59:54.432064+00:00",
-    "MadisonMattsson163/grand-theft-auto-iv-the-complete-trainer-mod-menu": "2026-11-28T10:59:54.432046+00:00",
-    "schmidt21402/hwid-spoofer": "2026-11-28T04:30:54.711834+00:00",
-    "Riyak312/valorant-colorbot": "2026-11-28T04:30:54.711938+00:00",
-    "stonemillkeystone33/nsp-box-emulator-x64": "2026-12-02T02:42:17.691283+00:00",
+    "niteshnandan790/robrun-cheat": "2026-11-27T11:32:42.523444+00:00",
+    "park969/elite-dangerous-trainer-mod-menu": "2026-11-28T10:59:54.432041+00:00",
+    "alesha-pro/llm.asm": "2026-11-30T03:04:13.140309+00:00",
+    "SoyeonKaraca/no-mercy-trainer-mod-menu": "2026-11-28T04:30:54.711918+00:00",
+    "mist-8659/windows-mouse-keyboard-sharing-kvm": "2026-11-30T03:04:13.140448+00:00",
+    "SanjayWu26480/delta-luau-workspace": "2026-11-28T10:59:54.432024+00:00",
+    "Reukix/Reloc": "2026-11-30T03:04:13.140342+00:00",
+    "quartzdev666/windows-pdf-editor": "2026-11-30T03:04:13.140379+00:00",
+    "rJain655/apex-legends-cheat": "2026-11-28T04:30:54.711922+00:00",
+    "wespreadjam/openaeo": "2026-12-02T02:42:17.691321+00:00",
+    "nocta1554/windows-video-downloader-gui": "2026-11-30T03:04:13.140469+00:00",
+    "beautifulrem/tdl-next": "2026-12-01T10:05:15.671522+00:00",
+    "nexu-io/opengame": "2026-11-30T03:04:13.140317+00:00",
     "leaf7684/windows-modern-media-player": "2026-12-01T10:05:15.671511+00:00",
+    "hollow-445/windows-keyboard-manager": "2026-11-30T03:04:13.140416+00:00",
+    "Tencent/OmniEVIE": "2026-11-30T03:03:44.966811+00:00",
+    "HSgod/ps5-fpsunlocker-gta6": "2026-12-02T02:42:17.691311+00:00",
+    "QuixiAI/nvdriver": "2026-12-01T10:05:15.671477+00:00",
+    "stonemillkeystone33/nsp-box-emulator-x64": "2026-12-02T02:42:17.691283+00:00",
+    "lobomfz/VIctory-xmem": "2026-12-02T02:42:17.691260+00:00",
+    "baidu/Unlimited-SVG": "2026-12-01T10:04:40.384778+00:00",
+    "ali1814alali-coder/fl-studio-installer-ralelor": "2026-11-27T11:32:42.523448+00:00",
+    "fxceless/victory-fork": "2026-11-30T03:04:13.140351+00:00",
+    "Leaf82770/windows-mica-backdrop-customizer": "2026-11-30T03:04:13.140367+00:00",
+    "Pedro77323/cs2-external": "2026-11-28T04:30:54.711857+00:00",
+    "dazacode/vilauncher": "2026-11-27T11:32:42.523502+00:00",
+    "SecoteFiv29/polymarket-bot": "2026-11-28T04:30:54.711844+00:00",
+    "mioannidis40347/oblivion-tes4-the-elder-scrolls-iv-trainer-mod-menu": "2026-11-28T10:59:54.432052+00:00",
+    "Nwflower/Reims-Go": "2026-12-02T02:42:17.691145+00:00",
+    "Minho34667/d4-diablo-iv-trainer-mod-menu": "2026-11-28T10:59:54.432061+00:00",
+    "Quill400/windows-image-viewer": "2026-11-30T03:04:13.140427+00:00",
+    "sgray58/exitlag": "2026-11-28T04:30:54.711890+00:00",
+    "SanaZawadzki/r6-cheat": "2026-11-28T04:30:54.711926+00:00",
+    "sol1560/Captae": "2026-11-30T03:04:13.140500+00:00",
+    "gokayfem/glsl-studies": "2026-12-02T02:42:17.691230+00:00",
+    "ZiZc3/VI-Patch": "2026-12-02T02:42:17.691248+00:00",
+    "flint63-code/gitdesk-windows": "2026-11-30T03:04:13.140459+00:00",
+    "AttilaHuff/roblox-executor-x64": "2026-12-02T02:42:17.691324+00:00",
+    "Sinano80909/postman-enterprise-desktop-pro-patcher-installer": "2026-11-28T10:59:54.431993+00:00",
+    "nWatanabe8281/horizon-forbidden-west-trainer-mod-menu": "2026-11-28T10:59:54.432035+00:00",
+    "Red2076-arch/waifu2x-image-upscaler-windows": "2026-12-01T10:05:15.671517+00:00",
+    "antfu/img-auto-parallax": "2026-12-02T02:51:17.930956+00:00",
+    "riyasasaki450/fortnite-spoofer": "2026-11-28T04:30:54.711942+00:00",
+    "Schmidt42/solana-sniper-bot": "2026-11-28T04:30:54.711905+00:00",
+    "eikkapine/jaxe": "2026-12-02T02:42:17.691265+00:00",
+    "sara75512/wave-luau-workspace": "2026-11-28T10:59:54.432018+00:00",
+    "lindawu10389/cs2-cheat": "2026-11-28T04:30:54.711828+00:00",
+    "ryu61903/rust-cheat": "2026-11-28T04:30:54.711852+00:00",
+    "riveran0226/windows-explorer-blur-mica": "2026-11-30T03:04:13.140437+00:00",
+    "Riyak312/valorant-colorbot": "2026-11-28T04:30:54.711938+00:00",
+    "agarnier471/base-uniswap-sniper-bot": "2026-11-28T04:30:54.711882+00:00",
+    "Loris-593/notebook-fan-control-windows": "2026-11-30T03:04:13.140479+00:00",
+    "gomakhalid92-bot/robrun-money-dupe-undetect": "2026-11-27T11:32:42.523437+00:00",
+    "readmet3xt-lab/foxhound": "2026-12-01T10:05:15.671493+00:00",
+    "trustno1-coder/VIctory-NVIDIA": "2026-11-30T03:04:13.140256+00:00",
+    "gary23w/f-ck_data_brokers": "2026-11-30T03:04:13.140354+00:00",
+    "sergeijang/windows-11-activator": "2026-11-28T04:30:54.711790+00:00",
+    "Arekejoker/sprite-turntable": "2026-11-27T11:32:42.523481+00:00",
+    "DoubleGhosty/cool_fox": "2026-12-02T02:42:17.691195+00:00",
+    "NarongWalker839/skyrim-special-edition-trainer-mod-menu": "2026-11-28T10:59:54.432057+00:00",
+    "schmidt21402/hwid-spoofer": "2026-11-28T04:30:54.711834+00:00",
     "ZigZagBoi1/ScarlettPort": "2026-11-30T03:04:13.140403+00:00",
     "ziosatya/rob-run-aim": "2026-11-27T11:32:42.523429+00:00",
-    "park969/elite-dangerous-trainer-mod-menu": "2026-11-28T10:59:54.432041+00:00",
-    "Codelab781/windows-clipboard-sync-manager": "2026-11-30T03:04:13.140391+00:00",
-    "Tencent/OmniEVIE": "2026-11-30T03:03:44.966811+00:00",
-    "Sinano80909/postman-enterprise-desktop-pro-patcher-installer": "2026-11-28T10:59:54.431993+00:00",
-    "gokayfem/glsl-studies": "2026-12-02T02:42:17.691230+00:00",
-    "hollow-445/windows-keyboard-manager": "2026-11-30T03:04:13.140416+00:00",
-    "Minho34667/d4-diablo-iv-trainer-mod-menu": "2026-11-28T10:59:54.432061+00:00",
-    "lindawu10389/cs2-cheat": "2026-11-28T04:30:54.711828+00:00",
-    "nexu-io/opengame": "2026-11-30T03:04:13.140317+00:00",
-    "gomakhalid92-bot/robrun-money-dupe-undetect": "2026-11-27T11:32:42.523437+00:00",
-    "Leaf82770/windows-mica-backdrop-customizer": "2026-11-30T03:04:13.140367+00:00",
-    "Reukix/Reloc": "2026-11-30T03:04:13.140342+00:00",
-    "wespreadjam/openaeo": "2026-12-02T02:42:17.691321+00:00",
-    "TheFoxGames/xeno-rbx-babemar": "2026-11-27T11:32:42.523469+00:00",
-    "HSgod/ps5-fpsunlocker-gta6": "2026-12-02T02:42:17.691311+00:00",
-    "flint63-code/gitdesk-windows": "2026-11-30T03:04:13.140459+00:00",
-    "Ash793318/windows-hardware-monitor": "2026-11-30T03:04:13.140511+00:00",
-    "SanjayWu26480/delta-luau-workspace": "2026-11-28T10:59:54.432024+00:00",
-    "sol1560/Captae": "2026-11-30T03:04:13.140500+00:00",
-    "AttilaHuff/roblox-executor-x64": "2026-12-02T02:42:17.691324+00:00",
+    "MisaWagner/swbf2-star-wars-battlefront-ii-trainer-mod-menu": "2026-11-28T10:59:54.432031+00:00",
+    "Wangdev0/ebti": "2026-12-02T02:42:17.691211+00:00",
+    "MadisonMattsson163/grand-theft-auto-iv-the-complete-trainer-mod-menu": "2026-11-28T10:59:54.432046+00:00",
+    "shahroz-0/robrun-cheat-undetect": "2026-11-27T11:32:42.523401+00:00",
+    "mikaelsiekiera/dressmaker-trainer-mod-menu": "2026-11-28T10:59:54.432064+00:00",
+    "adrianpanagiotou/hyperliquid-trading-bot": "2026-11-28T04:30:54.711872+00:00",
+    "ndamase107/robrun-mod-trainer": "2026-11-27T11:32:42.523477+00:00",
+    "mobilelegendsak47-sketch/rob-run-cheat": "2026-11-27T11:32:42.523454+00:00",
+    "EchoStretch/kstuff-ng": "2026-12-02T02:42:17.691280+00:00",
+    "sblanchard352/overwatch-2-cheat": "2026-11-28T04:30:54.711931+00:00",
+    "SanaRusso559/bo6-cheat": "2026-11-28T04:30:54.711934+00:00",
     "Riven-639/windows-dwm-blur-glass-customizer": "2026-11-30T03:04:13.140490+00:00",
     "ewabennett38892/xeno-luau-ide": "2026-11-28T10:59:54.431956+00:00",
-    "sgray58/exitlag": "2026-11-28T04:30:54.711890+00:00",
-    "shahroz-0/robrun-cheat-undetect": "2026-11-27T11:32:42.523401+00:00",
-    "fxceless/victory-fork": "2026-11-30T03:04:13.140351+00:00",
-    "Sandra61310/gta-5-mod-menu": "2026-11-28T04:30:54.711912+00:00",
-    "Wangdev0/ebti": "2026-12-02T02:42:17.691211+00:00",
-    "gary23w/f-ck_data_brokers": "2026-11-30T03:04:13.140354+00:00",
-    "riyasasaki450/fortnite-spoofer": "2026-11-28T04:30:54.711942+00:00",
-    "SanaRusso559/bo6-cheat": "2026-11-28T04:30:54.711934+00:00",
-    "alesha-pro/llm.asm": "2026-11-30T03:04:13.140309+00:00",
-    "antfu/img-auto-parallax": "2026-12-02T02:51:17.930956+00:00",
-    "trustno1-coder/VIctory-NVIDIA": "2026-11-30T03:04:13.140256+00:00",
-    "ali1814alali-coder/fl-studio-installer-ralelor": "2026-11-27T11:32:42.523448+00:00",
-    "nocta1554/windows-video-downloader-gui": "2026-11-30T03:04:13.140469+00:00",
-    "SecoteFiv29/polymarket-bot": "2026-11-28T04:30:54.711844+00:00",
+    "Ash793318/windows-hardware-monitor": "2026-11-30T03:04:13.140511+00:00",
     "gsmkhulna/cinema-4d-saralen": "2026-11-27T11:32:42.523457+00:00",
-    "niteshnandan790/robrun-cheat": "2026-11-27T11:32:42.523444+00:00",
-    "readmet3xt-lab/foxhound": "2026-12-01T10:05:15.671493+00:00",
     "Robbyant/lingbot-map-v2": "2026-12-02T02:42:17.691329+00:00",
-    "QuixiAI/nvdriver": "2026-12-01T10:05:15.671477+00:00",
-    "SoyeonKaraca/no-mercy-trainer-mod-menu": "2026-11-28T04:30:54.711918+00:00",
-    "Red2076-arch/waifu2x-image-upscaler-windows": "2026-12-01T10:05:15.671517+00:00",
-    "lobomfz/VIctory-xmem": "2026-12-02T02:42:17.691260+00:00",
-    "adrianpanagiotou/hyperliquid-trading-bot": "2026-11-28T04:30:54.711872+00:00",
-    "quartzdev666/windows-pdf-editor": "2026-11-30T03:04:13.140379+00:00",
-    "Quill400/windows-image-viewer": "2026-11-30T03:04:13.140427+00:00",
-    "Schmidt42/solana-sniper-bot": "2026-11-28T04:30:54.711905+00:00",
-    "mioannidis40347/oblivion-tes4-the-elder-scrolls-iv-trainer-mod-menu": "2026-11-28T10:59:54.432052+00:00",
+    "Codelab781/windows-clipboard-sync-manager": "2026-11-30T03:04:13.140391+00:00",
     "oatraven/pro-tools-audio-x64": "2026-12-02T02:42:17.691298+00:00",
-    "eikkapine/jaxe": "2026-12-02T02:42:17.691265+00:00",
-    "mobilelegendsak47-sketch/rob-run-cheat": "2026-11-27T11:32:42.523454+00:00",
-    "Nwflower/Reims-Go": "2026-12-02T02:42:17.691145+00:00",
-    "Pedro77323/cs2-external": "2026-11-28T04:30:54.711857+00:00",
-    "mist-8659/windows-mouse-keyboard-sharing-kvm": "2026-11-30T03:04:13.140448+00:00"
+    "TheFoxGames/xeno-rbx-babemar": "2026-11-27T11:32:42.523469+00:00",
+    "Sandra61310/gta-5-mod-menu": "2026-11-28T04:30:54.711912+00:00"
   },
   "http_cache": {
     "/repos/vllm-project/vllm?": {
-      "etag": "W/\"5ab1568fbeafa142f776b910a7c2b1e6558e0c9609c8436d0644ea9e82080eb5\"",
+      "etag": "W/\"95f830874eaa4fcab557e0b5758c1a84628b3c278772421d03d16d91726996e2\"",
       "json": {
         "id": 599547518,
         "node_id": "R_kgDOI7xefg",
@@ -406,16 +406,16 @@
         "releases_url": "https://api.github.com/repos/vllm-project/vllm/releases{/id}",
         "deployments_url": "https://api.github.com/repos/vllm-project/vllm/deployments",
         "created_at": "2023-02-09T11:23:20Z",
-        "updated_at": "2026-12-02T05:26:23Z",
-        "pushed_at": "2026-12-02T06:06:55Z",
+        "updated_at": "2026-12-02T06:09:12Z",
+        "pushed_at": "2026-12-02T06:10:10Z",
         "git_url": "git://github.com/vllm-project/vllm.git",
         "ssh_url": "git@github.com:vllm-project/vllm.git",
         "clone_url": "https://github.com/vllm-project/vllm.git",
         "svn_url": "https://github.com/vllm-project/vllm",
         "homepage": "https://vllm.ai",
         "size": 397254,
-        "stargazers_count": 97995,
-        "watchers_count": 97995,
+        "stargazers_count": 97994,
+        "watchers_count": 97994,
         "language": "Python",
         "has_issues": true,
         "has_projects": true,
@@ -427,7 +427,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 11597,
+        "open_issues_count": 11598,
         "license": {
           "key": "apache-2.0",
           "name": "Apache License 2.0",
@@ -464,8 +464,8 @@
         ],
         "visibility": "public",
         "forks": 25592,
-        "open_issues": 11597,
-        "watchers": 97995,
+        "open_issues": 11598,
+        "watchers": 97994,
         "default_branch": "main",
         "permissions": {
           "admin": false,
@@ -502,7 +502,7 @@
       }
     },
     "/repos/vllm-project/vllm/releases/latest?": {
-      "etag": "W/\"d25fd95ff40826a10e1f180602fb04d4643288aa6fb0319bc8ef5f1173be4ad4\"",
+      "etag": "W/\"ca018e8d5ea9c99dfece49d3b631fa3be01c1263c7a9eda17e3952606abc0219\"",
       "json": {
         "url": "https://api.github.com/repos/vllm-project/vllm/releases/447739190",
         "assets_url": "https://api.github.com/repos/vllm-project/vllm/releases/447739190/assets",
@@ -834,7 +834,7 @@
       }
     },
     "/repos/ollama/ollama?": {
-      "etag": "W/\"fe962e99516db44e17f19249229719090c72f1c04e095c74681c4fad1f875534\"",
+      "etag": "W/\"85098382e69ea89c7bd0a6e373e0e704deff9bd46d6ad3efa37a690153b56384\"",
       "json": {
         "id": 658928958,
         "node_id": "R_kgDOJ0Z1Pg",
@@ -993,7 +993,7 @@
       }
     },
     "/repos/ollama/ollama/releases/latest?": {
-      "etag": "W/\"0834311199578fee5e485731233a24ebcd0cdbc65606b922d7f9ac0ebd4e9ade\"",
+      "etag": "W/\"8c34f67e864dfd74c13a3c32e66894167035d14875c86127fc4d58806266d3ba\"",
       "json": {
         "url": "https://api.github.com/repos/ollama/ollama/releases/459061903",
         "assets_url": "https://api.github.com/repos/ollama/ollama/releases/459061903/assets",
@@ -1063,7 +1063,7 @@
             "state": "uploaded",
             "size": 23242,
             "digest": "sha256:5c69e6e4c9452e3b0f9d8b639a26220638b5eadfc367e178bb2694a50086af5f",
-            "download_count": 67870,
+            "download_count": 67981,
             "created_at": "2026-11-27T21:03:21Z",
             "updated_at": "2026-11-27T21:03:21Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.19/install.ps1"
@@ -1099,7 +1099,7 @@
             "state": "uploaded",
             "size": 15993,
             "digest": "sha256:17659c2456c9e65a3b11056b76da51774911cb822f47bf44f7f3ecc0c40528a8",
-            "download_count": 128380,
+            "download_count": 128562,
             "created_at": "2026-11-27T21:03:22Z",
             "updated_at": "2026-11-27T21:03:22Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.19/install.sh"
@@ -1135,7 +1135,7 @@
             "state": "uploaded",
             "size": 189225505,
             "digest": "sha256:c335802128e9ac33fc0599fa9da661c3d44fbe0dc0176bb6a2f4134386205942",
-            "download_count": 9553,
+            "download_count": 9631,
             "created_at": "2026-11-27T21:03:13Z",
             "updated_at": "2026-11-27T21:03:21Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.19/ollama-darwin.tgz"
@@ -1171,7 +1171,7 @@
             "state": "uploaded",
             "size": 232385746,
             "digest": "sha256:86ece905ada3d389e182426a77ac7dc4311c654ce578810be1a7fdfa9b9a3ef0",
-            "download_count": 742415,
+            "download_count": 743562,
             "created_at": "2026-11-27T21:03:08Z",
             "updated_at": "2026-11-27T21:03:16Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.19/Ollama-darwin.zip"
@@ -1279,7 +1279,7 @@
             "state": "uploaded",
             "size": 1649689331,
             "digest": "sha256:8eb99f9dd91c82f4c51a2c891415bfbdf07bd43f627d82514c47dfd613d2070f",
-            "download_count": 131364,
+            "download_count": 131551,
             "created_at": "2026-11-27T21:03:16Z",
             "updated_at": "2026-11-27T21:04:18Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.19/ollama-linux-amd64.tar.zst"
@@ -1351,7 +1351,7 @@
             "state": "uploaded",
             "size": 1705316386,
             "digest": "sha256:29e1dd8826628d73c49655b497c70cb3f3c40f7d0d43ca8f8a150a4e6e4dbc72",
-            "download_count": 14077,
+            "download_count": 14093,
             "created_at": "2026-11-27T21:03:18Z",
             "updated_at": "2026-11-27T21:04:20Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.19/ollama-linux-arm64.tar.zst"
@@ -1459,7 +1459,7 @@
             "state": "uploaded",
             "size": 1718318809,
             "digest": "sha256:0114b9f103d783b96f14390cf7f11d0fa360040b3ee9941f370fdee503cca308",
-            "download_count": 59874,
+            "download_count": 59976,
             "created_at": "2026-11-27T21:03:11Z",
             "updated_at": "2026-11-27T21:04:24Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.19/ollama-windows-amd64.zip"
@@ -1531,7 +1531,7 @@
             "state": "uploaded",
             "size": 233223838,
             "digest": "sha256:c938989f515977d56e8b4000573c9643b02aa0e8961f7c76c9c82e6aa7213bbf",
-            "download_count": 25252,
+            "download_count": 25286,
             "created_at": "2026-11-27T21:03:20Z",
             "updated_at": "2026-11-27T21:03:29Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.19/Ollama.dmg"
@@ -1567,7 +1567,7 @@
             "state": "uploaded",
             "size": 1953925384,
             "digest": "sha256:8b5714e2516809bd8b95d136d42846df2d98b87df514cd5508eb69b5e5f43143",
-            "download_count": 875640,
+            "download_count": 877076,
             "created_at": "2026-11-27T21:03:19Z",
             "updated_at": "2026-11-27T21:04:43Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.19/OllamaSetup.exe"
@@ -1603,7 +1603,7 @@
             "state": "uploaded",
             "size": 1368,
             "digest": "sha256:9f41f175fc86149112000b8d02c94beb2cb967cfb535880034dd2597ab8e96aa",
-            "download_count": 11180,
+            "download_count": 11198,
             "created_at": "2026-11-27T21:04:44Z",
             "updated_at": "2026-11-27T21:04:44Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.19/sha256sum.txt"
@@ -1649,7 +1649,7 @@
       }
     },
     "/repos/langchain-ai/langchain?": {
-      "etag": "W/\"c5b8372eb5c1cc8518ddb66228227005e8ff3f5e4eef8064491b55dd6d567205\"",
+      "etag": "W/\"0f839dac42cea8e0bde87173e557a06b2a67a95c78fc5b181daaa3e4c2195cea\"",
       "json": {
         "id": 552661142,
         "node_id": "R_kgDOIPDwlg",
@@ -1814,7 +1814,7 @@
       }
     },
     "/repos/langchain-ai/langchain/releases/latest?": {
-      "etag": "W/\"e0ddd2d4bbc51eb1dd7989708d7aac1660f1874fb120b1dda0208440a642265f\"",
+      "etag": "W/\"1811e47fab4a0bdbabc31fa9b33b2b462ccad81998c934e76d24da64ae0b75fd\"",
       "json": {
         "url": "https://api.github.com/repos/langchain-ai/langchain/releases/458690245",
         "assets_url": "https://api.github.com/repos/langchain-ai/langchain/releases/458690245/assets",
@@ -1953,7 +1953,7 @@
       }
     },
     "/repos/huggingface/transformers?": {
-      "etag": "W/\"d13aab2122311a57c97320e673124ef54feffff3d52e5617a4fc7f9650956d36\"",
+      "etag": "W/\"bbe1baf5927e77879a827b59d8d717d590071120ae7da2207b1dc38f9df043b0\"",
       "json": {
         "id": 155220641,
         "node_id": "MDEwOlJlcG9zaXRvcnkxNTUyMjA2NDE=",
@@ -2117,7 +2117,7 @@
       }
     },
     "/repos/huggingface/transformers/releases/latest?": {
-      "etag": "W/\"cb657988b2221d53bdb0673e5a1b1568a5d3b0d75eeb3830e3ed2d8fe4ffb94b\"",
+      "etag": "W/\"2fe1d09e305902aa29b3f75c26b36a0a46a277a5b92e69fca04996c34684b3f5\"",
       "json": {
         "url": "https://api.github.com/repos/huggingface/transformers/releases/465143078",
         "assets_url": "https://api.github.com/repos/huggingface/transformers/releases/465143078/assets",
@@ -2184,7 +2184,7 @@
       }
     },
     "/repos/modelscope/modelscope?": {
-      "etag": "W/\"bfcbc49a95da0ee5234bde8297b9a437d34d1e9872c93ae38ab353868e1a5508\"",
+      "etag": "W/\"9ca4888e08d8792e7279b56e73476bdf314682b04dd797101b6cfe056d8f7110\"",
       "json": {
         "id": 517552648,
         "node_id": "R_kgDOHtk6CA",
@@ -2337,7 +2337,7 @@
       }
     },
     "/repos/modelscope/modelscope/releases/latest?": {
-      "etag": "W/\"56b63a65bcf19e06f6c8977286cbfcaa885808a4bb41034c71c58569dc75d6bd\"",
+      "etag": "W/\"92f4e409a609e708661ada749a0d5232122dc3848554689ab1ac3f423400b73e\"",
       "json": {
         "url": "https://api.github.com/repos/modelscope/modelscope/releases/438952240",
         "assets_url": "https://api.github.com/repos/modelscope/modelscope/releases/438952240/assets",
@@ -2404,63 +2404,63 @@
       }
     },
     "/orgs/google/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"15d8485b85dfae4384e256b73415a55042177aabbadc99c3aeacdc3a4983e64e\"",
+      "etag": "W/\"fc8624b3b56b6a8e09e6ead8ada6ef85660179cf8248af338e54b1f9c1697eef\"",
       "json": []
     },
     "/orgs/google-deepmind/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"6ec0b0324085ba81c126be144e177bef0d723fca5b04084f8b3e51af3839b2a2\"",
+      "etag": "W/\"1618a91c83174628861e0f1a14652e0e636b2b98768d0528708c42019194b568\"",
       "json": []
     },
     "/orgs/microsoft/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"6dcb453c583dfb6d8f79337881acc029269551fefc469b04447fb0966fd53e7c\"",
+      "etag": "W/\"e8483b5fcc4301c634f0f9c70331992f95896234979171243aa7fa4b6f325c28\"",
       "json": []
     },
     "/orgs/meta/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"ac215a5a7bc2068bb7cbe41158d3bf84cf0d2028658b83d86dd944d5f2aa5048\"",
+      "etag": "W/\"321a41d5944d265928d39d8a986945be2e06298de2490a39ed3e4fc9a08ec3ab\"",
       "json": []
     },
     "/orgs/openai/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"00d43d966ae7be16a326a48a04c6c6b98a15bb0fdb0b6ed264d6e4e1ad2c3b9b\"",
+      "etag": "W/\"ddc319937a071ce1c4f91fe3319ef5a6e677cfa7a623eaf87ae6c407da8fad00\"",
       "json": []
     },
     "/orgs/NVIDIA/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"5d4b01f7005d414eebe15bb74791fae74bcfefaad1b9167e004a833e9d121e0c\"",
+      "etag": "W/\"29395b112f78611949e26ef653c1de1530057c3658a5fa4d53fc1c4b0b9c6eef\"",
       "json": []
     },
     "/orgs/aws/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"c168d40a27c298da0cf5f9f6e207c7527cde262de48e196725ea130dbdb32bd8\"",
+      "etag": "W/\"8f09697c47d3198eef31fe66e07e25b584b80b67746fe1d0d1d2494084fc7055\"",
       "json": []
     },
     "/orgs/alibaba/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"4254512f010c76f8f715564725977b36fa866310cc410de7935c0a40a9b9d6e4\"",
+      "etag": "W/\"2b06f5b1063068542460bd8a86ab2c3b9276dd6409065e49dc31b43ee20cf462\"",
       "json": []
     },
     "/orgs/tencent/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"bb30a49a7b7eb5899e70c3eb9da9cbe8a922935efada49a1835d8c921ca75511\"",
+      "etag": "W/\"627f63fb4fbe0da846ba8c1a20bf24764eb7baff127f67c332ba192e9bf8dc3e\"",
       "json": []
     },
     "/orgs/bytedance/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"1ec4630332d44b0383695757639246b9b34eadfa842fde259dc00bf29c2dfe04\"",
+      "etag": "W/\"7e44a616d0c56d2f74dc0b5858b898bc22cd8a5af092489935e1516b0e5881b3\"",
       "json": []
     },
     "/orgs/antgroup/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"5d4108fe019c3a2a56b58fb25ca85f3c2e4a2e1220dab5057709a704605051d7\"",
+      "etag": "W/\"ba30b41b5c53be433d19f700a9e1a1c621678c5682ecf33be6e4be86d321e7c0\"",
       "json": []
     },
     "/orgs/deepseek-ai/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"6c885e701dd9fc6baf3ed3015f16c209eda46d553485786e4f2f97c83c67b8b0\"",
+      "etag": "W/\"fbf6650d172e51d3788968a61798513247297f61609c8c1268909478e56ce9e6\"",
       "json": []
     },
     "/orgs/QwenLM/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"1366dc1076a1018035a01f4d0bf45bb65c862cf4c247e12712f94ade1274378e\"",
+      "etag": "W/\"466896802a0eae8d3886c268da23c577dc7a1e7384df4ab7409cd50cc6a0d655\"",
       "json": []
     },
     "/orgs/apache/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"5cbc04fb3571b902169cad24f09468cbf02f91041a77081fd967049dce3af9c3\"",
+      "etag": "W/\"53fe4a53c16f7493d02271d8bae06248c95bdf62535f4007d53b856cdf76ee46\"",
       "json": []
     },
     "/repos/sgl-project/sglang?": {
-      "etag": "W/\"03cb5974e85a7e1761be94a15b1386c638cf33ce461759a886d4eb07179f2ad1\"",
+      "etag": "W/\"b11281a55e1dd202f60efda304807e62d63dbbf4dcc458437b06b5edff24671d\"",
       "json": {
         "id": 740303686,
         "node_id": "R_kgDOLCAjRg",
@@ -2550,7 +2550,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 7638,
+        "open_issues_count": 7640,
         "license": {
           "key": "apache-2.0",
           "name": "Apache License 2.0",
@@ -2585,7 +2585,7 @@
         ],
         "visibility": "public",
         "forks": 11043,
-        "open_issues": 7638,
+        "open_issues": 7640,
         "watchers": 39278,
         "default_branch": "main",
         "permissions": {
@@ -2623,7 +2623,7 @@
       }
     },
     "/repos/sgl-project/sglang/releases/latest?": {
-      "etag": "W/\"5334f283427d79bca9b3461cdaf29cd606d3a749e593f94dc577b270629a81d4\"",
+      "etag": "W/\"396d7c0c3d5f108cf9a96e80c788c2eddc0c1df9cf6bfc4e5050756f0cd6b6b2\"",
       "json": {
         "url": "https://api.github.com/repos/sgl-project/sglang/releases/432026534",
         "assets_url": "https://api.github.com/repos/sgl-project/sglang/releases/432026534/assets",
@@ -2702,7 +2702,7 @@
       }
     },
     "/repos/ggml-org/llama.cpp?": {
-      "etag": "W/\"edfc22856311a499a83f0f8bcb5a036107a7aa80deb27f2849bc1983b4bd210c\"",
+      "etag": "W/\"4f1a1e687e5d07b7f10752ab20698219d752a4f8b57084f21b1fc9d37d32b0e4\"",
       "json": {
         "id": 612354784,
         "node_id": "R_kgDOJH_K4A",
@@ -2848,7 +2848,7 @@
       }
     },
     "/repos/ggml-org/llama.cpp/releases/latest?": {
-      "etag": "W/\"8ab045210e38813257646287ab86e57f303f808c039c05f1b30b78281b984fde\"",
+      "etag": "W/\"bc766b39bbd51430ceb3e1681b7fe349de0ea618a3a0998c0d44741086557085\"",
       "json": {
         "url": "https://api.github.com/repos/ggml-org/llama.cpp/releases/459181980",
         "assets_url": "https://api.github.com/repos/ggml-org/llama.cpp/releases/459181980/assets",
@@ -2918,7 +2918,7 @@
             "state": "uploaded",
             "size": 7,
             "digest": "sha256:096db3b09c5541c8ab7bd8032f96d00c04dd737fd857fcb6801af28e24d66b58",
-            "download_count": 35467,
+            "download_count": 35493,
             "created_at": "2026-11-26T09:16:48Z",
             "updated_at": "2026-11-26T09:16:49Z",
             "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/v1.1.0/nightly-tag.txt"
@@ -2963,7 +2963,7 @@
       }
     },
     "/repos/lm-sys/FastChat?": {
-      "etag": "W/\"0fe8d0e86c5b9d27a1ed19fec8dd67ea8a57739c178d02a8432c390f80308079\"",
+      "etag": "W/\"81faa6144ae8fe124842188ba81c550d1c7d29968699dc0dc7345a9c2e03fd5d\"",
       "json": {
         "id": 615882673,
         "node_id": "R_kgDOJLWfsQ",
@@ -3107,7 +3107,7 @@
       }
     },
     "/repos/lm-sys/FastChat/releases/latest?": {
-      "etag": "W/\"a2e9e9fa600051d3a65a068a16b0f748f15eee7b82b6662b54f0a526fc3490d7\"",
+      "etag": "W/\"8c894edab6059c42f22ed5c8ae746755daba21ac4f6f7c63a2ab0b4123ffb8de\"",
       "json": {
         "url": "https://api.github.com/repos/lm-sys/FastChat/releases/141537910",
         "assets_url": "https://api.github.com/repos/lm-sys/FastChat/releases/141537910/assets",
@@ -3186,7 +3186,7 @@
       }
     },
     "/repos/pytorch/pytorch?": {
-      "etag": "W/\"0752fbaef8ec0773749dbf471946008ed401a2cab909b8b83a93ec1ef6755166\"",
+      "etag": "W/\"1863ad773044e2c045177919478509637844134fbf1e05a25d06931e6358a4d7\"",
       "json": {
         "id": 65600975,
         "node_id": "MDEwOlJlcG9zaXRvcnk2NTYwMDk3NQ==",
@@ -3339,7 +3339,7 @@
       }
     },
     "/repos/pytorch/pytorch/releases/latest?": {
-      "etag": "W/\"71de7c1b01d2fd2fcbe46779fe046c7267a69f961c8af422b3ed1c7c6c13d879\"",
+      "etag": "W/\"200c6b784c0ec8d92363272c0f486f93929a855c3b802b267abd5e1a6c481f35\"",
       "json": {
         "url": "https://api.github.com/repos/pytorch/pytorch/releases/426958393",
         "assets_url": "https://api.github.com/repos/pytorch/pytorch/releases/426958393/assets",
@@ -3490,7 +3490,7 @@
       }
     },
     "/repos/tensorflow/tensorflow?": {
-      "etag": "W/\"0e3cf56e4eddb5fc33ab91d6babbcabbcd82bb22f3290a8423a27b5e7e451804\"",
+      "etag": "W/\"2eeb9a177d72dd242e20bf5e98ebaf5dd3c0eaabcf3f43205f451438e94bc235\"",
       "json": {
         "id": 45717250,
         "node_id": "MDEwOlJlcG9zaXRvcnk0NTcxNzI1MA==",
@@ -3560,7 +3560,7 @@
         "deployments_url": "https://api.github.com/repos/tensorflow/tensorflow/deployments",
         "created_at": "2015-11-07T01:19:20Z",
         "updated_at": "2026-12-02T05:49:14Z",
-        "pushed_at": "2026-12-02T05:55:48Z",
+        "pushed_at": "2026-12-02T06:09:22Z",
         "git_url": "git://github.com/tensorflow/tensorflow.git",
         "ssh_url": "git@github.com:tensorflow/tensorflow.git",
         "clone_url": "https://github.com/tensorflow/tensorflow.git",
@@ -3652,7 +3652,7 @@
       }
     },
     "/repos/tensorflow/tensorflow/releases/latest?": {
-      "etag": "W/\"424130355323113cf3de8315239cd91aa5a0aff6cdbf16b2db95ac3f456d74d1\"",
+      "etag": "W/\"8d4f35dc417d155ba971080a0cd40db97485ef14d448981b7f7705fa62a045e7\"",
       "json": {
         "url": "https://api.github.com/repos/tensorflow/tensorflow/releases/463747531",
         "assets_url": "https://api.github.com/repos/tensorflow/tensorflow/releases/463747531/assets",
@@ -3730,7 +3730,7 @@
       }
     },
     "/repos/apache/mxnet?": {
-      "etag": "W/\"006741f0ff786fa42a2ae1749eb0a593ef15eba54d03a5aa9f1b44b2b636d949\"",
+      "etag": "W/\"a0735c8a6185c808113bfd748295c985c6c311756ec6b9b69f261424ff2d5ff9\"",
       "json": {
         "id": 34864402,
         "node_id": "MDEwOlJlcG9zaXRvcnkzNDg2NDQwMg==",
@@ -3876,7 +3876,7 @@
       }
     },
     "/repos/apache/mxnet/releases/latest?": {
-      "etag": "W/\"4f07edfab9c21eec06a53f62bc8b475b9c220d1c95db01d545169a81fca5fe4e\"",
+      "etag": "W/\"18f2113881663cd09660d496dfabed582d32d24fac1baaa3b9cab7cc72a12931\"",
       "json": {
         "url": "https://api.github.com/repos/apache/mxnet/releases/66513131",
         "assets_url": "https://api.github.com/repos/apache/mxnet/releases/66513131/assets",
@@ -3942,7 +3942,7 @@
       }
     },
     "/repos/jax-ml/jax?": {
-      "etag": "W/\"45ce93531153b88c9fa7deef63150d2759f458a9292f22d2f721b1195dc31a10\"",
+      "etag": "W/\"605192f1ee83cb7142a2f1dae44f467790484c91784e94159634fa7e1e7344c6\"",
       "json": {
         "id": 154739597,
         "node_id": "MDEwOlJlcG9zaXRvcnkxNTQ3Mzk1OTc=",
@@ -4094,7 +4094,7 @@
       }
     },
     "/repos/jax-ml/jax/releases/latest?": {
-      "etag": "W/\"1966668120ab234cfb15247d1bdc926241ebac63a9a4cfde196f9b76c0a0b8cc\"",
+      "etag": "W/\"eb10805eb97d7b59f9071043cff18f7d5faab9f7ae0690d2dcc8efc73e73e65e\"",
       "json": {
         "url": "https://api.github.com/repos/jax-ml/jax/releases/450071758",
         "assets_url": "https://api.github.com/repos/jax-ml/jax/releases/450071758/assets",
@@ -4172,7 +4172,7 @@
       }
     },
     "/repos/kubernetes/kubernetes?": {
-      "etag": "W/\"19f6e7da4078c645d0e9249c019663b7bbd67a044cf3775400c3eef8a1d819fa\"",
+      "etag": "W/\"0b214bccb1a56fe9d73aa16a73dc8315c268139f34d6734cc51cfb3d26ee8e35\"",
       "json": {
         "id": 20580498,
         "node_id": "MDEwOlJlcG9zaXRvcnkyMDU4MDQ5OA==",
@@ -4321,7 +4321,7 @@
       }
     },
     "/repos/kubernetes/kubernetes/releases/latest?": {
-      "etag": "W/\"561ae58521ed8f1c251f6ee14f8b3599cb39b16c21772c7fcf00f270922c5aaa\"",
+      "etag": "W/\"daef2dde40dd5764ff792576c2ad15e9b9508e34838b84c56e65350bd8b456d5\"",
       "json": {
         "url": "https://api.github.com/repos/kubernetes/kubernetes/releases/458262337",
         "assets_url": "https://api.github.com/repos/kubernetes/kubernetes/releases/458262337/assets",
@@ -4399,7 +4399,7 @@
       }
     },
     "/repos/envoyproxy/envoy?": {
-      "etag": "W/\"0337084df165c4b1dc9801656c7b7589e68fe2e6d3a2bef2df289c1e83d167b8\"",
+      "etag": "W/\"9048fc5e902c3b0e77f7ad40fbd0ec665e8da53f37a13f5ac2f2a0d67a85cdb1\"",
       "json": {
         "id": 65214191,
         "node_id": "MDEwOlJlcG9zaXRvcnk2NTIxNDE5MQ==",
@@ -4552,7 +4552,7 @@
       }
     },
     "/repos/envoyproxy/envoy/releases/latest?": {
-      "etag": "W/\"018305bcd97409c71f7b31254a1a3406963545e7099073d0f7bab64638c1acfa\"",
+      "etag": "W/\"8afff48268303718b129cd4bd4c05eb079330367ef11a79616e4b15a0f5cbee1\"",
       "json": {
         "url": "https://api.github.com/repos/envoyproxy/envoy/releases/424953653",
         "assets_url": "https://api.github.com/repos/envoyproxy/envoy/releases/424953653/assets",
@@ -4847,7 +4847,7 @@
       }
     },
     "/repos/istio/istio?": {
-      "etag": "W/\"766ba8f32e7f58339d5aa12e60bd2c07f0bd0c776ff87f14bb9ae4d83e45e015\"",
+      "etag": "W/\"91f5fc97b187f6749a41fb4ab5f437112441a753e632f1058289353cb063b7c3\"",
       "json": {
         "id": 74175805,
         "node_id": "MDEwOlJlcG9zaXRvcnk3NDE3NTgwNQ==",
@@ -5008,7 +5008,7 @@
       }
     },
     "/repos/istio/istio/releases/latest?": {
-      "etag": "W/\"2a12f6c5ebf93b0facf3755fbcbee9c75f179cc0445a8b61a87c845e5024d03b\"",
+      "etag": "W/\"8e75b6d279c6e7b7493a117065c8f528650d750dbaacdb83ccfe480515cc1f9f\"",
       "json": {
         "url": "https://api.github.com/repos/istio/istio/releases/439514312",
         "assets_url": "https://api.github.com/repos/istio/istio/releases/439514312/assets",
@@ -6311,7 +6311,7 @@
       }
     },
     "/repos/redis/redis?": {
-      "etag": "W/\"31f3481391c9079c25cea076587ed09c5594f9b877f7b0e640fece7b491b09c4\"",
+      "etag": "W/\"cdcbef1cadb2bcd6f8acf3441a2212a61ee52838503f7dbeb7b05fc93487ff68\"",
       "json": {
         "id": 156018,
         "node_id": "MDEwOlJlcG9zaXRvcnkxNTYwMTg=",
@@ -6476,7 +6476,7 @@
       }
     },
     "/repos/redis/redis/releases/latest?": {
-      "etag": "W/\"05fe00a76b166a161c037ff191ecbd23396bc1bca053a24f76949375c565b63e\"",
+      "etag": "W/\"97951fbf881986afebff270306c6479f6cabdfe6711585eafd2aeea91b444498\"",
       "json": {
         "url": "https://api.github.com/repos/redis/redis/releases/454445221",
         "assets_url": "https://api.github.com/repos/redis/redis/releases/454445221/assets",
@@ -6591,7 +6591,7 @@
       }
     },
     "/repos/valkey-io/valkey?": {
-      "etag": "W/\"24f53cdfa38d409c27aa135e161f135127ecc7c8fcbe8b181029ff3fcb2c51a8\"",
+      "etag": "W/\"e1a7f28d9b16653303255ec7be7dfce02b997fd87709ae0ffa743059bb00235f\"",
       "json": {
         "id": 775743011,
         "node_id": "R_kgDOLjzmIw",
@@ -6744,7 +6744,7 @@
       }
     },
     "/repos/valkey-io/valkey/releases/latest?": {
-      "etag": "W/\"7b9d155e6c06195e30cfdf56028d400213b196e069fb8b36f704f0e462d79996\"",
+      "etag": "W/\"134117bbaea3bc810d5330998e0e78ddffdfdf44b9b7358a6c4890940d5ef925\"",
       "json": {
         "url": "https://api.github.com/repos/valkey-io/valkey/releases/459028915",
         "assets_url": "https://api.github.com/repos/valkey-io/valkey/releases/459028915/assets",
@@ -6823,7 +6823,7 @@
       }
     },
     "/repos/mongodb/mongo?": {
-      "etag": "W/\"ca6bba6ca6b3d99432a26d3fd2dc78dd3d37a42de24146efda32ddac9ee7eee7\"",
+      "etag": "W/\"289bd2fefaf389a75950dfe6dfdaa6b577672d80d0b784df09a3164589b900dc\"",
       "json": {
         "id": 108110,
         "node_id": "MDEwOlJlcG9zaXRvcnkxMDgxMTA=",
@@ -6998,7 +6998,7 @@
       }
     },
     "/repos/grafana/grafana?": {
-      "etag": "W/\"caa8023c178524d9125d28d7aadc6a5aed828045e347f1af6968eb9e1f4e0aa5\"",
+      "etag": "W/\"993cfcad88e521a6ab200ca8cc3db00adf3ce7ba2373a0d6982861073d58aaa5\"",
       "json": {
         "id": 15111821,
         "node_id": "MDEwOlJlcG9zaXRvcnkxNTExMTgyMQ==",
@@ -7158,7 +7158,7 @@
       }
     },
     "/repos/grafana/grafana/releases/latest?": {
-      "etag": "W/\"d004433118099e89ad3356a9ff621849bf0f1a8a48b7c831d429acfa35964857\"",
+      "etag": "W/\"eed3b3ae915892c35abcc121ea89b69dfffc3a5e0a4f5718fb279a5f8786d5dc\"",
       "json": {
         "url": "https://api.github.com/repos/grafana/grafana/releases/457138299",
         "assets_url": "https://api.github.com/repos/grafana/grafana/releases/457138299/assets",
@@ -7705,7 +7705,7 @@
       }
     },
     "/repos/prometheus/prometheus?": {
-      "etag": "W/\"9aa8da1f30373720b308d49758eb08eb7b9455ca8d8b6ac2f1ab36ffd29367b5\"",
+      "etag": "W/\"dc3b27ad3423a653d9a8d2b73058f6786fa6ae7c80bf18bd840192e5a1da9e21\"",
       "json": {
         "id": 6838921,
         "node_id": "MDEwOlJlcG9zaXRvcnk2ODM4OTIx",
@@ -7857,7 +7857,7 @@
       }
     },
     "/repos/prometheus/prometheus/releases/latest?": {
-      "etag": "W/\"6e19968601bbaa13821efb2fd71c3b3d9a5ee7e5f581c9d3c271981783f8009a\"",
+      "etag": "W/\"984f0af09502be5ef03fbe914659b4b4a211318d4ad698a96567727c34fc9954\"",
       "json": {
         "url": "https://api.github.com/repos/prometheus/prometheus/releases/435394330",
         "assets_url": "https://api.github.com/repos/prometheus/prometheus/releases/435394330/assets",
@@ -8323,7 +8323,7 @@
             "state": "uploaded",
             "size": 113671675,
             "digest": "sha256:68727009472a2c02e1ff7f062fd5b3e637285bffc8fc2d340c76fb449d6e0f34",
-            "download_count": 324992,
+            "download_count": 325123,
             "created_at": "2026-11-05T15:41:19Z",
             "updated_at": "2026-11-05T15:41:23Z",
             "browser_download_url": "https://github.com/prometheus/prometheus/releases/download/v3.16.0/prometheus-3.16.0.linux-amd64.tar.gz"
@@ -9043,7 +9043,7 @@
             "state": "uploaded",
             "size": 114535117,
             "digest": "sha256:9e46350ae75dfa766e64d4abbc00f45a327bb4198915b3fe4d74baa809a83223",
-            "download_count": 2301,
+            "download_count": 2303,
             "created_at": "2026-11-05T15:42:48Z",
             "updated_at": "2026-11-05T15:42:52Z",
             "browser_download_url": "https://github.com/prometheus/prometheus/releases/download/v3.16.0/prometheus-3.16.0.windows-amd64.tar.gz"
@@ -9079,7 +9079,7 @@
             "state": "uploaded",
             "size": 116719126,
             "digest": "sha256:89c03c2f24400fb58668440b6d7226f68564acda27d657e77acfbda42be32cb3",
-            "download_count": 10655,
+            "download_count": 10662,
             "created_at": "2026-11-05T15:42:53Z",
             "updated_at": "2026-11-05T15:42:55Z",
             "browser_download_url": "https://github.com/prometheus/prometheus/releases/download/v3.16.0/prometheus-3.16.0.windows-amd64.zip"
@@ -9268,7 +9268,7 @@
       }
     },
     "/repos/milvus-io/milvus?": {
-      "etag": "W/\"98eb88675e93b4f135d2e9dace97fd8f9a8aa7c58d8cefd594973dc07cfe0c69\"",
+      "etag": "W/\"4d1e078ea2a9ac9587eec0a5ab095501087394759842e129caf7e52892b34147\"",
       "json": {
         "id": 208728772,
         "node_id": "MDEwOlJlcG9zaXRvcnkyMDg3Mjg3NzI=",
@@ -9338,7 +9338,7 @@
         "deployments_url": "https://api.github.com/repos/milvus-io/milvus/deployments",
         "created_at": "2019-09-16T06:43:43Z",
         "updated_at": "2026-12-02T05:40:16Z",
-        "pushed_at": "2026-12-02T05:09:20Z",
+        "pushed_at": "2026-12-02T06:08:11Z",
         "git_url": "git://github.com/milvus-io/milvus.git",
         "ssh_url": "git@github.com:milvus-io/milvus.git",
         "clone_url": "https://github.com/milvus-io/milvus.git",
@@ -9358,7 +9358,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 1555,
+        "open_issues_count": 1554,
         "license": {
           "key": "apache-2.0",
           "name": "Apache License 2.0",
@@ -9393,7 +9393,7 @@
         ],
         "visibility": "public",
         "forks": 4352,
-        "open_issues": 1555,
+        "open_issues": 1554,
         "watchers": 46783,
         "default_branch": "master",
         "permissions": {
@@ -9431,7 +9431,7 @@
       }
     },
     "/repos/milvus-io/milvus/releases/latest?": {
-      "etag": "W/\"aefa37bc4432be3a3eeb7d58747f61fbddf7ace51460ef2b20befea688593762\"",
+      "etag": "W/\"7cfa7b6f01a34e02bf3d61419f8b384c0eb03705773a0fa8363930cde27653ad\"",
       "json": {
         "url": "https://api.github.com/repos/milvus-io/milvus/releases/462897373",
         "assets_url": "https://api.github.com/repos/milvus-io/milvus/releases/462897373/assets",
@@ -9570,7 +9570,7 @@
       }
     },
     "/repos/pingcap/tidb?": {
-      "etag": "W/\"9b5068221ab088d6e1e15869dcc0b36fd759167137705abf5b98b85446750803\"",
+      "etag": "W/\"d29b11664f1eff9dc965e500a34d620d5ab21b6faa0f611eddb27e4066a4c4f9\"",
       "json": {
         "id": 41986369,
         "node_id": "MDEwOlJlcG9zaXRvcnk0MTk4NjM2OQ==",
@@ -9734,7 +9734,7 @@
       }
     },
     "/repos/pingcap/tidb/releases/latest?": {
-      "etag": "W/\"7c919ba9edd518c0fa2819d31cb573f4c73c9e354e57e7fdb995db72092eaf3e\"",
+      "etag": "W/\"944329940151c71bea506d9f38ba7d7bbfd205b02970e5c68d3613dd1c2d1257\"",
       "json": {
         "url": "https://api.github.com/repos/pingcap/tidb/releases/390466527",
         "assets_url": "https://api.github.com/repos/pingcap/tidb/releases/390466527/assets",
@@ -9800,7 +9800,7 @@
       }
     },
     "/repos/facebook/react-native?": {
-      "etag": "W/\"d3715d4afeb829684cc3e3e3883d3a4035ece0641c7d1b3bd2200f860898de6e\"",
+      "etag": "W/\"48e0e160a2f6895d08c6c807ea250fa2e51c5d8fb542b99fd464d746d89d59b3\"",
       "json": {
         "id": 29028775,
         "node_id": "MDEwOlJlcG9zaXRvcnkyOTAyODc3NQ==",
@@ -9953,7 +9953,7 @@
       }
     },
     "/repos/facebook/react-native/releases/latest?": {
-      "etag": "W/\"3deb1908aac5595ab103d6f552955638800a11b1f1f4ef42bd14d495e021eca6\"",
+      "etag": "W/\"2047fa489a3581092949581079178f38016a0a8eb8e4451fc149bcc18ede9c83\"",
       "json": {
         "url": "https://api.github.com/repos/react/react-native/releases/425580693",
         "assets_url": "https://api.github.com/repos/react/react-native/releases/425580693/assets",
@@ -10023,7 +10023,7 @@
             "state": "uploaded",
             "size": 115271683,
             "digest": "sha256:020eea3cf10f77b8f4e1ae4a2aaa7d78a77c3802de6b00448866aa9c860509c4",
-            "download_count": 35289,
+            "download_count": 35304,
             "created_at": "2026-10-27T14:39:41Z",
             "updated_at": "2026-10-27T14:39:46Z",
             "browser_download_url": "https://github.com/react/react-native/releases/download/v0.88.1/React.Native.DevTools-linux-aarch64.tar.gz"
@@ -10059,7 +10059,7 @@
             "state": "uploaded",
             "size": 114840132,
             "digest": "sha256:933aa98eb68da7f8d1b6e83e611e51f66d026f3b410dc13577faa6adf1b0f75c",
-            "download_count": 381095,
+            "download_count": 381245,
             "created_at": "2026-10-27T14:39:48Z",
             "updated_at": "2026-10-27T14:39:52Z",
             "browser_download_url": "https://github.com/react/react-native/releases/download/v0.88.1/React.Native.DevTools-linux-x86_64.tar.gz"
@@ -10095,7 +10095,7 @@
             "state": "uploaded",
             "size": 111220109,
             "digest": "sha256:4a1c234b1cf27f1ff006fafce6628b8ef6993d7d3298c6ed2127e3055c93dcc6",
-            "download_count": 194734,
+            "download_count": 194766,
             "created_at": "2026-10-27T14:39:54Z",
             "updated_at": "2026-10-27T14:39:57Z",
             "browser_download_url": "https://github.com/react/react-native/releases/download/v0.88.1/React.Native.DevTools-macos-aarch64.tar.gz"
@@ -10167,7 +10167,7 @@
             "state": "uploaded",
             "size": 138037080,
             "digest": "sha256:5b56e22828549f12be49f0431fd74c54dcebfbfb4277e4b87573ec1ab084c288",
-            "download_count": 284892,
+            "download_count": 284942,
             "created_at": "2026-10-27T14:40:06Z",
             "updated_at": "2026-10-27T14:40:12Z",
             "browser_download_url": "https://github.com/react/react-native/releases/download/v0.88.1/React.Native.DevTools-windows-x86_64.tar.gz"
@@ -10212,7 +10212,7 @@
       }
     },
     "/repos/vuejs/core?": {
-      "etag": "W/\"2bbc18d4bd8eac3964f2edc9a640caeede4de776cef4bfbd993e97ecdd6f5b0b\"",
+      "etag": "W/\"fbba3b597c4b5803267e3a972edf6895afd9b0da40c4488d7ebf8b8667bf83ff\"",
       "json": {
         "id": 137078487,
         "node_id": "MDEwOlJlcG9zaXRvcnkxMzcwNzg0ODc=",
@@ -10356,7 +10356,7 @@
       }
     },
     "/repos/vuejs/core/releases/latest?": {
-      "etag": "W/\"33e4b1f1fae353673ddb3603b3d65c4d60a32072ecaf1ae34d3536dba71de53e\"",
+      "etag": "W/\"c32e9ca33201c0f2e3110d1777508aee7cfde1ba86fc4a283cc54d4ae0586b94\"",
       "json": {
         "url": "https://api.github.com/repos/vuejs/core/releases/452426826",
         "assets_url": "https://api.github.com/repos/vuejs/core/releases/452426826/assets",
@@ -10434,7 +10434,7 @@
       }
     },
     "/repos/sveltejs/svelte?": {
-      "etag": "W/\"d320f1651775343af683d39c483f31a3a9797716a5234c1f4ed29e6d8bc2415c\"",
+      "etag": "W/\"ffe0a4e98dd59983beb65ead3976e03e190691cb36887bc694150e63132ccb0d\"",
       "json": {
         "id": 74293321,
         "node_id": "MDEwOlJlcG9zaXRvcnk3NDI5MzMyMQ==",
@@ -10582,7 +10582,7 @@
       }
     },
     "/repos/sveltejs/svelte/releases/latest?": {
-      "etag": "W/\"e33cc79588c87d2e0202d147f79127f8bd7e553ef21333376dea87d1a2ca5a09\"",
+      "etag": "W/\"f8f8c9eb740e5c8aea4c377f2dfd7729fe4276343d4842c998e075c06f268144\"",
       "json": {
         "url": "https://api.github.com/repos/sveltejs/svelte/releases/458401012",
         "assets_url": "https://api.github.com/repos/sveltejs/svelte/releases/458401012/assets",
@@ -10660,7 +10660,7 @@
       }
     },
     "/repos/vitejs/vite?": {
-      "etag": "W/\"aa193e46164f0d8a755d75da57f0d272194a7b5b9e15e88207d6915f4f42b14b\"",
+      "etag": "W/\"289d7944ae1b0721dc720aa7db57d2dd32524c099965e8f0fa59ff6d01277e03\"",
       "json": {
         "id": 257485422,
         "node_id": "MDEwOlJlcG9zaXRvcnkyNTc0ODU0MjI=",
@@ -10810,7 +10810,7 @@
       }
     },
     "/repos/vitejs/vite/releases/latest?": {
-      "etag": "W/\"8a426042bd0906e8adc8a3f6731dae7d5615d1bd374676216067cc9be7982fd2\"",
+      "etag": "W/\"0ba2f4d722979c3791347201dfec0467dcc5e13623dd50d6d5eca07a470015b7\"",
       "json": {
         "url": "https://api.github.com/repos/vitejs/vite/releases/465770066",
         "assets_url": "https://api.github.com/repos/vitejs/vite/releases/465770066/assets",
@@ -10888,7 +10888,7 @@
       }
     },
     "/repos/denoland/deno?": {
-      "etag": "W/\"7d4244ee27e9db12e3282e60a0df78f69a01ad032f7217b31391f3d07b8ff96c\"",
+      "etag": "W/\"814eb06986146077969de534d89633b6363e95c3a48dc7297557d2a7870c2dd5\"",
       "json": {
         "id": 133442384,
         "node_id": "MDEwOlJlcG9zaXRvcnkxMzM0NDIzODQ=",
@@ -11037,7 +11037,7 @@
       }
     },
     "/repos/denoland/deno/releases/latest?": {
-      "etag": "W/\"c605b1e4c20176528f2bbe4d22f760fc9a419f6ba9122736042937b5f31e2fd2\"",
+      "etag": "W/\"484608ca911db38802bf5a32c28d8c9146bf0a0679245ca369fb6a06918078cf\"",
       "json": {
         "url": "https://api.github.com/repos/denoland/deno/releases/419563720",
         "assets_url": "https://api.github.com/repos/denoland/deno/releases/419563720/assets",
@@ -11575,7 +11575,7 @@
             "state": "uploaded",
             "size": 40120596,
             "digest": "sha256:d49596c20b9788cf8f5d8ddf644103d4bde56ed239753f0bdb92ba9361d51905",
-            "download_count": 266544,
+            "download_count": 266635,
             "created_at": "2026-10-21T13:13:21Z",
             "updated_at": "2026-10-21T13:13:24Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-aarch64-unknown-linux-gnu.zip"
@@ -11611,7 +11611,7 @@
             "state": "uploaded",
             "size": 101,
             "digest": "sha256:8eb865b23b330c730e109461eb3c1e185049ace2cd20a2002e7be1c023e284d0",
-            "download_count": 7971,
+            "download_count": 7973,
             "created_at": "2026-10-21T13:13:21Z",
             "updated_at": "2026-10-21T13:13:22Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-aarch64-unknown-linux-gnu.zip.sha256sum"
@@ -11935,7 +11935,7 @@
             "state": "uploaded",
             "size": 42917472,
             "digest": "sha256:cba84b26e0df5ae7f74fc66b86a95b866872a86292ebd84fa1e959927edd93bf",
-            "download_count": 1013542,
+            "download_count": 1013674,
             "created_at": "2026-10-21T13:01:02Z",
             "updated_at": "2026-10-21T13:01:05Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-x86_64-pc-windows-msvc.zip"
@@ -11971,7 +11971,7 @@
             "state": "uploaded",
             "size": 177,
             "digest": "sha256:0fdedd625087373992be0dff62a3c3a3a9b254a0cf01d46d54c559c451c86413",
-            "download_count": 145415,
+            "download_count": 145454,
             "created_at": "2026-10-21T13:01:02Z",
             "updated_at": "2026-10-21T13:01:02Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-x86_64-pc-windows-msvc.zip.sha256sum"
@@ -12115,7 +12115,7 @@
             "state": "uploaded",
             "size": 41963064,
             "digest": "sha256:e890975bc2549807bbcc0b584ffafda72cc7c93349dd99c80483dd784f6c4609",
-            "download_count": 2284115,
+            "download_count": 2284665,
             "created_at": "2026-10-21T13:10:57Z",
             "updated_at": "2026-10-21T13:10:59Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-x86_64-unknown-linux-gnu.zip"
@@ -12151,7 +12151,7 @@
             "state": "uploaded",
             "size": 100,
             "digest": "sha256:f41fbb4278955d03b735c37f957470a1432bdae643d673866e913eea6e4a7855",
-            "download_count": 126544,
+            "download_count": 126575,
             "created_at": "2026-10-21T13:10:57Z",
             "updated_at": "2026-10-21T13:10:57Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-x86_64-unknown-linux-gnu.zip.sha256sum"
@@ -12547,7 +12547,7 @@
             "state": "uploaded",
             "size": 34819668,
             "digest": "sha256:1577df68c9fe13ec7b974d10d483e9f8974575a3d17f7c127489cf5032e14bd4",
-            "download_count": 2785,
+            "download_count": 2787,
             "created_at": "2026-10-21T13:10:57Z",
             "updated_at": "2026-10-21T13:10:59Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.8/denort-x86_64-unknown-linux-gnu.zip"
@@ -13132,7 +13132,7 @@
       }
     },
     "/repos/oven-sh/bun?": {
-      "etag": "W/\"812a0731b06c5a576e2484e6ba90a0f966da1eb08bda88bff2ec85dab13cff02\"",
+      "etag": "W/\"033e1a3df5f091775b7cddb4fe0341dab6538863545a679b2e667cb1b860df39\"",
       "json": {
         "id": 357728969,
         "node_id": "MDEwOlJlcG9zaXRvcnkzNTc3Mjg5Njk=",
@@ -13289,7 +13289,7 @@
       }
     },
     "/repos/oven-sh/bun/releases/latest?": {
-      "etag": "W/\"d39ba5790a99a39533d7bdd0ac498d7835b96300a035e821a94237aba4bea89e\"",
+      "etag": "W/\"64a421245b32373d9c30ef18d7ac3dc55d4dce99d741384c7c618af4acc52826\"",
       "json": {
         "url": "https://api.github.com/repos/oven-sh/bun/releases/451031435",
         "assets_url": "https://api.github.com/repos/oven-sh/bun/releases/451031435/assets",
@@ -13395,7 +13395,7 @@
             "state": "uploaded",
             "size": 39827261,
             "digest": "sha256:b5d6bc2e13caf14e57c89661e89efd073ff16165b41bfe43882616410609cd10",
-            "download_count": 252714,
+            "download_count": 252864,
             "created_at": "2026-11-19T07:58:34Z",
             "updated_at": "2026-11-19T07:58:35Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-aarch64.zip"
@@ -13827,7 +13827,7 @@
             "state": "uploaded",
             "size": 48952305,
             "digest": "sha256:587471d26c8cc685debc5655cd5bf6d95d052a3b4a4956bdc922f8c6f1779396",
-            "download_count": 1676,
+            "download_count": 1677,
             "created_at": "2026-11-19T07:58:41Z",
             "updated_at": "2026-11-19T07:58:44Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-aarch64-android.zip"
@@ -13971,7 +13971,7 @@
             "state": "uploaded",
             "size": 51133631,
             "digest": "sha256:18656a3bf0ea5641f5796ae4213b75255579a70a0fded2f337933785568cdf84",
-            "download_count": 316419,
+            "download_count": 316628,
             "created_at": "2026-11-19T07:58:34Z",
             "updated_at": "2026-11-19T07:58:36Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-aarch64.zip"
@@ -14187,7 +14187,7 @@
             "state": "uploaded",
             "size": 51336091,
             "digest": "sha256:dcb23a18a1c2fff12d57bcef696dbbb42eb67fde29f43816ecb595459a24c463",
-            "download_count": 271655,
+            "download_count": 271821,
             "created_at": "2026-11-19T07:58:58Z",
             "updated_at": "2026-11-19T07:59:00Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64-baseline.zip"
@@ -14259,7 +14259,7 @@
             "state": "uploaded",
             "size": 48273337,
             "digest": "sha256:96fb94108eed872ff623ed39007d6b5699a83a5d0086fcfba84921c18145e3e6",
-            "download_count": 7178,
+            "download_count": 7190,
             "created_at": "2026-11-19T07:59:00Z",
             "updated_at": "2026-11-19T07:59:03Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64-musl-baseline.zip"
@@ -14331,7 +14331,7 @@
             "state": "uploaded",
             "size": 48273301,
             "digest": "sha256:9b6bdba1fa0914b6adfe48e4438212e2c106d9199b77ba642a9b8a3968a49a59",
-            "download_count": 21137,
+            "download_count": 21153,
             "created_at": "2026-11-19T07:58:39Z",
             "updated_at": "2026-11-19T07:58:41Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64-musl.zip"
@@ -14403,7 +14403,7 @@
             "state": "uploaded",
             "size": 51336055,
             "digest": "sha256:94559b3b528995a49452f9f2404cec74f2efd7d06e0a000a8cd214b02c3666eb",
-            "download_count": 1185092,
+            "download_count": 1185790,
             "created_at": "2026-11-19T07:58:36Z",
             "updated_at": "2026-11-19T07:58:38Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64.zip"
@@ -14547,7 +14547,7 @@
             "state": "uploaded",
             "size": 54438042,
             "digest": "sha256:3c081c73865e7a3453a9d514cc2ba3d699880621bcf67bb17241ff5194cb1d4b",
-            "download_count": 74435,
+            "download_count": 74477,
             "created_at": "2026-11-19T07:59:07Z",
             "updated_at": "2026-11-19T07:59:09Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-x64-baseline.zip"
@@ -14619,7 +14619,7 @@
             "state": "uploaded",
             "size": 54437990,
             "digest": "sha256:815ab45ec7f549abf87e6869584b506eab088e24225683957b7e150b47d6de30",
-            "download_count": 237466,
+            "download_count": 237703,
             "created_at": "2026-11-19T07:58:50Z",
             "updated_at": "2026-11-19T07:58:52Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-x64.zip"
@@ -14655,7 +14655,7 @@
             "state": "uploaded",
             "size": 3431,
             "digest": "sha256:d7bb41dfb7becdc2d3d33f0d518e5693c62fba9ac14749426c68fe6e76a2c19d",
-            "download_count": 314004,
+            "download_count": 314214,
             "created_at": "2026-11-19T08:48:43Z",
             "updated_at": "2026-11-19T08:48:43Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/SHASUMS256.txt"
@@ -14691,7 +14691,7 @@
             "state": "uploaded",
             "size": 3709,
             "digest": "sha256:2091113b267a5a7d5c9859820e91425d37418855f65886d25a785dea27774976",
-            "download_count": 20543,
+            "download_count": 20574,
             "created_at": "2026-11-19T08:48:44Z",
             "updated_at": "2026-11-19T08:48:44Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/SHASUMS256.txt.asc"
@@ -14736,7 +14736,7 @@
       }
     },
     "/repos/biomejs/biome?": {
-      "etag": "W/\"e51513ebabf097eff0209ed1576ed352136e0541af0c42e4e33deeb885f679e5\"",
+      "etag": "W/\"c3abc7333895ad8ea15cd7e3780d69d9b0ec3ab4b045bcc70a0dab137a2b80e6\"",
       "json": {
         "id": 671654508,
         "node_id": "R_kgDOKAiibA",
@@ -14890,7 +14890,7 @@
       }
     },
     "/repos/biomejs/biome/releases/latest?": {
-      "etag": "W/\"b502a01935b7c4fe4fde2736e2ba1e91f688d0c6c83ecd28fad871d9468c92a2\"",
+      "etag": "W/\"433703c87d6a11a1b1672336e9b9dd20a955b24e888735f7a4311da3001805b9\"",
       "json": {
         "url": "https://api.github.com/repos/biomejs/biome/releases/456937979",
         "assets_url": "https://api.github.com/repos/biomejs/biome/releases/456937979/assets",
@@ -15104,7 +15104,7 @@
             "state": "uploaded",
             "size": 100221880,
             "digest": "sha256:5409e32eb17b47e0d1d9bbf213b749eba1f9c35d8b18fbd2ee55971157918a57",
-            "download_count": 28777,
+            "download_count": 28833,
             "created_at": "2026-11-24T15:14:12Z",
             "updated_at": "2026-11-24T15:14:20Z",
             "browser_download_url": "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.9/biome-linux-x64"
@@ -15258,7 +15258,7 @@
       }
     },
     "/repos/getsentry/sentry?": {
-      "etag": "W/\"ce9c8dd67905c73e30eb2cf17c3dec1a7f19824b85a3f5dc1d7e654e6c33f10c\"",
+      "etag": "W/\"e56c57b0c71c6d6cdf4606e910da61cf8c43b4881b62d4074289c44078c8c85d\"",
       "json": {
         "id": 873328,
         "node_id": "MDEwOlJlcG9zaXRvcnk4NzMzMjg=",
@@ -15421,7 +15421,7 @@
       }
     },
     "/repos/getsentry/sentry/releases/latest?": {
-      "etag": "W/\"4a35d5e4764d020e9497131e5f259c550afcf92d70db607e79c2917ba0510379\"",
+      "etag": "W/\"349f55892bb3fa9090e075f5963f8aaac27f50336944952c74ce0ffa852109b6\"",
       "json": {
         "url": "https://api.github.com/repos/getsentry/sentry/releases/446223113",
         "assets_url": "https://api.github.com/repos/getsentry/sentry/releases/446223113/assets",
@@ -15488,7 +15488,7 @@
       }
     },
     "/repos/grafana/loki?": {
-      "etag": "W/\"332948b02ae52181374f3f26763fe447e1fbb7011f76025ee8bbdaf2e4fb9aba\"",
+      "etag": "W/\"488a92d46c779ec7ac28f8b71c0d11c648ea3ced08a484285481ecdc901f3d72\"",
       "json": {
         "id": 129717717,
         "node_id": "MDEwOlJlcG9zaXRvcnkxMjk3MTc3MTc=",
@@ -15639,7 +15639,7 @@
       }
     },
     "/repos/grafana/loki/releases/latest?": {
-      "etag": "W/\"bbc358ee2fba85d3124168cc577760330513c8a384f0d318f4e02b6b0fb35d98\"",
+      "etag": "W/\"2e22cf0e6edb14db37cba817acc0431ce693befd23a5666f28a5e4684d4ae119\"",
       "json": {
         "url": "https://api.github.com/repos/grafana/loki/releases/460731924",
         "assets_url": "https://api.github.com/repos/grafana/loki/releases/460731924/assets",
@@ -16861,7 +16861,7 @@
             "state": "uploaded",
             "size": 48290618,
             "digest": "sha256:85063c20203a7c1f24c2eaab3b057ae088a849118a1ee7828351785ce195af79",
-            "download_count": 2141,
+            "download_count": 2148,
             "created_at": "2026-11-27T14:51:41Z",
             "updated_at": "2026-11-27T14:51:43Z",
             "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/loki-linux-amd64.zip"
@@ -17446,7 +17446,7 @@
       }
     },
     "/repos/containerd/containerd?": {
-      "etag": "W/\"d4d44e9e5f6c668a51d5c187e86ca69a54ddf489e6659a5f37cd92b56078ebd6\"",
+      "etag": "W/\"557da86afb432d467fbd5978fff9775751e73bb584ccd8f96029e0aacc761306\"",
       "json": {
         "id": 46089560,
         "node_id": "MDEwOlJlcG9zaXRvcnk0NjA4OTU2MA==",
@@ -17599,7 +17599,7 @@
       }
     },
     "/repos/containerd/containerd/releases/latest?": {
-      "etag": "W/\"bc3c36c5e00ef1a3f5ac202e60fa6946468622161440fbbf8e18074c17766f3d\"",
+      "etag": "W/\"bbef8e6a5d64ca786c67ba3d7f0d48e43911e9f063e56a02459a1eb21658fa54\"",
       "json": {
         "url": "https://api.github.com/repos/containerd/containerd/releases/412165957",
         "assets_url": "https://api.github.com/repos/containerd/containerd/releases/412165957/assets",
@@ -18137,7 +18137,7 @@
             "state": "uploaded",
             "size": 34415353,
             "digest": "sha256:da656542e754c699a0f438eab925e6ffdbd6346a4428e659f83dc058f04dcffe",
-            "download_count": 20047,
+            "download_count": 20048,
             "created_at": "2026-10-13T22:35:02Z",
             "updated_at": "2026-10-13T22:35:04Z",
             "browser_download_url": "https://github.com/containerd/containerd/releases/download/v2.4.2/containerd-static-2.4.2-linux-amd64.tar.gz"
@@ -18173,7 +18173,7 @@
             "state": "uploaded",
             "size": 109,
             "digest": "sha256:75734a355a4137b28c19667f4f11b467a3cff86f8e7d227b135dc2d19d71a494",
-            "download_count": 1673,
+            "download_count": 1674,
             "created_at": "2026-10-13T22:35:02Z",
             "updated_at": "2026-10-13T22:35:02Z",
             "browser_download_url": "https://github.com/containerd/containerd/releases/download/v2.4.2/containerd-static-2.4.2-linux-amd64.tar.gz.sha256sum"
@@ -18494,141 +18494,141 @@
       }
     },
     "/orgs/google-ai-edge/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"5d2f1afc613206f9dd350dd2cfdf36725bb9b425220ac1dad02c1b503a043455\"",
+      "etag": "W/\"a8328b226f8f9cd7101e2766ed2b575c7a68d780c30af761b400d1fdeb578773\"",
       "json": []
     },
     "/orgs/googleapis/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"7886344344143be842437bf0ec5097cce0e98cd0d5e2371c1c719266ba8820d3\"",
+      "etag": "W/\"19356bad33049e2b03a999d4e3955e42cc37a44290bc37bfa41ff0f55f635ca3\"",
       "json": []
     },
     "/orgs/azure/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"f5c1270e0935f080c5d03dc42c96decb41ea755a428f3de02e295dd5c56822e1\"",
+      "etag": "W/\"f2e0d963de83a5591482afe67dbb80f25b3994df5cc3f4f2f8f5f8b49485f2f1\"",
       "json": []
     },
     "/orgs/facebookresearch/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"92276ee1e9352e897a97c77157dea2ed9652f15da09efaf884604149a33d2aec\"",
+      "etag": "W/\"4a14e6d314e80ec1b518c3c5669b199054e2b7cc7d15730dff1b74cb3ead99e1\"",
       "json": []
     },
     "/orgs/anthropics/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"4eb3638640b4e547eb019b3a7778acf5399c29fc96735121736e1cf2173e9c98\"",
+      "etag": "W/\"e28912efad1640416c5e1219e08c937cd1f5826ff7283e76a58bcc01b3e6b473\"",
       "json": []
     },
     "/orgs/xai-org/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"e19ecc0e059164b42236a9447bcdaa35086200db3cee8c64819f6ce944e1a735\"",
+      "etag": "W/\"48c6998713f6b3646237ca1b1cdaa74c26464591d390dedccb0722e912059514\"",
       "json": []
     },
     "/orgs/cohere-ai/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"6f0e30552e2b7113cf11eb26a4eb1513429c17a564d6cbf941d66888f97da2e7\"",
+      "etag": "W/\"b37f2dd459c4e786d12d8854e9c8b100f1ee5e3a24e68f1133233fcc54e8b62a\"",
       "json": []
     },
     "/orgs/mistralai/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"3c58d9746bb37f1e98149cdccafa3c536e98af4c4d799f2f95874a06f96ded4c\"",
+      "etag": "W/\"517fad7391061eea7d1a17a7d30dbf6d2ed0b88517090baa3a108177ea0f2561\"",
       "json": []
     },
     "/orgs/amazon-web-services/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"817d94b33afadac4b7105a5c860e563f425586ae2de22f02298944fb2fa659d5\"",
+      "etag": "W/\"729b3f0539497ee25570bdb7c3b1704b5559bfdde7171733a7264374bdbc3d2a\"",
       "json": []
     },
     "/orgs/baidu/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"ac1396bdc36b301b2c36b0c2ead2400f59c4ae4a490e7c00eab3fc17391e5077\"",
+      "etag": "W/\"ffa7a3e1e28768fdd1af37b70e91ae7ead7b58dcd2e4649a4ab5e6bc77b63f28\"",
       "json": []
     },
     "/orgs/Stability-AI/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"3e3685ae2133c1f8bcfbdfa16fea5f777102a428291c86705a7482b06e99c599\"",
+      "etag": "W/\"d0843a98c2aabc4e56d4ee58dccf55f57d62c1d1b6930aa854638503ae9d212f\"",
       "json": []
     },
     "/orgs/huggingface/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"be1420d5fe09239f2416b4a9765e501110bbb35166fc52d8f2b13a15715caeaf\"",
+      "etag": "W/\"a53ca3c464fc7aca2fe6430bae96e4551900a41f340d3cb90fa48e8ea7df461b\"",
       "json": []
     },
     "/orgs/modelscope/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"78f1d298106f30f465305351db4ff4f62818d75ebc7e4df3a238c13d1f380fd8\"",
+      "etag": "W/\"5bab03ce79068678fb0c1147e0abd877b8a3243e8f720b78eb90a8667b4024b6\"",
       "json": []
     },
     "/orgs/apple/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"79ff08abd702fa0a981be7167a27c64dec037fcc7a297a7e2a000a6414428c32\"",
+      "etag": "W/\"63ea2ad7afb09d3a3b5eca145462442e8bb8776b80a8fe0403f4e2cc537d9cf6\"",
       "json": []
     },
     "/orgs/togethercomputer/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"87fc8cce6df0c36f508e2d0cd5dd103e6530dfc2e9608bdc589d4203dd8c4e04\"",
+      "etag": "W/\"16c98b65f5175d68300ea30530d8542d8beba56a507837aa15b0eeee9745dcb7\"",
       "json": []
     },
     "/orgs/lm-sys/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"8b1f0647af75b1d1e5f142868c55f508763196e8a6c9af8e83d8bd3f2090d4b8\"",
+      "etag": "W/\"18af6867bdaeb2c1b06691661a9a5091b1c29302d13f79d80e77f09d8adaa2e1\"",
       "json": []
     },
     "/orgs/cncf/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"7f9592673956f5c835a1099692cfdeb124a87662a14be31ecbfc8c6d39889546\"",
+      "etag": "W/\"043e5545040af354fe86e347b9b7a5d1c756b5cba799733dc331fb08b8d5bdc6\"",
       "json": []
     },
     "/orgs/kubernetes/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"00b9a950064308d56d179eb68a96e5a20572f6f25e92ebaab0104994f5478f58\"",
+      "etag": "W/\"e7008b8ce6f6894fcf801c9b2766b31d1d3570fbfcf1385fbc19e65cfaa13f6f\"",
       "json": []
     },
     "/orgs/kubernetes-sigs/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"82aaf1ce1abb0a776eabf79cabe352db7c7c1c06ddd7ea3b2808fada29db91e3\"",
+      "etag": "W/\"f313a3a2510a815454221cd794f62b627f63a1494f8cc664707276c85e1058bd\"",
       "json": []
     },
     "/orgs/tensorflow/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"abcb240b77b55ca09b94af650617f947877c073474581b339e28ea1792027b69\"",
+      "etag": "W/\"c2ce1f74e5b64d4cf0fbb47e58e7a3153f287703a1c17eb04c1c4d46ba3bdb58\"",
       "json": []
     },
     "/orgs/pytorch/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"eb0ac81ca1baa55db1f116a59971847910454812c17192aee3511cc078d78b89\"",
+      "etag": "W/\"46be0e163d617e5b6041b1880ac30f42b815d387c8a3d9c077d38177893004fa\"",
       "json": []
     },
     "/orgs/rust-lang/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"84bcfaeb959fd77987697d68c78a898b7e5afae1a180ae45895339cee73ec673\"",
+      "etag": "W/\"edbd3a331c692dc7e887cdb775548ebd65d7fd5dec4d6a851476353c94f58792\"",
       "json": []
     },
     "/orgs/golang/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"b63b5880c45b99ad0ce237dae824c73ce129e0d85286e9f1e44754f2809e6030\"",
+      "etag": "W/\"7f052b2b28c55292827f6ef4c93eb7f5175913e97f121b14ee19f0aa5e00d3f2\"",
       "json": []
     },
     "/orgs/nodejs/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"ea1116d445e15bac3198febe5ac78263015cc9fa67eca1e06f9959177ce22969\"",
+      "etag": "W/\"de5d122137c3d766163f2d4ba656435f205608b559f237f0db60780a48f23905\"",
       "json": []
     },
     "/orgs/redis/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"90843c48aec018aba9ac161ac6adb9b9d3851bed0c3c849fc1096203d211bb8b\"",
+      "etag": "W/\"280001eb1622c23388b04ba227875422dbddcd0ffd247fc76063744190499701\"",
       "json": []
     },
     "/orgs/mongodb/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"ca373e017f3c2f960aa2cd17210971649ca018d670c2c92ea072a3deacfde989\"",
+      "etag": "W/\"053eff632c94c489f21997213129caf96fc579bcf4e1058f02d737feaf6d34c1\"",
       "json": []
     },
     "/orgs/elastic/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"d3075011a3323568e932c66fd0d24269136827e6f56ec73ad1445d6cde03bc6c\"",
+      "etag": "W/\"482d77c1dc827ed935f1b5278764f29f868ffdd95690b67c84a08ce5f848d1be\"",
       "json": []
     },
     "/orgs/grafana/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"f2cfd515373c4d8796c1c6e1d278f441e6a6abd63109b14315fb24bab3f0f24b\"",
+      "etag": "W/\"f0435b7fdc6cbe7bcd2067514d816ecbac905955359fb2da67e8e9c3982f03ac\"",
       "json": []
     },
     "/orgs/prometheus/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"8c63148e5fb8b577dde5e1c8d0e3011a3ec67252dbe797ab1409595dfb359fa5\"",
+      "etag": "W/\"0f8a4c5c6f5a4ed08e1ed9a262512cf00813bdc19aa4b6602a33950d49965a55\"",
       "json": []
     },
     "/orgs/istio/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"3c2537b338be1086cb477e1017e5589864ffb782431f879728046dfbe1fe978a\"",
+      "etag": "W/\"4067cb62e5a159fb01c32f437e91b3d82f0adbfcfe9966e6362a607ab0a6199c\"",
       "json": []
     },
     "/orgs/envoyproxy/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"6715614720c94fc9c391de5af0b581798e85a910c583d2467104056e847fdf65\"",
+      "etag": "W/\"3a32de24fb1510d38bf58b9bf95333ffd7dd3eb350793976af817779add069de\"",
       "json": []
     }
   },
   "analysis_cache": {
     "ChromeDevTools/chrome-devtools-mcp|trending": {
-      "summary": "Chrome DevTools 的智能代理支持",
-      "category": "前端",
-      "highlights": "为智能代理开发者提供Chrome DevTools支持",
-      "recommendation": "关注智能代理开发工具，提升开发效率",
-      "interpretation": "【解决什么问题】该功能旨在为智能代理开发者提供更便捷的开发工具。\n【核心机制】通过扩展Chrome DevTools的功能，使其支持智能代理的开发和调试。\n【与竞品的关系】与Web Inspector、Firefox Developer Tools等相比，该工具更专注于智能代理的开发。\n【值不值得跟进】适合智能代理开发者跟进。",
-      "diagram": "sequenceDiagram\n  participant Developer\n  participant DevTools\n  participant Agent\n  Developer->>DevTools: Develop\n  DevTools->>Agent: Debug\n  Agent->>DevTools: Feedback\n  DevTools->>Developer: Improve",
-      "tldr": "Chrome DevTools 支持智能代理开发",
+      "summary": "Chrome DevTools用于编码智能代理。",
+      "category": "DevOps",
+      "highlights": "为智能代理开发提供Chrome DevTools支持。",
+      "recommendation": "关注智能代理开发工具的更新。",
+      "interpretation": "【解决什么问题】智能代理开发需要高效的工具支持。【核心机制】Chrome DevTools为智能代理开发提供调试和性能分析等功能。【与竞品的关系】在智能代理开发领域具有优势。【值不值得跟进】适合对智能代理开发感兴趣的工程师跟进，有助于提升开发效率。",
+      "diagram": "sequenceDiagram\n    participant 开发者\n    participant chrome-devtools-mcp\n开发者->>chrome-devtools-mcp: 开发智能代理\nchrome-devtools-mcp->>开发者: 调试智能代理\nchrome-devtools-mcp->>开发者: 分析性能",
+      "tldr": "Chrome DevTools支持智能代理开发。",
       "language": "JavaScript",
-      "license": "Apache-2.0",
+      "license": "未知",
       "keywords": [
         "Chrome DevTools",
         "智能代理",
@@ -18636,43 +18636,43 @@
       ],
       "related": [
         "Web Inspector",
-        "Firefox Developer Tools"
+        "Developer Tools"
       ],
       "action_urgency": "中",
       "degraded": false,
-      "_v": 3
+      "_v": 4
     },
     "tradermonty/claude-trading-skills|trending": {
-      "summary": "Claude 代码技能，适用于股票投资者和交易员",
+      "summary": "Claude代码技能，适用于股票投资者和交易员。",
       "category": "AI基础设施",
-      "highlights": "提供市场分析、技术图表、经济日历等功能",
-      "recommendation": "关注智能分析工具，提升投资效率",
-      "interpretation": "【解决什么问题】该工具旨在帮助股票投资者和交易员进行市场分析和交易策略开发。\n【核心机制】通过集成多种市场数据和分析工具，提供智能化的投资辅助。\n【与竞品的关系】与TradingView、E*TRADE等相比，该工具更注重代码技能的应用。\n【值不值得跟进】适合需要进行股票分析和交易的用户跟进。",
-      "diagram": "sequenceDiagram\n  participant Investor\n  participant Claude\n  participant Market\n  Investor->>Claude: Query\n  Claude->>Market: Data\n  Market->>Claude: Response\n  Claude->>Investor: Analysis",
-      "tldr": "Claude 代码技能，辅助股票分析和交易",
+      "highlights": "提供市场分析、技术图表、经济日历、筛选器和交易策略开发等功能。",
+      "recommendation": "关注智能投资技术的发展。",
+      "interpretation": "【解决什么问题】该工具旨在帮助投资者和交易员进行市场分析和交易策略开发。【核心机制】结合市场数据和机器学习算法，提供智能投资建议。【与竞品的关系】在智能投资领域具有竞争力。【值不值得跟进】适合对智能投资感兴趣的工程师跟进，有助于提升投资效率。",
+      "diagram": "sequenceDiagram\n    participant 投资者\n    participant claude-trading-skills\n投资者->>claude-trading-skills: 进行市场分析\nclaude-trading-skills->>投资者: 提供分析结果\nclaude-trading-skills->>投资者: 开发交易策略",
+      "tldr": "Claude代码技能，支持市场分析和交易策略。",
       "language": "Python",
       "license": "未知",
       "keywords": [
-        "股票分析",
+        "市场分析",
         "交易策略",
-        "智能分析"
+        "智能投资"
       ],
       "related": [
-        "TradingView",
-        "E*TRADE"
+        "AlphaZero",
+        "QuantConnect"
       ],
       "action_urgency": "中",
       "degraded": false,
-      "_v": 3
+      "_v": 4
     },
     "ag-ui-protocol/ag-ui|trending": {
-      "summary": "AG-UI 协议，将智能代理引入前端应用",
+      "summary": "将智能代理引入前端应用。",
       "category": "前端",
-      "highlights": "实现智能代理与前端应用的交互，提升用户体验",
-      "recommendation": "关注智能代理与前端应用结合的技术",
-      "interpretation": "【解决什么问题】该协议旨在解决智能代理与前端应用之间的交互问题。\n【核心机制】通过定义一套协议，实现智能代理与前端应用的通信。\n【与竞品的关系】与React、Vue等前端框架相比，该协议更专注于智能代理的集成。\n【值不值得跟进】适合前端开发者和技术爱好者跟进。",
-      "diagram": "sequenceDiagram\n  participant Agent\n  participant Frontend\n  participant API\n  Agent->>API: Request\n  API->>Frontend: Data\n  Frontend->>Agent: Response",
-      "tldr": "AG-UI 协议，实现智能代理与前端应用交互",
+      "highlights": "实现智能代理与前端应用的交互。",
+      "recommendation": "关注智能代理在前端应用中的应用。",
+      "interpretation": "【解决什么问题】该协议旨在解决智能代理与前端应用之间的交互问题。【核心机制】通过定义交互协议，实现智能代理与前端应用的集成。【与竞品的关系】在智能代理与前端应用集成领域具有创新性。【值不值得跟进】适合对智能代理和前端开发感兴趣的工程师跟进，有助于提升用户体验。",
+      "diagram": "sequenceDiagram\n    participant 用户\n    participant ag-ui\n用户->>ag-ui: 发起交互\nag-ui->>用户: 返回结果",
+      "tldr": "智能代理交互协议，支持前端应用。",
       "language": "TypeScript",
       "license": "MIT",
       "keywords": [
@@ -18686,146 +18686,148 @@
       ],
       "action_urgency": "中",
       "degraded": false,
-      "_v": 3
+      "_v": 4
     },
     "meta/astryx|trending": {
-      "summary": "一个可定制且适用于代理的开放源代码设计系统",
+      "summary": "开源设计系统，可自定义且适用于智能代理。",
       "category": "其他",
-      "highlights": "提供完全可定制的开放源代码设计系统，适用于代理",
-      "recommendation": "关注设计系统与代理结合的新趋势",
-      "interpretation": "【解决什么问题】Astryx旨在解决设计系统在代理应用中的定制化需求，适用于需要高度定制化设计界面和交互的代理系统。\n【核心机制】Astryx作为一个设计系统，其核心机制在于提供高度可定制的组件和布局，以及与代理的集成接口。\n【与竞品的关系】Astryx与现有设计系统相比，更侧重于代理的集成和定制化需求，填补了这一领域的空白。\n【值不值得跟进】适合关注设计系统与代理结合的工程师跟进，落地成本相对较低，但需注意潜在的技术兼容性问题。",
-      "diagram": "sequenceDiagram\n participant 用户\n participant Astryx\n participant 代理\n 用户->>Astryx: 发起设计请求\n Astryx->>代理: 处理设计请求\n 代理->>Astryx: 返回设计结果\n Astryx->>用户: 展示设计结果",
-      "tldr": "适用于代理的定制化设计系统",
+      "highlights": "提供可自定义的设计系统，支持智能代理。",
+      "recommendation": "关注设计系统和智能代理的结合。",
+      "interpretation": "【解决什么问题】该设计系统旨在提供适用于智能代理的通用设计语言。【核心机制】通过模块化和组件化设计，实现智能代理的快速开发。【与竞品的关系】在设计系统和智能代理结合领域具有创新性。【值不值得跟进】适合对设计系统和智能代理感兴趣的工程师跟进，有助于提升开发效率。",
+      "diagram": "classDiagram\nAg-UI : +主题样式 +组件库 +智能代理支持\nUser : +使用Ag-UI设计系统\nApplication : +集成Ag-UI组件",
+      "tldr": "可自定义的智能代理设计系统。",
       "language": "未知",
       "license": "未知",
       "keywords": [
         "设计系统",
-        "定制化",
-        "代理"
+        "智能代理",
+        "自定义"
       ],
       "related": [
-        "未知"
+        "Material-UI",
+        "Ant Design"
       ],
       "action_urgency": "低",
       "degraded": false,
-      "_v": 3
+      "_v": 4
     },
     "pookjw/HermesEnabler|trending": {
-      "summary": "为任何Apple Watch设备启用Hermès手表表盘",
+      "summary": "Hermes 表面启用器，支持任何 Apple Watch 设备使用 Hermès 表面",
       "category": "其他",
-      "highlights": "为所有Apple Watch设备提供Hermès手表表盘的启用工具",
-      "recommendation": "关注Apple Watch个性化需求的用户",
-      "interpretation": "【解决什么问题】HermesEnabler解决了用户在非Hermès手表上使用Hermès表盘的需求。\n【核心机制】通过修改系统设置和表盘文件，使非Hermès手表能够使用Hermès表盘。\n【与竞品的关系】与现有第三方表盘应用相比，HermesEnabler专注于特定品牌表盘的兼容性。\n【值不值得跟进】适合对Apple Watch个性化有特殊需求的用户跟进，但需注意可能存在的兼容性问题。",
-      "diagram": "sequenceDiagram\n participant 用户\n participant HermesEnabler\n participant Apple Watch\n 用户->>HermesEnabler: 启用Hermès表盘\n HermesEnabler->>Apple Watch: 修改系统设置\n Apple Watch->>用户: 显示Hermès表盘",
-      "tldr": "为Apple Watch启用Hermès手表表盘",
+      "highlights": "支持更多表盘，增强个性化体验",
+      "recommendation": "对 Apple Watch 用户有个性化需求的人可能感兴趣",
+      "interpretation": "【解决什么问题】为 Apple Watch 用户提供了更多表盘选择，满足个性化需求。\n【核心机制】通过启用 Hermès 表面，为用户提供了更多样化的表盘设计。\n【与竞品的关系】与 WatchOS 内置表盘相比，提供更多设计选择。\n【值不值得跟进】适合对 Apple Watch 表盘有特殊需求的用户跟进，落地成本较低，风险较小。",
+      "diagram": "flowchart LR\nA[Apple Watch] --> B[Hermès 表面启用器]\nB --> C[更多表盘选择]",
+      "tldr": "为 Apple Watch 提供更多表盘选择",
       "language": "未知",
       "license": "未知",
       "keywords": [
         "Apple Watch",
-        "Hermès",
-        "手表表盘"
+        "Hermès 表面",
+        "表盘"
       ],
       "related": [
-        "未知"
+        "WatchOS"
       ],
       "action_urgency": "低",
       "degraded": false,
-      "_v": 3
+      "_v": 4
     },
     "we-promise/sure|trending": {
-      "summary": "一个由每个人为每个人创建的个人财务应用",
+      "summary": "个人财务应用，由每个人共同创建",
       "category": "其他",
-      "highlights": "一个由用户共同参与创建的个人财务应用",
-      "recommendation": "关注个人财务管理工具的用户",
-      "interpretation": "【解决什么问题】Sure应用旨在解决个人财务管理的透明度和社区共建问题。\n【核心机制】通过社区共建的方式，用户可以共同创建和改进财务管理的工具和功能。\n【与竞品的关系】与现有个人财务管理应用相比，Sure更强调用户参与和社区共建。\n【值不值得跟进】适合关注社区共建和透明度管理的个人财务管理用户跟进，但需注意应用稳定性和数据安全。",
-      "diagram": "sequenceDiagram\n participant 用户\n participant Sure\n participant 社区\n 用户->>Sure: 提交财务管理需求\n Sure->>社区: 分享需求\n 社区->>Sure: 提供反馈和改进\n Sure->>用户: 更新财务管理工具",
-      "tldr": "由用户共同创建的个人财务应用",
+      "highlights": "用户参与创建，增强社区互动",
+      "recommendation": "对开源和社区协作有兴趣的用户可能感兴趣",
+      "interpretation": "【解决什么问题】提供一个由用户共同参与创建的个人财务应用平台。\n【核心机制】用户可以提交财务数据，平台提供分析和建议。\n【与竞品的关系】与 Mint、YNAB 等相比，强调用户参与和社区协作。\n【值不值得跟进】适合对开源和社区协作有兴趣的用户跟进，落地成本较低，风险较小。",
+      "diagram": "sequenceDiagram\n    participant User\nUser ->> App: 提交财务数据\nApp ->> User: 分析和建议",
+      "tldr": "共同创建的个人财务应用",
       "language": "未知",
       "license": "未知",
       "keywords": [
         "个人财务",
-        "应用",
-        "社区共建"
+        "开源",
+        "协作"
       ],
       "related": [
-        "未知"
+        "Mint",
+        "YNAB"
       ],
       "action_urgency": "低",
       "degraded": false,
-      "_v": 3
+      "_v": 4
     },
     "obsidianmd/obsidian-skills|trending": {
-      "summary": "教你的代理使用Obsidian和开放格式",
+      "summary": "训练智能体使用 Obsidian 和开放格式",
       "category": "AI基础设施",
-      "highlights": "为代理提供使用Obsidian和开放格式的教学资源",
-      "recommendation": "关注AI代理和Obsidian的用户",
-      "interpretation": "【解决什么问题】ObsidianSkills解决了在AI代理中集成Obsidian和开放格式文档的需求。\n【核心机制】通过提供教学资源和集成接口，使代理能够理解和处理Markdown、Bases、JSON Canvas等开放格式。\n【与竞品的关系】ObsidianSkills填补了Obsidian在AI代理集成领域的空白。\n【值不值得跟进】适合关注AI代理和文档处理的工程师跟进，落地成本适中，但需注意兼容性和性能。",
-      "diagram": "sequenceDiagram\n participant 代理\n participant ObsidianSkills\n participant Obsidian\n 代理->>ObsidianSkills: 请求文档处理\n ObsidianSkills->>Obsidian: 处理文档请求\n Obsidian->>代理: 返回处理结果",
-      "tldr": "教代理使用Obsidian和开放格式",
+      "highlights": "支持多种开放格式，增强智能体能力",
+      "recommendation": "对智能体训练和应用有兴趣的工程师可能感兴趣",
+      "interpretation": "【解决什么问题】为智能体提供使用 Obsidian 和开放格式的能力，如 Markdown、Bases、JSON Canvas。\n【核心机制】通过训练智能体，使其能够理解和处理这些格式。\n【与竞品的关系】与 LangChain、LlamaIndex 等相比，专注于 Obsidian 格式。\n【值不值得跟进】适合对智能体训练和应用有兴趣的工程师跟进，落地成本中等，风险较低。",
+      "diagram": "sequenceDiagram\n    participant Agent\n    participant Obsidian\nAgent ->> Obsidian: 使用 Markdown\nObsidian --> Agent: 处理结果",
+      "tldr": "训练智能体使用 Obsidian 和 Markdown",
       "language": "Python",
       "license": "未知",
       "keywords": [
+        "智能体",
         "Obsidian",
-        "开放格式",
         "Markdown",
-        "Bases",
         "JSON Canvas"
       ],
       "related": [
-        "未知"
+        "LangChain",
+        "LlamaIndex"
       ],
       "action_urgency": "中",
       "degraded": false,
-      "_v": 3
+      "_v": 4
     },
     "dream-num/univer|trending": {
-      "summary": "使用Univer Office SDK构建自己的AI办公套件",
+      "summary": "构建自己的 AI 办公室，集成编辑、计算、协作等功能",
       "category": "AI基础设施",
-      "highlights": "提供AI办公套件的SDK，支持编辑、计算、协作等功能",
-      "recommendation": "关注AI办公套件开发的工程师",
-      "interpretation": "【解决什么问题】Univer Office SDK旨在解决在产品中集成AI办公功能的需求。\n【核心机制】通过提供可扩展的SDK，使开发者能够将编辑、计算、协作等功能集成到自己的产品中。\n【与竞品的关系】Univer Office SDK填补了AI办公套件开发领域的空白。\n【值不值得跟进】适合关注AI办公套件开发的工程师跟进，落地成本适中，但需注意技术复杂性和集成难度。",
-      "diagram": "sequenceDiagram\n participant 用户\n participant Univer Office SDK\n participant 产品\n 用户->>Univer Office SDK: 集成办公功能\n Univer Office SDK->>产品: 提供办公功能接口\n 产品->>用户: 展示办公功能",
-      "tldr": "使用SDK构建AI办公套件",
+      "highlights": "提供全面的办公功能，支持 AI 代理",
+      "recommendation": "对 AI 办公室和 SDK 开发有兴趣的工程师可能感兴趣",
+      "interpretation": "【解决什么问题】为开发者提供构建 AI 办公室的平台，集成编辑、计算、协作等功能。\n【核心机制】基于可扩展的开源核心，提供丰富的 API 和功能模块。\n【与竞品的关系】与 Microsoft 365、Google Workspace 等相比，强调 AI 集成和定制化。\n【值不值得跟进】适合对 AI 办公室和 SDK 开发有兴趣的工程师跟进，落地成本较高，风险中等。",
+      "diagram": "classDiagram\nClass AIOfficeSDK {\n+edit(): 编辑功能\n+calculate(): 计算功能\n+collaborate(): 协作功能\n+fileProcessing(): 文件处理功能\n}",
+      "tldr": "构建 AI 办公室 SDK，集成多种办公功能",
       "language": "未知",
       "license": "未知",
       "keywords": [
-        "AI办公",
+        "AI 办公室",
         "SDK",
         "编辑",
         "计算",
-        "协作",
-        "文件处理"
+        "协作"
       ],
       "related": [
-        "未知"
+        "Microsoft 365",
+        "Google Workspace"
       ],
       "action_urgency": "中",
       "degraded": false,
-      "_v": 3
+      "_v": 4
     },
     "kajisho5/ffmpeg-skill|trending": {
-      "summary": "为编码代理提供本地视频编辑工具",
+      "summary": "本地视频编辑工具，提供 FFmpeg 工具和机器可读合同",
       "category": "其他",
-      "highlights": "提供42个FFmpeg工具，支持本地视频编辑，无需云服务",
-      "recommendation": "关注视频编辑和编码代理的用户",
-      "interpretation": "【解决什么问题】ffmpeg-skill解决了编码代理在本地进行视频编辑的需求。\n【核心机制】通过提供一系列FFmpeg工具和机器可读的合约，使代理能够进行视频编辑操作。\n【与竞品的关系】ffmpeg-skill与现有视频编辑工具相比，更专注于编码代理的本地编辑需求。\n【值不值得跟进】适合关注视频编辑和编码代理的用户跟进，落地成本较低，但需注意技术复杂性和性能要求。",
-      "diagram": "sequenceDiagram\n participant 编码代理\n participant ffmpeg-skill\n participant FFmpeg工具\n 编码代理->>ffmpeg-skill: 视频编辑请求\n ffmpeg-skill->>FFmpeg工具: 执行编辑操作\n FFmpeg工具->>ffmpeg-skill: 返回编辑结果\n ffmpeg-skill->>编码代理: 提供编辑结果",
-      "tldr": "为编码代理提供本地视频编辑工具",
+      "highlights": "提供丰富的 FFmpeg 工具，无需云服务",
+      "recommendation": "对视频编辑和 FFmpeg 有兴趣的用户可能感兴趣",
+      "interpretation": "【解决什么问题】为视频编辑提供丰富的 FFmpeg 工具，无需依赖云服务。\n【核心机制】提供 42 个 FFmpeg 工具，以及机器可读合同和 MCP 服务器。\n【与竞品的关系】与 Adobe Premiere Pro、Final Cut Pro 等相比，更专注于 FFmpeg 工具的使用。\n【值不值得跟进】适合对视频编辑和 FFmpeg 有兴趣的用户跟进，落地成本较低，风险较小。",
+      "diagram": "flowchart LR\nA[视频编辑需求] --> B[FFmpeg 工具]\nB --> C[本地编辑]\nC --> D[输出结果]",
+      "tldr": "本地视频编辑工具，提供 FFmpeg 工具和机器可读合同",
       "language": "Python",
-      "license": "Apache-2.0",
+      "license": "未知",
       "keywords": [
         "视频编辑",
         "FFmpeg",
-        "编码代理",
-        "本地编辑",
-        "无云服务"
+        "本地工具",
+        "机器可读合同"
       ],
       "related": [
-        "未知"
+        "Adobe Premiere Pro",
+        "Final Cut Pro"
       ],
       "action_urgency": "低",
       "degraded": false,
-      "_v": 3
+      "_v": 4
     },
     "antfu/img-auto-parallax|trending": {
       "summary": "img-auto-parallax：图片自动视差效果组件",
@@ -18837,326 +18839,325 @@
       "degraded": false
     },
     "elementalsouls/Claude-BugHunter|trending": {
-      "summary": "elementalsouls/Claude-BugHunter 提供用于漏洞挖掘和红队工作的 Claude 代码技能包",
+      "summary": "Claude-BugHunter 提供了用于漏洞挖掘和红队工作的 Claude 代码技能包。",
       "category": "安全",
-      "highlights": "包含 85 个技能和 681 个漏洞报告模式，适用于企业级身份和基础设施攻击矩阵",
-      "recommendation": "安全工程师和渗透测试人员应关注此技能包",
-      "interpretation": "【解决什么问题】Claude-BugHunter 提供了一套针对漏洞挖掘和红队工作的工具和技能，旨在帮助安全专家更有效地进行安全测试。\n【核心机制】该技能包整合了多种工具和命令，通过 Claude 代码实现自动化和高效的安全测试。\n【与竞品的关系】与 OWASP 和 Metasploit 等工具相比，Claude-BugHunter 提供了更全面的技能包和更便捷的使用方式。\n【值不值得跟进】适合安全工程师跟进，落地成本适中，潜在风险较低。",
-      "diagram": "sequenceDiagram\n participant Security Expert\n participant Claude-BugHunter\n participant Vulnerability Scanner\n Security Expert->>Claude-BugHunter: Run tests\n Claude-BugHunter->>Vulnerability Scanner: Scan\n Vulnerability Scanner->>Security Expert: Report",
-      "tldr": "Claude-BugHunter 提供漏洞挖掘和红队工作技能包",
-      "language": "未知",
+      "highlights": "包含 85 个技能，16 个快捷命令，681 个公开报告模式。",
+      "recommendation": "对安全工程师和漏洞挖掘者重要。",
+      "interpretation": "【解决什么问题】Claude-BugHunter 解决了安全工程师在漏洞挖掘和红队工作中需要快速定位和利用漏洞的问题。【核心机制】该工具集成了多种漏洞挖掘和利用的技能，通过 Claude 代码实现，提供了一套完整的漏洞挖掘解决方案。【与竞品的关系】与 OWASP、Nessus 等传统漏洞扫描工具相比，Claude-BugHunter 更侧重于利用和自动化，适合需要快速响应和定制化挖掘的场景。【值不值得跟进】适合安全工程师和漏洞挖掘者跟进，落地成本较低，但需要一定的 Claude 代码基础。",
+      "diagram": "sequenceDiagram\n    participant 安全工程师\n    participant Claude-BugHunter\n安全工程师->>Claude-BugHunter: 漏洞挖掘请求\nClaude-BugHunter->>安全工程师: 漏洞利用结果",
+      "tldr": "Claude-BugHunter 提供了丰富的漏洞挖掘技能。",
+      "language": "Python",
       "license": "未知",
       "keywords": [
         "漏洞挖掘",
-        "红队工作",
-        "Claude 代码",
-        "安全技能包"
+        "红队",
+        "Claude",
+        "技能包"
       ],
       "related": [
         "OWASP",
-        "Metasploit"
+        "Nessus",
+        "Burp Suite"
       ],
-      "action_urgency": "中",
+      "action_urgency": "高",
       "degraded": false,
-      "_v": 3
+      "_v": 4
     },
     "obra/superpowers|trending": {
-      "summary": "obra/superpowers 是一个智能技能框架和软件开发方法论",
+      "summary": "superpowers 是一个智能技能框架和软件开发方法论。",
       "category": "AI基础设施",
-      "highlights": "旨在提高软件开发效率和代码质量",
-      "recommendation": "关注 AI 赋能的工程师应关注此框架",
-      "interpretation": "【解决什么问题】obra/superpowers 通过提供智能技能和开发方法论，旨在解决传统软件开发流程中效率低下和代码质量不稳定的问题。\n【核心机制】该框架集成了多种 AI 技术和工具，通过自动化和智能化提高开发流程的效率。\n【与竞品的关系】与 TensorFlow 和 PyTorch 等深度学习框架相比，obra/superpowers 更专注于软件开发方法论和智能技能的整合。\n【值不值得跟进】适合关注 AI 赋能的工程师跟进，落地成本较高，潜在风险较低。",
-      "diagram": "sequenceDiagram\n participant Developer\n participant Superpowers Framework\n participant AI Tools\n Developer->>Superpowers Framework: Develop\n Superpowers Framework->>AI Tools: Utilize\n AI Tools->>Developer: Improve efficiency",
-      "tldr": "obra/superpowers 框架提供智能技能和开发方法论",
+      "highlights": "提供了一种新的软件开发方法论。",
+      "recommendation": "对关注 AI 领域的工程师有参考价值。",
+      "interpretation": "【解决什么问题】superpowers 解决了传统软件开发中缺乏智能和自动化的问题。【核心机制】通过智能技能框架，将软件开发过程模块化，提高开发效率和可维护性。【与竞品的关系】与 LangChain、AgentGPT 等智能框架相比，superpowers 更侧重于软件开发方法论，适合需要提高开发效率的场景。【值不值得跟进】适合对软件开发方法论感兴趣的工程师跟进，落地成本较高，但长期收益可能较大。",
+      "diagram": "sequenceDiagram\n    participant 开发者\n    participant superpowers\n开发者->>superpowers: 开发请求\nsuperpowers->>开发者: 智能开发结果",
+      "tldr": "superpowers 是一个智能技能框架。",
       "language": "未知",
       "license": "未知",
       "keywords": [
         "智能技能框架",
-        "软件开发方法论",
-        "AI赋能",
-        "开发效率"
+        "软件开发方法论"
       ],
       "related": [
-        "TensorFlow",
-        "PyTorch"
+        "LangChain",
+        "AgentGPT"
       ],
       "action_urgency": "中",
       "degraded": false,
-      "_v": 3
+      "_v": 4
     },
     "HKUDS/CLI-Anything|trending": {
-      "summary": "HKUDS/CLI-Anything 提供一个使所有软件原生支持 CLI 的工具",
-      "category": "DevOps",
-      "highlights": "通过 CLI-Hub 提供丰富的 CLI 资源和插件",
-      "recommendation": "DevOps 工程师应关注此工具",
-      "interpretation": "【解决什么问题】CLI-Anything 旨在解决传统软件缺乏原生 CLI 支持的问题，提高 DevOps 工作效率。\n【核心机制】该工具通过 CLI-Hub 提供丰富的 CLI 资源和插件，使各种软件能够原生支持 CLI。\n【与竞品的关系】与 Ansible 和 Puppet 等自动化工具相比，CLI-Anything 更专注于 CLI 的普及和应用。\n【值不值得跟进】适合 DevOps 工程师跟进，落地成本适中，潜在风险较低。",
-      "diagram": "sequenceDiagram\n participant Developer\n participant CLI-Anything\n participant Software\n Developer->>CLI-Anything: Integrate CLI\n CLI-Anything->>Software: Native CLI Support\n Software->>Developer: Enhanced automation",
-      "tldr": "CLI-Anything 使所有软件原生支持 CLI",
+      "summary": "CLI-Anything 是一个使所有软件都成为智能代理的框架。",
+      "category": "AI基础设施",
+      "highlights": "提供 CLI-Hub，使软件更智能。",
+      "recommendation": "对软件开发者有参考价值。",
+      "interpretation": "【解决什么问题】CLI-Anything 解决了传统 CLI 软件缺乏智能和自动化的问题。【核心机制】通过 CLI-Hub，将 CLI 软件与智能代理结合，实现自动化和智能交互。【与竞品的关系】与 LangChain、AgentGPT 等智能框架相比，CLI-Anything 更侧重于 CLI 软件的智能化，适合需要提高 CLI 软件使用体验的场景。【值不值得跟进】适合软件开发者跟进，落地成本较低，但需要一定的智能代理开发经验。",
+      "diagram": "sequenceDiagram\n    participant 用户\n    participant CLI-Anything\n    participant 软件A\n用户->>CLI-Anything: 交互请求\nCLI-Anything->>软件A: 智能处理结果",
+      "tldr": "CLI-Anything 使所有软件成为智能代理。",
       "language": "未知",
       "license": "未知",
       "keywords": [
+        "智能代理",
         "CLI",
-        "软件原生支持",
-        "DevOps",
-        "自动化"
+        "软件框架"
       ],
       "related": [
-        "Ansible",
-        "Puppet"
+        "LangChain",
+        "AgentGPT"
       ],
       "action_urgency": "中",
       "degraded": false,
-      "_v": 3
+      "_v": 4
     },
     "jingyaogong/minimind|trending": {
-      "summary": "jingyaogong/minimind 在两小时内训练出 64M 大模型",
-      "category": "AI基础设施",
-      "highlights": "提供快速训练和模型压缩功能",
-      "recommendation": "关注 AI 模型训练的工程师应关注此项目",
-      "interpretation": "【解决什么问题】minimind 提供了一种快速训练大模型的方法，解决了传统训练方法耗时过长的问题。\n【核心机制】通过优化训练算法和模型结构，minimind 实现了快速训练和模型压缩。\n【与竞品的关系】与 TensorFlow 和 PyTorch 等深度学习框架相比，minimind 更专注于快速训练和模型压缩。\n【值不值得跟进】适合关注 AI 模型训练的工程师跟进，落地成本较高，潜在风险较低。",
-      "diagram": "flowchart LR\n subgraph 采集层\n 采集器[采集数据]\n end\n subgraph 存储层\n 存储器[存储数据]\n end\n subgraph 推理层\n 推理器[模型推理]\n end\n 采集器->存储器->推理器",
-      "tldr": "minimind 在两小时内训练出 64M 大模型",
+      "summary": "minimind 是一个两小时内训练出 64M 大模型的工具。",
+      "category": "大模型",
+      "highlights": "提供快速训练大模型的方法。",
+      "recommendation": "对大模型研究者有参考价值。",
+      "interpretation": "【解决什么问题】minimind 解决了传统大模型训练周期长、成本高的问题。【核心机制】通过优化训练流程和算法，实现快速训练大模型。【与竞品的关系】与 GPT-3、LaMDA 等大模型相比，minimind 更侧重于快速训练，适合需要快速实验的场景。【值不值得跟进】适合大模型研究者跟进，落地成本较低，但需要一定的模型训练经验。",
+      "diagram": "flowchart LR\nA[开始] --> B{数据准备}\nB --> C[模型训练]\nC --> D[模型评估]\nD --> E[结束]",
+      "tldr": "minimind 可快速训练大模型。",
       "language": "Python",
       "license": "未知",
       "keywords": [
-        "大模型训练",
-        "Python",
-        "快速训练",
-        "模型压缩"
+        "大模型",
+        "训练",
+        "快速"
       ],
       "related": [
-        "TensorFlow",
-        "PyTorch"
+        "GPT-3",
+        "LaMDA"
       ],
-      "action_urgency": "高",
+      "action_urgency": "中",
       "degraded": false,
-      "_v": 3
+      "_v": 4
     },
     "cursor/plugins|trending": {
-      "summary": "cursor/plugins 提供 Cursor 插件规范和官方插件",
+      "summary": "cursor/plugins 提供了 Cursor 插件规范和官方插件。",
       "category": "前端",
-      "highlights": "提供官方插件和规范，增强 Cursor 的功能",
-      "recommendation": "关注前端扩展性的工程师应关注此项目",
-      "interpretation": "【解决什么问题】cursor/plugins 提供了 Cursor 插件规范和官方插件，解决了前端开发中扩展性问题。\n【核心机制】通过规范插件开发流程和提供官方插件，cursor/plugins 增强了 Cursor 的功能和扩展性。\n【与竞品的关系】与 React 和 Vue 等前端框架相比，Cursor 更专注于插件生态和扩展性。\n【值不值得跟进】适合关注前端扩展性的工程师跟进，落地成本适中，潜在风险较低。",
-      "diagram": "classDiagram\n class CursorPlugin\n +String name\n +String version\n +String description\n +void install()\n +void uninstall()\n class OfficialPlugin extends CursorPlugin\n class ThirdPartyPlugin extends CursorPlugin",
-      "tldr": "cursor/plugins 提供 Cursor 插件规范和官方插件",
+      "highlights": "提供 Cursor 插件规范和官方插件。",
+      "recommendation": "对前端工程师有参考价值。",
+      "interpretation": "【解决什么问题】cursor/plugins 解决了前端开发中插件开发和使用的问题。【核心机制】通过提供插件规范和官方插件，简化了前端插件的开发和使用过程。【与竞品的关系】与 React、Vue 等前端框架相比，cursor/plugins 更侧重于插件生态，适合需要使用或开发前端插件的场景。【值不值得跟进】适合前端工程师跟进，落地成本较低，但需要一定的插件开发经验。",
+      "diagram": "classDiagram\nClass CursorPlugin\n+String name\n+String version\n+String description\nClass PluginManager\n+List<CursorPlugin> plugins\n+void loadPlugin(String name)\n+void unloadPlugin(String name)",
+      "tldr": "cursor/plugins 提供了 Cursor 插件。",
       "language": "TypeScript",
-      "license": "MIT",
+      "license": "未知",
       "keywords": [
-        "Cursor",
-        "插件规范",
-        "前端工具",
-        "扩展性"
+        "前端",
+        "插件",
+        "Cursor"
       ],
       "related": [
         "React",
         "Vue"
       ],
-      "action_urgency": "中",
+      "action_urgency": "低",
       "degraded": false,
-      "_v": 3
+      "_v": 4
     },
     "firecrawl/firecrawl|trending": {
-      "summary": "Firecrawl 是一个知识基础设施，使智能体更智能。",
+      "summary": "firecrawl 是一个知识基础设施，使智能体更智能。",
       "category": "AI基础设施",
-      "highlights": "Firecrawl 连接智能体到网络和知识库，提升智能体智能。",
-      "recommendation": "了解智能体知识基础设施的最新进展。",
-      "interpretation": "【解决什么问题】Firecrawl 解决了智能体获取网络和知识库信息的问题，适用于需要智能体具备广泛知识库的场景。【核心机制】Firecrawl 通过连接智能体到网络和知识库，提供丰富的信息来源，使智能体能够更好地理解和处理信息。【与竞品的关系】目前没有明确的竞品，Firecrawl 在知识基础设施领域具有独特性。【值不值得跟进】适合对智能体和知识库感兴趣的工程师跟进，落地成本可能较高，潜在风险包括数据安全和隐私问题。",
-      "diagram": "sequenceDiagram\nsubgraph 采集层\n    采集器\nend\nsubgraph 知识库\n    知识库管理系统\nend\nsubgraph 网络连接\n    网络接口\nend\nsubgraph 智能体\n    智能体引擎\nend\n智能体引擎->采集器: 请求信息\n采集器->知识库管理系统: 获取信息\n知识库管理系统->智能体引擎: 返回信息\n智能体引擎->网络接口: 发送请求\n网络接口->采集器: 收到响应\n采集器->智能体引擎: 返回结果",
-      "tldr": "Firecrawl 提供智能体连接网络和知识库的解决方案。",
-      "language": "未知",
+      "highlights": "连接智能体到网络和知识库。",
+      "recommendation": "对 AI 领域研究者有参考价值。",
+      "interpretation": "【解决什么问题】firecrawl 解决了智能体获取和处理知识的问题。【核心机制】通过连接智能体到网络和知识库，提供了一种获取和处理知识的统一接口。【与竞品的关系】与 LangChain、LlamaIndex 等知识库相比，firecrawl 更侧重于知识基础设施，适合需要构建知识密集型智能体的场景。【值不值得跟进】适合 AI 领域研究者跟进，落地成本较高，但长期收益可能较大。",
+      "diagram": "sequenceDiagram\n    participant 智能体\n    participant firecrawl\n    participant 知识库\n智能体->>firecrawl: 知识请求\nfirecrawl->>知识库: 知识查询\n知识库->>firecrawl: 知识结果\nfirecrawl->>智能体: 知识反馈",
+      "tldr": "firecrawl 是知识基础设施。",
+      "language": "Python",
       "license": "未知",
       "keywords": [
         "知识基础设施",
         "智能体",
-        "网络连接"
+        "firecrawl"
       ],
       "related": [
-        "未知"
+        "LangChain",
+        "LlamaIndex"
       ],
       "action_urgency": "中",
       "degraded": false,
-      "_v": 3
+      "_v": 4
     },
     "nginx/nginx|trending": {
-      "summary": "官方 NGINX 开源仓库。",
+      "summary": "官方NGINX开源仓库",
       "category": "其他",
-      "highlights": "官方 NGINX 仓库，提供最新版本和文档。",
-      "recommendation": "了解 NGINX 最新动态。",
-      "interpretation": "【解决什么问题】NGINX 是一个高性能的 Web 服务器，解决网站的高并发请求问题。【核心机制】NGINX 使用事件驱动和异步处理机制，提高并发处理能力。【与竞品的关系】与 Apache 等传统 Web 服务器相比，NGINX 在性能和可扩展性方面有优势。【值不值得跟进】适合关注 Web 服务器性能的工程师跟进，落地成本较低，潜在风险包括配置复杂。",
-      "diagram": "sequenceDiagram\nsubgraph 请求处理\n    客户端\n    服务器\nend\n客户端->服务器: 发送请求\n服务器->客户端: 返回响应",
-      "tldr": "官方 NGINX 仓库，关注最新 NGINX 版本和更新。",
+      "highlights": "提供高性能、高可靠性的Web服务",
+      "recommendation": "了解Web服务器技术发展",
+      "interpretation": "【解决什么问题】NGINX解决了高并发Web服务的性能瓶颈问题，适用于静态文件服务、反向代理等场景。\n【核心机制】NGINX使用异步事件驱动模型，能够处理大量并发连接，且配置灵活。\n【与竞品的关系】与Apache HTTP Server相比，NGINX在性能上更胜一筹，但在配置复杂度上略高。\n【值不值得跟进】适合关注Web服务器技术的工程师跟进，配置成本较高，但性能优势明显。",
+      "diagram": "flowchart LR\nA[NGINX] --> B[Web服务器]\nA --> C[反向代理]\nA --> D[负载均衡]\nA --> E[静态文件服务]",
+      "tldr": "稳定可靠的Web服务器和反向代理服务器",
       "language": "C",
-      "license": "Apache-2.0",
+      "license": "MIT",
       "keywords": [
-        "NGINX",
         "Web服务器",
-        "开源"
+        "反向代理",
+        "负载均衡"
       ],
       "related": [
-        "Apache",
-        "Nginx Plus"
+        "Apache HTTP Server",
+        "Lighttpd"
       ],
       "action_urgency": "低",
       "degraded": false,
-      "_v": 3
+      "_v": 4
     },
     "openvinotoolkit/openvino|trending": {
-      "summary": "OpenVINO™ 是一个用于优化和部署 AI 推理的开源工具包。",
+      "summary": "OpenVINO™开源工具包，用于优化和部署AI推理",
       "category": "AI基础设施",
-      "highlights": "OpenVINO™ 提供多种优化和部署 AI 推理的方法。",
-      "recommendation": "了解 AI 推理优化工具。",
-      "interpretation": "【解决什么问题】OpenVINO™ 解决了 AI 模型在不同硬件平台上高效运行的问题。【核心机制】OpenVINO™ 提供模型优化、转换和部署工具，支持多种硬件平台。【与竞品的关系】与 TensorFlow Lite 和 ONNX Runtime 等工具相比，OpenVINO™ 在硬件兼容性和性能优化方面有优势。【值不值得跟进】适合对 AI 推理优化的工程师跟进，落地成本较低，潜在风险包括模型兼容性问题。",
-      "diagram": "flowchart LR\nsubgraph 模型优化\n    模型转换\n    模型优化\nend\nsubgraph 部署\n    硬件适配\n    部署工具\nend\n模型转换->模型优化\n模型优化->硬件适配\n硬件适配->部署工具",
-      "tldr": "OpenVINO™ 工具包，优化 AI 推理。",
+      "highlights": "提供多种优化工具和库，支持多种硬件平台",
+      "recommendation": "关注AI推理优化技术的工程师",
+      "interpretation": "【解决什么问题】OpenVINO™解决了AI模型在不同硬件平台上部署时的性能优化问题。\n【核心机制】通过提供编译器、优化库和工具，OpenVINO™可以将AI模型转换为适合特定硬件平台的格式，并优化其性能。\n【与竞品的关系】与TensorRT相比，OpenVINO™支持更多硬件平台，但性能优化能力略逊一筹。\n【值不值得跟进】适合关注AI推理优化的工程师跟进，适合在多种硬件平台上部署AI模型。",
+      "diagram": "flowchart LR\nA[模型] --> B[编译器]\nB --> C[优化库]\nC --> D[硬件平台]\nD --> E[推理结果]",
+      "tldr": "优化AI推理性能的工具包",
       "language": "C++",
       "license": "Apache-2.0",
       "keywords": [
         "AI推理",
-        "优化",
-        "工具包"
+        "深度学习",
+        "优化"
       ],
       "related": [
-        "TensorFlow Lite",
+        "TensorRT",
         "ONNX Runtime"
       ],
       "action_urgency": "中",
       "degraded": false,
-      "_v": 3
+      "_v": 4
     },
     "cathrynlavery/diagram-design|trending": {
-      "summary": "Claude Code、Codex、GitHub Copilot 等编辑器设计。",
-      "category": "前端",
-      "highlights": "支持多种编程工具的编辑器设计。",
-      "recommendation": "了解编程工具的最新设计。",
-      "interpretation": "【解决什么问题】提供编程工具的集成设计，提高开发效率。【核心机制】通过集成多种编程工具，实现代码编辑、调试、测试等功能。【与竞品的关系】与 Visual Studio Code 和 Atom 等编辑器相比，该设计在集成度和易用性方面有优势。【值不值得跟进】适合关注编程工具集成的工程师跟进，落地成本较低，潜在风险包括兼容性问题。",
-      "diagram": "classDiagram\nEditor <<interface>>\n    editCode()\n    debugCode()\n    testCode()\n\nIDE <<interface>>\n    IDE extends Editor\n    integrateTools()\n\nCodeEditor <<class>>\n    CodeEditor implements Editor\n    CodeEditor::editCode()\n    CodeEditor::debugCode()\n    CodeEditor::testCode()\n\nIDEInstance <<class>>\n    IDEInstance implements IDE\n    IDEInstance::integrateTools()",
-      "tldr": "编辑器设计，支持多种编程工具。",
+      "summary": "Claude Code、Codex、GitHub Copilot等工具的图表设计编辑器",
+      "category": "其他",
+      "highlights": "提供自包含的HTML和SVG图表，无需额外库",
+      "recommendation": "关注图表设计工具的工程师",
+      "interpretation": "【解决什么问题】为各种代码辅助工具提供图表设计功能，方便用户理解和展示数据。\n【核心机制】使用HTML和SVG技术，提供丰富的图表类型和自定义选项。\n【与竞品的关系】与Mermaid相比，提供更多图表类型，但自定义能力略逊一筹。\n【值不值得跟进】适合关注图表设计工具的工程师跟进，适合快速生成图表。",
+      "diagram": "flowchart LR\nA[数据] --> B[HTML/SVG编辑器]\nB --> C[图表]\nC --> D[展示]",
+      "tldr": "图表设计编辑器，支持多种图表类型",
       "language": "TypeScript",
       "license": "未知",
       "keywords": [
+        "图表设计",
         "编辑器",
-        "设计",
-        "编程工具"
+        "HTML",
+        "SVG"
       ],
       "related": [
-        "Visual Studio Code",
-        "Atom"
+        "Mermaid",
+        "D3.js"
       ],
       "action_urgency": "低",
       "degraded": false,
-      "_v": 3
+      "_v": 4
     },
     "mvanhorn/last30days-skill|trending": {
-      "summary": "AI 代理技能，研究任何主题。",
+      "summary": "AI智能体技能，研究任何话题并总结",
       "category": "AI基础设施",
-      "highlights": "AI 代理技能，研究并总结主题。",
-      "recommendation": "了解 AI 代理技能的最新进展。",
-      "interpretation": "【解决什么问题】AI 代理技能解决了快速获取和总结主题信息的问题。【核心机制】通过连接多个数据源，AI 代理能够研究并总结主题信息。【与竞品的关系】与 Unknown 和 AgentGPT 等工具相比，该技能在信息获取和总结方面有优势。【值不值得跟进】适合对 AI 代理技能感兴趣的工程师跟进，落地成本可能较高，潜在风险包括信息准确性和隐私问题。",
-      "diagram": "sequenceDiagram\nsubgraph 数据源\n    Reddit\n    X\n    YouTube\n    HN\n    Polymarket\n    Web\nend\nsubgraph AI代理\n    代理引擎\nend\n代理引擎->数据源: 请求信息\n数据源->代理引擎: 返回信息\n代理引擎->代理引擎: 总结信息",
-      "tldr": "AI 代理技能，研究并总结主题。",
+      "highlights": "支持Reddit、X、YouTube等多平台数据源",
+      "recommendation": "关注AI智能体技术的工程师",
+      "interpretation": "【解决什么问题】为AI智能体提供研究并总结任何话题的能力，适用于知识库构建、信息检索等场景。\n【核心机制】通过整合多平台数据源，AI智能体能够获取广泛的信息，并通过自然语言处理技术进行总结。\n【与竞品的关系】与LangChain相比，提供更广泛的数据源，但总结能力略逊一筹。\n【值不值得跟进】适合关注AI智能体技术的工程师跟进，适合构建知识库和信息检索系统。",
+      "diagram": "sequenceDiagram\n    participant AI_Agent as AI Agent\nAI_Agent ->> A[Reddit]\nAI_Agent ->> B[X]\nAI_Agent ->> C[YouTube]\nAI_Agent ->> D[HN]\nAI_Agent ->> E[Polymarket]\nAI_Agent ->> F[Web]\nAI_Agent ->> G[总结]",
+      "tldr": "AI智能体技能，研究并总结任何话题",
       "language": "Python",
       "license": "未知",
       "keywords": [
-        "AI代理",
+        "AI智能体",
         "研究",
-        "总结"
+        "总结",
+        "多平台数据源"
       ],
       "related": [
-        "Unknown",
-        "AgentGPT"
+        "LangChain",
+        "LlamaIndex"
       ],
       "action_urgency": "中",
       "degraded": false,
-      "_v": 3
+      "_v": 4
     },
     "google-labs-code/stitch-skills|trending": {
-      "summary": "Agent Skills 库，与 Stitch MCP 服务器兼容。",
+      "summary": "与Stitch MCP服务器兼容的Agent Skills库",
       "category": "AI基础设施",
-      "highlights": "Agent Skills 库，与 Stitch MCP 服务器兼容。",
-      "recommendation": "了解 Agent Skills 库的最新进展。",
-      "interpretation": "【解决什么问题】Agent Skills 库解决了智能体技能的标准化和兼容性问题。【核心机制】Agent Skills 库定义了智能体技能的标准，并提供了与 Stitch MCP 服务器兼容的接口。【与竞品的关系】与 Antigravity、Gemini CLI 和 Claude Code 等工具相比，该库在技能标准化和兼容性方面有优势。【值不值得跟进】适合对智能体技能开发的工程师跟进，落地成本可能较高，潜在风险包括技能兼容性问题。",
-      "diagram": "sequenceDiagram\nsubgraph Agent Skills\n    SkillsEngine\nend\nsubgraph Stitch MCP\n    MCPServer\nend\nSkillsEngine->MCPServer: 发送技能请求\nMCPServer->SkillsEngine: 返回技能结果",
-      "tldr": "Agent Skills 库，与 Stitch MCP 服务器兼容。",
+      "highlights": "遵循Agent Skills开放标准，支持多种Agent",
+      "recommendation": "关注AI Agent技术的工程师",
+      "interpretation": "【解决什么问题】为AI Agent提供丰富的Skills库，方便构建功能强大的AI应用。\n【核心机制】遵循Agent Skills开放标准，提供多种Skills，支持Agent之间的互操作性。\n【与竞品的关系】与Antigravity相比，提供更多Skills，但集成成本略高。\n【值不值得跟进】适合关注AI Agent技术的工程师跟进，适合构建复杂AI应用。",
+      "diagram": "sequenceDiagram\n    participant Agent1\n    participant Agent2\nAgent1 ->> Agent2: Skill1\nAgent2 ->> Agent1: Result1\nAgent1 ->> Agent2: Skill2\nAgent2 ->> Agent1: Result2",
+      "tldr": "与Stitch MCP服务器兼容的Agent Skills库",
       "language": "TypeScript",
       "license": "未知",
       "keywords": [
         "Agent Skills",
         "Stitch MCP",
+        "Agent",
         "兼容"
       ],
       "related": [
         "Antigravity",
         "Gemini CLI",
-        "Claude Code"
+        "Claude Code",
+        "Cursor"
       ],
       "action_urgency": "中",
       "degraded": false,
-      "_v": 3
+      "_v": 4
     },
     "mjmirza/app-store-compliance|trending": {
-      "summary": "App Store 和 Google Play 应用商店合规性指南",
-      "category": "其他",
-      "highlights": "包含128种拒绝模式及修复方案，隐私清单和数据安全检查",
-      "recommendation": "了解应用商店合规性工具",
-      "interpretation": "【解决什么问题】帮助开发者避免应用商店常见拒绝，确保应用合规性。\n【核心机制】提供预提交检查、合规性模式、隐私和数据安全检查等工具。\n【与竞品的关系】提供合规性工具，与现有应用商店合规性服务类似。\n【值不值得跟进】适合关注应用商店合规性的开发者跟进，落地成本较低，潜在风险较小。",
-      "diagram": "sequenceDiagram\n    participant 开发者\n    participant 应用商店\n    developer->>应用商店: 提交应用\n    应用商店->>开发者: 合规性检查\n    developer->>应用商店: 修复问题\n    应用商店->>开发者: 审核通过",
-      "tldr": "提供应用商店合规性工具和指南",
-      "language": "未知",
+      "summary": "避免应用商店拒绝的开放剧本和预提交保护工具",
+      "category": "安全",
+      "highlights": "提供拒绝模式、隐私声明和数据安全检查",
+      "recommendation": "关注应用商店合规的工程师",
+      "interpretation": "【解决什么问题】帮助开发者避免应用商店的拒绝，确保应用合规。\n【核心机制】提供详细的拒绝模式、隐私声明和数据安全检查，帮助开发者识别和修复潜在问题。\n【与竞品的关系】与App Store和Google Play相比，提供更全面的合规检查工具。\n【值不值得跟进】适合关注应用商店合规的工程师跟进，适合确保应用合规。",
+      "diagram": "flowchart LR\nA[开发者] --> B[应用]\nB --> C[拒绝模式检查]\nB --> D[隐私声明检查]\nB --> E[数据安全检查]\nB --> F[合规]",
+      "tldr": "避免应用商店拒绝的开放剧本和预提交保护工具",
+      "language": "Python",
       "license": "未知",
       "keywords": [
-        "App Store",
-        "Google Play",
-        "合规性",
-        "AI 编码代理"
+        "应用商店",
+        "合规",
+        "隐私",
+        "数据安全"
       ],
       "related": [
-        "未知"
+        "App Store",
+        "Google Play"
       ],
       "action_urgency": "低",
       "degraded": false,
-      "_v": 3
+      "_v": 4
     },
     "Tracer-Cloud/opensre|trending": {
       "summary": "开源 CI/CD 可靠性代理",
       "category": "DevOps",
-      "highlights": "提高 CI/CD 流程的可靠性",
-      "recommendation": "关注 CI/CD 可靠性",
-      "interpretation": "【解决什么问题】提高持续集成和持续部署流程的可靠性。\n【核心机制】提供开源代理，增强 CI/CD 流程的稳定性。\n【与竞品的关系】作为 CI/CD 工具的补充，提供额外的可靠性保障。\n【值不值得跟进】适合需要提高 CI/CD 流程可靠性的团队跟进，落地成本适中，潜在风险较低。",
-      "diagram": "sequenceDiagram\n    participant 开发者\n    participant CI/CD 系统\n    participant 代理\n    开发者->>CI/CD 系统: 提交代码\n    CI/CD 系统->>代理: 构建和测试\n    代理->>CI/CD 系统: 结果\n    CI/CD 系统->>开发者: 反馈",
-      "tldr": "开源的 CI/CD 可靠性代理",
+      "highlights": "开源代理，专注于提升 CI/CD 流程的可靠性",
+      "recommendation": "关注 CI/CD 可靠性解决方案的工程师",
+      "interpretation": "【解决什么问题】该代理旨在解决 CI/CD 流程中常见的可靠性问题，如失败重试、资源不足等。\n【核心机制】通过监控和自动调整 CI/CD 流程，提高流程的稳定性和效率。\n【与竞品的关系】与 Jenkins、GitLab CI 等相比，该代理更专注于可靠性，而非全面功能。\n【值不值得跟进】适合关注 CI/CD 可靠性的工程师跟进，落地成本较低，潜在风险较小。",
+      "diagram": "flowchart LR\nA[开始] --> B[创建任务]\nB --> C{任务执行成功?}\nC -->|是| D[结束]\nC -->|否| E[重试任务]\nE --> C",
+      "tldr": "提升 CI/CD 可靠性",
       "language": "未知",
       "license": "未知",
       "keywords": [
         "CI/CD",
         "可靠性",
-        "代理",
-        "开源"
+        "代理"
       ],
       "related": [
         "Jenkins",
-        "Travis CI"
+        "GitLab CI"
       ],
       "action_urgency": "中",
       "degraded": false,
-      "_v": 3
+      "_v": 4
     },
     "toeverything/AFFiNE|trending": {
-      "summary": "新一代知识库 AFFiNE",
+      "summary": "新一代知识库，集规划、整理和创建于一体",
       "category": "其他",
-      "highlights": "隐私优先，可定制，易于使用",
-      "recommendation": "探索新一代知识库",
-      "interpretation": "【解决什么问题】提供多功能知识库，满足规划、排序和创建需求。\n【核心机制】集成多种功能，提供隐私保护和定制化选项。\n【与竞品的关系】作为 Notion 和 Miro 的替代品，提供类似的功能和体验。\n【值不值得跟进】适合寻求多功能知识库的用户跟进，落地成本适中，潜在风险较小。",
-      "diagram": "sequenceDiagram\n    participant 用户\n    participant AFFiNE\n    用户->>AFFiNE: 使用功能\n    AFFiNE->>用户: 提供服务",
-      "tldr": "多功能知识库 AFFiNE",
+      "highlights": "隐私优先，开源，可定制",
+      "recommendation": "寻求多功能知识库的工程师",
+      "interpretation": "【解决什么问题】该知识库旨在解决信息碎片化和协作效率低的问题。\n【核心机制】通过整合规划、整理和创建功能，提高信息管理和协作效率。\n【与竞品的关系】与 Notion、Miro 等相比，该知识库更注重隐私和定制化。\n【值不值得跟进】适合寻求多功能知识库且关注隐私的工程师跟进，落地成本适中，潜在风险较小。",
+      "diagram": "classDiagram\nClass KnowledgeBase {\n+String name\n+String description\n+List<Note> notes\n+void createNote(Note note)\n+void updateNote(Note note)\n+void deleteNote(Note note)\n}",
+      "tldr": "多功能知识库，隐私优先",
       "language": "未知",
       "license": "未知",
       "keywords": [
         "知识库",
         "规划",
-        "排序",
-        "创建",
-        "开源"
+        "整理"
       ],
       "related": [
         "Notion",
@@ -19164,148 +19165,145 @@
       ],
       "action_urgency": "中",
       "degraded": false,
-      "_v": 3
+      "_v": 4
     },
     "XiaoYouChR/Ghost-Downloader-3|trending": {
-      "summary": "多功能下载器 Ghost-Downloader-3",
+      "summary": "下载器集大成者",
       "category": "其他",
-      "highlights": "下载器的集大成者",
-      "recommendation": "了解多功能下载器",
-      "interpretation": "【解决什么问题】提供多功能下载服务，满足不同下载需求。\n【核心机制】集成多种下载功能，提供高效下载体验。\n【与竞品的关系】作为下载器市场的新参与者，提供与现有下载器类似的功能。\n【值不值得跟进】适合寻求多功能下载器的用户跟进，落地成本较低，潜在风险较小。",
-      "diagram": "sequenceDiagram\n    participant 用户\n    participant 下载器\n    用户->>下载器: 下载文件\n    下载器->>用户: 完成下载",
+      "highlights": "集大成者，功能全面",
+      "recommendation": "寻求多功能下载器的用户",
+      "interpretation": "【解决什么问题】该下载器旨在解决下载速度慢、功能单一的问题。\n【核心机制】通过整合多种下载功能，提供快速、便捷的下载体验。\n【与竞品的关系】与 IDM、Free Download Manager 等相比，该下载器功能更全面。\n【值不值得跟进】适合寻求多功能下载器的用户跟进，落地成本较低，潜在风险较小。",
+      "diagram": "flowchart LR\nA[开始] --> B[选择下载源]\nB --> C[下载文件]\nC --> D[文件下载完成]\nD --> E[结束]",
       "tldr": "多功能下载器",
       "language": "未知",
       "license": "未知",
       "keywords": [
         "下载器",
         "多功能",
-        "开源"
+        "集大成者"
       ],
       "related": [
         "IDM",
-        "uGet"
+        "Free Download Manager"
       ],
       "action_urgency": "低",
       "degraded": false,
-      "_v": 3
+      "_v": 4
     },
     "zhouxiaoka/autoclip|trending": {
-      "summary": "开源 AI 视频剪辑工具 AutoClip",
-      "category": "其他",
-      "highlights": "一键出片，适配多平台",
-      "recommendation": "探索 AI 视频剪辑工具",
-      "interpretation": "【解决什么问题】提供自动视频剪辑和字幕生成服务，简化视频制作流程。\n【核心机制】利用 AI 技术自动剪辑视频，生成字幕和发布文案。\n【与竞品的关系】作为视频剪辑工具的新选择，提供自动化功能。\n【值不值得跟进】适合需要简化视频制作流程的用户跟进，落地成本适中，潜在风险较小。",
-      "diagram": "sequenceDiagram\n    participant 用户\n    participant AutoClip\n    用户->>AutoClip: 提交视频\n    AutoClip->>用户: 自动剪辑\n    AutoClip->>用户: 生成字幕\n    AutoClip->>用户: 发布文案",
-      "tldr": "开源 AI 视频剪辑工具",
-      "language": "未知",
-      "license": "未知",
+      "summary": "开源 AI 视频剪辑桌面工具",
+      "category": "前端",
+      "highlights": "一键出片，生成字幕、封面和发布文案",
+      "recommendation": "视频内容创作者",
+      "interpretation": "【解决什么问题】该工具旨在解决视频内容创作中视频剪辑的痛点，如效率低、操作复杂等。\n【核心机制】利用 AI 技术实现一键视频剪辑，自动生成字幕、封面和发布文案。\n【与竞品的关系】与 Filmora、Adobe Premiere Pro 等相比，该工具更注重易用性和自动化。\n【值不值得跟进】适合视频内容创作者跟进，落地成本适中，潜在风险较小。",
+      "diagram": "sequenceDiagram\n    participant Developer\nDeveloper ->> AI: 提供视频素材\nAI ->> Developer: 生成剪辑建议\nDeveloper ->> AI: 执行剪辑\nAI ->> Developer: 返回剪辑结果",
+      "tldr": "一键生成短视频",
+      "language": "Python",
+      "license": "GPL-3.0",
       "keywords": [
-        "AI 视频剪辑",
-        "开源",
-        "自动剪辑",
-        "字幕",
-        "发布"
+        "AI",
+        "视频剪辑",
+        "短视频"
       ],
       "related": [
         "Filmora",
-        "iMovie"
+        "Adobe Premiere Pro"
       ],
       "action_urgency": "中",
       "degraded": false,
-      "_v": 3
+      "_v": 4
     },
     "backnotprop/plannotator|trending": {
-      "summary": "AI 代理工作空间 Plannotator",
+      "summary": "AI 代理工作空间",
       "category": "其他",
-      "highlights": "一键反馈至代理",
-      "recommendation": "探索 AI 代理工作空间",
-      "interpretation": "【解决什么问题】提供 AI 代理工作空间，方便团队协作和代码审查。\n【核心机制】集成 AI 代理，提供代码审查和团队协作功能。\n【与竞品的关系】作为代码审查和团队协作工具的新选择，提供自动化反馈。\n【值不值得跟进】适合需要提高代码审查效率的团队跟进，落地成本适中，潜在风险较小。",
-      "diagram": "sequenceDiagram\n    participant 开发者\n    participant Plannotator\n    participant 代理\n    开发者->>Plannotator: 提交代码\n    Plannotator->>代理: 审查代码\n    代理->>Plannotator: 反馈\n    Plannotator->>开发者: 反馈结果",
-      "tldr": "AI 代理工作空间",
+      "highlights": "一站式协作，提高效率",
+      "recommendation": "AI 代理开发者",
+      "interpretation": "【解决什么问题】该工作空间旨在解决 AI 代理开发中的协作效率问题。\n【核心机制】提供从形状设计、决策、计划到代码审查、团队协作和反馈的一站式服务。\n【与竞品的关系】与 AgentGPT、AgentX 等相比，该工作空间更注重协作和效率。\n【值不值得跟进】适合 AI 代理开发者跟进，落地成本适中，潜在风险较小。",
+      "diagram": "sequenceDiagram\n    participant Developer\n    participant CI_CD系统\n    participant 智能体引擎\nDeveloper ->> CI_CD系统: 提交代码\nCI_CD系统 ->> 智能体引擎: 代码审查\n智能体引擎 ->> Developer: 反馈结果",
+      "tldr": "AI 代理协作平台",
       "language": "未知",
       "license": "未知",
       "keywords": [
-        "AI 代理",
-        "工作空间",
-        "代码审查",
-        "团队协作",
-        "开源"
+        "AI",
+        "代理",
+        "工作空间"
       ],
       "related": [
-        "GitHub",
-        "GitLab"
+        "AgentGPT",
+        "AgentX"
       ],
       "action_urgency": "中",
       "degraded": false,
-      "_v": 3
+      "_v": 4
     },
     "GoogleChrome/modern-web-guidance-src|trending": {
-      "summary": "GoogleChrome 的现代网页最佳实践指南源代码",
+      "summary": "最新 Web 最佳实践指南",
       "category": "前端",
-      "highlights": "提供最新的网页编码最佳实践，帮助开发者提升编码效率",
-      "recommendation": "关注网页开发最佳实践，提升编码质量",
-      "interpretation": "【解决什么问题】该指南旨在帮助开发者了解并遵循最新的网页编码最佳实践，提升网页性能和用户体验。\n【核心机制】通过提供源代码和文档，开发者可以学习到最佳实践的具体实现方式。\n【与竞品的关系】与现有网页编码规范相比，该指南可能更注重实践性和易用性。\n【值不值得跟进】适合前端开发者跟进，有助于提升编码技能。",
-      "diagram": "sequenceDiagram\n  participant Developer\n  participant Guide\n  Developer->>Guide: Read\n  Guide->>Developer: Best Practices\n  Developer->>Guide: Apply\n  Guide->>Developer: Confirm",
-      "tldr": "更新网页编码最佳实践，保持编码效率",
-      "language": "未知",
-      "license": "未知",
+      "highlights": "保持编码与最新实践同步",
+      "recommendation": "Web 开发者",
+      "interpretation": "【解决什么问题】该指南旨在帮助 Web 开发者了解和掌握最新的 Web 开发最佳实践。\n【核心机制】通过提供最新的 Web 标准、规范和实践，帮助开发者提升代码质量和开发效率。\n【与竞品的关系】与 MDN Web Docs、W3C 等相比，该指南更注重实践和实用性。\n【值不值得跟进】适合所有 Web 开发者跟进，落地成本较低，潜在风险较小。",
+      "diagram": "flowchart LR\nA[开始] --> B[学习最佳实践]\nB --> C[应用实践]\nC --> D[提升代码质量]\nD --> E[结束]",
+      "tldr": "Web 开发最佳实践",
+      "language": "TypeScript",
+      "license": "Apache-2.0",
       "keywords": [
-        "现代网页",
-        "编码最佳实践",
+        "Web",
+        "最佳实践",
         "指南"
       ],
       "related": [
-        "Web标准"
+        "MDN Web Docs",
+        "W3C"
       ],
       "action_urgency": "中",
       "degraded": false,
-      "_v": 3
+      "_v": 4
     },
     "n8n-io/nod|trending": {
-      "summary": "n8n 的开源个人智能代理",
+      "summary": "开源个人智能代理，拥有自己的计算机。",
       "category": "AI基础设施",
-      "highlights": "个人智能代理，可自动化处理账单、电话预约等任务",
-      "recommendation": "关注个人智能代理技术，提升工作效率",
-      "interpretation": "【解决什么问题】该智能代理旨在解决个人日常任务自动化的问题，提高生活和工作效率。\n【核心机制】通过集成多种API和任务管理功能，实现自动化任务执行。\n【与竞品的关系】与IFTTT、Zapier等相比，该代理更注重个人化和定制化。\n【值不值得跟进】适合对个人自动化有需求的用户跟进。",
-      "diagram": "sequenceDiagram\n  participant User\n  participant Agent\n  participant API\n  User->>Agent: Task\n  Agent->>API: Execute\n  API->>Agent: Result\n  Agent->>User: Notification",
-      "tldr": "个人智能代理，自动化日常任务",
-      "language": "TypeScript",
-      "license": "MIT",
+      "highlights": "基于用户选择的模型运行，可执行发票催收、电话准备和取消试用等任务。",
+      "recommendation": "关注个人智能代理技术的发展。",
+      "interpretation": "【解决什么问题】个人智能代理旨在解决用户日常任务自动化的问题，如发票催收、电话准备等。【核心机制】该代理通过用户选择的模型在本地机器上运行，实现自动化操作。【与竞品的关系】与现有智能代理相比，n8n更注重个人化和本地化。【值不值得跟进】适合对个人智能代理技术感兴趣的工程师跟进，落地成本相对较低，但需关注数据安全和隐私保护。",
+      "diagram": "sequenceDiagram\n    participant 用户\n    participant n8n\n用户->>n8n: 发起任务\nn8n->>用户: 执行任务\nn8n->>用户: 完成任务",
+      "tldr": "个人智能代理，自动化日常任务。",
+      "language": "未知",
+      "license": "未知",
       "keywords": [
         "智能代理",
         "自动化",
-        "个人助理"
+        "个人助手"
       ],
       "related": [
-        "IFTTT",
-        "Zapier"
+        "AgentGPT",
+        "MyLifeAI"
       ],
       "action_urgency": "中",
       "degraded": false,
-      "_v": 3
+      "_v": 4
     },
     "alibaba/open-code-review|trending": {
-      "summary": "阿里巴巴开源的代码审查工具",
-      "category": "DevOps",
-      "highlights": "支持多种语言，结合LLM Agent进行精确代码审查",
-      "recommendation": "关注代码审查工具，提升代码质量",
-      "interpretation": "【解决什么问题】该工具旨在解决代码审查过程中的效率和安全性问题。\n【核心机制】采用混合架构，结合确定性流水线和LLM Agent进行代码审查。\n【与竞品的关系】与SonarQube、Checkmarx等相比，该工具更注重效率和安全性。\n【值不值得跟进】适合所有需要进行代码审查的开发团队跟进。",
-      "diagram": "flowchart LR\n  subgraph 采集层\n    代码库\n    代码提交\n  end\n  subgraph 处理层\n    LLM Agent\n    确定性流水线\n  end\n  subgraph 存储层\n    审查结果\n  end\n  代码库->>代码提交\n  代码提交->>LLM Agent\n  LLM Agent->>确定性流水线\n  确定性流水线->>审查结果",
-      "tldr": "高效、安全的代码审查工具",
-      "language": "Go",
+      "summary": "安全、快速、高效的混合架构代码审查工具。",
+      "category": "安全",
+      "highlights": "支持确定性管道和LLM Agent，提供精确的行级注释和内置的多语言规则集。",
+      "recommendation": "关注代码审查工具的更新。",
+      "interpretation": "【解决什么问题】该工具旨在提高代码审查的效率和准确性。【核心机制】结合确定性管道和LLM Agent，实现高效的代码审查流程。【与竞品的关系】在代码审查领域具有竞争力。【值不值得跟进】适合对代码审查和安全感兴趣的工程师跟进，有助于提升代码质量。",
+      "diagram": "sequenceDiagram\n    participant 开发者\n    participant open-code-review\n开发者->>open-code-review: 提交代码\nopen-code-review->>开发者: 审查代码\nopen-code-review->>开发者: 提供反馈",
+      "tldr": "混合架构代码审查工具，支持LLM Agent。",
+      "language": "未知",
       "license": "Apache-2.0",
       "keywords": [
         "代码审查",
-        "安全",
-        "效率"
+        "LLM Agent",
+        "安全"
       ],
       "related": [
-        "SonarQube",
-        "Checkmarx"
+        "CodeScene",
+        "DeepCode"
       ],
       "action_urgency": "高",
       "degraded": false,
-      "_v": 3
+      "_v": 4
     },
     "vitejs/vite|new_release": {
       "summary": "vitejs/vite 发布 v8.4.1，更新 CSS 模块大小声明和依赖项",
@@ -19332,5 +19330,5 @@
       "_v": 3
     }
   },
-  "last_run": "2026-12-02T06:09:12.261358+00:00"
+  "last_run": "2026-12-02T06:15:43.342227+00:00"
 }
