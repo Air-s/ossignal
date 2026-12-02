@@ -328,7 +328,9 @@ def _sanitize_class_diagram(lines: list[str]) -> str:
     注意：类名本身允许连字符（官方命名规范含 dashes），不做替换。
     """
     out: list[str] = []
-    pending_members: list[str] = []  # 收集 `class X` 后顶格的成员行
+    pending_members: list[str] = []  # 收集 `class X` 后顶格的成员行（仅在花括号外）
+    in_braces = False  # 是否处于 `class X { ... }` 花括号块内
+
     for line in lines:
         s = line.strip()
         if not s:
@@ -337,20 +339,30 @@ def _sanitize_class_diagram(lines: list[str]) -> str:
         if re.match(r"^Class\b", s):
             s = "class" + s[len("Class"):]
 
-        # 顶格成员行（+/-/#/~ 开头，非关系行）→ 归属到上一个 class 声明
+        # 花括号状态：进入块
+        if not in_braces and re.match(r"^class\s+\S+\s*\{", s):
+            in_braces = True
+            out.append(s)
+            continue
+
+        # 花括号内：成员/闭合，原样保留，遇到 } 退出块
+        if in_braces:
+            out.append(s)
+            if s == "}":
+                in_braces = False
+            continue
+
+        # 花括号外：顶格成员行（+/-/#/~ 开头，非关系行）→ 收集到 pending
         if re.match(r"^[+#~-]", s) and not re.search(r"<\|--|-->|--|<--|\.\.>", s):
             pending_members.append(s)
             continue
 
-        # 遇到新的类/关系/注释行，先把积压的成员 flush 成上一个类的花括号块
+        # 其他行（新的 class 声明 / 关系 / 注释）：先 flush 积压的成员
         if pending_members:
-            # 找到上一个 class 声明行，把成员并入
-            if out and out[-1].startswith("class "):
-                cls_line = out[-1]
-                if "{" not in cls_line:
-                    out[-1] = cls_line + " {"
-                    out.extend(pending_members)
-                    out.append("}")
+            if out and out[-1].startswith("class ") and "{" not in out[-1]:
+                out[-1] = out[-1] + " {"
+                out.extend(pending_members)
+                out.append("}")
             pending_members = []
 
         out.append(s)

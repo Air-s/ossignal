@@ -568,6 +568,26 @@ Class AIOfficeSDK {
     out = _sanitize_mermaid(d)
     assert "Class " not in out
     assert "class AIOfficeSDK" in out
+    # 花括号内的成员必须保留（不能误删）
+    assert "+edit(): 编辑功能" in out
+    assert "+calculate(): 计算功能" in out
+
+
+def test_sanitize_class_keeps_braced_members_intact():
+    """classDiagram 已有花括号的类，成员不能被误删或改动。"""
+    d = """classDiagram
+Class KnowledgeBase {
++String name
++String description
++void deleteNote(Note note)
+}
+"""
+    out = _sanitize_mermaid(d)
+    assert "+String name" in out
+    assert "+String description" in out
+    assert "+void deleteNote(Note note)" in out
+    # 成员数量完整保留
+    assert out.count("+") == 3
 
 
 def test_sanitize_class_wraps_bare_members():
