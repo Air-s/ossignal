@@ -325,8 +325,37 @@ def _sanitize_sequence_diagram(lines: list[str]) -> str:
 
 
 def _sanitize_flowchart(lines: list[str]) -> str:
-    """修复 flowchart：把时序图专用箭头 ->> / -->> 换成 -->（flowchart 用 -+>+）。"""
-    out = [re.sub(r"-+>+", "-->", line) for line in lines]
+    """修复 flowchart 的常见语法错误。
+
+    1. 时序图专用箭头 ->> / -->> 换成 -->（flowchart 用 -+>+）。
+    2. 行首孤立的 |--> 箭头（LLM 把「带标签箭头 -->|文字|」误拆成独立行，
+       前面没有源节点）→ 与前一个节点连成合法链式箭头。
+    """
+    out: list[str] = []
+    prev_node: str | None = None
+    for line in lines:
+        s = line.strip()
+        indent = line[: len(line) - len(line.lstrip())]
+        # 行首 |--> 节点：与前一个节点连成链
+        m = re.match(r"^\|-->+\s*(.+)$", s)
+        if m:
+            target = m.group(1).strip()
+            if prev_node:
+                out.append(f"{indent}{prev_node} --> {target}")
+                prev_node = target
+            else:
+                # 前面没有节点（首个即 |-->），无法连，丢弃该行避免坏图
+                prev_node = target
+            continue
+        # 普通行：先把 ->> 等时序箭头换成 -->
+        fixed = re.sub(r"-+>+", "-->", s)
+        out.append(f"{indent}{fixed}")
+        # 记录本行的源节点（取 --> 左侧，作为后续 |--> 的「前节点」）
+        if "-->" in fixed and not fixed.startswith("|"):
+            prev_node = fixed.split("-->")[0].strip()
+        elif fixed and not fixed.startswith(("subgraph", "end")):
+            # 独立节点声明行，也可作为前节点
+            prev_node = fixed
     return "\n".join(out)
 
 

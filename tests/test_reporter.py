@@ -249,12 +249,25 @@ def test_render_html_escapes_html_in_content():
 
 
 def test_render_html_has_overview_radar():
-    """方案 C：首页应有技术雷达总览。"""
+    """方案 A：首页应有「分类+项目列表」总览 + 左侧项目级侧边栏。"""
     a = ana("x/1", "大模型")
     a.action_urgency = "中"
     html_out = render_daily_html(DAY, [a], [])
     assert "今日技术雷达" in html_out
-    assert "radar-dot" in html_out
+    # A 列表总览：分类卡片 + 可点击项目名
+    assert "cat-card" in html_out
+    assert 'class="cat-repo"' in html_out
+    # 左侧侧边栏
+    assert 'class="sidebar"' in html_out
+
+
+def test_render_html_sidebar_links_to_card_anchor():
+    """侧边栏项目名应链接到对应的卡片锚点。"""
+    a = ana("owner/repo", "大模型")
+    html_out = render_daily_html(DAY, [a], [])
+    # 侧边栏链接 #card-owner-repo，卡片 id 一致
+    assert 'href="#card-owner-repo"' in html_out
+    assert 'id="card-owner-repo"' in html_out
 
 
 def test_write_html_report_creates_file(tmp_path):

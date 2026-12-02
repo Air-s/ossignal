@@ -515,6 +515,31 @@ def test_sanitize_flowchart_keeps_normal_arrow():
     assert "A-->B" in out
 
 
+def test_sanitize_flowchart_fixes_pipe_arrow():
+    """flowchart 行首 |--> 箭头（前面缺源节点）→ 连成合法链式箭头。"""
+    d = """flowchart LR
+subgraph 训练过程
+    Start((开始))
+    |--> 训练数据准备
+    |--> 训练模型
+    |--> End((结束))
+end
+"""
+    out = _sanitize_mermaid(d)
+    # 行首 |--> 应被修复，不再有孤立的 |--> 
+    assert "|-->" not in out
+    # 应连成链式：Start --> 训练数据准备 等
+    assert "Start((开始)) --> 训练数据准备" in out
+    assert "训练数据准备 --> 训练模型" in out
+
+
+def test_sanitize_flowchart_keeps_pipe_label_arrow():
+    """正常的 A -->|文字| B 带标签箭头不应被误伤。"""
+    d = "flowchart LR\n  A -->|是| B"
+    out = _sanitize_mermaid(d)
+    assert "A -->|是| B" in out
+
+
 def test_sanitize_empty_returns_empty():
     assert _sanitize_mermaid("") == ""
     assert _sanitize_mermaid("   ") == ""

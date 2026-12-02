@@ -228,24 +228,48 @@ _HTML_CSS = """
   --red: #A32D2D; --red-bg: #FCEBEB; --purple: #534AB7; --purple-bg: #EEEDFE;
 }
 * { box-sizing: border-box; }
-body { margin: 0; padding: 2rem; background: var(--bg); color: var(--text);
+body { margin: 0; background: var(--bg); color: var(--text);
   font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; line-height: 1.65; }
-.container { max-width: 900px; margin: 0 auto; }
 h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
 .subtitle { color: var(--muted); font-size: 13px; margin: 0 0 1rem; }
 
-/* 顶部总览（方案 C）：技术雷达散点图 */
-.overview { background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-  padding: 1.25rem 1.5rem; margin-bottom: 1.75rem; }
+/* 整体布局：左侧固定侧边栏 + 右侧内容 */
+.layout { display: flex; min-height: 100vh; }
+.sidebar { position: sticky; top: 0; align-self: flex-start; width: 250px; flex-shrink: 0;
+  height: 100vh; padding: 1.25rem 0.75rem; overflow-y: auto;
+  background: var(--surface); border-right: 1px solid var(--border); }
+.sidebar-title { font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 0.5rem; padding: 0 0.75rem; }
+.sb-cat { font-size: 12px; font-weight: 600; color: var(--muted); padding: 8px 10px 4px;
+  margin-top: 6px; border-top: 1px solid var(--border); }
+.sb-cat:first-of-type { border-top: none; margin-top: 0; }
+.sidebar a { display: block; color: var(--text); text-decoration: none; font-size: 12px;
+  padding: 3px 10px; border-radius: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar a:hover { background: var(--accent); color: #fff; }
+.sidebar a.active { background: var(--accent); color: #fff; }
+.sb-star { color: var(--muted); font-size: 10px; margin-left: 4px; }
+.sidebar a:hover .sb-star, .sidebar a.active .sb-star { color: #fff; }
+
+.main { flex: 1; padding: 2rem 2rem 3rem; max-width: 940px; }
+
+/* 顶部总览（方案 A）：分类 + 项目列表 */
+.overview { margin-bottom: 2rem; }
 .overview-title { font-size: 15px; font-weight: 600; margin: 0 0 0.25rem; }
 .overview-sub { color: var(--muted); font-size: 12px; margin: 0 0 1rem; }
-.radar { position: relative; min-height: 200px; }
-.radar-dot { position: absolute; border-radius: 50%; cursor: pointer;
-  transition: transform .12s ease, box-shadow .12s ease; }
-.radar-dot:hover { transform: scale(1.35); box-shadow: 0 0 0 4px rgba(0,0,0,.08); }
-.radar-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 0.75rem; }
-.radar-legend span { font-size: 11px; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; }
-.radar-legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.cat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 0.9rem 1rem; }
+.cat-head { display: flex; align-items: center; gap: 8px; margin-bottom: 0.4rem; }
+.cat-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.cat-title { font-size: 13px; font-weight: 600; }
+.cat-count { font-size: 11px; color: var(--muted); }
+.cat-list { list-style: none; margin: 0; padding: 0; }
+.cat-list li { display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; padding: 2px 0; border-bottom: 1px dashed var(--border); }
+.cat-list li:last-child { border-bottom: none; }
+.cat-repo { color: var(--accent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cat-repo a { color: inherit; text-decoration: none; }
+.cat-repo a:hover { text-decoration: underline; }
+.cat-star { color: var(--muted); font-size: 10px; flex-shrink: 0; margin-left: 8px; }
 
 .section-title { font-size: 16px; font-weight: 600; margin: 2rem 0 1rem;
   padding-left: 10px; border-left: 3px solid var(--accent); }
@@ -303,11 +327,7 @@ details.collapse .collapse-body { padding: 0.8rem; }
 .degraded-note { background: var(--red-bg); color: var(--red); border-radius: 8px;
   padding: 0.6rem 0.9rem; margin: 0.8rem 0 1.5rem; font-size: 13px; }
 
-/* 目录 */
-.toc { background: var(--surface); border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; }
-.toc-title { font-size: 13px; font-weight: 600; margin-bottom: 0.5rem; }
-.toc a { color: var(--accent); text-decoration: none; font-size: 13px; margin-right: 12px; line-height: 1.8; }
-.toc a:hover { text-decoration: underline; }
+/* 目录（已改为左侧侧边栏，见 .sidebar） */
 
 /* 深色模式 */
 @media (prefers-color-scheme: dark) {
@@ -409,24 +429,21 @@ def render_daily_html(day: date, analyses: list[Analysis], failures: list[str],
         f"<style>{_HTML_CSS}</style>",
         "</head>",
         "<body>",
-        '<div class="container">',
-        f'<h1>开源技术雷达日报 <span style="font-weight:400;color:var(--muted)">{day.isoformat()}</span></h1>',
-        '<p class="subtitle">每条动态附带「一句话结论 + 技术解读 + 架构图 + 建议动作」；卡片头「高/中/低」为跟进优先级（高=近期技术浪潮核心，中=值得关注，低=边缘/小众）</p>',
+        '<div class="layout">',
     ]
+
+    # 左侧项目级目录侧边栏
+    if body:
+        parts.append(_render_sidebar(body))
+
+    parts.append('<main class="main">')
+    parts.append(f'<h1>开源技术雷达日报 <span style="font-weight:400;color:var(--muted)">{day.isoformat()}</span></h1>')
+    parts.append('<p class="subtitle">每条动态附带「一句话结论 + 技术解读 + 架构图 + 建议动作」；卡片头「高/中/低」为跟进优先级（高=近期技术浪潮核心，中=值得关注，低=边缘/小众）</p>')
 
     if not analyses:
         parts.append('<p>今日无值得关注的新动态。</p>')
 
-    # 目录（分类锚点跳转）
-    if groups:
-        toc = ['<div class="toc"><div class="toc-title">今日分类</div>']
-        for category in sorted(groups, key=_category_sort_key):
-            anchor = f"cat-{_category_anchor(category)}"
-            toc.append(f'<a href="#{anchor}">{_html_escape(category)}（{len(groups[category])}）</a>')
-        toc.append("</div>")
-        parts.extend(toc)
-
-    # 总览雷达图（方案 C）
+    # 总览（方案 A：分类 + 项目列表）
     if body:
         parts.append(_render_overview(body))
 
@@ -452,9 +469,20 @@ def render_daily_html(day: date, analyses: list[Analysis], failures: list[str],
         parts.append('<div class="card"><ul>' + "".join(
             f"<li>{_html_escape(f)}</li>" for f in failures) + "</ul></div>")
 
+    parts.append("</main>")
     parts.append("</div>")
     parts.append("<script>")
     parts.append("mermaid.initialize({ startOnLoad: true, theme: 'default', flowchart: { curve: 'basis' } });")
+    # 侧边栏滚动高亮当前项目
+    parts.append(
+        "window.addEventListener('scroll', function(){"
+        "var links=document.querySelectorAll('.sidebar a'),cur=null;"
+        "links.forEach(function(l){var id=l.getAttribute('href').slice(1);"
+        "var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<120)cur=l;});"
+        "links.forEach(function(l){l.classList.remove('active');});"
+        "if(cur)cur.classList.add('active');"
+        "});"
+    )
     parts.append("</script>")
     parts.append("</body>")
     parts.append("</html>")
@@ -473,54 +501,66 @@ def _category_anchor(category: str) -> str:
     return category or "other"
 
 
-def _render_overview(body: list[Analysis]) -> str:
-    """渲染首页「技术雷达」散点总览：按分类×热度布局所有项目，气泡大小=star。"""
+def _repo_anchor(repo: str) -> str:
+    """把仓库名转成卡片锚点 id（与 _render_html_item 保持一致）。"""
+    return "card-" + re.sub(r"[^\w.-]", "-", repo)
+
+
+def _render_sidebar(body: list[Analysis]) -> str:
+    """渲染左侧项目级目录侧边栏：按分类分组列出每个项目名，点击跳转到对应卡片。"""
     if not body:
         return ""
-    parts = ['<div class="overview"><div class="overview-title">今日技术雷达</div>',
-             '<div class="overview-sub">气泡大小 = Star 数，颜色 = 分类，点击跳转到对应卡片</div>',
-             '<div class="radar">']
-
-    # 按 star 归一化气泡半径（8~22px）
-    stars = [a.event.stars for a in body]
-    smin, smax = min(stars), max(stars)
-    span = (smax - smin) or 1
-
-    # 分类 → 稳定 x 位置（按排序后分类索引均分横向空间）
-    cats = sorted({_normalize_category(a.category) for a in body}, key=_category_sort_key)
-    n_cats = max(len(cats), 1)
-
-    # 记录每类已放置的数量，用于纵向错开
-    cat_count: dict[str, int] = {}
-
+    groups: dict[str, list[Analysis]] = {}
     for a in body:
         cat = _normalize_category(a.category)
-        idx = cats.index(cat)
-        # x：分类居中，范围 2%~96%
-        x_pct = 4 + idx * (92 / n_cats)
-        # y：同类内纵向错开
-        cnt = cat_count.get(cat, 0)
-        cat_count[cat] = cnt + 1
-        y_pct = 15 + (cnt % 4) * 22
-        # 半径
-        r = 8 + 14 * (a.event.stars - smin) / span
-        color = _CATEGORY_COLORS.get(cat, "#888780")
-        safe_repo = re.sub(r"[^\w.-]", "-", a.event.repo)
-        anchor = f"card-{_html_escape(safe_repo)}"
-        parts.append(
-            f'<span class="radar-dot" title="{_html_escape(a.event.repo)} · {a.event.stars}★" '
-            f'style="left:{x_pct}%;top:{y_pct}%;width:{2*r}px;height:{2*r}px;background:{color}" '
-            f'onclick="location.hash=\'#{anchor}\'"></span>'
-        )
+        groups.setdefault(cat, []).append(a)
+    cats = sorted(groups, key=_category_sort_key)
 
-    parts.append("</div>")
-    # 图例
-    legend = ['<div class="radar-legend">']
+    parts = ['<aside class="sidebar"><div class="sidebar-title">目录</div>']
     for cat in cats:
-        legend.append(f'<span><i style="background:{_CATEGORY_COLORS.get(cat, "#888780")}"></i>{_html_escape(cat)}</span>')
-    legend.append("</div>")
-    parts.extend(legend)
-    parts.append("</div>")
+        items = sorted(groups[cat], key=lambda a: -a.event.stars)
+        parts.append(f'<div class="sb-cat">{_html_escape(cat)}</div>')
+        for a in items:
+            short = a.event.repo.split("/")[-1]
+            star = a.event.stars
+            star_txt = f"{star / 1000:.0f}k" if star >= 1000 else str(star)
+            parts.append(
+                f'<a href="#{_repo_anchor(a.event.repo)}">{_html_escape(short)}'
+                f'<span class="sb-star">{star_txt}</span></a>'
+            )
+    parts.append("</aside>")
+    return "".join(parts)
+
+
+def _render_overview(body: list[Analysis]) -> str:
+    """渲染首页「今日技术雷达」总览：按分类分组列出项目名（可点击跳转），star 降序。"""
+    if not body:
+        return ""
+    groups: dict[str, list[Analysis]] = {}
+    for a in body:
+        cat = _normalize_category(a.category)
+        groups.setdefault(cat, []).append(a)
+    cats = sorted(groups, key=_category_sort_key)
+
+    parts = ['<div class="overview"><div class="overview-title">今日技术雷达</div>',
+             f'<div class="overview-sub">共 {len(body)} 条动态 · 按分类与热度展示，点击项目名跳转</div>',
+             '<div class="cat-grid">']
+    for cat in cats:
+        items = sorted(groups[cat], key=lambda a: -a.event.stars)
+        color = _CATEGORY_COLORS.get(cat, "#888780")
+        parts.append(f'<div class="cat-card"><div class="cat-head">'
+                     f'<span class="cat-dot" style="background:{color}"></span>'
+                     f'<span class="cat-title">{_html_escape(cat)}</span>'
+                     f'<span class="cat-count">{len(items)} 项</span></div>')
+        parts.append('<ul class="cat-list">')
+        for a in items:
+            anchor = _repo_anchor(a.event.repo)
+            parts.append(
+                f'<li><span class="cat-repo"><a href="#{anchor}">{_html_escape(a.event.repo)}</a></span>'
+                f'<span class="cat-star">{a.event.stars:,}★</span></li>'
+            )
+        parts.append("</ul></div>")
+    parts.append("</div></div>")
     return "".join(parts)
 
 
@@ -529,7 +569,7 @@ def _render_html_item(a: Analysis) -> str:
     url = _html_escape(a.event.url)
     name = _html_escape(a.event.repo)
     title = _html_escape(a.event.title)
-    anchor = "card-" + re.sub(r"[^\w.-]", "-", a.event.repo)
+    anchor = _repo_anchor(a.event.repo)
     pieces: list[str] = [f'<div class="card" id="{anchor}">']
 
     # 卡片头：仓库名 + 类型标签 + 分类标签 + 紧迫度
