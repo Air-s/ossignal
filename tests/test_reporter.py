@@ -46,7 +46,7 @@ def test_render_md_overview_stats_and_table():
     assert "| 分类 | 数量 |" in md
     assert "| 大模型 | 1 |" in md
     assert "| 数据库 | 1 |" in md
-    # 紧迫度分布
+    # 跟进优先级分布
     assert "高" in md and "中" in md
 
 
@@ -59,13 +59,24 @@ def test_render_includes_failures_section():
 def test_write_report_creates_file(tmp_path):
     path = write_report("content", tmp_path / "reports", DAY)
     assert path.name == "2026-11-18.md"
+    # 按年月归档到子目录 reports/2026-11/
+    assert path.parent.name == "2026-11"
     assert path.read_text(encoding="utf-8") == "content"
+
+
+def test_write_html_report_creates_month_dir(tmp_path):
+    path = write_html_report("<html></html>", tmp_path / "reports", DAY)
+    assert path.name == "2026-11-18.html"
+    assert path.parent.name == "2026-11"
 
 
 def test_archive_docs_sanitizes_filenames(tmp_path):
     written = archive_docs([ana("owner/repo", "大模型")], tmp_path, DAY)
     assert len(written) == 1
     assert written[0].name == "owner_repo--new_release.md"
+    # 归档到 archive/2026-11/2026-11-18/
+    assert written[0].parent.name == "2026-11-18"
+    assert written[0].parent.parent.name == "2026-11"
     assert "原文内容" in written[0].read_text(encoding="utf-8")
     assert "http://u" in written[0].read_text(encoding="utf-8")
 

@@ -9,7 +9,7 @@
    - 精选仓库（`config/repos.yaml`）的新 release、README 变更、star 激增
    - GitHub 趋势新仓库（Search API 代理）
 2. **分析**：LLM 生成中文技术解读（定位/解读/亮点/推荐理由）。**注意：GitHub Models 已于 2026-07-30 全面退役**，请使用 Gemini 或任意 OpenAI 兼容端点（Groq / OpenRouter / DeepSeek 等）；无 Key 时降级为原始信息罗列（明确标注降级）
-3. **产出**：`reports/YYYY-MM-DD.md` 日报 + `archive/` 原文归档 + `data/state.json` 增量状态，全部提交回本仓库
+3. **产出**：`reports/YYYY-MM/YYYY-MM-DD.md` 日报（按年月归档）+ `archive/` 原文归档 + `data/state.json` 增量状态，全部提交回本仓库
 4. **通知**（可选）：飞书 / Server酱 webhook 推送摘要
 
 ## 快速开始

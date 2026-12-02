@@ -84,7 +84,7 @@ def _render_md_overview(body: list[Analysis]) -> list[str]:
         "",
         f"- 收录 **{total}** 条动态",
         f"- 平均 **{avg / 1000:.1f}k** Stars，最高 **[{top.event.repo}]({top.event.url})**（{top.event.stars:,}★）",
-        f"- 紧迫度分布：高 **{high}** · 中 **{mid}** · 低 **{low}**",
+        f"- 跟进优先级：高 **{high}** · 中 **{mid}** · 低 **{low}**（高=近期技术浪潮核心，中=值得关注，低=边缘/小众）",
         "",
         "| 分类 | 数量 |",
         "|---|---|",
@@ -157,7 +157,7 @@ def _render_item(lines: list[str], a: Analysis) -> None:
     if a.license and a.license != "未知":
         lines.append(f"- 许可证: {a.license}")
     if a.action_urgency:
-        lines.append(f"- 紧迫度: {a.action_urgency}")
+        lines.append(f"- 跟进优先级: {a.action_urgency}")
     if a.tldr:
         lines.append(f"- 结论: {_redact(a.tldr)}")
     if a.summary:
@@ -195,8 +195,10 @@ def _render_item(lines: list[str], a: Analysis) -> None:
 
 
 def write_report(content: str, reports_dir: Path, day: date, suffix: str = "") -> Path:
-    reports_dir.mkdir(parents=True, exist_ok=True)
-    path = reports_dir / f"{day.isoformat()}{suffix}.md"
+    """写日报到 reports/<YYYY-MM>/<YYYY-MM-DD>[suffix].md，按年月归档。"""
+    month_dir = reports_dir / day.strftime("%Y-%m")
+    month_dir.mkdir(parents=True, exist_ok=True)
+    path = month_dir / f"{day.isoformat()}{suffix}.md"
     path.write_text(content, encoding="utf-8")
     return path
 
@@ -208,7 +210,7 @@ def archive_docs(analyses: list[Analysis], archive_dir: Path, day: date) -> list
         if not a.event.detail:
             continue
         safe_name = re.sub(r"[^\w.-]", "_", a.event.repo)
-        path = archive_dir / day.isoformat() / f"{safe_name}--{a.event.kind}.md"
+        path = archive_dir / day.strftime("%Y-%m") / day.isoformat() / f"{safe_name}--{a.event.kind}.md"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(
             f"# {a.event.title}\n\n来源: {a.event.url}\n\n---\n\n{_redact(a.event.detail)}\n",
@@ -347,9 +349,11 @@ def _kind_label(kind: str) -> str:
 
 
 def _urgency_tag(urgency: str) -> str:
-    """紧迫度 → 彩色标签。"""
+    """跟进优先级 → 彩色标签（hover 显示含义）。"""
     cls = {"高": "tag-h", "中": "tag-m", "低": "tag-l"}.get(urgency, "tag-m")
-    return f'<span class="tag tag-urg {cls}">{_html_escape(urgency)}</span>'
+    meaning = {"高": "近期技术浪潮核心", "中": "值得关注", "低": "边缘/小众"}.get(urgency, "")
+    tip = f' title="跟进优先级：{meaning}"' if meaning else ""
+    return f'<span class="tag tag-urg {cls}"{tip}>{_html_escape(urgency)}</span>'
 
 
 def render_daily_html(day: date, analyses: list[Analysis], failures: list[str],
@@ -376,7 +380,7 @@ def render_daily_html(day: date, analyses: list[Analysis], failures: list[str],
         "<body>",
         '<div class="container">',
         f'<h1>开源技术雷达日报 <span style="font-weight:400;color:var(--muted)">{day.isoformat()}</span></h1>',
-        '<p class="subtitle">每条动态附带「一句话结论 + 技术解读 + 架构图 + 建议动作」</p>',
+        '<p class="subtitle">每条动态附带「一句话结论 + 技术解读 + 架构图 + 建议动作」；卡片头「高/中/低」为跟进优先级（高=近期技术浪潮核心，中=值得关注，低=边缘/小众）</p>',
     ]
 
     if not analyses:
@@ -572,7 +576,9 @@ def _render_html_item(a: Analysis) -> str:
 
 
 def write_html_report(content: str, reports_dir: Path, day: date, suffix: str = "") -> Path:
-    reports_dir.mkdir(parents=True, exist_ok=True)
-    path = reports_dir / f"{day.isoformat()}{suffix}.html"
+    """写 HTML 日报到 reports/<YYYY-MM>/<YYYY-MM-DD>[suffix].html，按年月归档。"""
+    month_dir = reports_dir / day.strftime("%Y-%m")
+    month_dir.mkdir(parents=True, exist_ok=True)
+    path = month_dir / f"{day.isoformat()}{suffix}.html"
     path.write_text(content, encoding="utf-8")
     return path

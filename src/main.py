@@ -92,7 +92,7 @@ def run_daily(dry_run: bool = False, signal: str = "all") -> int:
     if settings.notifier_enabled and webhook:
         repo_slug = os.environ.get("GITHUB_REPOSITORY", "")
         suffix = "-fast" if report_kind == "fast" else ""
-        report_url = f"https://github.com/{repo_slug}/blob/main/reports/{today.isoformat()}{suffix}.md" if repo_slug else ""
+        report_url = f"https://github.com/{repo_slug}/blob/main/reports/{today.strftime('%Y-%m')}/{today.isoformat()}{suffix}.md" if repo_slug else ""
         try:
             send_webhook(
                 webhook,
