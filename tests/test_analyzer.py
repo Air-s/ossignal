@@ -9,6 +9,7 @@ from src.analyzer import (
     GitHubModelsAnalyzer,
     NoopAnalyzer,
     _parse_analyses,
+    _sanitize_mermaid,
     _strip_code_fence,
     analyze_with_cache,
     create_analyzer,
@@ -448,3 +449,87 @@ def test_analyze_with_cache_does_not_cache_degraded():
     events = [ev("x/y", "trending")]
     analyze_with_cache(a, events, state)
     assert state.get_cached_analysis("x/y|trending") is None  # 降级不缓存
+
+
+# ---- _sanitize_mermaid 校验修复 ----
+
+def test_sanitize_sequence_removes_subgraph():
+    d = """sequenceDiagram
+subgraph 采集层
+    采集器
+end
+participant 智能体引擎
+智能体引擎->采集器: 请求
+采集器->智能体引擎: 返回
+"""
+    out = _sanitize_mermaid(d)
+    assert "subgraph" not in out
+    assert "end" not in out
+    assert "智能体引擎->采集器" in out
+
+
+def test_sanitize_sequence_removes_subgraph_inner_content():
+    """subgraph 块内的节点行也应一并丢弃（避免残留游离节点名）。"""
+    d = """sequenceDiagram
+subgraph 采集层
+    采集器
+    知识库管理系统
+end
+智能体引擎->采集器: 请求信息
+"""
+    out = _sanitize_mermaid(d)
+    lines = out.splitlines()
+    assert "subgraph" not in out
+    # 块内节点「知识库管理系统」不应作为独立行残留（它在交互行里没出现，所以应完全消失）
+    assert "知识库管理系统" not in out
+    # 采集器 只应出现在交互行里（->采集器），不应作为独立节点行残留
+    assert "采集器" not in [l.strip() for l in lines if "->" not in l]
+    assert "智能体引擎->采集器" in out
+
+
+def test_sanitize_sequence_fixes_participant_with_spaces():
+    d = """sequenceDiagram
+ participant Superpowers Framework
+ participant Developer
+ Developer->>Superpowers Framework: Task
+"""
+    out = _sanitize_mermaid(d)
+    # 含空格的 participant 名被拆成 id as 显示名
+    assert "Superpowers_Framework as Superpowers Framework" in out
+    assert "Developer->>Superpowers_Framework" in out
+
+
+def test_sanitize_flowchart_replaces_sequence_arrow():
+    d = """flowchart LR
+  代码库->>代码提交
+  代码提交->>LLM Agent
+"""
+    out = _sanitize_mermaid(d)
+    assert "->>" not in out
+    assert "代码库-->代码提交" in out
+
+
+def test_sanitize_flowchart_keeps_normal_arrow():
+    d = "flowchart LR\n  A-->B"
+    out = _sanitize_mermaid(d)
+    assert "A-->B" in out
+
+
+def test_sanitize_empty_returns_empty():
+    assert _sanitize_mermaid("") == ""
+    assert _sanitize_mermaid("   ") == ""
+
+
+def test_sanitize_other_diagram_types_untouched():
+    d = "classDiagram\n class Foo\n +bar()"
+    assert _sanitize_mermaid(d) == d
+
+
+def test_parse_analyses_sanitizes_diagram():
+    raw = json.dumps([{
+        "index": 0,
+        "diagram": "flowchart LR\n  代码库->>代码提交",
+    }])
+    result = _parse_analyses(raw, [ev()])
+    assert "->>" not in result[0].diagram
+    assert "代码库-->代码提交" in result[0].diagram

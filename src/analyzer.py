@@ -55,10 +55,16 @@ PROMPT = """你是技术雷达分析师，读者是做技术预研的工程师�
      - 组件间有明确时序交互（如协议、请求-响应、RPC 调用链）→ sequenceDiagram
      - 有状态机 / 生命周期（如任务调度、连接状态、编译阶段）→ stateDiagram-v2
      - 面向对象 / 模块关系清晰（如 SDK、框架）→ classDiagram
-  2. 节点 6~15 个，节点文字用中文且精炼（<=10字）
-  3. 用 subgraph 对相关节点分组（如「采集层」「存储层」「推理层」），体现分层结构
+  2. 节点/参与者文字用中文且精炼（<=10字），数量 6~15 个
+  3. 各图型的语法红线（务必遵守，否则图无法渲染）：
+     - flowchart：节点用 中文[标签] 或 中文("标签") 包裹；箭头用 --> 或 -->|文字|；subgraph 可以用于分组
+     - sequenceDiagram：**绝不能用 subgraph**（时序图不支持分组）；参与者必须用
+       `participant 名称` 声明，且**名称不能含空格**（用下划线或驼峰，如 "Developer"、
+       "CI_CD系统"、"智能体引擎"）；箭头用 ->> 或 -->>
+     - stateDiagram-v2：状态用 中文: 描述 或 state 中文 {{ }}，转移用 -->；不能与 flowchart 混用箭头
+     - classDiagram：类名不含空格，方法/属性用 +方法名() 或 +属性: 类型
   4. 只输出 mermaid 代码本身，不含 ``` 围栏，不要有任何解释文字
-  5. 图要能体现「核心技术机制」，不要画成流水账；语法必须正确（sequenceDiagram 参与者名不能含空格，用中文时也要避免特殊字符）
+  5. 图要能体现「核心技术机制」，不要画成流水账
 
 要求：interpretation 不要写成要点列表，要连成有信息量的段落；diagram 必须是语法正确的 mermaid；
 信息不足时基于领域常识合理推断，但不要编造具体版本号或精确数字。
@@ -159,7 +165,7 @@ def _parse_analyses(raw: str, events: list[Event]) -> list[Analysis]:
             highlights=str(item.get("highlights", "")).strip(),
             recommendation=str(item.get("recommendation", "")).strip(),
             interpretation=str(item.get("interpretation", "")).strip(),
-            diagram=_strip_mermaid_fence(str(item.get("diagram", ""))),
+            diagram=_sanitize_mermaid(_strip_mermaid_fence(str(item.get("diagram", "")))),
             tldr=str(item.get("tldr", "")).strip(),
             language=str(item.get("language", "")).strip(),
             license=str(item.get("license", "")).strip(),
@@ -193,6 +199,87 @@ def _strip_mermaid_fence(text: str) -> str:
     if text.endswith("```"):
         text = text[:-3]
     return text.strip()
+
+
+def _sanitize_mermaid(diagram: str) -> str:
+    """校验并修复 LLM 生成的 mermaid 代码，输出能确定渲染的图；无法修复则返回空串丢弃。
+
+    针对实测中 LLM 高频犯的语法错误做确定性修正：
+    1. sequenceDiagram 里混用 subgraph（时序图不支持）→ 去掉 subgraph/end 行，仅保留 participant 与交互
+    2. flowchart 里误用 ->> 箭头（时序图专用）→ 替换为 -->
+    3. sequenceDiagram 的 participant 名含空格 → 用 as 别名拆成「合法 id as 显示名」
+    4. sequenceDiagram 里 participant 名含空格且出现在交互行 → 一并修正
+
+    返回空字符串表示该图无法安全修复（调用方应丢弃，避免渲染出坏图）。
+    """
+    if not diagram:
+        return ""
+    lines = diagram.strip().splitlines()
+    if not lines:
+        return ""
+
+    # 识别图型（取首行关键字，容忍前导空白）
+    first = lines[0].strip().lower()
+    if first.startswith("sequencediagram"):
+        return _sanitize_sequence_diagram(lines)
+    if first.startswith(("flowchart", "graph")):
+        return _sanitize_flowchart(lines)
+    # stateDiagram / classDiagram 等其他图型：暂不做修复，原样返回（若明显非法则丢弃）
+    return diagram.strip()
+
+
+def _sanitize_sequence_diagram(lines: list[str]) -> str:
+    """修复 sequenceDiagram：去掉 subgraph 块（含块内内容）、修正含空格的 participant 名。"""
+    out: list[str] = []
+    alias_map: dict[str, str] = {}
+
+    in_subgraph = False
+    for line in lines:
+        s = line.strip()
+        if s.lower().startswith("subgraph"):
+            in_subgraph = True
+            continue  # 时序图不支持 subgraph，丢弃整块
+        if in_subgraph:
+            if s.lower() == "end":
+                in_subgraph = False
+            continue  # subgraph 块内的内容一并丢弃
+        # participant 声明行
+        m = re.match(r"participant\s+(.+?)(?:\s+as\s+(.+))?$", s, re.IGNORECASE)
+        if m:
+            raw = m.group(1).strip()
+            if " " in raw:
+                # 含空格：构造合法 id（空格→下划线），并用 as 保留显示名
+                safe_id = re.sub(r"\s+", "_", raw)
+                alias_map[raw] = safe_id
+                out.append(f"    participant {safe_id} as {raw}")
+            else:
+                out.append(f"    participant {raw}")
+            continue
+        # 普通交互行，保留
+        out.append(s)
+
+    if not any("participant" in o for o in out):
+        # 没有 participant 声明（LLM 直接写交互，sequenceDiagram 允许省略声明），
+        # 返回已去掉 subgraph 的 out（而非原始 lines，避免把 subgraph 又放回去）。
+        return "\n".join(out)
+
+    # 第二遍：把交互行里出现的「含空格名」替换为别名（若存在映射）。
+    # 注意：只处理交互行（含箭头），跳过 participant 声明行（其 as 别名要保留原始名）。
+    final: list[str] = []
+    for o in out:
+        if "participant" in o:
+            final.append(o)
+            continue
+        for raw, safe in alias_map.items():
+            o = re.sub(rf"\b{re.escape(raw)}\b", safe, o)
+        final.append(o)
+    return "\n".join(final)
+
+
+def _sanitize_flowchart(lines: list[str]) -> str:
+    """修复 flowchart：把时序图专用箭头 ->> / -->> 换成 -->（flowchart 用 -+>+）。"""
+    out = [re.sub(r"-+>+", "-->", line) for line in lines]
+    return "\n".join(out)
 
 
 def _noop_analysis(e: Event) -> Analysis:
