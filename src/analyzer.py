@@ -61,9 +61,12 @@ PROMPT = """你是技术雷达分析师，读者是做技术预研的工程师�
      - flowchart：节点用 中文[标签] 或 中文("标签") 包裹；箭头用 --> 或 -->|文字|；subgraph 可以用于分组
      - sequenceDiagram：**绝不能用 subgraph**（时序图不支持分组）；参与者必须用
        `participant 名称` 声明，且**名称不能含空格**（用下划线或驼峰，如 "Developer"、
-       "CI_CD系统"、"智能体引擎"）；箭头用 ->> 或 -->>
+       "CI_CD系统"、"智能体引擎"）；箭头用 ->> 或 -->>；**每条交互箭头后必须带 ": 消息文本"**，
+       不能只写 `A->>B`（缺消息会解析报错）；也不能在交互行里用 flowchart 的 `A[标签]` 节点语法
      - stateDiagram-v2：状态用 中文: 描述 或 state 中文 {{ }}，转移用 -->；不能与 flowchart 混用箭头
-     - classDiagram：类名不含空格，方法/属性用 +方法名() 或 +属性: 类型
+     - classDiagram：**类定义关键字必须用小写 `class`**（大写 Class 会被当类名导致报错）；
+       类名不含空格；成员必须用 `类名 {{ 成员 }}` 或 `类名 : +成员` 包裹，**不能把 +成员 顶格裸写**
+       在 class 声明之后；方法/属性用 +方法名() 或 +属性: 类型
   4. 只输出 mermaid 代码本身，不含 ``` 围栏，不要有任何解释文字
   5. 图要能体现「核心技术机制」，不要画成流水账
 
@@ -210,6 +213,8 @@ def _sanitize_mermaid(diagram: str) -> str:
     2. flowchart 里误用 ->> 箭头（时序图专用）→ 替换为 -->
     3. sequenceDiagram 的 participant 名含空格 → 用 as 别名拆成「合法 id as 显示名」
     4. sequenceDiagram 里 participant 名含空格且出现在交互行 → 一并修正
+    5. sequenceDiagram 里误用 flowchart 的 A[标签] 节点语法 → 提取标签转为合法 participant
+    6. classDiagram 误用大写 Class 关键字 → 规范为小写 class（大小写敏感）
 
     返回空字符串表示该图无法安全修复（调用方应丢弃，避免渲染出坏图）。
     """
@@ -225,7 +230,9 @@ def _sanitize_mermaid(diagram: str) -> str:
         return _sanitize_sequence_diagram(lines)
     if first.startswith(("flowchart", "graph")):
         return _sanitize_flowchart(lines)
-    # stateDiagram / classDiagram 等其他图型：暂不做修复，原样返回（若明显非法则丢弃）
+    if first.startswith("classdiagram"):
+        return _sanitize_class_diagram(lines)
+    # stateDiagram 等其他图型：暂不做修复，原样返回（若明显非法则丢弃）
     return diagram.strip()
 
 
@@ -264,22 +271,95 @@ def _sanitize_sequence_diagram(lines: list[str]) -> str:
         # 返回已去掉 subgraph 的 out（而非原始 lines，避免把 subgraph 又放回去）。
         return "\n".join(out)
 
-    # 第二遍：把交互行里出现的「含空格名」替换为别名（若存在映射）。
-    # 注意：只处理交互行（含箭头），跳过 participant 声明行（其 as 别名要保留原始名）。
+    # 第二遍：修复交互行。
+    # 1) 把交互行里出现的「含空格名」替换为别名（若存在映射）。
+    # 2) 把误用的 flowchart 节点语法 A[标签] 拆成「标签 as participant 名」：
+    #    交互行里 A[Reddit] → 先把 A[Reddit] 替换为 Reddit，再统一补 participant 声明。
     final: list[str] = []
+    node_declared: list[str] = []
     for o in out:
         if "participant" in o:
             final.append(o)
             continue
         for raw, safe in alias_map.items():
             o = re.sub(rf"\b{re.escape(raw)}\b", safe, o)
+        # 交互行内 A[标签] 节点语法 → 提取标签作为 participant 名
+        if "[" in o and "]" in o:
+            def _repl(mobj: re.Match) -> str:
+                label = mobj.group(1).strip()
+                if not label:
+                    return mobj.group(0)
+                safe = re.sub(r"\s+", "_", label)
+                if label not in node_declared:
+                    node_declared.append(label)
+                return safe
+            o = re.sub(r"\b[A-Za-z0-9_\u4e00-\u9fff]+\s*\[([^\]]*)\]", _repl, o)
+        # 交互行（含箭头）末尾缺 `: 消息` → 补上 `: `（sequenceDiagram 要求消息文本，否则解析报错）
+        if re.search(r"(-+>+|--+>+)", o) and ":" not in o:
+            o = o.rstrip() + ": "
         final.append(o)
+
+    # 为从 A[标签] 拆出来的 participant 补声明：插到所有 participant 声明行之后、首个交互行之前。
+    if node_declared:
+        decls = [f"    participant {re.sub(r'\s+', '_', lbl)} as {lbl}" for lbl in node_declared]
+        idx = 0
+        # 跳过图型声明首行（sequenceDiagram）等非 participant 的头部行
+        while idx < len(final) and final[idx].strip().lower().startswith("sequencediagram"):
+            idx += 1
+        while idx < len(final) and "participant" in final[idx]:
+            idx += 1
+        final = final[:idx] + decls + final[idx:]
     return "\n".join(final)
 
 
 def _sanitize_flowchart(lines: list[str]) -> str:
     """修复 flowchart：把时序图专用箭头 ->> / -->> 换成 -->（flowchart 用 -+>+）。"""
     out = [re.sub(r"-+>+", "-->", line) for line in lines]
+    return "\n".join(out)
+
+
+def _sanitize_class_diagram(lines: list[str]) -> str:
+    """修复 classDiagram 的常见语法错误。
+
+    1. 误用大写 `Class` 关键字 → 规范为小写 `class`（大小写敏感，大写会被当类名导致
+       `Class AIOfficeSDK {` 报 Lexical error: Unrecognized text）。
+    2. `class X` 后直接顶格写 `+成员`（无花括号、无冒号）→ 收集成员合并成 `X { ... }`。
+       （classDiagram 成员必须用 `X : 成员` 或 `X { 成员 }`，顶格裸写成员非法。）
+    注意：类名本身允许连字符（官方命名规范含 dashes），不做替换。
+    """
+    out: list[str] = []
+    pending_members: list[str] = []  # 收集 `class X` 后顶格的成员行
+    for line in lines:
+        s = line.strip()
+        if not s:
+            continue
+        # 行首 `Class `（大写）→ `class `（小写关键字）
+        if re.match(r"^Class\b", s):
+            s = "class" + s[len("Class"):]
+
+        # 顶格成员行（+/-/#/~ 开头，非关系行）→ 归属到上一个 class 声明
+        if re.match(r"^[+#~-]", s) and not re.search(r"<\|--|-->|--|<--|\.\.>", s):
+            pending_members.append(s)
+            continue
+
+        # 遇到新的类/关系/注释行，先把积压的成员 flush 成上一个类的花括号块
+        if pending_members:
+            # 找到上一个 class 声明行，把成员并入
+            if out and out[-1].startswith("class "):
+                cls_line = out[-1]
+                if "{" not in cls_line:
+                    out[-1] = cls_line + " {"
+                    out.extend(pending_members)
+                    out.append("}")
+            pending_members = []
+
+        out.append(s)
+
+    # 循环结束，flush 残留成员
+    if pending_members and out and out[-1].startswith("class ") and "{" not in out[-1]:
+        out[-1] = out[-1] + " {"
+        out.extend(pending_members)
+        out.append("}")
     return "\n".join(out)
 
 

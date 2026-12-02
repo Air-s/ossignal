@@ -521,8 +521,74 @@ def test_sanitize_empty_returns_empty():
 
 
 def test_sanitize_other_diagram_types_untouched():
-    d = "classDiagram\n class Foo\n +bar()"
+    # stateDiagram 等其他图型暂不修复，应原样返回
+    d = "stateDiagram-v2\n s1 --> s2"
     assert _sanitize_mermaid(d) == d
+
+
+def test_sanitize_sequence_fixes_flowchart_node_syntax():
+    """sequenceDiagram 里误用 flowchart 的 A[标签] 节点语法 → 拆成合法 participant。"""
+    d = """sequenceDiagram
+    participant AI_Agent as AI Agent
+AI_Agent ->> A[Reddit]
+AI_Agent ->> B[X]
+AI_Agent ->> G[总结]
+"""
+    out = _sanitize_mermaid(d)
+    # 方括号节点语法应被去掉，participant 名合法化
+    assert "[Reddit]" not in out
+    assert "[X]" not in out
+    assert "[总结]" not in out
+    # 交互行仍保留箭头
+    assert "->>" in out
+    assert "AI_Agent" in out
+    # 无消息的交互行应补上 ": "（sequenceDiagram 要求消息文本）
+    assert "AI_Agent ->> Reddit: " in out
+
+
+def test_sanitize_sequence_adds_missing_message():
+    """sequenceDiagram 交互行缺消息文本 → 补上 ': '。"""
+    d = """sequenceDiagram
+participant A
+participant B
+A->>B
+"""
+    out = _sanitize_mermaid(d)
+    assert "A->>B: " in out
+
+
+def test_sanitize_class_fixes_uppercase_class_keyword():
+    """classDiagram 误用大写 Class 关键字 → 规范为小写 class。"""
+    d = """classDiagram
+Class AIOfficeSDK {
++edit(): 编辑功能
++calculate(): 计算功能
+}
+"""
+    out = _sanitize_mermaid(d)
+    assert "Class " not in out
+    assert "class AIOfficeSDK" in out
+
+
+def test_sanitize_class_wraps_bare_members():
+    """classDiagram `class X` 后顶格裸写成员 → 合并成花括号块。"""
+    d = """classDiagram
+Class CursorPlugin
++String name
++String version
+"""
+    out = _sanitize_mermaid(d)
+    assert "class CursorPlugin {" in out
+    assert "+String name" in out
+    assert "+String version" in out
+    # 成员被正确收进花括号
+    assert out.index("+String version") < out.index("}")
+
+
+def test_sanitize_class_keeps_clean_class():
+    d = "classDiagram\n class Foo\n +bar()"
+    out = _sanitize_mermaid(d)
+    assert "Foo" in out
 
 
 def test_parse_analyses_sanitizes_diagram():
