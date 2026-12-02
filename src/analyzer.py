@@ -301,7 +301,10 @@ def _sanitize_sequence_diagram(lines: list[str]) -> str:
 
     # 为从 A[标签] 拆出来的 participant 补声明：插到所有 participant 声明行之后、首个交互行之前。
     if node_declared:
-        decls = [f"    participant {re.sub(r'\s+', '_', lbl)} as {lbl}" for lbl in node_declared]
+        decls = []
+        for lbl in node_declared:
+            safe_id = re.sub(r"\s+", "_", lbl)  # 先算好，避免 f-string 内嵌反斜杠（Py3.11 限制）
+            decls.append(f"    participant {safe_id} as {lbl}")
         idx = 0
         # 跳过图型声明首行（sequenceDiagram）等非 participant 的头部行
         while idx < len(final) and final[idx].strip().lower().startswith("sequencediagram"):
