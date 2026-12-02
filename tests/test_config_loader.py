@@ -14,7 +14,7 @@ def test_load_settings_defaults_on_empty_file(tmp_path):
     cfg_dir = _write_config_dir(tmp_path, "", "orgs: []\n", "repos: []\n")
     s = load_settings(cfg_dir)
     assert s.llm_provider == "auto"
-    assert s.github_models_model == "openai/gpt-4o-mini"
+    assert s.github_models_model == "glm-4-flash"
     assert s.max_items_per_run == 30
     assert s.notifier_enabled is False
 

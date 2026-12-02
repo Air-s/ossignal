@@ -13,6 +13,8 @@ class Settings:
     llm_provider: str
     github_models_model: str
     gemini_model: str
+    openai_model: str
+    backup_model: str
     max_items_per_run: int
     trending_days: int
     trending_min_stars: int
@@ -47,8 +49,10 @@ def load_settings(config_dir: Path = CONFIG_DIR) -> Settings:
     notifier = raw.get("notifier", {})
     return Settings(
         llm_provider=llm.get("provider", "auto"),
-        github_models_model=llm.get("openai", {}).get("model", "openai/gpt-4o-mini"),
+        github_models_model=llm.get("openai", {}).get("model", "glm-4-flash"),
         gemini_model=llm.get("gemini", {}).get("model", "gemini-3.8-flash"),
+        openai_model=llm.get("openai", {}).get("model", "glm-4-flash"),
+        backup_model=llm.get("backup", {}).get("model", "glm-4-flash"),
         max_items_per_run=raw.get("analysis", {}).get("max_items_per_run", 30),
         trending_days=raw.get("analysis", {}).get("trending_days", 7),
         trending_min_stars=raw.get("analysis", {}).get("trending_min_stars", 50),

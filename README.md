@@ -15,15 +15,22 @@
 ## 快速开始
 
 1. Fork 或 push 本仓库到你的 GitHub 账号
-2. 仓库 Settings → Secrets 添加 LLM 密钥（至少一个）：
-   - `GEMINI_API_KEY`：Google Gemini（provider 设为 `gemini` 或 `auto` 会自动选用）
-   - `OPENAI_API_KEY` + `OPENAI_BASE_URL`（+ 可选 `OPENAI_MODEL`）：任意 OpenAI 兼容端点，如 Groq、OpenRouter、DeepSeek（provider 设为 `openai`）
+2. 仓库 Settings → Secrets 添加 LLM 密钥：
+   - `OPENAI_API_KEY` + `OPENAI_BASE_URL` + `OPENAI_MODEL`：**主 provider（推荐智谱 GLM-4-Flash，长期免费）**
+     - `OPENAI_API_KEY`：智谱 API Key
+     - `OPENAI_BASE_URL`：`https://open.bigmodel.cn/api/paas/v4`
+     - `OPENAI_MODEL`：`glm-4-flash`（不填时默认就是它）
+   - 备用 provider（可选，预留）：主 provider 限流/宕机时自动切换
+     - `BACKUP_API_KEY` + `BACKUP_BASE_URL` + `BACKUP_MODEL`：任意 OpenAI 兼容端点（如硅基流动 / 阿里百炼 / DeepSeek）
+   - `GEMINI_API_KEY`：Google Gemini（需把 `settings.yaml` 的 `provider` 显式设为 `gemini`）
    - `WEBHOOK_URL`：飞书自定义机器人或 Server酱地址（可选），同时把 `settings.yaml` 的 `notifier.enabled` 改为 `true`
    - `WEBHOOK_SECRET`（可选）：飞书签名校验
 3. Actions 页签手动触发 `daily-radar` 验证，首次运行建立基线，次日开始产出增量日报
 
 > LLM provider 决策规则：`provider` 显式指定 `gemini` / `openai` 时走指定 provider；
-> `auto`（默认）时优先 Gemini，其次 OpenAI 兼容端点；都没有则降级为纯采集模式。
+> `auto`（默认）时主 = 智谱（`OPENAI_*` 三要素，默认模型 `glm-4-flash`），
+> 备 = 备用 provider（`BACKUP_*` 三要素，未填 key 则不启用）。主备都配置时用
+> 主备链式降级：主 provider 某批失败自动切备胎，备胎也失败才降级为原始信息。
 > 旧的 `github-models` 已退役，不再支持。
 
 ## 配置

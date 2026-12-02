@@ -5,6 +5,7 @@ import pytest
 from src.analyzer import (
     Analysis,
     BaseAnalyzer,
+    FallbackAnalyzer,
     GitHubModelsAnalyzer,
     NoopAnalyzer,
     _parse_analyses,
@@ -27,6 +28,8 @@ def settings(provider="auto"):
         llm_provider=provider,
         github_models_model="m-gh",
         gemini_model="m-gem",
+        openai_model="glm-4-flash",
+        backup_model="glm-4-flash",
         max_items_per_run=30,
         trending_days=1,
         trending_min_stars=100,
@@ -62,12 +65,16 @@ def test_noop_analyzer_passthrough():
     assert result[0].event is events[0]
 
 
-def test_create_analyzer_auto_prefers_gemini_when_key_present(monkeypatch):
+def test_create_analyzer_auto_ignores_gemini_key(monkeypatch):
+    """auto 下主 provider 是智谱（OpenAI 兼容），不再自动优先 Gemini。
+    仅设 GEMINI_API_KEY 而无 OPENAI_* 时，应降级为 Noop（Gemini 只在 provider=gemini 时启用）。"""
     monkeypatch.setenv("GITHUB_TOKEN", "t")
     monkeypatch.setenv("GEMINI_API_KEY", "g")
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("OPENAI_BASE_URL", raising=False)
+    monkeypatch.delenv("BACKUP_API_KEY", raising=False)
     a = create_analyzer(settings("auto"))
-    assert type(a).__name__ == "GeminiAnalyzer"
-    assert a.model == "m-gem"
+    assert isinstance(a, NoopAnalyzer)
 
 
 def test_create_analyzer_auto_uses_openai_compat_without_gemini(monkeypatch):
@@ -113,6 +120,117 @@ def test_create_analyzer_noop_without_keys(monkeypatch):
 def test_create_analyzer_provider_none_short_circuits(monkeypatch):
     monkeypatch.setenv("GITHUB_TOKEN", "t")
     assert isinstance(create_analyzer(settings("none")), NoopAnalyzer)
+
+
+# ---- 主备双 provider 降级 ----
+
+class _StubAnalyzer(BaseAnalyzer):
+    """可指定每条事件成功/失败的假 analyzer，用于验证 fallback 切换。"""
+
+    def __init__(self, succeed: bool):
+        super().__init__()
+        self.succeed = succeed
+        self.calls = 0
+
+    def analyze(self, events):
+        self.calls += 1
+        out = []
+        for e in events:
+            if self.succeed:
+                out.append(Analysis(event=e, summary=f"ok-{e.repo}", category="其他",
+                                    highlights="h", recommendation="r"))
+            else:
+                out.append(Analysis(event=e, summary="", category="未分类",
+                                    highlights="", recommendation="", degraded=True))
+        return out
+
+
+def test_fallback_uses_primary_when_primary_succeeds():
+    primary = _StubAnalyzer(succeed=True)
+    backup = _StubAnalyzer(succeed=True)
+    fa = FallbackAnalyzer([primary, backup])
+    result = fa.analyze([ev("a/b")])
+    assert primary.calls == 1
+    assert backup.calls == 0          # 主成功，备胎不调用
+    assert result[0].degraded is False
+    assert result[0].summary == "ok-a/b"
+
+
+def test_fallback_switches_to_backup_when_primary_fails():
+    primary = _StubAnalyzer(succeed=False)
+    backup = _StubAnalyzer(succeed=True)
+    fa = FallbackAnalyzer([primary, backup])
+    result = fa.analyze([ev("a/b")])
+    assert primary.calls == 1
+    assert backup.calls == 1          # 主失败，切到备胎
+    assert result[0].degraded is False
+    assert result[0].summary == "ok-a/b"
+
+
+def test_fallback_degrades_when_all_providers_fail():
+    primary = _StubAnalyzer(succeed=False)
+    backup = _StubAnalyzer(succeed=False)
+    fa = FallbackAnalyzer([primary, backup])
+    result = fa.analyze([ev("a/b")])
+    assert result[0].degraded is True  # 主备都失败，最终降级
+    assert len(fa.last_errors) == 1
+
+
+def test_fallback_preserves_input_order_on_partial_failure():
+    """主 provider 只成功一部分时，失败条目交备胎，输出顺序仍与输入一致。"""
+    primary = _StubAnalyzer(succeed=True)
+    primary.degraded_for = {"x/z"}   # 只让 x/z 失败
+
+    def _analyze(events):
+        primary.calls += 1
+        out = []
+        for e in events:
+            if e.repo in primary.degraded_for:
+                out.append(Analysis(event=e, summary="", category="未分类",
+                                    highlights="", recommendation="", degraded=True))
+            else:
+                out.append(Analysis(event=e, summary=f"ok-{e.repo}", category="其他",
+                                    highlights="h", recommendation="r"))
+        return out
+
+    primary.analyze = _analyze
+    backup = _StubAnalyzer(succeed=True)
+    fa = FallbackAnalyzer([primary, backup])
+    result = fa.analyze([ev("x/y"), ev("x/z")])
+    assert [x.event.repo for x in result] == ["x/y", "x/z"]
+    assert result[0].summary == "ok-x/y"       # 主成功
+    assert result[1].summary == "ok-x/z"       # 备胎补上
+    assert result[0].degraded is False
+    assert result[1].degraded is False
+
+
+def test_fallback_empty_providers_degrades_all():
+    fa = FallbackAnalyzer([])
+    result = fa.analyze([ev("a/b")])
+    assert result[0].degraded is True
+
+
+def test_create_analyzer_auto_prefers_zhipu_with_backup(monkeypatch):
+    """auto 下：主=智谱，备胎也配置时返回 FallbackAnalyzer。"""
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setenv("OPENAI_API_KEY", "k")
+    monkeypatch.setenv("OPENAI_BASE_URL", "https://open.bigmodel.cn/api/paas/v4")
+    monkeypatch.setenv("BACKUP_API_KEY", "bk")
+    monkeypatch.setenv("BACKUP_BASE_URL", "https://backup.example/v1")
+    a = create_analyzer(settings("auto"))
+    assert isinstance(a, FallbackAnalyzer)
+    assert len(a.providers) == 2
+    assert a.providers[0].model == "glm-4-flash"  # 默认智谱模型
+
+
+def test_create_analyzer_auto_without_backup_is_single_primary(monkeypatch):
+    """auto 下：只配主 provider、无备胎时，返回单个 OpenAICompatAnalyzer（非 fallback）。"""
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setenv("OPENAI_API_KEY", "k")
+    monkeypatch.setenv("OPENAI_BASE_URL", "https://open.bigmodel.cn/api/paas/v4")
+    a = create_analyzer(settings("auto"))
+    assert type(a).__name__ == "OpenAICompatAnalyzer"
+    assert a.model == "glm-4-flash"
 
 
 # ---- 健壮性新增测试 ----

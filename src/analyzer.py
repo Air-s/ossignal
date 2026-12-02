@@ -422,21 +422,91 @@ class NoopAnalyzer(BaseAnalyzer):
         return [_noop_analysis(e) for e in events]
 
 
+class FallbackAnalyzer(BaseAnalyzer):
+    """主备链式降级：主 provider 失败（某批 degraded）时，把失败条目交给备胎重试。
+
+    与逐条降级到 Noop 不同，这里在「批」粒度做 provider 级切换——主 provider 因
+    限流/宕机（如 Gemini 免费层 503 "high demand"）整体不可用时，自动切到备胎，
+    备胎同样失败才最终降级为原始信息。这样单家限流不再影响日报质量。
+
+    注意：本类只负责「整批失败 → 换 provider」，不做条目级合并，因为各 provider
+    返回的 Analysis 与 event 是一一对应的，只需把 degraded 的条目交给下一个
+    provider 重新分析。
+    """
+
+    def __init__(self, providers: list[BaseAnalyzer]):
+        super().__init__()
+        self.providers = providers
+
+    def analyze(self, events: list[Event]) -> list[Analysis]:
+        self.last_errors = []
+        if not events:
+            return []
+        if not self.providers:
+            return [_noop_analysis(e) for e in events]
+
+        # 逐 provider 处理：每轮只把上一轮仍 degraded 的条目交给下一个 provider
+        remaining = events
+        results: dict[str, Analysis] = {}  # key = event.fingerprint()
+
+        for provider in self.providers:
+            if not remaining:
+                break
+            try:
+                batch = provider.analyze(remaining)
+            except Exception as e:  # noqa: BLE001 - provider 异常则整体降级给下一个
+                batch = [_noop_analysis(e) for e in remaining]
+                provider.last_errors = [str(e)]
+
+            # 成功（非 degraded）的写入结果；仍 degraded 的留给下一个 provider
+            still_failed: list[Event] = []
+            for a in batch:
+                if a.degraded:
+                    still_failed.append(a.event)
+                else:
+                    results[a.event.fingerprint()] = a
+            remaining = still_failed
+
+        # 所有 provider 都失败后，用 Noop 兜底并记录错误
+        if remaining:
+            self.last_errors.append(
+                f"{len(remaining)} 条事件在所有 provider 均失败，已降级为原始信息"
+            )
+            for e in remaining:
+                results[e.fingerprint()] = _noop_analysis(e)
+
+        # 按原 events 顺序输出
+        return [results[e.fingerprint()] for e in events]
+
+
+def _build_openai_compat(api_key: str | None, base_url: str | None,
+                         model: str | None) -> BaseAnalyzer | None:
+    """按 OPENAI 兼容三要素构建 analyzer；缺任一要素返回 None（视为未配置）。"""
+    if api_key and base_url:
+        return OpenAICompatAnalyzer(base_url, api_key, model or "")
+    return None
+
+
 def create_analyzer(settings: Settings) -> BaseAnalyzer:
-    """按 provider 配置选择实现。
+    """按 provider 配置选择实现，并支持「主备双 provider 自动降级」。
 
     重要：GitHub Models 已于 2026-07-30 全面退役，models.github.ai 端点只返回
-    text/plain 的 "OK" 占位符，不再提供推理。因此不再支持 github-models provider，
-    自动降级到 Gemini / OpenAI 兼容端点。
+    text/plain 的 "OK" 占位符，不再提供推理。因此不再支持 github-models provider。
 
-    - provider 显式指定 gemini / openai / none 时，走指定 provider；
-    - provider 为 auto 时，有 GEMINI_API_KEY 用 Gemini，否则有 OPENAI_* 用 OpenAI 兼容；
-    - 完全无 Key 时降级 NoopAnalyzer（纯采集模式）。
+    优先级：
+    - provider = none：纯采集模式（NoopAnalyzer）
+    - provider 显式 gemini / openai：走指定 provider（无 key 则 Noop）
+    - provider = auto（默认）：主 = 智谱（OPENAI_* 三要素，默认模型 glm-4-flash），
+      备 = 备用 provider（BACKUP_* 三要素，预留、未填则跳过）。主备都配时用
+      FallbackAnalyzer 链式降级，任一 provider 失败自动切另一个。
+
+    环境变量约定：
+    - 主 provider：OPENAI_API_KEY / OPENAI_BASE_URL / OPENAI_MODEL
+    - 备用 provider：BACKUP_API_KEY / BACKUP_BASE_URL / BACKUP_MODEL
+    备用 provider 未配置（缺 key）时不影响主 provider 正常工作。
     """
     provider = settings.llm_provider
     gemini_key = os.environ.get("GEMINI_API_KEY")
-    openai_key = os.environ.get("OPENAI_API_KEY")
-    openai_base = os.environ.get("OPENAI_BASE_URL")
 
     if provider == "none":
         return NoopAnalyzer()
@@ -445,13 +515,29 @@ def create_analyzer(settings: Settings) -> BaseAnalyzer:
         return GeminiAnalyzer(gemini_key, settings.gemini_model) if gemini_key else NoopAnalyzer()
 
     if provider == "openai":
-        model = os.environ.get("OPENAI_MODEL", settings.github_models_model)
-        return OpenAICompatAnalyzer(openai_base, openai_key, model) if (openai_key and openai_base) else NoopAnalyzer()
+        openai_key = os.environ.get("OPENAI_API_KEY")
+        openai_base = os.environ.get("OPENAI_BASE_URL")
+        model = os.environ.get("OPENAI_MODEL", settings.openai_model)
+        return _build_openai_compat(openai_key, openai_base, model) or NoopAnalyzer()
 
-    # auto（github-models 已退役，不再支持）：优先 Gemini，其次 OpenAI 兼容端点
-    if gemini_key:
-        return GeminiAnalyzer(gemini_key, settings.gemini_model)
-    if openai_key and openai_base:
-        model = os.environ.get("OPENAI_MODEL", settings.github_models_model)
-        return OpenAICompatAnalyzer(openai_base, openai_key, model)
+    # auto：主 = 智谱（OpenAI 兼容），备 = 备用 provider（预留）
+    primary_model = os.environ.get("OPENAI_MODEL", settings.openai_model)
+    primary = _build_openai_compat(
+        os.environ.get("OPENAI_API_KEY"),
+        os.environ.get("OPENAI_BASE_URL"),
+        primary_model,
+    )
+
+    backup = _build_openai_compat(
+        os.environ.get("BACKUP_API_KEY"),
+        os.environ.get("BACKUP_BASE_URL"),
+        os.environ.get("BACKUP_MODEL", settings.backup_model),
+    )
+
+    # 组装主备链：只有配置了的才进入
+    chain = [p for p in (primary, backup) if p is not None]
+    if len(chain) > 1:
+        return FallbackAnalyzer(chain)
+    if len(chain) == 1:
+        return chain[0]
     return NoopAnalyzer()

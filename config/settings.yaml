@@ -3,7 +3,9 @@ llm:
   gemini:
     model: gemini-3.8-flash
   openai:
-    model: openai/gpt-4o-mini   # 作为 OpenAI 兼容端点的默认模型名（可用 OPENAI_MODEL 覆盖）
+    model: glm-4-flash         # 主 provider 默认模型（智谱 GLM-4-Flash 长期免费，可用 OPENAI_MODEL 覆盖）
+  backup:
+    model: glm-4-flash         # 备用 provider 默认模型（可用 BACKUP_MODEL 覆盖；未填 key 则不启用）
 analysis:
   max_items_per_run: 30     # 预留：单次分析条目上限（当前信号层全量采集，正文全量展示）
   trending_days: 7          # 趋势仓库时间窗（天），放宽以提升召回
