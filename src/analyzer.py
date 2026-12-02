@@ -28,7 +28,8 @@ BATCH_INTERVAL = 5      # 批间休眠秒数，降低 TPM 限流概率（免费�
 # 分析缓存 schema 版本：Analysis 字段 / PROMPT 结构变化时递增，旧缓存自动失效。
 # v2：新增 tldr/language/license/keywords/related/action_urgency，diagram 改为结构化 JSON。
 # v3：diagram 回退为 mermaid 代码（并支持按项目类型选图型），旧 JSON 图缓存需失效重算。
-ANALYSIS_SCHEMA_VERSION = 3
+# v4：新增 mermaid 校验修复（_sanitize_mermaid），旧缓存里的坏图需重算修复。
+ANALYSIS_SCHEMA_VERSION = 4
 
 PROMPT = """你是技术雷达分析师，读者是做技术预研的工程师。下面是今日 GitHub 上值得关注的事件列表（JSON）。
 请逐条给出中文分析，严格输出 JSON 数组（不要输出任何解释文字，不要用 markdown 代码块包裹），每项包含：
@@ -319,7 +320,7 @@ def _analysis_from_cache(e: Event, cached: dict) -> Analysis:
         highlights=cached.get("highlights", ""),
         recommendation=cached.get("recommendation", ""),
         interpretation=cached.get("interpretation", ""),
-        diagram=cached.get("diagram", ""),
+        diagram=_sanitize_mermaid(cached.get("diagram", "")),
         tldr=cached.get("tldr", ""),
         language=cached.get("language", ""),
         license=cached.get("license", ""),
