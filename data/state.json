@@ -1,17 +1,17 @@
 {
   "repos": {
     "vllm-project/vllm": {
-      "stars": 98012,
+      "stars": 98013,
       "last_release": "v0.34.0",
       "readme_sha": "d01261427d0535d9e8f2494f1fc6704e6488bbf4"
     },
     "ollama/ollama": {
-      "stars": 188800,
+      "stars": 188803,
       "last_release": "v0.40.19",
       "readme_sha": "2a7dd787dc04fad1536797c7a64f9c3d85fa0782"
     },
     "langchain-ai/langchain": {
-      "stars": 150272,
+      "stars": 150273,
       "last_release": "langchain-core==1.8.5",
       "readme_sha": "aeea8c38765f4a33c777e8755ac2f439132ffbb0"
     },
@@ -26,17 +26,17 @@
       "readme_sha": "d230b6c0ad3a26b49b68b93737c2d652a1e56828"
     },
     "sgl-project/sglang": {
-      "stars": 39286,
+      "stars": 39289,
       "last_release": "v0.5.23",
       "readme_sha": "81cbca3fe2f2dc3f0f9f06ed24d2dab8f14f04d2"
     },
     "ggml-org/llama.cpp": {
-      "stars": 136985,
+      "stars": 136986,
       "last_release": "v1.1.0",
       "readme_sha": "8f2b101415404dd3572543d2750ba6e957ceba5f"
     },
     "lm-sys/FastChat": {
-      "stars": 39550,
+      "stars": 39549,
       "last_release": "v0.2.36",
       "readme_sha": "6510b8ab70acc61e2bf23ff826a7f6f4ad53b71a"
     },
@@ -76,7 +76,7 @@
       "readme_sha": "b661e415aeefb569a3ea002ce9b29e226df2bfdb"
     },
     "redis/redis": {
-      "stars": 77904,
+      "stars": 77905,
       "last_release": "8.12.0",
       "readme_sha": "fcc7c29a1c93f4ac9e3688c2b26ac36c25351675"
     },
@@ -96,7 +96,7 @@
       "readme_sha": "7b768e029f8ad89feae45d31bce9a57d42d9cf5c"
     },
     "prometheus/prometheus": {
-      "stars": 68094,
+      "stars": 68095,
       "last_release": "v3.16.0",
       "readme_sha": "a3aca0783c2aa0ee679234c86e74fc934da08f9d"
     },
@@ -106,7 +106,7 @@
       "readme_sha": "fd07f01107c1ddfa1605e1e70b730b909820928a"
     },
     "pingcap/tidb": {
-      "stars": 40798,
+      "stars": 40799,
       "last_release": "v7.5.8",
       "readme_sha": "11b967a80bf823b4f28a5b11167102de50185156"
     },
@@ -136,7 +136,7 @@
       "readme_sha": "8173eb951062916cc112a8fb7c0e120b1c945975"
     },
     "oven-sh/bun": {
-      "stars": 97160,
+      "stars": 97161,
       "last_release": "bun-v1.4.5",
       "readme_sha": "59c54adabd9da252b7bd9959680bc08592202092"
     },
@@ -146,7 +146,7 @@
       "readme_sha": "234aa55742c2ba6e72bd513956c7d205b4feb550"
     },
     "getsentry/sentry": {
-      "stars": 45912,
+      "stars": 45914,
       "last_release": "26.11.0",
       "readme_sha": "0ec9c2b65d4612c3a9c70eaca316ee870570c905"
     },
@@ -156,7 +156,7 @@
       "readme_sha": "32e1eedc9a9fb2d26b731ce5ae5214a52e289207"
     },
     "containerd/containerd": {
-      "stars": 21552,
+      "stars": 21554,
       "last_release": "v2.4.2",
       "readme_sha": "801f4aeeabc41548de919493b71edeb7a5b22f41"
     }
@@ -250,96 +250,96 @@
     "ziosatya/rob-run-aim"
   ],
   "seen_since": {
-    "sgray58/exitlag": "2026-11-28T04:30:54.711890+00:00",
-    "gary23w/f-ck_data_brokers": "2026-11-30T03:04:13.140354+00:00",
-    "sherwinvishesh/clara": "2026-12-02T07:57:59.051336+00:00",
-    "mikaelsiekiera/dressmaker-trainer-mod-menu": "2026-11-28T10:59:54.432064+00:00",
-    "Ash793318/windows-hardware-monitor": "2026-11-30T03:04:13.140511+00:00",
-    "SanaZawadzki/r6-cheat": "2026-11-28T04:30:54.711926+00:00",
-    "Leaf82770/windows-mica-backdrop-customizer": "2026-11-30T03:04:13.140367+00:00",
-    "oatraven/pro-tools-audio-x64": "2026-12-02T02:42:17.691298+00:00",
-    "Riyak312/valorant-colorbot": "2026-11-28T04:30:54.711938+00:00",
-    "ZiZc3/VI-Patch": "2026-12-02T02:42:17.691248+00:00",
-    "ZigZagBoi1/ScarlettPort": "2026-11-30T03:04:13.140403+00:00",
-    "MadisonMattsson163/grand-theft-auto-iv-the-complete-trainer-mod-menu": "2026-11-28T10:59:54.432046+00:00",
-    "Loris-593/notebook-fan-control-windows": "2026-11-30T03:04:13.140479+00:00",
-    "ryu61903/rust-cheat": "2026-11-28T04:30:54.711852+00:00",
-    "Riven-639/windows-dwm-blur-glass-customizer": "2026-11-30T03:04:13.140490+00:00",
-    "baidu/Unlimited-SVG": "2026-12-01T10:04:40.384778+00:00",
-    "MisaWagner/swbf2-star-wars-battlefront-ii-trainer-mod-menu": "2026-11-28T10:59:54.432031+00:00",
-    "Reukix/Reloc": "2026-11-30T03:04:13.140342+00:00",
-    "schmidt21402/hwid-spoofer": "2026-11-28T04:30:54.711834+00:00",
-    "tylerk9406/forsaken-roblox-script": "2026-11-28T04:30:54.711864+00:00",
-    "riveran0226/windows-explorer-blur-mica": "2026-11-30T03:04:13.140437+00:00",
-    "eikkapine/jaxe": "2026-12-02T02:42:17.691265+00:00",
-    "gomakhalid92-bot/robrun-money-dupe-undetect": "2026-11-27T11:32:42.523437+00:00",
-    "adrianpanagiotou/hyperliquid-trading-bot": "2026-11-28T04:30:54.711872+00:00",
-    "trustno1-coder/VIctory-NVIDIA": "2026-11-30T03:04:13.140256+00:00",
-    "hollow-445/windows-keyboard-manager": "2026-11-30T03:04:13.140416+00:00",
-    "Schmidt42/solana-sniper-bot": "2026-11-28T04:30:54.711905+00:00",
-    "EchoStretch/kstuff-ng": "2026-12-02T02:42:17.691280+00:00",
-    "Sinano80909/postman-enterprise-desktop-pro-patcher-installer": "2026-11-28T10:59:54.431993+00:00",
-    "mioannidis40347/oblivion-tes4-the-elder-scrolls-iv-trainer-mod-menu": "2026-11-28T10:59:54.432052+00:00",
-    "dazacode/vilauncher": "2026-11-27T11:32:42.523502+00:00",
-    "stonemillkeystone33/nsp-box-emulator-x64": "2026-12-02T02:42:17.691283+00:00",
-    "mobilelegendsak47-sketch/rob-run-cheat": "2026-11-27T11:32:42.523454+00:00",
-    "AttilaHuff/roblox-executor-x64": "2026-12-02T02:42:17.691324+00:00",
-    "alesha-pro/llm.asm": "2026-11-30T03:04:13.140309+00:00",
-    "gokayfem/glsl-studies": "2026-12-02T02:42:17.691230+00:00",
-    "flint63-code/gitdesk-windows": "2026-11-30T03:04:13.140459+00:00",
-    "SanaRusso559/bo6-cheat": "2026-11-28T04:30:54.711934+00:00",
-    "Sandra61310/gta-5-mod-menu": "2026-11-28T04:30:54.711912+00:00",
-    "Tencent/OmniEVIE": "2026-11-30T03:03:44.966811+00:00",
-    "Scholz53/pump-fun-bot": "2026-11-28T04:30:54.711897+00:00",
-    "quartzdev666/windows-pdf-editor": "2026-11-30T03:04:13.140379+00:00",
-    "Wangdev0/ebti": "2026-12-02T02:42:17.691211+00:00",
-    "ewabennett38892/xeno-luau-ide": "2026-11-28T10:59:54.431956+00:00",
-    "sblanchard352/overwatch-2-cheat": "2026-11-28T04:30:54.711931+00:00",
-    "sara75512/wave-luau-workspace": "2026-11-28T10:59:54.432018+00:00",
-    "DoubleGhosty/cool_fox": "2026-12-02T02:42:17.691195+00:00",
     "beautifulrem/tdl-next": "2026-12-01T10:05:15.671522+00:00",
-    "riyasasaki450/fortnite-spoofer": "2026-11-28T04:30:54.711942+00:00",
-    "lindawu10389/cs2-cheat": "2026-11-28T04:30:54.711828+00:00",
-    "lobomfz/VIctory-xmem": "2026-12-02T02:42:17.691260+00:00",
-    "SoyeonKaraca/no-mercy-trainer-mod-menu": "2026-11-28T04:30:54.711918+00:00",
-    "Quill400/windows-image-viewer": "2026-11-30T03:04:13.140427+00:00",
-    "shahroz-0/robrun-cheat-undetect": "2026-11-27T11:32:42.523401+00:00",
-    "NarongWalker839/skyrim-special-edition-trainer-mod-menu": "2026-11-28T10:59:54.432057+00:00",
-    "ziosatya/rob-run-aim": "2026-11-27T11:32:42.523429+00:00",
-    "antfu/img-auto-parallax": "2026-12-02T02:51:17.930956+00:00",
-    "QuixiAI/nvdriver": "2026-12-01T10:05:15.671477+00:00",
+    "tylerk9406/forsaken-roblox-script": "2026-11-28T04:30:54.711864+00:00",
     "agarnier471/base-uniswap-sniper-bot": "2026-11-28T04:30:54.711882+00:00",
-    "readmet3xt-lab/foxhound": "2026-12-01T10:05:15.671493+00:00",
+    "QuixiAI/nvdriver": "2026-12-01T10:05:15.671477+00:00",
+    "MisaWagner/swbf2-star-wars-battlefront-ii-trainer-mod-menu": "2026-11-28T10:59:54.432031+00:00",
     "ali1814alali-coder/fl-studio-installer-ralelor": "2026-11-27T11:32:42.523448+00:00",
-    "ndamase107/robrun-mod-trainer": "2026-11-27T11:32:42.523477+00:00",
-    "nexu-io/opengame": "2026-11-30T03:04:13.140317+00:00",
-    "nocta1554/windows-video-downloader-gui": "2026-11-30T03:04:13.140469+00:00",
-    "rJain655/apex-legends-cheat": "2026-11-28T04:30:54.711922+00:00",
-    "park969/elite-dangerous-trainer-mod-menu": "2026-11-28T10:59:54.432041+00:00",
-    "wespreadjam/openaeo": "2026-12-02T02:42:17.691321+00:00",
-    "sol1560/Captae": "2026-11-30T03:04:13.140500+00:00",
-    "TheFoxGames/xeno-rbx-babemar": "2026-11-27T11:32:42.523469+00:00",
-    "Pedro77323/cs2-external": "2026-11-28T04:30:54.711857+00:00",
-    "Robbyant/lingbot-map-v2": "2026-12-02T02:42:17.691329+00:00",
-    "Minho34667/d4-diablo-iv-trainer-mod-menu": "2026-11-28T10:59:54.432061+00:00",
-    "Red2076-arch/waifu2x-image-upscaler-windows": "2026-12-01T10:05:15.671517+00:00",
-    "sergeijang/windows-11-activator": "2026-11-28T04:30:54.711790+00:00",
-    "SecoteFiv29/polymarket-bot": "2026-11-28T04:30:54.711844+00:00",
+    "ZigZagBoi1/ScarlettPort": "2026-11-30T03:04:13.140403+00:00",
+    "dazacode/vilauncher": "2026-11-27T11:32:42.523502+00:00",
     "Nwflower/Reims-Go": "2026-12-02T02:42:17.691145+00:00",
     "nWatanabe8281/horizon-forbidden-west-trainer-mod-menu": "2026-11-28T10:59:54.432035+00:00",
-    "Arekejoker/sprite-turntable": "2026-11-27T11:32:42.523481+00:00",
-    "SanjayWu26480/delta-luau-workspace": "2026-11-28T10:59:54.432024+00:00",
-    "niteshnandan790/robrun-cheat": "2026-11-27T11:32:42.523444+00:00",
-    "mist-8659/windows-mouse-keyboard-sharing-kvm": "2026-11-30T03:04:13.140448+00:00",
-    "HSgod/ps5-fpsunlocker-gta6": "2026-12-02T02:42:17.691311+00:00",
-    "gsmkhulna/cinema-4d-saralen": "2026-11-27T11:32:42.523457+00:00",
-    "leaf7684/windows-modern-media-player": "2026-12-01T10:05:15.671511+00:00",
+    "Wangdev0/ebti": "2026-12-02T02:42:17.691211+00:00",
+    "TheFoxGames/xeno-rbx-babemar": "2026-11-27T11:32:42.523469+00:00",
+    "Minho34667/d4-diablo-iv-trainer-mod-menu": "2026-11-28T10:59:54.432061+00:00",
+    "sblanchard352/overwatch-2-cheat": "2026-11-28T04:30:54.711931+00:00",
+    "MadisonMattsson163/grand-theft-auto-iv-the-complete-trainer-mod-menu": "2026-11-28T10:59:54.432046+00:00",
+    "ZiZc3/VI-Patch": "2026-12-02T02:42:17.691248+00:00",
+    "baidu/Unlimited-SVG": "2026-12-01T10:04:40.384778+00:00",
+    "shahroz-0/robrun-cheat-undetect": "2026-11-27T11:32:42.523401+00:00",
     "Codelab781/windows-clipboard-sync-manager": "2026-11-30T03:04:13.140391+00:00",
-    "fxceless/victory-fork": "2026-11-30T03:04:13.140351+00:00"
+    "sol1560/Captae": "2026-11-30T03:04:13.140500+00:00",
+    "DoubleGhosty/cool_fox": "2026-12-02T02:42:17.691195+00:00",
+    "lobomfz/VIctory-xmem": "2026-12-02T02:42:17.691260+00:00",
+    "sara75512/wave-luau-workspace": "2026-11-28T10:59:54.432018+00:00",
+    "ndamase107/robrun-mod-trainer": "2026-11-27T11:32:42.523477+00:00",
+    "ryu61903/rust-cheat": "2026-11-28T04:30:54.711852+00:00",
+    "fxceless/victory-fork": "2026-11-30T03:04:13.140351+00:00",
+    "Sinano80909/postman-enterprise-desktop-pro-patcher-installer": "2026-11-28T10:59:54.431993+00:00",
+    "ewabennett38892/xeno-luau-ide": "2026-11-28T10:59:54.431956+00:00",
+    "Red2076-arch/waifu2x-image-upscaler-windows": "2026-12-01T10:05:15.671517+00:00",
+    "gsmkhulna/cinema-4d-saralen": "2026-11-27T11:32:42.523457+00:00",
+    "riveran0226/windows-explorer-blur-mica": "2026-11-30T03:04:13.140437+00:00",
+    "eikkapine/jaxe": "2026-12-02T02:42:17.691265+00:00",
+    "Arekejoker/sprite-turntable": "2026-11-27T11:32:42.523481+00:00",
+    "adrianpanagiotou/hyperliquid-trading-bot": "2026-11-28T04:30:54.711872+00:00",
+    "gokayfem/glsl-studies": "2026-12-02T02:42:17.691230+00:00",
+    "Schmidt42/solana-sniper-bot": "2026-11-28T04:30:54.711905+00:00",
+    "rJain655/apex-legends-cheat": "2026-11-28T04:30:54.711922+00:00",
+    "AttilaHuff/roblox-executor-x64": "2026-12-02T02:42:17.691324+00:00",
+    "Reukix/Reloc": "2026-11-30T03:04:13.140342+00:00",
+    "trustno1-coder/VIctory-NVIDIA": "2026-11-30T03:04:13.140256+00:00",
+    "wespreadjam/openaeo": "2026-12-02T02:42:17.691321+00:00",
+    "SanjayWu26480/delta-luau-workspace": "2026-11-28T10:59:54.432024+00:00",
+    "HSgod/ps5-fpsunlocker-gta6": "2026-12-02T02:42:17.691311+00:00",
+    "riyasasaki450/fortnite-spoofer": "2026-11-28T04:30:54.711942+00:00",
+    "nexu-io/opengame": "2026-11-30T03:04:13.140317+00:00",
+    "gomakhalid92-bot/robrun-money-dupe-undetect": "2026-11-27T11:32:42.523437+00:00",
+    "readmet3xt-lab/foxhound": "2026-12-01T10:05:15.671493+00:00",
+    "stonemillkeystone33/nsp-box-emulator-x64": "2026-12-02T02:42:17.691283+00:00",
+    "hollow-445/windows-keyboard-manager": "2026-11-30T03:04:13.140416+00:00",
+    "antfu/img-auto-parallax": "2026-12-02T02:51:17.930956+00:00",
+    "mikaelsiekiera/dressmaker-trainer-mod-menu": "2026-11-28T10:59:54.432064+00:00",
+    "mobilelegendsak47-sketch/rob-run-cheat": "2026-11-27T11:32:42.523454+00:00",
+    "Scholz53/pump-fun-bot": "2026-11-28T04:30:54.711897+00:00",
+    "nocta1554/windows-video-downloader-gui": "2026-11-30T03:04:13.140469+00:00",
+    "quartzdev666/windows-pdf-editor": "2026-11-30T03:04:13.140379+00:00",
+    "oatraven/pro-tools-audio-x64": "2026-12-02T02:42:17.691298+00:00",
+    "sgray58/exitlag": "2026-11-28T04:30:54.711890+00:00",
+    "leaf7684/windows-modern-media-player": "2026-12-01T10:05:15.671511+00:00",
+    "Riven-639/windows-dwm-blur-glass-customizer": "2026-11-30T03:04:13.140490+00:00",
+    "gary23w/f-ck_data_brokers": "2026-11-30T03:04:13.140354+00:00",
+    "SoyeonKaraca/no-mercy-trainer-mod-menu": "2026-11-28T04:30:54.711918+00:00",
+    "sherwinvishesh/clara": "2026-12-02T07:57:59.051336+00:00",
+    "Sandra61310/gta-5-mod-menu": "2026-11-28T04:30:54.711912+00:00",
+    "sergeijang/windows-11-activator": "2026-11-28T04:30:54.711790+00:00",
+    "lindawu10389/cs2-cheat": "2026-11-28T04:30:54.711828+00:00",
+    "EchoStretch/kstuff-ng": "2026-12-02T02:42:17.691280+00:00",
+    "flint63-code/gitdesk-windows": "2026-11-30T03:04:13.140459+00:00",
+    "mist-8659/windows-mouse-keyboard-sharing-kvm": "2026-11-30T03:04:13.140448+00:00",
+    "niteshnandan790/robrun-cheat": "2026-11-27T11:32:42.523444+00:00",
+    "Leaf82770/windows-mica-backdrop-customizer": "2026-11-30T03:04:13.140367+00:00",
+    "Loris-593/notebook-fan-control-windows": "2026-11-30T03:04:13.140479+00:00",
+    "NarongWalker839/skyrim-special-edition-trainer-mod-menu": "2026-11-28T10:59:54.432057+00:00",
+    "schmidt21402/hwid-spoofer": "2026-11-28T04:30:54.711834+00:00",
+    "Tencent/OmniEVIE": "2026-11-30T03:03:44.966811+00:00",
+    "SecoteFiv29/polymarket-bot": "2026-11-28T04:30:54.711844+00:00",
+    "ziosatya/rob-run-aim": "2026-11-27T11:32:42.523429+00:00",
+    "Quill400/windows-image-viewer": "2026-11-30T03:04:13.140427+00:00",
+    "SanaZawadzki/r6-cheat": "2026-11-28T04:30:54.711926+00:00",
+    "SanaRusso559/bo6-cheat": "2026-11-28T04:30:54.711934+00:00",
+    "park969/elite-dangerous-trainer-mod-menu": "2026-11-28T10:59:54.432041+00:00",
+    "Ash793318/windows-hardware-monitor": "2026-11-30T03:04:13.140511+00:00",
+    "Riyak312/valorant-colorbot": "2026-11-28T04:30:54.711938+00:00",
+    "Robbyant/lingbot-map-v2": "2026-12-02T02:42:17.691329+00:00",
+    "Pedro77323/cs2-external": "2026-11-28T04:30:54.711857+00:00",
+    "mioannidis40347/oblivion-tes4-the-elder-scrolls-iv-trainer-mod-menu": "2026-11-28T10:59:54.432052+00:00",
+    "alesha-pro/llm.asm": "2026-11-30T03:04:13.140309+00:00"
   },
   "http_cache": {
     "/repos/vllm-project/vllm?": {
-      "etag": "W/\"92527609bd9977fa2a367ecf3094488ab1d151c8e6fb471b7460043de3b4c5a3\"",
+      "etag": "W/\"c00ac3a18a4515ee44c227cbb9c6ccdbcb04096a97bf5eb655ea1b0ed2518064\"",
       "json": {
         "id": 599547518,
         "node_id": "R_kgDOI7xefg",
@@ -408,16 +408,16 @@
         "releases_url": "https://api.github.com/repos/vllm-project/vllm/releases{/id}",
         "deployments_url": "https://api.github.com/repos/vllm-project/vllm/deployments",
         "created_at": "2023-02-09T11:23:20Z",
-        "updated_at": "2026-12-02T08:07:28Z",
-        "pushed_at": "2026-12-02T08:03:38Z",
+        "updated_at": "2026-12-02T08:16:07Z",
+        "pushed_at": "2026-12-02T08:11:50Z",
         "git_url": "git://github.com/vllm-project/vllm.git",
         "ssh_url": "git@github.com:vllm-project/vllm.git",
         "clone_url": "https://github.com/vllm-project/vllm.git",
         "svn_url": "https://github.com/vllm-project/vllm",
         "homepage": "https://vllm.ai",
         "size": 397359,
-        "stargazers_count": 98012,
-        "watchers_count": 98012,
+        "stargazers_count": 98013,
+        "watchers_count": 98013,
         "language": "Python",
         "has_issues": true,
         "has_projects": true,
@@ -425,11 +425,11 @@
         "has_wiki": false,
         "has_pages": false,
         "has_discussions": true,
-        "forks_count": 25601,
+        "forks_count": 25600,
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 11618,
+        "open_issues_count": 11620,
         "license": {
           "key": "apache-2.0",
           "name": "Apache License 2.0",
@@ -465,9 +465,9 @@
           "transformer"
         ],
         "visibility": "public",
-        "forks": 25601,
-        "open_issues": 11618,
-        "watchers": 98012,
+        "forks": 25600,
+        "open_issues": 11620,
+        "watchers": 98013,
         "default_branch": "main",
         "permissions": {
           "admin": false,
@@ -499,12 +499,12 @@
           "user_view_type": "public",
           "site_admin": false
         },
-        "network_count": 25601,
+        "network_count": 25600,
         "subscribers_count": 612
       }
     },
     "/repos/vllm-project/vllm/releases/latest?": {
-      "etag": "W/\"d298ce143db158c7810ad433249383fd4200b73ac6dd982c8f7fa90bd86fc202\"",
+      "etag": "W/\"fadaf22e8a38b340ddeacf45ba852f3bfca10056fbc969bc789b6994a7649e58\"",
       "json": {
         "url": "https://api.github.com/repos/vllm-project/vllm/releases/447739190",
         "assets_url": "https://api.github.com/repos/vllm-project/vllm/releases/447739190/assets",
@@ -574,7 +574,7 @@
             "state": "uploaded",
             "size": 34281752,
             "digest": "sha256:cd0abe2a9d698bc0bef36ac9aa38da34307c53572ddee60ca35faef280af99d2",
-            "download_count": 4326,
+            "download_count": 4331,
             "created_at": "2026-11-16T23:49:58Z",
             "updated_at": "2026-11-16T23:50:01Z",
             "browser_download_url": "https://github.com/vllm-project/vllm/releases/download/v0.34.0/vllm-0.34.0%2Bcpu-cp38-abi3-macosx_11_0_arm64.whl"
@@ -610,7 +610,7 @@
             "state": "uploaded",
             "size": 78561625,
             "digest": "sha256:2621c0e1f231b09bd225f316447ad87ad9a857e582c08ed7f5cf735a3084225d",
-            "download_count": 1665,
+            "download_count": 1666,
             "created_at": "2026-11-16T23:49:58Z",
             "updated_at": "2026-11-16T23:50:04Z",
             "browser_download_url": "https://github.com/vllm-project/vllm/releases/download/v0.34.0/vllm-0.34.0%2Bcpu-cp38-abi3-manylinux_2_39_aarch64.whl"
@@ -646,7 +646,7 @@
             "state": "uploaded",
             "size": 163849325,
             "digest": "sha256:47fc0adfbbb00168d5a755b08a4b5fbde7e180c91c0a065221e7a253b8bbb5ff",
-            "download_count": 5269,
+            "download_count": 5272,
             "created_at": "2026-11-16T23:49:58Z",
             "updated_at": "2026-11-16T23:50:09Z",
             "browser_download_url": "https://github.com/vllm-project/vllm/releases/download/v0.34.0/vllm-0.34.0%2Bcpu-cp38-abi3-manylinux_2_39_x86_64.whl"
@@ -718,7 +718,7 @@
             "state": "uploaded",
             "size": 238960498,
             "digest": "sha256:7d96231fc141ad4b3a441292b77362b285b335ca7d1b0e2ab441d4ebde82f405",
-            "download_count": 12627,
+            "download_count": 12636,
             "created_at": "2026-11-16T23:49:58Z",
             "updated_at": "2026-11-16T23:50:13Z",
             "browser_download_url": "https://github.com/vllm-project/vllm/releases/download/v0.34.0/vllm-0.34.0-cp38-abi3-manylinux_2_28_aarch64.whl"
@@ -754,7 +754,7 @@
             "state": "uploaded",
             "size": 239039932,
             "digest": "sha256:79ca4b3cd74aec08c4bf476bdf0cb15735b605ae5368526a2faae1e30f044ca2",
-            "download_count": 13620,
+            "download_count": 13630,
             "created_at": "2026-11-16T23:50:02Z",
             "updated_at": "2026-11-16T23:50:15Z",
             "browser_download_url": "https://github.com/vllm-project/vllm/releases/download/v0.34.0/vllm-0.34.0-cp38-abi3-manylinux_2_28_x86_64.whl"
@@ -836,7 +836,7 @@
       }
     },
     "/repos/ollama/ollama?": {
-      "etag": "W/\"3fd724a25ad4748bbb948adb39d5bef610c2eca5be806f18de25fc7d4c75b2ae\"",
+      "etag": "W/\"b22ea0bfc94da3bc530c41fcf49c9cacaf184d6e2e6f3b0ce7581414cda7974b\"",
       "json": {
         "id": 658928958,
         "node_id": "R_kgDOJ0Z1Pg",
@@ -905,7 +905,7 @@
         "releases_url": "https://api.github.com/repos/ollama/ollama/releases{/id}",
         "deployments_url": "https://api.github.com/repos/ollama/ollama/deployments",
         "created_at": "2023-06-26T19:39:32Z",
-        "updated_at": "2026-12-02T07:30:29Z",
+        "updated_at": "2026-12-02T08:21:57Z",
         "pushed_at": "2026-12-02T07:55:53Z",
         "git_url": "git://github.com/ollama/ollama.git",
         "ssh_url": "git@github.com:ollama/ollama.git",
@@ -913,8 +913,8 @@
         "svn_url": "https://github.com/ollama/ollama",
         "homepage": "https://ollama.com",
         "size": 98537,
-        "stargazers_count": 188800,
-        "watchers_count": 188800,
+        "stargazers_count": 188803,
+        "watchers_count": 188803,
         "language": "Go",
         "has_issues": true,
         "has_projects": false,
@@ -926,7 +926,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 4908,
+        "open_issues_count": 4909,
         "license": {
           "key": "mit",
           "name": "MIT License",
@@ -957,8 +957,8 @@
         ],
         "visibility": "public",
         "forks": 19329,
-        "open_issues": 4908,
-        "watchers": 188800,
+        "open_issues": 4909,
+        "watchers": 188803,
         "default_branch": "main",
         "permissions": {
           "admin": false,
@@ -995,7 +995,7 @@
       }
     },
     "/repos/ollama/ollama/releases/latest?": {
-      "etag": "W/\"6ee0d9bfc51a14cf544c356086770fbfd472c15c4959d723b36b264baa26560b\"",
+      "etag": "W/\"2f509a76b6b5c5ead5532cf27668372a59822b4f4af5676b15e693a78c43815e\"",
       "json": {
         "url": "https://api.github.com/repos/ollama/ollama/releases/459061903",
         "assets_url": "https://api.github.com/repos/ollama/ollama/releases/459061903/assets",
@@ -1065,7 +1065,7 @@
             "state": "uploaded",
             "size": 23242,
             "digest": "sha256:5c69e6e4c9452e3b0f9d8b639a26220638b5eadfc367e178bb2694a50086af5f",
-            "download_count": 69197,
+            "download_count": 69456,
             "created_at": "2026-11-27T21:03:21Z",
             "updated_at": "2026-11-27T21:03:21Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.19/install.ps1"
@@ -1101,7 +1101,7 @@
             "state": "uploaded",
             "size": 15993,
             "digest": "sha256:17659c2456c9e65a3b11056b76da51774911cb822f47bf44f7f3ecc0c40528a8",
-            "download_count": 130808,
+            "download_count": 131248,
             "created_at": "2026-11-27T21:03:22Z",
             "updated_at": "2026-11-27T21:03:22Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.19/install.sh"
@@ -1137,7 +1137,7 @@
             "state": "uploaded",
             "size": 189225505,
             "digest": "sha256:c335802128e9ac33fc0599fa9da661c3d44fbe0dc0176bb6a2f4134386205942",
-            "download_count": 9837,
+            "download_count": 9884,
             "created_at": "2026-11-27T21:03:13Z",
             "updated_at": "2026-11-27T21:03:21Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.19/ollama-darwin.tgz"
@@ -1173,7 +1173,7 @@
             "state": "uploaded",
             "size": 232385746,
             "digest": "sha256:86ece905ada3d389e182426a77ac7dc4311c654ce578810be1a7fdfa9b9a3ef0",
-            "download_count": 756472,
+            "download_count": 758858,
             "created_at": "2026-11-27T21:03:08Z",
             "updated_at": "2026-11-27T21:03:16Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.19/Ollama-darwin.zip"
@@ -1245,7 +1245,7 @@
             "state": "uploaded",
             "size": 1059538173,
             "digest": "sha256:a0441f39adf2c4da3e9513ee8f24e088fdcbc6236eef715e5db0fc2c5ba59985",
-            "download_count": 9342,
+            "download_count": 9358,
             "created_at": "2026-11-27T21:03:15Z",
             "updated_at": "2026-11-27T21:03:53Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.19/ollama-linux-amd64-rocm.tar.zst"
@@ -1281,7 +1281,7 @@
             "state": "uploaded",
             "size": 1649689331,
             "digest": "sha256:8eb99f9dd91c82f4c51a2c891415bfbdf07bd43f627d82514c47dfd613d2070f",
-            "download_count": 133944,
+            "download_count": 134404,
             "created_at": "2026-11-27T21:03:16Z",
             "updated_at": "2026-11-27T21:04:18Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.19/ollama-linux-amd64.tar.zst"
@@ -1317,7 +1317,7 @@
             "state": "uploaded",
             "size": 287936780,
             "digest": "sha256:4d636b32a7a40d72314696be8688c1e4bbd25b747ff8ef006d4b4b55ae17512a",
-            "download_count": 530,
+            "download_count": 533,
             "created_at": "2026-11-27T21:03:17Z",
             "updated_at": "2026-11-27T21:03:29Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.19/ollama-linux-arm64-jetpack6.tar.zst"
@@ -1353,7 +1353,7 @@
             "state": "uploaded",
             "size": 1705316386,
             "digest": "sha256:29e1dd8826628d73c49655b497c70cb3f3c40f7d0d43ca8f8a150a4e6e4dbc72",
-            "download_count": 14427,
+            "download_count": 14496,
             "created_at": "2026-11-27T21:03:18Z",
             "updated_at": "2026-11-27T21:04:20Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.19/ollama-linux-arm64.tar.zst"
@@ -1425,7 +1425,7 @@
             "state": "uploaded",
             "size": 266561816,
             "digest": "sha256:135c1538d578c7abb5042e7392f1ce98fbed77cdfaf74a8e586d25bd05806349",
-            "download_count": 2370,
+            "download_count": 2384,
             "created_at": "2026-11-27T21:03:10Z",
             "updated_at": "2026-11-27T21:03:20Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.19/ollama-windows-amd64-rocm.zip"
@@ -1461,7 +1461,7 @@
             "state": "uploaded",
             "size": 1718318809,
             "digest": "sha256:0114b9f103d783b96f14390cf7f11d0fa360040b3ee9941f370fdee503cca308",
-            "download_count": 61190,
+            "download_count": 61371,
             "created_at": "2026-11-27T21:03:11Z",
             "updated_at": "2026-11-27T21:04:24Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.19/ollama-windows-amd64.zip"
@@ -1497,7 +1497,7 @@
             "state": "uploaded",
             "size": 404875478,
             "digest": "sha256:8f082879da3dca04b04941f4a1f949a1f5ac760bd4ee94461bae42947492c491",
-            "download_count": 1698,
+            "download_count": 1702,
             "created_at": "2026-11-27T21:03:12Z",
             "updated_at": "2026-11-27T21:03:28Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.19/ollama-windows-arm64.zip"
@@ -1533,7 +1533,7 @@
             "state": "uploaded",
             "size": 233223838,
             "digest": "sha256:c938989f515977d56e8b4000573c9643b02aa0e8961f7c76c9c82e6aa7213bbf",
-            "download_count": 25777,
+            "download_count": 25869,
             "created_at": "2026-11-27T21:03:20Z",
             "updated_at": "2026-11-27T21:03:29Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.19/Ollama.dmg"
@@ -1569,7 +1569,7 @@
             "state": "uploaded",
             "size": 1953925384,
             "digest": "sha256:8b5714e2516809bd8b95d136d42846df2d98b87df514cd5508eb69b5e5f43143",
-            "download_count": 892713,
+            "download_count": 895622,
             "created_at": "2026-11-27T21:03:19Z",
             "updated_at": "2026-11-27T21:04:43Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.19/OllamaSetup.exe"
@@ -1605,7 +1605,7 @@
             "state": "uploaded",
             "size": 1368,
             "digest": "sha256:9f41f175fc86149112000b8d02c94beb2cb967cfb535880034dd2597ab8e96aa",
-            "download_count": 11371,
+            "download_count": 11412,
             "created_at": "2026-11-27T21:04:44Z",
             "updated_at": "2026-11-27T21:04:44Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.19/sha256sum.txt"
@@ -1651,7 +1651,7 @@
       }
     },
     "/repos/langchain-ai/langchain?": {
-      "etag": "W/\"7ea758f7b528bb439a377ce51c04c50417a8d934b7da36b50177beac70f45e55\"",
+      "etag": "W/\"cf6e7f5a7b65de9edf913b351882e0587485dd9a9efe340ebb6e68c4d11ad33a\"",
       "json": {
         "id": 552661142,
         "node_id": "R_kgDOIPDwlg",
@@ -1720,16 +1720,16 @@
         "releases_url": "https://api.github.com/repos/langchain-ai/langchain/releases{/id}",
         "deployments_url": "https://api.github.com/repos/langchain-ai/langchain/deployments",
         "created_at": "2022-10-17T02:58:36Z",
-        "updated_at": "2026-12-02T08:02:40Z",
-        "pushed_at": "2026-12-02T08:06:58Z",
+        "updated_at": "2026-12-02T08:20:25Z",
+        "pushed_at": "2026-12-02T08:14:08Z",
         "git_url": "git://github.com/langchain-ai/langchain.git",
         "ssh_url": "git@github.com:langchain-ai/langchain.git",
         "clone_url": "https://github.com/langchain-ai/langchain.git",
         "svn_url": "https://github.com/langchain-ai/langchain",
         "homepage": "https://docs.langchain.com/langchain/",
         "size": 643779,
-        "stargazers_count": 150272,
-        "watchers_count": 150272,
+        "stargazers_count": 150273,
+        "watchers_count": 150273,
         "language": "Python",
         "has_issues": true,
         "has_projects": false,
@@ -1741,7 +1741,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 809,
+        "open_issues_count": 810,
         "license": {
           "key": "mit",
           "name": "MIT License",
@@ -1778,8 +1778,8 @@
         ],
         "visibility": "public",
         "forks": 25220,
-        "open_issues": 809,
-        "watchers": 150272,
+        "open_issues": 810,
+        "watchers": 150273,
         "default_branch": "master",
         "permissions": {
           "admin": false,
@@ -1816,7 +1816,7 @@
       }
     },
     "/repos/langchain-ai/langchain/releases/latest?": {
-      "etag": "W/\"8f739df807d45abdae703eaad4923efa689b98e5e583f3680ac1622308d7e85e\"",
+      "etag": "W/\"ac243ca9e5ea8697849052e8edcc1100926702b8fbea1135250c0df5e7d5764e\"",
       "json": {
         "url": "https://api.github.com/repos/langchain-ai/langchain/releases/458690245",
         "assets_url": "https://api.github.com/repos/langchain-ai/langchain/releases/458690245/assets",
@@ -1955,7 +1955,7 @@
       }
     },
     "/repos/huggingface/transformers?": {
-      "etag": "W/\"d108bca79911faca29e1531351ea68870918b77014ec167df541b2e29fbbdebd\"",
+      "etag": "W/\"52d835a93a5b35a26564d261e10507572cf9d03e90b97ba2763ac313b0bb3a24\"",
       "json": {
         "id": 155220641,
         "node_id": "MDEwOlJlcG9zaXRvcnkxNTUyMjA2NDE=",
@@ -2025,7 +2025,7 @@
         "deployments_url": "https://api.github.com/repos/huggingface/transformers/deployments",
         "created_at": "2018-10-29T13:56:00Z",
         "updated_at": "2026-12-02T07:48:10Z",
-        "pushed_at": "2026-12-02T08:00:00Z",
+        "pushed_at": "2026-12-02T08:17:49Z",
         "git_url": "git://github.com/huggingface/transformers.git",
         "ssh_url": "git@github.com:huggingface/transformers.git",
         "clone_url": "https://github.com/huggingface/transformers.git",
@@ -2119,7 +2119,7 @@
       }
     },
     "/repos/huggingface/transformers/releases/latest?": {
-      "etag": "W/\"9d625cf43c808063e8960b638be5fdc677a7fd87e9501c80de0d508fb1a20977\"",
+      "etag": "W/\"36ba77aa18f32321c1ba943cad18f738da1c006e52985c3629a2a12f193ae5e0\"",
       "json": {
         "url": "https://api.github.com/repos/huggingface/transformers/releases/465143078",
         "assets_url": "https://api.github.com/repos/huggingface/transformers/releases/465143078/assets",
@@ -2186,7 +2186,7 @@
       }
     },
     "/repos/modelscope/modelscope?": {
-      "etag": "W/\"58f297c4e96988d82696d5460318a774da15a7f610b873b1413483c35ee76a29\"",
+      "etag": "W/\"9e567535a26a0fde6179a1b8256e4e320cb97623a01b85f026741209c12e85dc\"",
       "json": {
         "id": 517552648,
         "node_id": "R_kgDOHtk6CA",
@@ -2339,7 +2339,7 @@
       }
     },
     "/repos/modelscope/modelscope/releases/latest?": {
-      "etag": "W/\"5645759cdcfc48a6d9112d4d11c1317ff9487bdb21957ae6dede4dd50365fa70\"",
+      "etag": "W/\"0f5dd687a8bac289c7a012d4c8420c8eda68d3aac4651afc8474651faceb70f3\"",
       "json": {
         "url": "https://api.github.com/repos/modelscope/modelscope/releases/438952240",
         "assets_url": "https://api.github.com/repos/modelscope/modelscope/releases/438952240/assets",
@@ -2406,63 +2406,63 @@
       }
     },
     "/orgs/google/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"ba898cadb616e5829d8e5e35bf9384b69f60fbcae61f7671b25bc5c44f8ef666\"",
+      "etag": "W/\"20a7530bac315975ff3b1fbd4ac5161e27939a1c9bdb3a5daf1766a30fcd3824\"",
       "json": []
     },
     "/orgs/google-deepmind/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"7750135eb779ff9cd36f37c6668722ef011c5a32ca6461c381572994efb631c4\"",
+      "etag": "W/\"ab5a5c6ef36666451b97ece9bcbe5a453e614824ae35f32cb0b507d1e686d7d6\"",
       "json": []
     },
     "/orgs/microsoft/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"c44d0591f1981eacfaaed3181755a4eb6d8f034a68008357c61657e49e6113b4\"",
+      "etag": "W/\"90eed47df45b4a3bead2dfa3edefb5157d6e8875f1f3440705fb780d7e78ca8c\"",
       "json": []
     },
     "/orgs/meta/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"38a132267ddbe23029cd9bdbb311481e7d882cb82211f52682edbf76cf270827\"",
+      "etag": "W/\"d18ceb14b0ef57aa2efdbc96a3242c4d451846c40e15b112c6e4bf256a36da9a\"",
       "json": []
     },
     "/orgs/openai/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"7d5f3d20029fe1357a6e1a70bc0b02ed8152804ff1efe3955539cbaaeea52dd5\"",
+      "etag": "W/\"a675fcb9bb9c89fe8d0c7ba8067506a9e3803b132fcea6c87694875b7b61a294\"",
       "json": []
     },
     "/orgs/NVIDIA/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"ece2b567bb695c7e78a4a224fcdb488b4581c37e213c4a9a35682cf54637f343\"",
+      "etag": "W/\"d76e5806ab649036f89b199c0577f1bbe944a734926013d290a04e696b1b1031\"",
       "json": []
     },
     "/orgs/aws/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"53a5dc8fa3f8ddda720e0b689c776f9ed2934ff4babffb4fcc16d320247fb8db\"",
+      "etag": "W/\"173be746a076005bc5ddaddfdfa7cd227169e848812ba3a0966c2bddd98fa6f3\"",
       "json": []
     },
     "/orgs/alibaba/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"36012d6ee6a715acf59ece3902bd981a7fd82330db595b531c9eb46669f536fe\"",
+      "etag": "W/\"5f81c0e66c643d287e1f3e45e924240ac4f0f2cc2c6b3bce24652d237217f8b8\"",
       "json": []
     },
     "/orgs/tencent/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"b47fc232ea4e362962ad9e720d220cf634df5e49091de604e56df9e5c7016ff4\"",
+      "etag": "W/\"f49a3cb218bd149bde9142f3ec07c6f9a42d9f57bff23e754b5d5c0e193f50b3\"",
       "json": []
     },
     "/orgs/bytedance/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"6b6ceb00e01db158c35a0e2ae3fdc12e76c49a64841d9ddf5d3ec3d75f8eb9cd\"",
+      "etag": "W/\"977c15208c224e821958a494c14c17f847c05234afde0d7914f89de271262df7\"",
       "json": []
     },
     "/orgs/antgroup/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"01cd1ac9b0316b55d677875cf9419722fa43ae0b75790ecc1f8dba18678be85d\"",
+      "etag": "W/\"123b66029f6ab098e9a8f7750177438aa3ce35a1e5a006301c502b922a366da8\"",
       "json": []
     },
     "/orgs/deepseek-ai/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"88f40e95b276555e49975d58f4233b0a30347373f5584e816a1de6264d3d413d\"",
+      "etag": "W/\"08c4f742934dcd2dc44c2d48d827cce2d959c5469371e2a221dfdfb79a63606a\"",
       "json": []
     },
     "/orgs/QwenLM/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"cbc18a7b7a54ce9d2eda89ed3d4a21a893818e4bf03e87026ca70b0e89c011d6\"",
+      "etag": "W/\"1d29c9b78a73d40f752c9fd0b10c4dafd4467679f8dd565ac917d4c8384a5310\"",
       "json": []
     },
     "/orgs/apache/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"1d07aaea73564f69e7ad5fbfb1f359053399831dfb86868e58a3f95c7aefe824\"",
+      "etag": "W/\"11c48980b96e15690e04ab7dd1d04943f5d0e78fbfb4ec1509579e90694645b5\"",
       "json": []
     },
     "/repos/sgl-project/sglang?": {
-      "etag": "W/\"6d2f33bda98cc9b74366fd44764495c0f896c745d5c60ec0daa257b024fcc179\"",
+      "etag": "W/\"103840adb5e685bd42b1a2753443ef554d52f3f8c8f954582c9fde2d570ac3d2\"",
       "json": {
         "id": 740303686,
         "node_id": "R_kgDOLCAjRg",
@@ -2531,16 +2531,16 @@
         "releases_url": "https://api.github.com/repos/sgl-project/sglang/releases{/id}",
         "deployments_url": "https://api.github.com/repos/sgl-project/sglang/deployments",
         "created_at": "2024-01-08T04:15:52Z",
-        "updated_at": "2026-12-02T08:06:07Z",
-        "pushed_at": "2026-12-02T08:04:51Z",
+        "updated_at": "2026-12-02T08:16:09Z",
+        "pushed_at": "2026-12-02T08:22:15Z",
         "git_url": "git://github.com/sgl-project/sglang.git",
         "ssh_url": "git@github.com:sgl-project/sglang.git",
         "clone_url": "https://github.com/sgl-project/sglang.git",
         "svn_url": "https://github.com/sgl-project/sglang",
         "homepage": "https://sglang.io",
         "size": 581427,
-        "stargazers_count": 39286,
-        "watchers_count": 39286,
+        "stargazers_count": 39289,
+        "watchers_count": 39289,
         "language": "Python",
         "has_issues": true,
         "has_projects": false,
@@ -2548,11 +2548,11 @@
         "has_wiki": false,
         "has_pages": false,
         "has_discussions": true,
-        "forks_count": 11052,
+        "forks_count": 11054,
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 7641,
+        "open_issues_count": 7617,
         "license": {
           "key": "apache-2.0",
           "name": "Apache License 2.0",
@@ -2586,9 +2586,9 @@
           "wan"
         ],
         "visibility": "public",
-        "forks": 11052,
-        "open_issues": 7641,
-        "watchers": 39286,
+        "forks": 11054,
+        "open_issues": 7617,
+        "watchers": 39289,
         "default_branch": "main",
         "permissions": {
           "admin": false,
@@ -2620,12 +2620,12 @@
           "user_view_type": "public",
           "site_admin": false
         },
-        "network_count": 11052,
+        "network_count": 11054,
         "subscribers_count": 183
       }
     },
     "/repos/sgl-project/sglang/releases/latest?": {
-      "etag": "W/\"e363bc1f4ca963dcf4d7015c5b26b157d45b44a8b5109af727a9270b9a7a2cba\"",
+      "etag": "W/\"37363f603325119416ef6a1d61be21e3a662431332ae3bfca761c594209c1e5f\"",
       "json": {
         "url": "https://api.github.com/repos/sgl-project/sglang/releases/432026534",
         "assets_url": "https://api.github.com/repos/sgl-project/sglang/releases/432026534/assets",
@@ -2704,7 +2704,7 @@
       }
     },
     "/repos/ggml-org/llama.cpp?": {
-      "etag": "W/\"4e282e8788953810057f0cf13b2155a3bff8b552ea305ff8423a640962d503a2\"",
+      "etag": "W/\"15caded888309b8dbe79deb39f30bbbeda4b23b7d39f8b9a50dae66b4fa9d80f\"",
       "json": {
         "id": 612354784,
         "node_id": "R_kgDOJH_K4A",
@@ -2773,16 +2773,16 @@
         "releases_url": "https://api.github.com/repos/ggml-org/llama.cpp/releases{/id}",
         "deployments_url": "https://api.github.com/repos/ggml-org/llama.cpp/deployments",
         "created_at": "2023-03-10T18:58:00Z",
-        "updated_at": "2026-12-02T08:06:20Z",
-        "pushed_at": "2026-12-02T07:19:35Z",
+        "updated_at": "2026-12-02T08:11:47Z",
+        "pushed_at": "2026-12-02T08:22:36Z",
         "git_url": "git://github.com/ggml-org/llama.cpp.git",
         "ssh_url": "git@github.com:ggml-org/llama.cpp.git",
         "clone_url": "https://github.com/ggml-org/llama.cpp.git",
         "svn_url": "https://github.com/ggml-org/llama.cpp",
         "homepage": "https://llama.app",
         "size": 525385,
-        "stargazers_count": 136985,
-        "watchers_count": 136985,
+        "stargazers_count": 136986,
+        "watchers_count": 136986,
         "language": "C++",
         "has_issues": true,
         "has_projects": true,
@@ -2813,7 +2813,7 @@
         "visibility": "public",
         "forks": 26377,
         "open_issues": 2734,
-        "watchers": 136985,
+        "watchers": 136986,
         "default_branch": "master",
         "permissions": {
           "admin": false,
@@ -2850,7 +2850,7 @@
       }
     },
     "/repos/ggml-org/llama.cpp/releases/latest?": {
-      "etag": "W/\"b1bcf89b4d03e61eb51907ac617c52f1128741929e63ab63e60826ab464db367\"",
+      "etag": "W/\"67d891740270f773666b49381c3b0cc4b77a98c1fb27428791ebf1b5ee127e5a\"",
       "json": {
         "url": "https://api.github.com/repos/ggml-org/llama.cpp/releases/459181980",
         "assets_url": "https://api.github.com/repos/ggml-org/llama.cpp/releases/459181980/assets",
@@ -2920,7 +2920,7 @@
             "state": "uploaded",
             "size": 7,
             "digest": "sha256:096db3b09c5541c8ab7bd8032f96d00c04dd737fd857fcb6801af28e24d66b58",
-            "download_count": 35920,
+            "download_count": 36013,
             "created_at": "2026-11-26T09:16:48Z",
             "updated_at": "2026-11-26T09:16:49Z",
             "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/v1.1.0/nightly-tag.txt"
@@ -2965,7 +2965,7 @@
       }
     },
     "/repos/lm-sys/FastChat?": {
-      "etag": "W/\"c34dfc1eed5e6d28ffe4021d4822885a34642318646059aef71698d28f497850\"",
+      "etag": "W/\"dec3c74cbe8c14c7fb08665479fad2b9cb7dbc1a6d5281b36f1cc797dfb38a82\"",
       "json": {
         "id": 615882673,
         "node_id": "R_kgDOJLWfsQ",
@@ -3034,7 +3034,7 @@
         "releases_url": "https://api.github.com/repos/lm-sys/FastChat/releases{/id}",
         "deployments_url": "https://api.github.com/repos/lm-sys/FastChat/deployments",
         "created_at": "2023-03-19T00:18:02Z",
-        "updated_at": "2026-12-02T03:20:27Z",
+        "updated_at": "2026-12-02T08:19:35Z",
         "pushed_at": "2026-05-01T00:25:53Z",
         "git_url": "git://github.com/lm-sys/FastChat.git",
         "ssh_url": "git@github.com:lm-sys/FastChat.git",
@@ -3042,8 +3042,8 @@
         "svn_url": "https://github.com/lm-sys/FastChat",
         "homepage": "",
         "size": 35323,
-        "stargazers_count": 39550,
-        "watchers_count": 39550,
+        "stargazers_count": 39549,
+        "watchers_count": 39549,
         "language": "Python",
         "has_issues": true,
         "has_projects": false,
@@ -3072,7 +3072,7 @@
         "visibility": "public",
         "forks": 4765,
         "open_issues": 1039,
-        "watchers": 39550,
+        "watchers": 39549,
         "default_branch": "main",
         "permissions": {
           "admin": false,
@@ -3109,7 +3109,7 @@
       }
     },
     "/repos/lm-sys/FastChat/releases/latest?": {
-      "etag": "W/\"c9f92c93f6ed306fb9ad9f975a85fcf07267ea052d0b6326abd9764b05febc05\"",
+      "etag": "W/\"dfa510a0fdce1be631fa30f99de3999921ae4faddcbb45d1345f9febb7acf2a7\"",
       "json": {
         "url": "https://api.github.com/repos/lm-sys/FastChat/releases/141537910",
         "assets_url": "https://api.github.com/repos/lm-sys/FastChat/releases/141537910/assets",
@@ -3188,7 +3188,7 @@
       }
     },
     "/repos/pytorch/pytorch?": {
-      "etag": "W/\"e00fcd81623e8b3331707b3947123f882cd8956c6c7b86af77b10b21d9e5f22c\"",
+      "etag": "W/\"6a5ed4e94e84200ffe31c9dc6982c73acbdcd34f128fa8872707fb0f3c16835a\"",
       "json": {
         "id": 65600975,
         "node_id": "MDEwOlJlcG9zaXRvcnk2NTYwMDk3NQ==",
@@ -3258,7 +3258,7 @@
         "deployments_url": "https://api.github.com/repos/pytorch/pytorch/deployments",
         "created_at": "2016-08-13T05:26:41Z",
         "updated_at": "2026-12-02T07:07:46Z",
-        "pushed_at": "2026-12-02T08:09:12Z",
+        "pushed_at": "2026-12-02T08:23:57Z",
         "git_url": "git://github.com/pytorch/pytorch.git",
         "ssh_url": "org-21003710@github.com:pytorch/pytorch.git",
         "clone_url": "https://github.com/pytorch/pytorch.git",
@@ -3274,11 +3274,11 @@
         "has_wiki": true,
         "has_pages": false,
         "has_discussions": false,
-        "forks_count": 30660,
+        "forks_count": 30659,
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 18823,
+        "open_issues_count": 18811,
         "license": {
           "key": "other",
           "name": "Other",
@@ -3302,8 +3302,8 @@
           "tensor"
         ],
         "visibility": "public",
-        "forks": 30660,
-        "open_issues": 18823,
+        "forks": 30659,
+        "open_issues": 18811,
         "watchers": 105882,
         "default_branch": "main",
         "permissions": {
@@ -3336,12 +3336,12 @@
           "user_view_type": "public",
           "site_admin": false
         },
-        "network_count": 30660,
+        "network_count": 30659,
         "subscribers_count": 1809
       }
     },
     "/repos/pytorch/pytorch/releases/latest?": {
-      "etag": "W/\"fe3ad14a8fcd84c609e9233639025a39651d73db5a6b96036f720254373bfc8f\"",
+      "etag": "W/\"897ccc5faca158167be65bc401902284692043e7a673b0496c4bcd67ca199ce6\"",
       "json": {
         "url": "https://api.github.com/repos/pytorch/pytorch/releases/426958393",
         "assets_url": "https://api.github.com/repos/pytorch/pytorch/releases/426958393/assets",
@@ -3411,7 +3411,7 @@
             "state": "uploaded",
             "size": 801431561,
             "digest": "sha256:d0688c9feb1139c6304675c41f4c5fbb8e5b084f19a83d9f95ddcb10ced9e3e7",
-            "download_count": 7739,
+            "download_count": 7746,
             "created_at": "2026-10-28T18:27:06Z",
             "updated_at": "2026-10-28T18:34:30Z",
             "browser_download_url": "https://github.com/pytorch/pytorch/releases/download/v2.15.0/pytorch-v2.15.0.tar.gz"
@@ -3492,7 +3492,7 @@
       }
     },
     "/repos/tensorflow/tensorflow?": {
-      "etag": "W/\"2bc69d0760577624798731c51e3270e5f771ff46b1ddaf1be9f596d7a32c48ef\"",
+      "etag": "W/\"bfa500ded92a21dd15060c565fd4f01a4b7946f9af037d55874e2d3c185e826d\"",
       "json": {
         "id": 45717250,
         "node_id": "MDEwOlJlcG9zaXRvcnk0NTcxNzI1MA==",
@@ -3562,7 +3562,7 @@
         "deployments_url": "https://api.github.com/repos/tensorflow/tensorflow/deployments",
         "created_at": "2015-11-07T01:19:20Z",
         "updated_at": "2026-12-02T07:22:21Z",
-        "pushed_at": "2026-12-02T08:08:02Z",
+        "pushed_at": "2026-12-02T08:23:43Z",
         "git_url": "git://github.com/tensorflow/tensorflow.git",
         "ssh_url": "git@github.com:tensorflow/tensorflow.git",
         "clone_url": "https://github.com/tensorflow/tensorflow.git",
@@ -3582,7 +3582,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 3463,
+        "open_issues_count": 3465,
         "license": {
           "key": "apache-2.0",
           "name": "Apache License 2.0",
@@ -3607,7 +3607,7 @@
         ],
         "visibility": "public",
         "forks": 77312,
-        "open_issues": 3463,
+        "open_issues": 3465,
         "watchers": 201954,
         "default_branch": "master",
         "permissions": {
@@ -3654,7 +3654,7 @@
       }
     },
     "/repos/tensorflow/tensorflow/releases/latest?": {
-      "etag": "W/\"ecc20ef6288dae0f09666a2b919f4bd7ba44337ba597ed02d4ec366ce678ed3a\"",
+      "etag": "W/\"8f2844637f7315f7d823cf303bbebd518f545ac6c59230e170ffb17a78164b4b\"",
       "json": {
         "url": "https://api.github.com/repos/tensorflow/tensorflow/releases/463747531",
         "assets_url": "https://api.github.com/repos/tensorflow/tensorflow/releases/463747531/assets",
@@ -3732,7 +3732,7 @@
       }
     },
     "/repos/apache/mxnet?": {
-      "etag": "W/\"e2211a07e19c4caa60863efe50641b333fa8a4fe0eedc8ecc6bd8ed6fe3b9d94\"",
+      "etag": "W/\"3b26fdb0fd273a6e7cbe1a843ba182c5c1a44666edf756880b699d302fe1a928\"",
       "json": {
         "id": 34864402,
         "node_id": "MDEwOlJlcG9zaXRvcnkzNDg2NDQwMg==",
@@ -3878,7 +3878,7 @@
       }
     },
     "/repos/apache/mxnet/releases/latest?": {
-      "etag": "W/\"07d882ba69387923b13e8a59d93644453f081a568e868ebf7e29c7ca82038601\"",
+      "etag": "W/\"1647e9f2a1c128292f72df3cbf46fb3526b2c81aecde470a35da90141264647f\"",
       "json": {
         "url": "https://api.github.com/repos/apache/mxnet/releases/66513131",
         "assets_url": "https://api.github.com/repos/apache/mxnet/releases/66513131/assets",
@@ -3944,7 +3944,7 @@
       }
     },
     "/repos/jax-ml/jax?": {
-      "etag": "W/\"8de9f9b233439e7bc06f4f90b4349e377752cfe19ec615eb6ad1378472356e62\"",
+      "etag": "W/\"290a4731be48dee9260b8673af11d09f826538ad7774cd178a7abf56445344a1\"",
       "json": {
         "id": 154739597,
         "node_id": "MDEwOlJlcG9zaXRvcnkxNTQ3Mzk1OTc=",
@@ -4034,7 +4034,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 2665,
+        "open_issues_count": 2664,
         "license": {
           "key": "apache-2.0",
           "name": "Apache License 2.0",
@@ -4052,7 +4052,7 @@
         ],
         "visibility": "public",
         "forks": 3974,
-        "open_issues": 2665,
+        "open_issues": 2664,
         "watchers": 36708,
         "default_branch": "main",
         "permissions": {
@@ -4096,7 +4096,7 @@
       }
     },
     "/repos/jax-ml/jax/releases/latest?": {
-      "etag": "W/\"b35d6d828b437e107ab07d1483fe733ceec92f8a68dd15a9324c2f8bd1477a77\"",
+      "etag": "W/\"9258dea5d01246764761d6d1834b5a2a46e57ca3fb8fbeb342d61bc5526d8690\"",
       "json": {
         "url": "https://api.github.com/repos/jax-ml/jax/releases/450071758",
         "assets_url": "https://api.github.com/repos/jax-ml/jax/releases/450071758/assets",
@@ -4174,7 +4174,7 @@
       }
     },
     "/repos/kubernetes/kubernetes?": {
-      "etag": "W/\"58f6461e6fa44d03fe93501ba1da13ff56b85a4b1c8c13e04ca4bb2e16cc1807\"",
+      "etag": "W/\"8e9c4351783d9b16c8f5f6ce88e1148e2698de8db8d0aa52fe61169f0f9198ff\"",
       "json": {
         "id": 20580498,
         "node_id": "MDEwOlJlcG9zaXRvcnkyMDU4MDQ5OA==",
@@ -4323,7 +4323,7 @@
       }
     },
     "/repos/kubernetes/kubernetes/releases/latest?": {
-      "etag": "W/\"c5636576874dd125e0c76d52ae1fdbaa454bbbd9e4285b84b68632c124fc1821\"",
+      "etag": "W/\"a142ebc1261064c78ddddf61487fdb883dfe0c900d7b6e67dbc021b45c996e90\"",
       "json": {
         "url": "https://api.github.com/repos/kubernetes/kubernetes/releases/458262337",
         "assets_url": "https://api.github.com/repos/kubernetes/kubernetes/releases/458262337/assets",
@@ -4401,7 +4401,7 @@
       }
     },
     "/repos/envoyproxy/envoy?": {
-      "etag": "W/\"44c1ec9dd5836d738e9bdce3f6816fe798bb79328678a5bbee98b7d2bee62375\"",
+      "etag": "W/\"5a84fb1fa933345acd668dc93e489a7b66bc0f754f6665af2ae5d9c6a222202e\"",
       "json": {
         "id": 65214191,
         "node_id": "MDEwOlJlcG9zaXRvcnk2NTIxNDE5MQ==",
@@ -4554,7 +4554,7 @@
       }
     },
     "/repos/envoyproxy/envoy/releases/latest?": {
-      "etag": "W/\"2ed2908e8f905c18863f0e1ff8bb811e97d636af49691b4d02d7092b4ba01e2e\"",
+      "etag": "W/\"ea02ef8b5842f063956e50d1528e66c480e9fa2b36245477c69f464d79b20242\"",
       "json": {
         "url": "https://api.github.com/repos/envoyproxy/envoy/releases/424953653",
         "assets_url": "https://api.github.com/repos/envoyproxy/envoy/releases/424953653/assets",
@@ -4624,7 +4624,7 @@
             "state": "uploaded",
             "size": 1447,
             "digest": "sha256:f4f8c10ccca31a1e94db05bec1ee0b7e254a8b3b43b429bbfb8c4b2fe2e858d5",
-            "download_count": 3335,
+            "download_count": 3336,
             "created_at": "2026-10-27T01:51:59Z",
             "updated_at": "2026-10-27T01:51:59Z",
             "browser_download_url": "https://github.com/envoyproxy/envoy/releases/download/v1.40.2/checksums.txt.asc"
@@ -4696,7 +4696,7 @@
             "state": "uploaded",
             "size": 103837096,
             "digest": "sha256:b9d6d1e06dd5838a3506de9f4deebad3de9a2ce6cadb87cd76222ca286213baf",
-            "download_count": 12731,
+            "download_count": 12740,
             "created_at": "2026-10-27T01:51:59Z",
             "updated_at": "2026-10-27T01:52:03Z",
             "browser_download_url": "https://github.com/envoyproxy/envoy/releases/download/v1.40.2/envoy-1.40.2-linux-aarch_64"
@@ -4732,7 +4732,7 @@
             "state": "uploaded",
             "size": 106860504,
             "digest": "sha256:1d64506e25c1844f146162ddb2ece7010fa4e784faddb40a079021491f1f03cc",
-            "download_count": 49840,
+            "download_count": 49892,
             "created_at": "2026-10-27T01:52:00Z",
             "updated_at": "2026-10-27T01:52:05Z",
             "browser_download_url": "https://github.com/envoyproxy/envoy/releases/download/v1.40.2/envoy-1.40.2-linux-x86_64"
@@ -4849,7 +4849,7 @@
       }
     },
     "/repos/istio/istio?": {
-      "etag": "W/\"2ac21ef8e27f9bc9ab39fbb32f4db73921bfde8bd11e678d53411d162aaf4851\"",
+      "etag": "W/\"0ca18d186e41ba4ecd994c31a53949752c4d51db921a22c8a068993bf7889e1b\"",
       "json": {
         "id": 74175805,
         "node_id": "MDEwOlJlcG9zaXRvcnk3NDE3NTgwNQ==",
@@ -5010,7 +5010,7 @@
       }
     },
     "/repos/istio/istio/releases/latest?": {
-      "etag": "W/\"3ecc8ad1e77f019d98ef778a37b31a24d726c6e01c6d275c83ad0d0787a64b7f\"",
+      "etag": "W/\"d0b2a59536d9c56bea8e106584bb8bc371aeb4f87d9bf7cefefab3aedaed49c0\"",
       "json": {
         "url": "https://api.github.com/repos/istio/istio/releases/439514312",
         "assets_url": "https://api.github.com/repos/istio/istio/releases/439514312/assets",
@@ -5080,7 +5080,7 @@
             "state": "uploaded",
             "size": 30803153,
             "digest": "sha256:b9cc0d427e2742b63ade28e15332a4b5da37ebf2d777a25ba22cc91bbfd51fbf",
-            "download_count": 20914,
+            "download_count": 20919,
             "created_at": "2026-11-09T18:58:42Z",
             "updated_at": "2026-11-09T18:58:44Z",
             "browser_download_url": "https://github.com/istio/istio/releases/download/1.32.0/istio-1.32.0-linux-amd64.tar.gz"
@@ -5728,7 +5728,7 @@
             "state": "uploaded",
             "size": 30424845,
             "digest": "sha256:4771175dec92527cd90ddc7edb3b3abcb32ca2f3bc32b31aa31e0b12ad36f897",
-            "download_count": 14317,
+            "download_count": 14332,
             "created_at": "2026-11-09T18:59:12Z",
             "updated_at": "2026-11-09T18:59:14Z",
             "browser_download_url": "https://github.com/istio/istio/releases/download/1.32.0/istioctl-1.32.0-linux-amd64.tar.gz"
@@ -5764,7 +5764,7 @@
             "state": "uploaded",
             "size": 100,
             "digest": "sha256:b6e9c427004c02980aee1d1ebb588dc641f9930bcbb5d50f1678fc0620487851",
-            "download_count": 3764,
+            "download_count": 3768,
             "created_at": "2026-11-09T18:59:14Z",
             "updated_at": "2026-11-09T18:59:15Z",
             "browser_download_url": "https://github.com/istio/istio/releases/download/1.32.0/istioctl-1.32.0-linux-amd64.tar.gz.sha256"
@@ -6313,7 +6313,7 @@
       }
     },
     "/repos/redis/redis?": {
-      "etag": "W/\"71ebdd5f36a5c594896eade5a96034bb1b1c8495751c9cc89bd88ad0a210a716\"",
+      "etag": "W/\"833189a29befc6a76ddad8c0bcebe53cec75a84e0b3ea16ba2441dee0abb5445\"",
       "json": {
         "id": 156018,
         "node_id": "MDEwOlJlcG9zaXRvcnkxNTYwMTg=",
@@ -6382,16 +6382,16 @@
         "releases_url": "https://api.github.com/repos/redis/redis/releases{/id}",
         "deployments_url": "https://api.github.com/repos/redis/redis/deployments",
         "created_at": "2009-03-21T22:32:25Z",
-        "updated_at": "2026-12-02T07:43:04Z",
-        "pushed_at": "2026-12-02T07:02:11Z",
+        "updated_at": "2026-12-02T08:13:50Z",
+        "pushed_at": "2026-12-02T08:14:09Z",
         "git_url": "git://github.com/redis/redis.git",
         "ssh_url": "git@github.com:redis/redis.git",
         "clone_url": "https://github.com/redis/redis.git",
         "svn_url": "https://github.com/redis/redis",
         "homepage": "http://redis.io",
         "size": 223540,
-        "stargazers_count": 77904,
-        "watchers_count": 77904,
+        "stargazers_count": 77905,
+        "watchers_count": 77905,
         "language": "C",
         "has_issues": true,
         "has_projects": true,
@@ -6403,7 +6403,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 3173,
+        "open_issues_count": 3172,
         "license": {
           "key": "other",
           "name": "Other",
@@ -6440,8 +6440,8 @@
         ],
         "visibility": "public",
         "forks": 24983,
-        "open_issues": 3173,
-        "watchers": 77904,
+        "open_issues": 3172,
+        "watchers": 77905,
         "default_branch": "unstable",
         "permissions": {
           "admin": false,
@@ -6478,7 +6478,7 @@
       }
     },
     "/repos/redis/redis/releases/latest?": {
-      "etag": "W/\"f3a133025cb00130be562cb3c11e185595a8c46b511110716088b06ebf67ddab\"",
+      "etag": "W/\"8a64c62718b5cebd322ba0964c7bc07caad5325cb74ac8321e1c1107631d5fe4\"",
       "json": {
         "url": "https://api.github.com/repos/redis/redis/releases/454445221",
         "assets_url": "https://api.github.com/repos/redis/redis/releases/454445221/assets",
@@ -6548,7 +6548,7 @@
             "state": "uploaded",
             "size": 24314056,
             "digest": "sha256:e9d9fb3a6e62960f064f5281fcb42e99692d2c420701d151fbe4327ff57e30bd",
-            "download_count": 1091,
+            "download_count": 1092,
             "created_at": "2026-11-22T12:51:55Z",
             "updated_at": "2026-11-22T12:51:56Z",
             "browser_download_url": "https://github.com/redis/redis/releases/download/8.12.0/redis-full-8.12.0.tar.gz"
@@ -6593,7 +6593,7 @@
       }
     },
     "/repos/valkey-io/valkey?": {
-      "etag": "W/\"71d6c608784ed470b6346dccf903f2681974a10547223c4c5c218c15ef817450\"",
+      "etag": "W/\"93883b369b5b020dca592855bcdd4fa169d50616d5a164fa3a61ab55fafe3ac8\"",
       "json": {
         "id": 775743011,
         "node_id": "R_kgDOLjzmIw",
@@ -6746,7 +6746,7 @@
       }
     },
     "/repos/valkey-io/valkey/releases/latest?": {
-      "etag": "W/\"17d9130f2f36ba5b6c7ae237e344778be51e3e6474b5de021245d122b4ba0502\"",
+      "etag": "W/\"39843c433bda73516b547814c16c04e5b7929018593cbc055b2dbd4e82f6ea60\"",
       "json": {
         "url": "https://api.github.com/repos/valkey-io/valkey/releases/459028915",
         "assets_url": "https://api.github.com/repos/valkey-io/valkey/releases/459028915/assets",
@@ -6825,7 +6825,7 @@
       }
     },
     "/repos/mongodb/mongo?": {
-      "etag": "W/\"8e96be2eefe29b970d4f5176cac3c2bcee6f9db6bc82ad532d4f5e3b9740cc17\"",
+      "etag": "W/\"354cab01ed24244fbed06ad05c2338f9a87e2dbdf848a437439b4ec8d6e64156\"",
       "json": {
         "id": 108110,
         "node_id": "MDEwOlJlcG9zaXRvcnkxMDgxMTA=",
@@ -7000,7 +7000,7 @@
       }
     },
     "/repos/grafana/grafana?": {
-      "etag": "W/\"b9ace7087df049540b3d56794ee6e5de0bfa5cb161e93b872bba8dff7c5b19d3\"",
+      "etag": "W/\"9d0a3f8b7fef4a42c9e2827d39a7e4420abf93c739702e58be36ac61b18c39c5\"",
       "json": {
         "id": 15111821,
         "node_id": "MDEwOlJlcG9zaXRvcnkxNTExMTgyMQ==",
@@ -7070,7 +7070,7 @@
         "deployments_url": "https://api.github.com/repos/grafana/grafana/deployments",
         "created_at": "2013-12-11T15:59:56Z",
         "updated_at": "2026-12-02T08:01:51Z",
-        "pushed_at": "2026-12-02T07:38:34Z",
+        "pushed_at": "2026-12-02T08:19:52Z",
         "git_url": "git://github.com/grafana/grafana.git",
         "ssh_url": "git@github.com:grafana/grafana.git",
         "clone_url": "https://github.com/grafana/grafana.git",
@@ -7090,7 +7090,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 3245,
+        "open_issues_count": 3244,
         "license": {
           "key": "agpl-3.0",
           "name": "GNU Affero General Public License v3.0",
@@ -7122,7 +7122,7 @@
         ],
         "visibility": "public",
         "forks": 15061,
-        "open_issues": 3245,
+        "open_issues": 3244,
         "watchers": 78397,
         "default_branch": "main",
         "permissions": {
@@ -7160,7 +7160,7 @@
       }
     },
     "/repos/grafana/grafana/releases/latest?": {
-      "etag": "W/\"a056422bc47fb0bc7bb083627fb4b0b6d6ceea5db99eb5ba1b73c7de66107b54\"",
+      "etag": "W/\"dea38b06ddd3dc2ad5726e7eb06e94c2c7aaa0d4975b1b695f1f2ded53ae78b9\"",
       "json": {
         "url": "https://api.github.com/repos/grafana/grafana/releases/457138299",
         "assets_url": "https://api.github.com/repos/grafana/grafana/releases/457138299/assets",
@@ -7518,7 +7518,7 @@
             "state": "uploaded",
             "size": 401742676,
             "digest": "sha256:ab62d8122404cc7510778d4f1c8cd7e8414b95f781a7a3d13f89f07ebb9382a6",
-            "download_count": 603,
+            "download_count": 604,
             "created_at": "2026-11-24T18:02:22Z",
             "updated_at": "2026-11-24T18:03:18Z",
             "browser_download_url": "https://github.com/grafana/grafana/releases/download/v13.3.2/grafana_13.3.2_44555861735_linux_amd64.deb"
@@ -7554,7 +7554,7 @@
             "state": "uploaded",
             "size": 315777409,
             "digest": "sha256:4a54124bc112bc78c610b8242c878c337ad0425b36a38df529daa863ffccae2d",
-            "download_count": 165,
+            "download_count": 167,
             "created_at": "2026-11-24T18:02:22Z",
             "updated_at": "2026-11-24T18:03:16Z",
             "browser_download_url": "https://github.com/grafana/grafana/releases/download/v13.3.2/grafana_13.3.2_44555861735_linux_amd64.rpm"
@@ -7707,7 +7707,7 @@
       }
     },
     "/repos/prometheus/prometheus?": {
-      "etag": "W/\"2e38ada36379856d9da83ad7477c477ced83bbe62bc0c54cea02e1bc57e857a9\"",
+      "etag": "W/\"5cada39a273824d97521a7335ac1749c2c6bb2b9f6d8c52e542af946447277f1\"",
       "json": {
         "id": 6838921,
         "node_id": "MDEwOlJlcG9zaXRvcnk2ODM4OTIx",
@@ -7776,7 +7776,7 @@
         "releases_url": "https://api.github.com/repos/prometheus/prometheus/releases{/id}",
         "deployments_url": "https://api.github.com/repos/prometheus/prometheus/deployments",
         "created_at": "2012-11-24T11:14:12Z",
-        "updated_at": "2026-12-02T07:57:43Z",
+        "updated_at": "2026-12-02T08:12:08Z",
         "pushed_at": "2026-12-01T22:04:11Z",
         "git_url": "git://github.com/prometheus/prometheus.git",
         "ssh_url": "git@github.com:prometheus/prometheus.git",
@@ -7784,8 +7784,8 @@
         "svn_url": "https://github.com/prometheus/prometheus",
         "homepage": "https://prometheus.io/",
         "size": 298677,
-        "stargazers_count": 68094,
-        "watchers_count": 68094,
+        "stargazers_count": 68095,
+        "watchers_count": 68095,
         "language": "Go",
         "has_issues": true,
         "has_projects": true,
@@ -7822,7 +7822,7 @@
         "visibility": "public",
         "forks": 11080,
         "open_issues": 1178,
-        "watchers": 68094,
+        "watchers": 68095,
         "default_branch": "main",
         "permissions": {
           "admin": false,
@@ -7859,7 +7859,7 @@
       }
     },
     "/repos/prometheus/prometheus/releases/latest?": {
-      "etag": "W/\"53cccc58b667eb93a731f1a9c1da99aab46f9dbe63aa10561cda7cc739e10f96\"",
+      "etag": "W/\"2b299b009675487b6719347af3811b48bf8390cd3fb8b31e139a26a5d4f2b5fb\"",
       "json": {
         "url": "https://api.github.com/repos/prometheus/prometheus/releases/435394330",
         "assets_url": "https://api.github.com/repos/prometheus/prometheus/releases/435394330/assets",
@@ -8001,7 +8001,7 @@
             "state": "uploaded",
             "size": 111599006,
             "digest": "sha256:f7c71b553316f822bdd860a3ea527ebefb2f8e944e5b7dfd419ae2653cf3ba01",
-            "download_count": 14260,
+            "download_count": 14273,
             "created_at": "2026-11-05T15:40:34Z",
             "updated_at": "2026-11-05T15:40:38Z",
             "browser_download_url": "https://github.com/prometheus/prometheus/releases/download/v3.16.0/prometheus-3.16.0.darwin-arm64.tar.gz"
@@ -8325,7 +8325,7 @@
             "state": "uploaded",
             "size": 113671675,
             "digest": "sha256:68727009472a2c02e1ff7f062fd5b3e637285bffc8fc2d340c76fb449d6e0f34",
-            "download_count": 326447,
+            "download_count": 326711,
             "created_at": "2026-11-05T15:41:19Z",
             "updated_at": "2026-11-05T15:41:23Z",
             "browser_download_url": "https://github.com/prometheus/prometheus/releases/download/v3.16.0/prometheus-3.16.0.linux-amd64.tar.gz"
@@ -8361,7 +8361,7 @@
             "state": "uploaded",
             "size": 103819916,
             "digest": "sha256:fd8571b8162f4020232d886f17340bcf92e1722985ae3b4c1d096157826c0fbe",
-            "download_count": 27450,
+            "download_count": 27466,
             "created_at": "2026-11-05T15:41:24Z",
             "updated_at": "2026-11-05T15:41:27Z",
             "browser_download_url": "https://github.com/prometheus/prometheus/releases/download/v3.16.0/prometheus-3.16.0.linux-arm64.tar.gz"
@@ -9081,7 +9081,7 @@
             "state": "uploaded",
             "size": 116719126,
             "digest": "sha256:89c03c2f24400fb58668440b6d7226f68564acda27d657e77acfbda42be32cb3",
-            "download_count": 10725,
+            "download_count": 10736,
             "created_at": "2026-11-05T15:42:53Z",
             "updated_at": "2026-11-05T15:42:55Z",
             "browser_download_url": "https://github.com/prometheus/prometheus/releases/download/v3.16.0/prometheus-3.16.0.windows-amd64.zip"
@@ -9189,7 +9189,7 @@
             "state": "uploaded",
             "size": 3380430,
             "digest": "sha256:000a45231f6dd22a5703218aad3ee11da125c8a44d1824a27670416c07531001",
-            "download_count": 3704,
+            "download_count": 3705,
             "created_at": "2026-11-05T15:43:05Z",
             "updated_at": "2026-11-05T15:43:06Z",
             "browser_download_url": "https://github.com/prometheus/prometheus/releases/download/v3.16.0/prometheus-web-ui-3.16.0.tar.gz"
@@ -9225,7 +9225,7 @@
             "state": "uploaded",
             "size": 3725,
             "digest": "sha256:8ad106c1533afc9c650c8d0c10677c4b8820a20d38ab2ab6eeb9a27a3e06f9a3",
-            "download_count": 56897,
+            "download_count": 56933,
             "created_at": "2026-11-05T15:43:07Z",
             "updated_at": "2026-11-05T15:43:07Z",
             "browser_download_url": "https://github.com/prometheus/prometheus/releases/download/v3.16.0/sha256sums.txt"
@@ -9270,7 +9270,7 @@
       }
     },
     "/repos/milvus-io/milvus?": {
-      "etag": "W/\"daeb8a8c90581d18bc326213b0535fdc452fbcb0d5d328cc2bcfe9cef67cab6a\"",
+      "etag": "W/\"e214fd558c082eeecee62315714dd3585585292c36a8ebfad1e4b85d65d83a42\"",
       "json": {
         "id": 208728772,
         "node_id": "MDEwOlJlcG9zaXRvcnkyMDg3Mjg3NzI=",
@@ -9340,7 +9340,7 @@
         "deployments_url": "https://api.github.com/repos/milvus-io/milvus/deployments",
         "created_at": "2019-09-16T06:43:43Z",
         "updated_at": "2026-12-02T08:02:43Z",
-        "pushed_at": "2026-12-02T08:09:02Z",
+        "pushed_at": "2026-12-02T08:16:24Z",
         "git_url": "git://github.com/milvus-io/milvus.git",
         "ssh_url": "git@github.com:milvus-io/milvus.git",
         "clone_url": "https://github.com/milvus-io/milvus.git",
@@ -9433,7 +9433,7 @@
       }
     },
     "/repos/milvus-io/milvus/releases/latest?": {
-      "etag": "W/\"9f43e349c8a0583a6c1e7685574466ed0cba66a5c4c3988c623d172c424b8259\"",
+      "etag": "W/\"4bdfd00e4d63e2757996fc67a34e42632f0f63b7af3032d8a22f482e66327ec9\"",
       "json": {
         "url": "https://api.github.com/repos/milvus-io/milvus/releases/462897373",
         "assets_url": "https://api.github.com/repos/milvus-io/milvus/releases/462897373/assets",
@@ -9539,7 +9539,7 @@
             "state": "uploaded",
             "size": 2738,
             "digest": "sha256:76e63e6ce7d4a205ee11408ebea2ab48d992b0c7884fb6e21509bdc9d3008cc4",
-            "download_count": 209,
+            "download_count": 214,
             "created_at": "2026-11-30T03:56:47Z",
             "updated_at": "2026-11-30T03:56:48Z",
             "browser_download_url": "https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml"
@@ -9572,7 +9572,7 @@
       }
     },
     "/repos/pingcap/tidb?": {
-      "etag": "W/\"9ed6bc72aa3689cb03ab92c36af4c51015d1630a829d6ae87126d57e533417dc\"",
+      "etag": "W/\"e674a1e6bf459078d467fdc9622ebed5f8ffc29a9bd62f8a6f6ad970f3d84b67\"",
       "json": {
         "id": 41986369,
         "node_id": "MDEwOlJlcG9zaXRvcnk0MTk4NjM2OQ==",
@@ -9641,7 +9641,7 @@
         "releases_url": "https://api.github.com/repos/pingcap/tidb/releases{/id}",
         "deployments_url": "https://api.github.com/repos/pingcap/tidb/deployments",
         "created_at": "2015-09-06T04:01:52Z",
-        "updated_at": "2026-12-02T03:55:10Z",
+        "updated_at": "2026-12-02T08:13:19Z",
         "pushed_at": "2026-12-02T08:09:25Z",
         "git_url": "git://github.com/pingcap/tidb.git",
         "ssh_url": "git@github.com:pingcap/tidb.git",
@@ -9649,8 +9649,8 @@
         "svn_url": "https://github.com/pingcap/tidb",
         "homepage": "https://www.tidb.io/",
         "size": 915178,
-        "stargazers_count": 40798,
-        "watchers_count": 40798,
+        "stargazers_count": 40799,
+        "watchers_count": 40799,
         "language": "Go",
         "has_issues": true,
         "has_projects": true,
@@ -9699,7 +9699,7 @@
         "visibility": "public",
         "forks": 6323,
         "open_issues": 7849,
-        "watchers": 40798,
+        "watchers": 40799,
         "default_branch": "master",
         "permissions": {
           "admin": false,
@@ -9736,7 +9736,7 @@
       }
     },
     "/repos/pingcap/tidb/releases/latest?": {
-      "etag": "W/\"7a21bc046e3d80857bee61dd91b8aaf51a08d3aeb24a16b38c9f06f59b5e897d\"",
+      "etag": "W/\"d9236cab383d4550e7a7c4ceab74c587d26982f312204a3f9363e3bcae810759\"",
       "json": {
         "url": "https://api.github.com/repos/pingcap/tidb/releases/390466527",
         "assets_url": "https://api.github.com/repos/pingcap/tidb/releases/390466527/assets",
@@ -9802,7 +9802,7 @@
       }
     },
     "/repos/facebook/react-native?": {
-      "etag": "W/\"21e5fe4d032fd307e7b9354153d04d078e8f861ab88a51d23780df904f6f388c\"",
+      "etag": "W/\"0fee16a67e18f0bc77b476cd079f18d013b72ac69d2e4e00436619c60b44827a\"",
       "json": {
         "id": 29028775,
         "node_id": "MDEwOlJlcG9zaXRvcnkyOTAyODc3NQ==",
@@ -9955,7 +9955,7 @@
       }
     },
     "/repos/facebook/react-native/releases/latest?": {
-      "etag": "W/\"8b52a7074d5debed4c7d2dda858e4f36950814e0c3e68964ae61445ce9cd326e\"",
+      "etag": "W/\"d1fb2f4c8626b878c874f402a68bf10e526d4bc18a662ceebfdd453d4f96ad5d\"",
       "json": {
         "url": "https://api.github.com/repos/react/react-native/releases/425580693",
         "assets_url": "https://api.github.com/repos/react/react-native/releases/425580693/assets",
@@ -10025,7 +10025,7 @@
             "state": "uploaded",
             "size": 115271683,
             "digest": "sha256:020eea3cf10f77b8f4e1ae4a2aaa7d78a77c3802de6b00448866aa9c860509c4",
-            "download_count": 35475,
+            "download_count": 35510,
             "created_at": "2026-10-27T14:39:41Z",
             "updated_at": "2026-10-27T14:39:46Z",
             "browser_download_url": "https://github.com/react/react-native/releases/download/v0.88.1/React.Native.DevTools-linux-aarch64.tar.gz"
@@ -10061,7 +10061,7 @@
             "state": "uploaded",
             "size": 114840132,
             "digest": "sha256:933aa98eb68da7f8d1b6e83e611e51f66d026f3b410dc13577faa6adf1b0f75c",
-            "download_count": 382561,
+            "download_count": 382817,
             "created_at": "2026-10-27T14:39:48Z",
             "updated_at": "2026-10-27T14:39:52Z",
             "browser_download_url": "https://github.com/react/react-native/releases/download/v0.88.1/React.Native.DevTools-linux-x86_64.tar.gz"
@@ -10097,7 +10097,7 @@
             "state": "uploaded",
             "size": 111220109,
             "digest": "sha256:4a1c234b1cf27f1ff006fafce6628b8ef6993d7d3298c6ed2127e3055c93dcc6",
-            "download_count": 195216,
+            "download_count": 195299,
             "created_at": "2026-10-27T14:39:54Z",
             "updated_at": "2026-10-27T14:39:57Z",
             "browser_download_url": "https://github.com/react/react-native/releases/download/v0.88.1/React.Native.DevTools-macos-aarch64.tar.gz"
@@ -10133,7 +10133,7 @@
             "state": "uploaded",
             "size": 119260983,
             "digest": "sha256:9f1de3cb78688befaea4d9e5f640a66833dd44ad58b05590a7e07bce279bf532",
-            "download_count": 19046,
+            "download_count": 19055,
             "created_at": "2026-10-27T14:40:00Z",
             "updated_at": "2026-10-27T14:40:04Z",
             "browser_download_url": "https://github.com/react/react-native/releases/download/v0.88.1/React.Native.DevTools-macos-x86_64.tar.gz"
@@ -10169,7 +10169,7 @@
             "state": "uploaded",
             "size": 138037080,
             "digest": "sha256:5b56e22828549f12be49f0431fd74c54dcebfbfb4277e4b87573ec1ab084c288",
-            "download_count": 285575,
+            "download_count": 285693,
             "created_at": "2026-10-27T14:40:06Z",
             "updated_at": "2026-10-27T14:40:12Z",
             "browser_download_url": "https://github.com/react/react-native/releases/download/v0.88.1/React.Native.DevTools-windows-x86_64.tar.gz"
@@ -10214,7 +10214,7 @@
       }
     },
     "/repos/vuejs/core?": {
-      "etag": "W/\"32d0e28004d5ca1ad970e23d3dd59cf06a00018604aa03f911e0efc81ee37e90\"",
+      "etag": "W/\"3aa21ff72941ca2be64ca5bc103a888aecbd9dcbc86ab1bd9c07ba17a58f1456\"",
       "json": {
         "id": 137078487,
         "node_id": "MDEwOlJlcG9zaXRvcnkxMzcwNzg0ODc=",
@@ -10284,7 +10284,7 @@
         "deployments_url": "https://api.github.com/repos/vuejs/core/deployments",
         "created_at": "2018-06-12T13:49:36Z",
         "updated_at": "2026-12-02T07:07:46Z",
-        "pushed_at": "2026-12-02T08:09:15Z",
+        "pushed_at": "2026-12-02T08:11:54Z",
         "git_url": "git://github.com/vuejs/core.git",
         "ssh_url": "git@github.com:vuejs/core.git",
         "clone_url": "https://github.com/vuejs/core.git",
@@ -10304,7 +10304,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 972,
+        "open_issues_count": 968,
         "license": {
           "key": "mit",
           "name": "MIT License",
@@ -10320,7 +10320,7 @@
         "topics": [],
         "visibility": "public",
         "forks": 9313,
-        "open_issues": 972,
+        "open_issues": 968,
         "watchers": 55232,
         "default_branch": "main",
         "permissions": {
@@ -10358,7 +10358,7 @@
       }
     },
     "/repos/vuejs/core/releases/latest?": {
-      "etag": "W/\"da763d499e402c2189b5ab066e640064f570bd305a72c801ed1fab212e9831ac\"",
+      "etag": "W/\"ca062a4e9e7b1d67e361c43a6863fd386763007a396f4c1893ec8b58acfd5390\"",
       "json": {
         "url": "https://api.github.com/repos/vuejs/core/releases/452426826",
         "assets_url": "https://api.github.com/repos/vuejs/core/releases/452426826/assets",
@@ -10436,7 +10436,7 @@
       }
     },
     "/repos/sveltejs/svelte?": {
-      "etag": "W/\"9f54a8a5561509749291dd67df5ff4980165b79ae738bde437cd4d3e1dd75e74\"",
+      "etag": "W/\"55511e01b9db72e6e3833fabe9d0219f3a5b416a049721b50e258f86a673023f\"",
       "json": {
         "id": 74293321,
         "node_id": "MDEwOlJlcG9zaXRvcnk3NDI5MzMyMQ==",
@@ -10526,7 +10526,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 1061,
+        "open_issues_count": 1062,
         "license": {
           "key": "mit",
           "name": "MIT License",
@@ -10546,7 +10546,7 @@
         ],
         "visibility": "public",
         "forks": 5995,
-        "open_issues": 1061,
+        "open_issues": 1062,
         "watchers": 90118,
         "default_branch": "main",
         "permissions": {
@@ -10584,7 +10584,7 @@
       }
     },
     "/repos/sveltejs/svelte/releases/latest?": {
-      "etag": "W/\"93770f32b68554f0f6e6e7ecd10c7220b92ee5448fbc8d49718eae13c075d5bb\"",
+      "etag": "W/\"b4ed65e685f1ea7b297c7b87e62625cfd912540c3360f1457625c315cd1849fd\"",
       "json": {
         "url": "https://api.github.com/repos/sveltejs/svelte/releases/458401012",
         "assets_url": "https://api.github.com/repos/sveltejs/svelte/releases/458401012/assets",
@@ -10662,7 +10662,7 @@
       }
     },
     "/repos/vitejs/vite?": {
-      "etag": "W/\"32a88dd73dcdc9098b9c4f356963b71877e34a833aa4fdfe0d84cf9ba151832b\"",
+      "etag": "W/\"31f035d51ee5fbb27d4291dd8cf225e1c4e42b049fe124ad5511bcfcc01d870f\"",
       "json": {
         "id": 257485422,
         "node_id": "MDEwOlJlcG9zaXRvcnkyNTc0ODU0MjI=",
@@ -10732,7 +10732,7 @@
         "deployments_url": "https://api.github.com/repos/vitejs/vite/deployments",
         "created_at": "2020-04-21T05:03:57Z",
         "updated_at": "2026-12-02T07:59:09Z",
-        "pushed_at": "2026-12-02T06:11:54Z",
+        "pushed_at": "2026-12-02T08:17:11Z",
         "git_url": "git://github.com/vitejs/vite.git",
         "ssh_url": "git@github.com:vitejs/vite.git",
         "clone_url": "https://github.com/vitejs/vite.git",
@@ -10752,7 +10752,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 849,
+        "open_issues_count": 847,
         "license": {
           "key": "mit",
           "name": "MIT License",
@@ -10774,7 +10774,7 @@
         ],
         "visibility": "public",
         "forks": 9479,
-        "open_issues": 849,
+        "open_issues": 847,
         "watchers": 84277,
         "default_branch": "main",
         "permissions": {
@@ -10812,7 +10812,7 @@
       }
     },
     "/repos/vitejs/vite/releases/latest?": {
-      "etag": "W/\"1159ba3ab82b7bb81565da14c5092e875e6189b05ed85ed861565a096d3b1ff9\"",
+      "etag": "W/\"ead347f67910dac46f5dfca348dd69c36a6b44e47d65a0cc1be3ea975a0d3f92\"",
       "json": {
         "url": "https://api.github.com/repos/vitejs/vite/releases/465770066",
         "assets_url": "https://api.github.com/repos/vitejs/vite/releases/465770066/assets",
@@ -10856,14 +10856,14 @@
         "body": "### Features\n\n* **css:** declare style module sizes to Rolldown ([#24230](https://github.com/vitejs/vite/issues/24230)) ([b7462b4](https://github.com/vitejs/vite/commit/b7462b45d30e0059334324febcc4ff01d7ccd190))\n* **types:** expose `ResolvedEnvironmentOptions` ([#24285](https://github.com/vitejs/vite/issues/24285)) ([e0954f2](https://github.com/vitejs/vite/commit/e0954f2a6aa2c93562e53f84df5b9838d23ceb3d))\n\n### Bug Fixes\n\n* **deps:** update @polka/compression to 1.0.0-next.28 ([#24267](https://github.com/vitejs/vite/issues/24267)) ([14c7399](https://github.com/vitejs/vite/commit/14c73999a67cf498c028ef169f3f5345ddb4ec6c))\n* **deps:** update all non-major dependencies ([#24252](https://github.com/vitejs/vite/issues/24252)) ([781d558](https://github.com/vitejs/vite/commit/781d55843e9a51d324a844b66c6e485d14a9a22c))\n* **deps:** update rolldown-related dependencies ([#24191](https://github.com/vitejs/vite/issues/24191)) ([bd60bef](https://github.com/vitejs/vite/commit/bd60bef4932adf497c477fcb208f30fbcb58dc69))\n* **dev:** set `external: false` by default for `this.resolve` ([#24246](https://github.com/vitejs/vite/issues/24246)) ([a19c577](https://github.com/vitejs/vite/commit/a19c5779496c953a14c2631333ce6342c65323c2))\n* fallback to non-wasm es-module-lexer if wasm simd is not available ([#24234](https://github.com/vitejs/vite/issues/24234)) ([fe22a73](https://github.com/vitejs/vite/commit/fe22a738265a85ca063572b4159a4d4b7c2c125b))\n* merge environment level configs properly in `mergeConfig` ([#24229](https://github.com/vitejs/vite/issues/24229)) ([10889fa](https://github.com/vitejs/vite/commit/10889fad8973de24900212c2c487de433aa66763))\n* treat `bun` as a runtime builtin, not a node builtin ([#24228](https://github.com/vitejs/vite/issues/24228)) ([6761388](https://github.com/vitejs/vite/commit/6761388d0d19d2389ad13470053f1915649b833f))\n\n### Performance Improvements\n\n* **build:** avoid the descriptor round-trip when injecting the `ssr` flag ([#24239](https://github.com/vitejs/vite/issues/24239)) ([181a3a7](https://github.com/vitejs/vite/commit/181a3a747347a22ceb30491b38e9f58ea26a5efc))\n\n### Miscellaneous Chores\n\n* follow up on es-module-lexer wasm SIMD fallback ([#24271](https://github.com/vitejs/vite/issues/24271)) ([b0fee68](https://github.com/vitejs/vite/commit/b0fee6802283b2d06e700103f41d68635ec2a29a))\n* remove stale notes about unsupported rolldown options ([#24253](https://github.com/vitejs/vite/issues/24253)) ([1738d4f](https://github.com/vitejs/vite/commit/1738d4fe7a34e242202d35d51c79a981bde896b0))\n\n### Code Refactoring\n\n* **dev:** options for hooks always exist ([#24257](https://github.com/vitejs/vite/issues/24257)) ([19d86c3](https://github.com/vitejs/vite/commit/19d86c3ce630949e2db456cced912d61a35f2ec8))\n* **utils:** replace find with some ([#24220](https://github.com/vitejs/vite/issues/24220)) ([f6c7ba4](https://github.com/vitejs/vite/commit/f6c7ba4286439727aac6d00fdb4d3c923b3e0fbc))\n\n### Tests\n\n* close environment properly after tests ([#24260](https://github.com/vitejs/vite/issues/24260)) ([3e902cf](https://github.com/vitejs/vite/commit/3e902cfaf7eb4788c1878efbc95dc05c661e776e))\n\n### Build System\n\n* remove dead and redundant externals from build config ([#24249](https://github.com/vitejs/vite/issues/24249)) ([3df5295](https://github.com/vitejs/vite/commit/3df52958e7fb8f60b54981a56e0e7e2aa87a8ea0))\n",
         "reactions": {
           "url": "https://api.github.com/repos/vitejs/vite/releases/465770066/reactions",
-          "total_count": 10,
+          "total_count": 11,
           "+1": 6,
           "-1": 0,
           "laugh": 0,
           "hooray": 0,
           "confused": 0,
           "heart": 4,
-          "rocket": 0,
+          "rocket": 1,
           "eyes": 0
         }
       }
@@ -10890,7 +10890,7 @@
       }
     },
     "/repos/denoland/deno?": {
-      "etag": "W/\"8a3dfb1a0e152e79da959196683a32c3cedd099ee11340f08deee1a619b8ecdb\"",
+      "etag": "W/\"4f9526907bc1eec7c2cc3b677a9e4624c9f76c5474a700755243ffc1219e221a\"",
       "json": {
         "id": 133442384,
         "node_id": "MDEwOlJlcG9zaXRvcnkxMzM0NDIzODQ=",
@@ -10959,7 +10959,7 @@
         "releases_url": "https://api.github.com/repos/denoland/deno/releases{/id}",
         "deployments_url": "https://api.github.com/repos/denoland/deno/deployments",
         "created_at": "2018-05-15T01:34:26Z",
-        "updated_at": "2026-12-02T08:02:28Z",
+        "updated_at": "2026-12-02T08:16:33Z",
         "pushed_at": "2026-12-01T13:13:46Z",
         "git_url": "git://github.com/denoland/deno.git",
         "ssh_url": "git@github.com:denoland/deno.git",
@@ -10976,11 +10976,11 @@
         "has_wiki": true,
         "has_pages": false,
         "has_discussions": true,
-        "forks_count": 6687,
+        "forks_count": 6689,
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 1779,
+        "open_issues_count": 1781,
         "license": {
           "key": "mit",
           "name": "MIT License",
@@ -11000,8 +11000,8 @@
           "typescript"
         ],
         "visibility": "public",
-        "forks": 6687,
-        "open_issues": 1779,
+        "forks": 6689,
+        "open_issues": 1781,
         "watchers": 109095,
         "default_branch": "main",
         "permissions": {
@@ -11034,12 +11034,12 @@
           "user_view_type": "public",
           "site_admin": false
         },
-        "network_count": 6687,
-        "subscribers_count": 1453
+        "network_count": 6689,
+        "subscribers_count": 1454
       }
     },
     "/repos/denoland/deno/releases/latest?": {
-      "etag": "W/\"e3c02484cc851459536b0937c909df13fb4908c39ffcde2519c98b9d32f4bb32\"",
+      "etag": "W/\"7605f7cd091b8bbaa771076cba889f07906d32d83bdabdc95a2f4a5bfe875f10\"",
       "json": {
         "url": "https://api.github.com/repos/denoland/deno/releases/419563720",
         "assets_url": "https://api.github.com/repos/denoland/deno/releases/419563720/assets",
@@ -11217,7 +11217,7 @@
             "state": "uploaded",
             "size": 38770795,
             "digest": "sha256:9f0bf660393da2eaff044cdc7444cb08c73f235849b61d224d825a194ce7c98e",
-            "download_count": 154535,
+            "download_count": 154589,
             "created_at": "2026-10-21T15:04:56Z",
             "updated_at": "2026-10-21T15:04:59Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-aarch64-apple-darwin.zip"
@@ -11253,7 +11253,7 @@
             "state": "uploaded",
             "size": 96,
             "digest": "sha256:1ca4234e7c94173c442249c0399070cdce09cc841092c0a6d205101bbde7dca3",
-            "download_count": 17395,
+            "download_count": 17401,
             "created_at": "2026-10-21T15:04:56Z",
             "updated_at": "2026-10-21T15:04:57Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-aarch64-apple-darwin.zip.sha256sum"
@@ -11397,7 +11397,7 @@
             "state": "uploaded",
             "size": 41163152,
             "digest": "sha256:b413b92b735b50c198e8fe3b85af1aa50e29d5f72e229aab701d132286e14cef",
-            "download_count": 13649,
+            "download_count": 13653,
             "created_at": "2026-10-21T13:20:55Z",
             "updated_at": "2026-10-21T13:20:57Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-aarch64-pc-windows-msvc.zip"
@@ -11577,7 +11577,7 @@
             "state": "uploaded",
             "size": 40120596,
             "digest": "sha256:d49596c20b9788cf8f5d8ddf644103d4bde56ed239753f0bdb92ba9361d51905",
-            "download_count": 267602,
+            "download_count": 267777,
             "created_at": "2026-10-21T13:13:21Z",
             "updated_at": "2026-10-21T13:13:24Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-aarch64-unknown-linux-gnu.zip"
@@ -11613,7 +11613,7 @@
             "state": "uploaded",
             "size": 101,
             "digest": "sha256:8eb865b23b330c730e109461eb3c1e185049ace2cd20a2002e7be1c023e284d0",
-            "download_count": 8001,
+            "download_count": 8005,
             "created_at": "2026-10-21T13:13:21Z",
             "updated_at": "2026-10-21T13:13:22Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-aarch64-unknown-linux-gnu.zip.sha256sum"
@@ -11757,7 +11757,7 @@
             "state": "uploaded",
             "size": 42797031,
             "digest": "sha256:4b2f5edd2639b7470f034238b321d7002d8dfb4726d8558f52c17afac370eb2c",
-            "download_count": 33450,
+            "download_count": 33455,
             "created_at": "2026-10-21T14:34:22Z",
             "updated_at": "2026-10-21T14:34:26Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-x86_64-apple-darwin.zip"
@@ -11793,7 +11793,7 @@
             "state": "uploaded",
             "size": 95,
             "digest": "sha256:bd12f308c1d793fdb2131cd2b47a1288191b32321d4ce0e20656f151d5b6fb70",
-            "download_count": 4952,
+            "download_count": 4953,
             "created_at": "2026-10-21T14:34:22Z",
             "updated_at": "2026-10-21T14:34:22Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-x86_64-apple-darwin.zip.sha256sum"
@@ -11937,7 +11937,7 @@
             "state": "uploaded",
             "size": 42917472,
             "digest": "sha256:cba84b26e0df5ae7f74fc66b86a95b866872a86292ebd84fa1e959927edd93bf",
-            "download_count": 1015232,
+            "download_count": 1015501,
             "created_at": "2026-10-21T13:01:02Z",
             "updated_at": "2026-10-21T13:01:05Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-x86_64-pc-windows-msvc.zip"
@@ -11973,7 +11973,7 @@
             "state": "uploaded",
             "size": 177,
             "digest": "sha256:0fdedd625087373992be0dff62a3c3a3a9b254a0cf01d46d54c559c451c86413",
-            "download_count": 145889,
+            "download_count": 145957,
             "created_at": "2026-10-21T13:01:02Z",
             "updated_at": "2026-10-21T13:01:02Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-x86_64-pc-windows-msvc.zip.sha256sum"
@@ -12117,7 +12117,7 @@
             "state": "uploaded",
             "size": 41963064,
             "digest": "sha256:e890975bc2549807bbcc0b584ffafda72cc7c93349dd99c80483dd784f6c4609",
-            "download_count": 2289435,
+            "download_count": 2290310,
             "created_at": "2026-10-21T13:10:57Z",
             "updated_at": "2026-10-21T13:10:59Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-x86_64-unknown-linux-gnu.zip"
@@ -12153,7 +12153,7 @@
             "state": "uploaded",
             "size": 100,
             "digest": "sha256:f41fbb4278955d03b735c37f957470a1432bdae643d673866e913eea6e4a7855",
-            "download_count": 126862,
+            "download_count": 126917,
             "created_at": "2026-10-21T13:10:57Z",
             "updated_at": "2026-10-21T13:10:57Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-x86_64-unknown-linux-gnu.zip.sha256sum"
@@ -12189,7 +12189,7 @@
             "state": "uploaded",
             "size": 29038595,
             "digest": "sha256:0d44d476ffcb0406771ed62eca9da8a9bc12b2f0b4a2c7b477b5303809c5b483",
-            "download_count": 553,
+            "download_count": 554,
             "created_at": "2026-10-21T15:04:56Z",
             "updated_at": "2026-10-21T15:04:59Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.8/denort-aarch64-apple-darwin.zip"
@@ -12333,7 +12333,7 @@
             "state": "uploaded",
             "size": 34610940,
             "digest": "sha256:1cf6a3b3e8c1f364c2b89fd08605e5c2d16ed1c670fed330fb5e370c2dbf6b3d",
-            "download_count": 582,
+            "download_count": 583,
             "created_at": "2026-10-21T13:13:21Z",
             "updated_at": "2026-10-21T13:13:24Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.8/denort-aarch64-unknown-linux-gnu.zip"
@@ -12549,7 +12549,7 @@
             "state": "uploaded",
             "size": 34819668,
             "digest": "sha256:1577df68c9fe13ec7b974d10d483e9f8974575a3d17f7c127489cf5032e14bd4",
-            "download_count": 2816,
+            "download_count": 2820,
             "created_at": "2026-10-21T13:10:57Z",
             "updated_at": "2026-10-21T13:10:59Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.8/denort-x86_64-unknown-linux-gnu.zip"
@@ -13134,7 +13134,7 @@
       }
     },
     "/repos/oven-sh/bun?": {
-      "etag": "W/\"c78ca2e2eca9262ba25964c301f92bf74b019bff88f38b6dcc94c7c7c36ca139\"",
+      "etag": "W/\"8516cc7e49ba80da41fb6da870fac51d28dadfd4ac5c78c74e12c38393417a3b\"",
       "json": {
         "id": 357728969,
         "node_id": "MDEwOlJlcG9zaXRvcnkzNTc3Mjg5Njk=",
@@ -13203,16 +13203,16 @@
         "releases_url": "https://api.github.com/repos/oven-sh/bun/releases{/id}",
         "deployments_url": "https://api.github.com/repos/oven-sh/bun/deployments",
         "created_at": "2021-04-14T00:48:17Z",
-        "updated_at": "2026-12-02T08:03:41Z",
-        "pushed_at": "2026-12-02T08:06:11Z",
+        "updated_at": "2026-12-02T08:24:16Z",
+        "pushed_at": "2026-12-02T08:23:50Z",
         "git_url": "git://github.com/oven-sh/bun.git",
         "ssh_url": "git@github.com:oven-sh/bun.git",
         "clone_url": "https://github.com/oven-sh/bun.git",
         "svn_url": "https://github.com/oven-sh/bun",
         "homepage": "https://bun.com",
-        "size": 1742395,
-        "stargazers_count": 97160,
-        "watchers_count": 97160,
+        "size": 1744573,
+        "stargazers_count": 97161,
+        "watchers_count": 97161,
         "language": "Rust",
         "has_issues": true,
         "has_projects": false,
@@ -13224,7 +13224,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 5001,
+        "open_issues_count": 4988,
         "license": {
           "key": "other",
           "name": "Other",
@@ -13253,8 +13253,8 @@
         ],
         "visibility": "public",
         "forks": 5232,
-        "open_issues": 5001,
-        "watchers": 97160,
+        "open_issues": 4988,
+        "watchers": 97161,
         "default_branch": "main",
         "permissions": {
           "admin": false,
@@ -13291,7 +13291,7 @@
       }
     },
     "/repos/oven-sh/bun/releases/latest?": {
-      "etag": "W/\"447bbea3fcd17049c9feac2c6de185eed1143e1575db9b043bcddcc6c970976f\"",
+      "etag": "W/\"f6be1a13767a67d259ed58cf5562d38357f84b1368f97bbfd34392f2b6a8658f\"",
       "json": {
         "url": "https://api.github.com/repos/oven-sh/bun/releases/451031435",
         "assets_url": "https://api.github.com/repos/oven-sh/bun/releases/451031435/assets",
@@ -13397,7 +13397,7 @@
             "state": "uploaded",
             "size": 39827261,
             "digest": "sha256:b5d6bc2e13caf14e57c89661e89efd073ff16165b41bfe43882616410609cd10",
-            "download_count": 254526,
+            "download_count": 254826,
             "created_at": "2026-11-19T07:58:34Z",
             "updated_at": "2026-11-19T07:58:35Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-aarch64.zip"
@@ -13469,7 +13469,7 @@
             "state": "uploaded",
             "size": 43473877,
             "digest": "sha256:fb0121739a7e80e7511b6bfe4d2116422b48ba18a013acadef0c425348e95891",
-            "download_count": 1026,
+            "download_count": 1027,
             "created_at": "2026-11-19T07:58:55Z",
             "updated_at": "2026-11-19T07:58:58Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-x64-baseline.zip"
@@ -13541,7 +13541,7 @@
             "state": "uploaded",
             "size": 43473769,
             "digest": "sha256:a4972e778cce4b6a194d7d289f326aa61576d71d80b7a53e9da2f3739566e5fd",
-            "download_count": 21957,
+            "download_count": 21976,
             "created_at": "2026-11-19T07:58:34Z",
             "updated_at": "2026-11-19T07:58:35Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-x64.zip"
@@ -13829,7 +13829,7 @@
             "state": "uploaded",
             "size": 48952305,
             "digest": "sha256:587471d26c8cc685debc5655cd5bf6d95d052a3b4a4956bdc922f8c6f1779396",
-            "download_count": 1682,
+            "download_count": 1683,
             "created_at": "2026-11-19T07:58:41Z",
             "updated_at": "2026-11-19T07:58:44Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-aarch64-android.zip"
@@ -13901,7 +13901,7 @@
             "state": "uploaded",
             "size": 47901555,
             "digest": "sha256:d655765d3a0c0fdf707e27c7aa1a4f2c84f1bbc1f759db7e6e3d3c5be414396c",
-            "download_count": 5084,
+            "download_count": 5086,
             "created_at": "2026-11-19T07:58:38Z",
             "updated_at": "2026-11-19T07:58:40Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-aarch64-musl.zip"
@@ -13973,7 +13973,7 @@
             "state": "uploaded",
             "size": 51133631,
             "digest": "sha256:18656a3bf0ea5641f5796ae4213b75255579a70a0fded2f337933785568cdf84",
-            "download_count": 318866,
+            "download_count": 319283,
             "created_at": "2026-11-19T07:58:34Z",
             "updated_at": "2026-11-19T07:58:36Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-aarch64.zip"
@@ -14045,7 +14045,7 @@
             "state": "uploaded",
             "size": 51286969,
             "digest": "sha256:be89f1a91fe28f560a4fa51db860766e967109bdd6fcf370ff74d79228222c97",
-            "download_count": 460,
+            "download_count": 461,
             "created_at": "2026-11-19T07:59:02Z",
             "updated_at": "2026-11-19T07:59:04Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64-android-baseline.zip"
@@ -14153,7 +14153,7 @@
             "state": "uploaded",
             "size": 229973200,
             "digest": "sha256:a03d1287b69f9e9dee9ff3cc56ee6724939ce1517e812f3028a5a180c035f8b8",
-            "download_count": 135,
+            "download_count": 136,
             "created_at": "2026-11-19T07:58:58Z",
             "updated_at": "2026-11-19T07:59:08Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64-baseline-profile.zip"
@@ -14189,7 +14189,7 @@
             "state": "uploaded",
             "size": 51336091,
             "digest": "sha256:dcb23a18a1c2fff12d57bcef696dbbb42eb67fde29f43816ecb595459a24c463",
-            "download_count": 273560,
+            "download_count": 273916,
             "created_at": "2026-11-19T07:58:58Z",
             "updated_at": "2026-11-19T07:59:00Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64-baseline.zip"
@@ -14261,7 +14261,7 @@
             "state": "uploaded",
             "size": 48273337,
             "digest": "sha256:96fb94108eed872ff623ed39007d6b5699a83a5d0086fcfba84921c18145e3e6",
-            "download_count": 7299,
+            "download_count": 7329,
             "created_at": "2026-11-19T07:59:00Z",
             "updated_at": "2026-11-19T07:59:03Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64-musl-baseline.zip"
@@ -14333,7 +14333,7 @@
             "state": "uploaded",
             "size": 48273301,
             "digest": "sha256:9b6bdba1fa0914b6adfe48e4438212e2c106d9199b77ba642a9b8a3968a49a59",
-            "download_count": 21322,
+            "download_count": 21354,
             "created_at": "2026-11-19T07:58:39Z",
             "updated_at": "2026-11-19T07:58:41Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64-musl.zip"
@@ -14369,7 +14369,7 @@
             "state": "uploaded",
             "size": 229973092,
             "digest": "sha256:7569ec58e615aed00b9ba8b19979042b38bb33e49f5d17eb0a91dc04ab1cf6f0",
-            "download_count": 656,
+            "download_count": 660,
             "created_at": "2026-11-19T07:58:36Z",
             "updated_at": "2026-11-19T07:58:42Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64-profile.zip"
@@ -14405,7 +14405,7 @@
             "state": "uploaded",
             "size": 51336055,
             "digest": "sha256:94559b3b528995a49452f9f2404cec74f2efd7d06e0a000a8cd214b02c3666eb",
-            "download_count": 1193796,
+            "download_count": 1195284,
             "created_at": "2026-11-19T07:58:36Z",
             "updated_at": "2026-11-19T07:58:38Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64.zip"
@@ -14477,7 +14477,7 @@
             "state": "uploaded",
             "size": 49051344,
             "digest": "sha256:41f57d49c3c6811888d9633c569e40b4eb1f7e92b5e5336e3abd3af03187d77a",
-            "download_count": 7828,
+            "download_count": 7838,
             "created_at": "2026-11-19T07:58:53Z",
             "updated_at": "2026-11-19T07:58:55Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-aarch64.zip"
@@ -14513,7 +14513,7 @@
             "state": "uploaded",
             "size": 284469238,
             "digest": "sha256:89b996dea8e06065f5aad7da14c41ecceb8cb1a74543218912b2b2a03499e1c5",
-            "download_count": 385,
+            "download_count": 386,
             "created_at": "2026-11-19T07:59:08Z",
             "updated_at": "2026-11-19T07:59:18Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-x64-baseline-profile.zip"
@@ -14549,7 +14549,7 @@
             "state": "uploaded",
             "size": 54438042,
             "digest": "sha256:3c081c73865e7a3453a9d514cc2ba3d699880621bcf67bb17241ff5194cb1d4b",
-            "download_count": 75097,
+            "download_count": 75193,
             "created_at": "2026-11-19T07:59:07Z",
             "updated_at": "2026-11-19T07:59:09Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-x64-baseline.zip"
@@ -14621,7 +14621,7 @@
             "state": "uploaded",
             "size": 54437990,
             "digest": "sha256:815ab45ec7f549abf87e6869584b506eab088e24225683957b7e150b47d6de30",
-            "download_count": 239436,
+            "download_count": 239746,
             "created_at": "2026-11-19T07:58:50Z",
             "updated_at": "2026-11-19T07:58:52Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-x64.zip"
@@ -14657,7 +14657,7 @@
             "state": "uploaded",
             "size": 3431,
             "digest": "sha256:d7bb41dfb7becdc2d3d33f0d518e5693c62fba9ac14749426c68fe6e76a2c19d",
-            "download_count": 316488,
+            "download_count": 316882,
             "created_at": "2026-11-19T08:48:43Z",
             "updated_at": "2026-11-19T08:48:43Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/SHASUMS256.txt"
@@ -14693,7 +14693,7 @@
             "state": "uploaded",
             "size": 3709,
             "digest": "sha256:2091113b267a5a7d5c9859820e91425d37418855f65886d25a785dea27774976",
-            "download_count": 20870,
+            "download_count": 20944,
             "created_at": "2026-11-19T08:48:44Z",
             "updated_at": "2026-11-19T08:48:44Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/SHASUMS256.txt.asc"
@@ -14738,7 +14738,7 @@
       }
     },
     "/repos/biomejs/biome?": {
-      "etag": "W/\"a55783ca68404976eef52eabbeadf0182deed2373ef1f90a6acbe5807730c3a9\"",
+      "etag": "W/\"0eaa12b12be8cfb8cea5950d609543d785378527cdc84fc9529c13d194fe7166\"",
       "json": {
         "id": 671654508,
         "node_id": "R_kgDOKAiibA",
@@ -14808,7 +14808,7 @@
         "deployments_url": "https://api.github.com/repos/biomejs/biome/deployments",
         "created_at": "2023-07-27T20:30:22Z",
         "updated_at": "2026-12-02T08:00:50Z",
-        "pushed_at": "2026-12-02T03:12:03Z",
+        "pushed_at": "2026-12-02T08:23:50Z",
         "git_url": "git://github.com/biomejs/biome.git",
         "ssh_url": "git@github.com:biomejs/biome.git",
         "clone_url": "https://github.com/biomejs/biome.git",
@@ -14828,7 +14828,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 550,
+        "open_issues_count": 549,
         "license": {
           "key": "apache-2.0",
           "name": "Apache License 2.0",
@@ -14854,7 +14854,7 @@
         ],
         "visibility": "public",
         "forks": 1554,
-        "open_issues": 550,
+        "open_issues": 549,
         "watchers": 26293,
         "default_branch": "main",
         "permissions": {
@@ -14892,7 +14892,7 @@
       }
     },
     "/repos/biomejs/biome/releases/latest?": {
-      "etag": "W/\"b504e7d5a5f68a15137dc5e801659166c61cf8c395645afd2f3ce04f1039d179\"",
+      "etag": "W/\"c0ef4bb5a590e52211ed01699ea6c316cf180c2be535a7090025178799db071e\"",
       "json": {
         "url": "https://api.github.com/repos/biomejs/biome/releases/456937979",
         "assets_url": "https://api.github.com/repos/biomejs/biome/releases/456937979/assets",
@@ -14962,7 +14962,7 @@
             "state": "uploaded",
             "size": 88233152,
             "digest": "sha256:7c046458c6505ebb043f2e3402f17fbe185bf311e288ed51ed80cc38b102c6f5",
-            "download_count": 1855,
+            "download_count": 1861,
             "created_at": "2026-11-24T15:14:12Z",
             "updated_at": "2026-11-24T15:14:18Z",
             "browser_download_url": "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.9/biome-darwin-arm64"
@@ -14998,7 +14998,7 @@
             "state": "uploaded",
             "size": 91098000,
             "digest": "sha256:3613b6c703fdbbdb6353a350f245de8910dd81cf5af292b7df39054ea003a739",
-            "download_count": 682,
+            "download_count": 683,
             "created_at": "2026-11-24T15:14:12Z",
             "updated_at": "2026-11-24T15:14:19Z",
             "browser_download_url": "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.9/biome-darwin-x64"
@@ -15034,7 +15034,7 @@
             "state": "uploaded",
             "size": 92146000,
             "digest": "sha256:df2dc6a7c8c0d094512e96e03318154d7412d7b405bc34dcf09a4508357cfdee",
-            "download_count": 2010,
+            "download_count": 2014,
             "created_at": "2026-11-24T15:14:12Z",
             "updated_at": "2026-11-24T15:14:19Z",
             "browser_download_url": "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.9/biome-linux-arm64"
@@ -15070,7 +15070,7 @@
             "state": "uploaded",
             "size": 86713432,
             "digest": "sha256:50dad6aea034a9551e5fba75137911c143a78e6beae108e48a6b2dc5a282db97",
-            "download_count": 453,
+            "download_count": 454,
             "created_at": "2026-11-24T15:14:12Z",
             "updated_at": "2026-11-24T15:14:19Z",
             "browser_download_url": "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.9/biome-linux-arm64-musl"
@@ -15106,7 +15106,7 @@
             "state": "uploaded",
             "size": 100221880,
             "digest": "sha256:5409e32eb17b47e0d1d9bbf213b749eba1f9c35d8b18fbd2ee55971157918a57",
-            "download_count": 29391,
+            "download_count": 29488,
             "created_at": "2026-11-24T15:14:12Z",
             "updated_at": "2026-11-24T15:14:20Z",
             "browser_download_url": "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.9/biome-linux-x64"
@@ -15142,7 +15142,7 @@
             "state": "uploaded",
             "size": 100407872,
             "digest": "sha256:b39d1fcf5972f7975edec75ca378be0c8241200292ae05c8b6aeec638354f4fb",
-            "download_count": 1492,
+            "download_count": 1493,
             "created_at": "2026-11-24T15:14:12Z",
             "updated_at": "2026-11-24T15:14:19Z",
             "browser_download_url": "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.9/biome-linux-x64-musl"
@@ -15260,7 +15260,7 @@
       }
     },
     "/repos/getsentry/sentry?": {
-      "etag": "W/\"50157fedaed84415a3a0eda2da006860764bbb68fb7978d68170e0214c78cf89\"",
+      "etag": "W/\"d51bf651d4c883a7faea368b55807ccc95c1baab6e7a822bcd698b9a0cb33ede\"",
       "json": {
         "id": 873328,
         "node_id": "MDEwOlJlcG9zaXRvcnk4NzMzMjg=",
@@ -15329,7 +15329,7 @@
         "releases_url": "https://api.github.com/repos/getsentry/sentry/releases{/id}",
         "deployments_url": "https://api.github.com/repos/getsentry/sentry/deployments",
         "created_at": "2010-08-30T22:06:41Z",
-        "updated_at": "2026-12-02T07:13:33Z",
+        "updated_at": "2026-12-02T08:14:12Z",
         "pushed_at": "2026-12-02T06:18:08Z",
         "git_url": "git://github.com/getsentry/sentry.git",
         "ssh_url": "git@github.com:getsentry/sentry.git",
@@ -15337,8 +15337,8 @@
         "svn_url": "https://github.com/getsentry/sentry",
         "homepage": "https://sentry.io",
         "size": 1025970,
-        "stargazers_count": 45912,
-        "watchers_count": 45912,
+        "stargazers_count": 45914,
+        "watchers_count": 45914,
         "language": "Python",
         "has_issues": true,
         "has_projects": true,
@@ -15383,7 +15383,7 @@
         "visibility": "public",
         "forks": 4998,
         "open_issues": 2243,
-        "watchers": 45912,
+        "watchers": 45914,
         "default_branch": "master",
         "permissions": {
           "admin": false,
@@ -15423,7 +15423,7 @@
       }
     },
     "/repos/getsentry/sentry/releases/latest?": {
-      "etag": "W/\"f6b0ae23f365625a6495a82ef2fc8c40d360c5ad608fd2823c0d1acfe447ebbb\"",
+      "etag": "W/\"b9aeb1d2a70fd3b7630953e4dc5e2c998a0d6c051ff9cbbc879fd2378485e1d4\"",
       "json": {
         "url": "https://api.github.com/repos/getsentry/sentry/releases/446223113",
         "assets_url": "https://api.github.com/repos/getsentry/sentry/releases/446223113/assets",
@@ -15490,7 +15490,7 @@
       }
     },
     "/repos/grafana/loki?": {
-      "etag": "W/\"fc1e587e58edeca9b6f0a4fcc9428ec7093a276a51ddcb122bed51a09c41c719\"",
+      "etag": "W/\"1f9b4118b2162d91c01d6c512574446558307714a697d3c0edee93f874bb9017\"",
       "json": {
         "id": 129717717,
         "node_id": "MDEwOlJlcG9zaXRvcnkxMjk3MTc3MTc=",
@@ -15560,7 +15560,7 @@
         "deployments_url": "https://api.github.com/repos/grafana/loki/deployments",
         "created_at": "2018-04-16T09:22:48Z",
         "updated_at": "2026-12-01T21:03:09Z",
-        "pushed_at": "2026-12-02T06:05:16Z",
+        "pushed_at": "2026-12-02T08:16:28Z",
         "git_url": "git://github.com/grafana/loki.git",
         "ssh_url": "git@github.com:grafana/loki.git",
         "clone_url": "https://github.com/grafana/loki.git",
@@ -15641,7 +15641,7 @@
       }
     },
     "/repos/grafana/loki/releases/latest?": {
-      "etag": "W/\"17e6fb77fbd34cdf4536280d87189e4e8fdcfc5430a3d5b8a01b20ef923651b6\"",
+      "etag": "W/\"c5ee737e9d460480fef059a5ca17622d3a7e211394cd3573f4f65a92f9b98cfc\"",
       "json": {
         "url": "https://api.github.com/repos/grafana/loki/releases/460731924",
         "assets_url": "https://api.github.com/repos/grafana/loki/releases/460731924/assets",
@@ -15927,7 +15927,7 @@
             "state": "uploaded",
             "size": 39229608,
             "digest": "sha256:105e26da6cc476a204fc7f5e65d81f9f3b8e8da15ae58da14e2b45cc5514aae9",
-            "download_count": 877,
+            "download_count": 879,
             "created_at": "2026-11-27T14:51:32Z",
             "updated_at": "2026-11-27T14:51:34Z",
             "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/logcli-linux-amd64.zip"
@@ -16035,7 +16035,7 @@
             "state": "uploaded",
             "size": 39891712,
             "digest": "sha256:d413fffb9f7bf9103dc96b18bfb7899fdbb34ba4f7d8d761c7208bde00871a4b",
-            "download_count": 176,
+            "download_count": 177,
             "created_at": "2026-11-27T14:51:33Z",
             "updated_at": "2026-11-27T14:51:34Z",
             "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/logcli-windows-amd64.exe.zip"
@@ -16071,7 +16071,7 @@
             "state": "uploaded",
             "size": 39838686,
             "digest": "sha256:d4f0e76f77bc00b6cf65d7ee0bf619de1f6b95ec08f17cfb4121ad319ff7da2e",
-            "download_count": 989,
+            "download_count": 992,
             "created_at": "2026-11-27T14:51:34Z",
             "updated_at": "2026-11-27T14:51:36Z",
             "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/logcli_3.7.11_amd64.deb"
@@ -16791,7 +16791,7 @@
             "state": "uploaded",
             "size": 44670969,
             "digest": "sha256:2d5330e71528e27b05e455f1436692f1619cffd5e66945c02c8c4a6c2e9b7c41",
-            "download_count": 147,
+            "download_count": 148,
             "created_at": "2026-11-27T14:51:40Z",
             "updated_at": "2026-11-27T14:51:43Z",
             "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/loki-darwin-arm64.zip"
@@ -16863,7 +16863,7 @@
             "state": "uploaded",
             "size": 48290618,
             "digest": "sha256:85063c20203a7c1f24c2eaab3b057ae088a849118a1ee7828351785ce195af79",
-            "download_count": 2205,
+            "download_count": 2214,
             "created_at": "2026-11-27T14:51:41Z",
             "updated_at": "2026-11-27T14:51:43Z",
             "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/loki-linux-amd64.zip"
@@ -17007,7 +17007,7 @@
             "state": "uploaded",
             "size": 49090904,
             "digest": "sha256:25614f6ac51ffc596a699a77a37ebf6a814587565ea23eb2d4c49e3b7a71efbb",
-            "download_count": 268,
+            "download_count": 269,
             "created_at": "2026-11-27T14:51:43Z",
             "updated_at": "2026-11-27T14:51:45Z",
             "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/loki-windows-amd64.exe.zip"
@@ -17151,7 +17151,7 @@
             "state": "uploaded",
             "size": 31100963,
             "digest": "sha256:7d16c5dc159b412ea5d460cba5623e50f2120152cc508e3e02a724fa057cc079",
-            "download_count": 1499,
+            "download_count": 1513,
             "created_at": "2026-11-27T14:51:46Z",
             "updated_at": "2026-11-27T14:51:47Z",
             "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/lokitool-linux-amd64.zip"
@@ -17403,7 +17403,7 @@
             "state": "uploaded",
             "size": 2559,
             "digest": "sha256:d90ccd535425d462fd646ca871e4d815708956d49157e832b40e937a684552d1",
-            "download_count": 1671,
+            "download_count": 1675,
             "created_at": "2026-11-27T14:51:30Z",
             "updated_at": "2026-11-27T14:51:30Z",
             "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/SHA256SUMS"
@@ -17448,7 +17448,7 @@
       }
     },
     "/repos/containerd/containerd?": {
-      "etag": "W/\"66278a72fe539f0d69a5ed51af67bbefa9a204f3c3355bc3bbbcff0d37481efb\"",
+      "etag": "W/\"b871ae00377fb04a1abc0d70dac8234c5aed86daacc2a67c8ed58eb2d91bf2a0\"",
       "json": {
         "id": 46089560,
         "node_id": "MDEwOlJlcG9zaXRvcnk0NjA4OTU2MA==",
@@ -17517,7 +17517,7 @@
         "releases_url": "https://api.github.com/repos/containerd/containerd/releases{/id}",
         "deployments_url": "https://api.github.com/repos/containerd/containerd/deployments",
         "created_at": "2015-11-13T00:27:43Z",
-        "updated_at": "2026-12-02T07:06:02Z",
+        "updated_at": "2026-12-02T08:18:20Z",
         "pushed_at": "2026-12-01T16:19:31Z",
         "git_url": "git://github.com/containerd/containerd.git",
         "ssh_url": "git@github.com:containerd/containerd.git",
@@ -17525,8 +17525,8 @@
         "svn_url": "https://github.com/containerd/containerd",
         "homepage": "https://containerd.io",
         "size": 145162,
-        "stargazers_count": 21552,
-        "watchers_count": 21552,
+        "stargazers_count": 21554,
+        "watchers_count": 21554,
         "language": "Go",
         "has_issues": true,
         "has_projects": true,
@@ -17564,7 +17564,7 @@
         "visibility": "public",
         "forks": 4243,
         "open_issues": 569,
-        "watchers": 21552,
+        "watchers": 21554,
         "default_branch": "main",
         "permissions": {
           "admin": false,
@@ -17601,7 +17601,7 @@
       }
     },
     "/repos/containerd/containerd/releases/latest?": {
-      "etag": "W/\"bae650ab3b9878298ec20d75522089d240da9bb7c930f23a2ec76215342894c5\"",
+      "etag": "W/\"818314b04ca7258a33dc9417bcbc9b92e6e80b269b5aab2902cbdcce7a70512f\"",
       "json": {
         "url": "https://api.github.com/repos/containerd/containerd/releases/412165957",
         "assets_url": "https://api.github.com/repos/containerd/containerd/releases/412165957/assets",
@@ -17707,7 +17707,7 @@
             "state": "uploaded",
             "size": 35901304,
             "digest": "sha256:35880c1dd4627e8ce56526bfabb39c144e83458ffdb197ce6f05d17d94d7d91e",
-            "download_count": 67085,
+            "download_count": 67097,
             "created_at": "2026-10-13T22:35:02Z",
             "updated_at": "2026-10-13T22:35:04Z",
             "browser_download_url": "https://github.com/containerd/containerd/releases/download/v2.4.2/containerd-2.4.2-linux-amd64.tar.gz"
@@ -17743,7 +17743,7 @@
             "state": "uploaded",
             "size": 102,
             "digest": "sha256:8bd72634e2514309680246e40c7d2e70fc3f3b52a215fda48e3e55de314ffda2",
-            "download_count": 12559,
+            "download_count": 12560,
             "created_at": "2026-10-13T22:35:02Z",
             "updated_at": "2026-10-13T22:35:02Z",
             "browser_download_url": "https://github.com/containerd/containerd/releases/download/v2.4.2/containerd-2.4.2-linux-amd64.tar.gz.sha256sum"
@@ -17779,7 +17779,7 @@
             "state": "uploaded",
             "size": 32399595,
             "digest": "sha256:fdfab81a86192ddb8165d72f116ec985485c9e12505e323c4f4579c48020f276",
-            "download_count": 9388,
+            "download_count": 9389,
             "created_at": "2026-10-13T22:35:02Z",
             "updated_at": "2026-10-13T22:35:05Z",
             "browser_download_url": "https://github.com/containerd/containerd/releases/download/v2.4.2/containerd-2.4.2-linux-arm64.tar.gz"
@@ -18211,7 +18211,7 @@
             "state": "uploaded",
             "size": 30823894,
             "digest": "sha256:37b84b9534533672528141b9d815f58621a2fe5deee2daa84317800255756689",
-            "download_count": 5470,
+            "download_count": 5471,
             "created_at": "2026-10-13T22:35:02Z",
             "updated_at": "2026-10-13T22:35:04Z",
             "browser_download_url": "https://github.com/containerd/containerd/releases/download/v2.4.2/containerd-static-2.4.2-linux-arm64.tar.gz"
@@ -18247,7 +18247,7 @@
             "state": "uploaded",
             "size": 109,
             "digest": "sha256:1db6f1923a4bee0db307edd6b186794fc83d44d3b0b014c3f4070b5d54e5437d",
-            "download_count": 447,
+            "download_count": 448,
             "created_at": "2026-10-13T22:35:02Z",
             "updated_at": "2026-10-13T22:35:02Z",
             "browser_download_url": "https://github.com/containerd/containerd/releases/download/v2.4.2/containerd-static-2.4.2-linux-arm64.tar.gz.sha256sum"
@@ -18496,185 +18496,185 @@
       }
     },
     "/orgs/google-ai-edge/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"92ff4245518874f863ce80e8b4e6b5d8f96e6be325bf7cfaf00e3091282715d1\"",
+      "etag": "W/\"4557d692635cc61e90fea1c5e441a87ee113a3b111e712edf699e221e91c2ffd\"",
       "json": []
     },
     "/orgs/googleapis/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"391f1fb220d05f8f5cce785f5b8fef5c53de57c1037688bbf4cf7ab396a90ee2\"",
+      "etag": "W/\"347d5c6fd058a6b6dcd8ac819160a8f73a4e14d9f83128136af7f14b0f94be6c\"",
       "json": []
     },
     "/orgs/azure/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"3ca70bcb4c7377b0418c28af60e9cbcce767991180e8511e75166269757b1734\"",
+      "etag": "W/\"029d1abc535ea184886630297738e06c1cdc8b8863212e652d7872bb1115f2ff\"",
       "json": []
     },
     "/orgs/facebookresearch/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"ef650e3665f67496e889f4237d2c2fffffaa6bf47f5fa4d34d715754816bd2b0\"",
+      "etag": "W/\"05dc7a02e803941fa1bdf52f6729c37449ebb9dcd42a9b95f7aed1004338fa01\"",
       "json": []
     },
     "/orgs/anthropics/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"f840c9b45298ebe7f5b727aa1c69624f5ef0122abcc3df0bfe57c3de3cf3f525\"",
+      "etag": "W/\"3047bdf063e81e16c261b5a539f14d4adf7ae34ccc3e7137ba762d0e98f6681d\"",
       "json": []
     },
     "/orgs/xai-org/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"71c1dc7204d08534390971342396b83567522e4dfff03fe4325022c20fac527c\"",
+      "etag": "W/\"992221373b2f745d61bdb4d7ff4c5711f538cc692fcf4393807e8a1629a950e4\"",
       "json": []
     },
     "/orgs/cohere-ai/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"7d5013fe26c0fa4d111fe328bfd612582c8bf3bd7343a8fa133c772ac9c26c39\"",
+      "etag": "W/\"3aff719802b5cef6cf1a2358baf7f8cc1881570c9f68ebb662c06c3cfa62b971\"",
       "json": []
     },
     "/orgs/mistralai/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"c17adfecdebb014d4616c1cbe27bdc69c7bbdfc1c3c2ad8357c7822f7a8bb82e\"",
+      "etag": "W/\"4c8fb7e3f13ac36767859257764f898cdfdb86b52ea4f6d2b4f0abdde9604ea4\"",
       "json": []
     },
     "/orgs/amazon-web-services/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"af2caa32a324bd71221a4beb4e0faf2937fe51b56c97cd5b3a0676fb20224e8b\"",
+      "etag": "W/\"fc9346154af189498b8fbb414113323bb83402c2e8b49fb04d6f1cd9b7bab848\"",
       "json": []
     },
     "/orgs/baidu/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"bef4f169f84b116db973d2b515ea39a1c16523f0b68cb20e6bbb2839f3c78c3d\"",
+      "etag": "W/\"ed4f911253e2eb4789bbefd487a6045e317eb6fd29fbb0f773e805b439bdb05a\"",
       "json": []
     },
     "/orgs/Stability-AI/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"6673be5993158b34befa0ae533687cda94c7e4cda364d5454c3844adfd8902f9\"",
+      "etag": "W/\"fa71fa65ac44face94159ca0b0c76d0a805bff3556948e112e6174bde8881e0b\"",
       "json": []
     },
     "/orgs/huggingface/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"a821e01f036d0c26c938394f43b933b82e7e54372030b780e9ddc5461eb7475e\"",
+      "etag": "W/\"1b1eac2e4bf459293883d9df0f1d8f6df4eeb1e23d8312158f46bc179d1ff42c\"",
       "json": []
     },
     "/orgs/modelscope/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"9603344cfc46a1b264b3c7a79e1ebadde776e67de486b6053a584672da7bb905\"",
+      "etag": "W/\"080fb61fc1cab3fc31fb5cd52a140e5d74d1cf510c59750792918dedb2f37248\"",
       "json": []
     },
     "/orgs/apple/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"d6e6da7f102f777d5f180784eb5116d55b4e3f017a8560ae1e02c78912f11814\"",
+      "etag": "W/\"28a5de18f37c64a77e03aaeb49e1f6aaa5ace37e407698334aaf1aed757dade7\"",
       "json": []
     },
     "/orgs/togethercomputer/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"c63d3d01655b337b43bcdc7184c7c315f79e97fde9ea019670a90de9337503f7\"",
+      "etag": "W/\"a26b560758efa948428ff860deebd7f9eab0c3aca394f72f1f3e1f917d0bac3f\"",
       "json": []
     },
     "/orgs/lm-sys/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"e707507abacdbf6b8c32a4e07da969236995d6e37628e3b0f66e4e2323f889c0\"",
+      "etag": "W/\"3671c4807a339bfe355268c76a146c4e5a9d308500168705283d2893bc601771\"",
       "json": []
     },
     "/orgs/cncf/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"fd21b3aec9a37b41f8e744cb6133d60bbf8c575bd4a87e412c1d5ca82ae1acf3\"",
+      "etag": "W/\"44396c176311e027f2d2176a77f03fdf8856e1784c2089cf7dd73c4100388f04\"",
       "json": []
     },
     "/orgs/kubernetes/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"faafe7749d56b28c4d074e3696372b48df73b481a3b373595b468f88dc326523\"",
+      "etag": "W/\"533d890fc08041e4111ee394a3709bec03c87eeacc9e763cb8439f68748f66ba\"",
       "json": []
     },
     "/orgs/kubernetes-sigs/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"dbba8ce049b69bae5e387b6215d1274226f099d4f7e948efef4261c98fde52fa\"",
+      "etag": "W/\"1b383942586bc363f4346242bfe106cadc8d6e78e5374e814a5c4f3e872adc1e\"",
       "json": []
     },
     "/orgs/tensorflow/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"6a48af65ba0a161d11427e85d81e485b387616a9ae5e7907de1b79f3c040c974\"",
+      "etag": "W/\"136a3e6fc1b4d84427a96766ab980c8c2af170de9beb350bbd3e83ade8abfe49\"",
       "json": []
     },
     "/orgs/pytorch/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"6f78dd72f03f952de3e1572c24523389048103bd1d7254e31d4b6fdc11b3629a\"",
+      "etag": "W/\"e13cf73818383f4f0302c4d66969f15b94a4d00b63cbb8ed94de8d8c1785b992\"",
       "json": []
     },
     "/orgs/rust-lang/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"a8a11ae87ecaa797369a0f2b525f52ae16e6338943060fa65416900f20a51f2e\"",
+      "etag": "W/\"60be05cab6eba5960d2d8d973715919063c0b984e884446e53b81443f923ff57\"",
       "json": []
     },
     "/orgs/golang/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"1c69320589ccfffcb58beeb704669e9f24a9ece94bed18ba991d3863e3ef220f\"",
+      "etag": "W/\"328ee1fee90e049bdc180d5fcfa3bebfcebe3a5e594f08760d493433faa208b3\"",
       "json": []
     },
     "/orgs/nodejs/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"28ee98adf53a2850f771ab8dbbbbe44405ae832250a3eb7dea7afa90fbbadf97\"",
+      "etag": "W/\"9e48a8d8baa2309fa6423c5ad02a3a068f22bd42ada2a7ac6ce8312d9de8495b\"",
       "json": []
     },
     "/orgs/redis/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"123d4bb84457ead6353111d7e2d7a2430cc3838b5b169f7c8afb3f7486329662\"",
+      "etag": "W/\"bbee3c036fdfea05e3643583533f64baf80c03a1e7eba12ae5ce2bf003e436cc\"",
       "json": []
     },
     "/orgs/mongodb/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"be6933675946bc1ca45c9d8826a96e2dd4084906a137895731bf0309be8614e4\"",
+      "etag": "W/\"32711c3b843f6f4bf7b0359c007afddb7f379e95be73d16a7f7f8c18d26e30e7\"",
       "json": []
     },
     "/orgs/elastic/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"bc6f3d8ea0ae6b565c71b748985f0147149f118da4d92d5f723dc6a341531a84\"",
+      "etag": "W/\"a11e567031b4aee7d995ced905392ae972375bf133f6d7e057f7f3760d8e6a83\"",
       "json": []
     },
     "/orgs/grafana/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"401994fff69794b8baf14748cf8029e46efb76a9fde711db266ad35d47f011ac\"",
+      "etag": "W/\"f61de96334509368fad07e16cfeb1fce310e6fdd1431b6dc593d2936dfe49bd8\"",
       "json": []
     },
     "/orgs/prometheus/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"b5abf9050072a76049275b06c07e57d574c2ef4ad9a647a5e789e18148a00042\"",
+      "etag": "W/\"4acb2546b7bfd510be66f9ce99388e5c8a314e1a04bf1bb5ba1b1c58248e0e88\"",
       "json": []
     },
     "/orgs/istio/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"deb596c7944d962c005dbd96ce87d2c57b3cd97e498e07c2e2d8560b20a2032f\"",
+      "etag": "W/\"1031b2e7f22fa9307b694f770febedeecc6c4fcc418af2f37c6d8310b58144f6\"",
       "json": []
     },
     "/orgs/envoyproxy/repos?direction=desc&page=1&per_page=100&sort=created&type=public": {
-      "etag": "W/\"341adb794fb856ed04cecec011ced8c4dc097a8f2ad19bbff99df0c07371e660\"",
+      "etag": "W/\"1e6e1750c31821a52430c7e2339b1c0fc5c63e6e1f83b3b4631d7425273dbf77\"",
       "json": []
     }
   },
   "analysis_cache": {
     "ChromeDevTools/chrome-devtools-mcp|trending": {
       "summary": "Chrome DevTools用于编码智能代理。",
-      "category": "DevOps",
-      "highlights": "为智能代理开发提供Chrome DevTools支持。",
-      "recommendation": "关注智能代理开发工具的更新。",
-      "interpretation": "【解决什么问题】智能代理开发需要高效的工具支持。【核心机制】Chrome DevTools为智能代理开发提供调试和性能分析等功能。【与竞品的关系】在智能代理开发领域具有优势。【值不值得跟进】适合对智能代理开发感兴趣的工程师跟进，有助于提升开发效率。",
-      "diagram": "sequenceDiagram\n    participant 开发者\n    participant chrome-devtools-mcp\n开发者->>chrome-devtools-mcp: 开发智能代理\nchrome-devtools-mcp->>开发者: 调试智能代理\nchrome-devtools-mcp->>开发者: 分析性能",
+      "category": "前端",
+      "highlights": "支持智能代理开发。",
+      "recommendation": "关注前端开发工具结合智能代理的趋势。",
+      "interpretation": "{'【背景与趋势】': '智能代理在Web开发中的应用越来越广泛，需要相应的开发工具支持。', '【解决什么问题】': '为智能代理开发提供更好的工具支持。', '【核心机制】': 'Chrome DevTools提供智能代理开发所需的功能和接口。', '【与竞品的关系】': '与Web Inspector和DevTools Protocol相比，ChromeDevTools/chrome-devtools-mcp更专注于智能代理。', '【值不值得跟进】': '适合前端工程师和智能代理开发者跟进，可关注其更新和社区反馈。'}",
+      "diagram": "sequenceDiagram\n    participant 开发者\n    participant ChromeDevTools/chrome-devtools-mcp\n开发者->>ChromeDevTools/chrome-devtools-mcp: 开发智能代理\nChromeDevTools/chrome-devtools-mcp-->>开发者: 智能代理开发支持",
       "tldr": "Chrome DevTools支持智能代理开发。",
       "language": "JavaScript",
       "license": "未知",
       "keywords": [
         "Chrome DevTools",
         "智能代理",
-        "开发工具"
+        "前端开发"
       ],
       "related": [
         "Web Inspector",
-        "Developer Tools"
+        "DevTools Protocol"
       ],
       "action_urgency": "中",
       "degraded": false,
-      "_v": 4
+      "_v": 5
     },
     "tradermonty/claude-trading-skills|trending": {
-      "summary": "Claude代码技能，适用于股票投资者和交易员。",
+      "summary": "Claude Code技能，为股票投资者和交易者提供市场分析、技术图表、经济日历、筛选器和交易策略开发。",
       "category": "AI基础设施",
-      "highlights": "提供市场分析、技术图表、经济日历、筛选器和交易策略开发等功能。",
-      "recommendation": "关注智能投资技术的发展。",
-      "interpretation": "【解决什么问题】该工具旨在帮助投资者和交易员进行市场分析和交易策略开发。【核心机制】结合市场数据和机器学习算法，提供智能投资建议。【与竞品的关系】在智能投资领域具有竞争力。【值不值得跟进】适合对智能投资感兴趣的工程师跟进，有助于提升投资效率。",
-      "diagram": "sequenceDiagram\n    participant 投资者\n    participant claude-trading-skills\n投资者->>claude-trading-skills: 进行市场分析\nclaude-trading-skills->>投资者: 提供分析结果\nclaude-trading-skills->>投资者: 开发交易策略",
-      "tldr": "Claude代码技能，支持市场分析和交易策略。",
-      "language": "Python",
+      "highlights": "提供市场分析、技术图表等辅助工具。",
+      "recommendation": "关注AI在金融领域的应用。",
+      "interpretation": "{'【背景与趋势】': 'AI技术在金融领域的应用越来越广泛，为投资者提供决策支持。', '【解决什么问题】': '为股票投资者和交易者提供市场分析和交易策略辅助。', '【核心机制】': '使用AI技术进行市场分析和交易策略开发。', '【与竞品的关系】': '与Trading AI和QuantConnect相比，tradermonty/claude-trading-skills更专注于股票交易。', '【值不值得跟进】': '适合金融领域工程师和投资者跟进，可关注其更新和实际应用效果。'}",
+      "diagram": "sequenceDiagram\n    participant 投资者\n    participant tradermonty/claude-trading-skills\n投资者->>tradermonty/claude-trading-skills: 市场分析请求\ntradermonty/claude-trading-skills-->>投资者: 分析结果",
+      "tldr": "Claude Code技能，为股票交易提供辅助。",
+      "language": "未知",
       "license": "未知",
       "keywords": [
+        "股票交易",
         "市场分析",
-        "交易策略",
-        "智能投资"
+        "AI辅助"
       ],
       "related": [
-        "AlphaZero",
+        "Trading AI",
         "QuantConnect"
       ],
       "action_urgency": "中",
       "degraded": false,
-      "_v": 4
+      "_v": 5
     },
     "ag-ui-protocol/ag-ui|trending": {
-      "summary": "将智能代理引入前端应用。",
+      "summary": "AG-UI：将智能代理引入前端应用的交互协议。",
       "category": "前端",
-      "highlights": "实现智能代理与前端应用的交互。",
-      "recommendation": "关注智能代理在前端应用中的应用。",
-      "interpretation": "【解决什么问题】该协议旨在解决智能代理与前端应用之间的交互问题。【核心机制】通过定义交互协议，实现智能代理与前端应用的集成。【与竞品的关系】在智能代理与前端应用集成领域具有创新性。【值不值得跟进】适合对智能代理和前端开发感兴趣的工程师跟进，有助于提升用户体验。",
-      "diagram": "sequenceDiagram\n    participant 用户\n    participant ag-ui\n用户->>ag-ui: 发起交互\nag-ui->>用户: 返回结果",
-      "tldr": "智能代理交互协议，支持前端应用。",
+      "highlights": "将智能代理引入前端应用。",
+      "recommendation": "关注智能代理在前端应用中的发展趋势。",
+      "interpretation": "{'【背景与趋势】': '智能代理在前端应用中的需求日益增长，需要相应的交互协议支持。', '【解决什么问题】': '为智能代理在前端应用中的交互提供协议支持。', '【核心机制】': '定义了智能代理与前端应用之间的交互协议。', '【与竞品的关系】': '与React和Vue相比，ag-ui-protocol/ag-ui更专注于智能代理的交互。', '【值不值得跟进】': '适合前端工程师和智能代理开发者跟进，可关注其更新和社区反馈。'}",
+      "diagram": "sequenceDiagram\n    participant 用户\n    participant 前端应用\n    participant 智能代理\n用户->>前端应用: 交互请求\n前端应用-->>智能代理: 交互响应",
+      "tldr": "AG-UI协议，将智能代理引入前端应用。",
       "language": "TypeScript",
       "license": "MIT",
       "keywords": [
@@ -18688,67 +18688,67 @@
       ],
       "action_urgency": "中",
       "degraded": false,
-      "_v": 4
+      "_v": 5
     },
     "meta/astryx|trending": {
-      "summary": "开源设计系统，可自定义且适用于智能代理。",
+      "summary": "开源设计系统，完全可定制，适用于智能代理。",
       "category": "其他",
-      "highlights": "提供可自定义的设计系统，支持智能代理。",
-      "recommendation": "关注设计系统和智能代理的结合。",
-      "interpretation": "【解决什么问题】该设计系统旨在提供适用于智能代理的通用设计语言。【核心机制】通过模块化和组件化设计，实现智能代理的快速开发。【与竞品的关系】在设计系统和智能代理结合领域具有创新性。【值不值得跟进】适合对设计系统和智能代理感兴趣的工程师跟进，有助于提升开发效率。",
-      "diagram": "classDiagram\nAg-UI : +主题样式 +组件库 +智能代理支持\nUser : +使用Ag-UI设计系统\nApplication : +集成Ag-UI组件",
-      "tldr": "可自定义的智能代理设计系统。",
-      "language": "未知",
-      "license": "未知",
+      "highlights": "支持智能代理。",
+      "recommendation": "关注开源设计系统的发展。",
+      "interpretation": "{'【背景与趋势】': '开源设计系统在软件开发中的应用越来越广泛，支持智能代理可以增加其适用性。', '【解决什么问题】': '为智能代理提供设计系统支持。', '【核心机制】': '提供完全可定制的设计系统，支持智能代理。', '【与竞品的关系】': '与Ant Design和Material-UI相比，meta/astryx更专注于智能代理。', '【值不值得跟进】': '适合关注开源设计系统和智能代理的工程师跟进，可关注其更新和社区反馈。'}",
+      "diagram": "sequenceDiagram\n    participant 开发者\n    participant meta/astryx\n开发者->>meta/astryx: 设计需求\nmeta/astryx-->>开发者: 设计系统",
+      "tldr": "开源设计系统，支持智能代理。",
+      "language": "TypeScript",
+      "license": "MIT",
       "keywords": [
         "设计系统",
         "智能代理",
-        "自定义"
+        "开源"
       ],
       "related": [
-        "Material-UI",
-        "Ant Design"
+        "Ant Design",
+        "Material-UI"
       ],
       "action_urgency": "低",
       "degraded": false,
-      "_v": 4
+      "_v": 5
     },
     "pookjw/HermesEnabler|trending": {
-      "summary": "Hermes 表面启用器，支持任何 Apple Watch 设备使用 Hermès 表面",
+      "summary": "Hermes 表面启用器，允许在所有 Apple Watch 设备上使用 Hermès 表面。",
       "category": "其他",
-      "highlights": "支持更多表盘，增强个性化体验",
-      "recommendation": "对 Apple Watch 用户有个性化需求的人可能感兴趣",
-      "interpretation": "【解决什么问题】为 Apple Watch 用户提供了更多表盘选择，满足个性化需求。\n【核心机制】通过启用 Hermès 表面，为用户提供了更多样化的表盘设计。\n【与竞品的关系】与 WatchOS 内置表盘相比，提供更多设计选择。\n【值不值得跟进】适合对 Apple Watch 表盘有特殊需求的用户跟进，落地成本较低，风险较小。",
-      "diagram": "flowchart LR\nA[Apple Watch] --> B[Hermès 表面启用器]\nB --> C[更多表盘选择]",
-      "tldr": "为 Apple Watch 提供更多表盘选择",
+      "highlights": "为 Apple Watch 用户提供了更多个性化选择。",
+      "recommendation": "对 Apple Watch 用户有个性化需求的人。",
+      "interpretation": "【背景与趋势】随着智能手表的普及，用户对个性化表盘的需求日益增长。Hermes 表面启用器正是抓住了这一趋势，为 Apple Watch 用户提供了更多选择。【解决什么问题】解决了 Apple Watch 用户对表盘个性化的需求。【核心机制】该工具通过修改系统设置来实现 Hermès 表面的兼容。【与竞品的关系】与 Apple WatchOS 默认表盘相比，Hermès 表面提供了更多设计风格和功能。【值不值得跟进】适合对 Apple Watch 有个性化需求且愿意尝试新工具的用户跟进，落地成本较低，潜在风险较小，可尝试使用替代方案如第三方表盘应用。",
+      "diagram": "flowchart LR\nA[Apple Watch 用户] --> B[下载 Hermes 表面启用器]\nB --> C[安装并启用]\nC --> D[使用 Hermès 表面]",
+      "tldr": "为 Apple Watch 用户提供更多表盘选择。",
       "language": "未知",
       "license": "未知",
       "keywords": [
         "Apple Watch",
-        "Hermès 表面",
+        "Hermès",
         "表盘"
       ],
       "related": [
-        "WatchOS"
+        "Apple WatchOS"
       ],
       "action_urgency": "低",
       "degraded": false,
-      "_v": 4
+      "_v": 5
     },
     "we-promise/sure|trending": {
-      "summary": "个人财务应用，由每个人共同创建",
+      "summary": "Sure 是一款个人财务应用，由用户共同创建。",
       "category": "其他",
-      "highlights": "用户参与创建，增强社区互动",
-      "recommendation": "对开源和社区协作有兴趣的用户可能感兴趣",
-      "interpretation": "【解决什么问题】提供一个由用户共同参与创建的个人财务应用平台。\n【核心机制】用户可以提交财务数据，平台提供分析和建议。\n【与竞品的关系】与 Mint、YNAB 等相比，强调用户参与和社区协作。\n【值不值得跟进】适合对开源和社区协作有兴趣的用户跟进，落地成本较低，风险较小。",
-      "diagram": "sequenceDiagram\n    participant User\nUser ->> App: 提交财务数据\nApp ->> User: 分析和建议",
-      "tldr": "共同创建的个人财务应用",
+      "highlights": "强调用户参与和共创的个人财务应用。",
+      "recommendation": "对个人财务管理有需求且喜欢参与共创的用户。",
+      "interpretation": "【背景与趋势】随着金融科技的发展，用户对个人财务管理的需求日益增长，同时用户共创模式也逐渐受到重视。【解决什么问题】为用户提供一个简单易用的个人财务管理工具，并鼓励用户参与共创。【核心机制】通过用户提交的财务数据和建议，不断优化应用功能。【与竞品的关系】与 Mint、YNAB 等传统个人财务应用相比，Sure 强调用户参与和共创。【值不值得跟进】适合对个人财务管理有需求且喜欢参与共创的用户跟进，落地成本较低，潜在风险较小，可尝试使用替代方案如其他个人财务应用。",
+      "diagram": "sequenceDiagram\n    participant 用户\n    participant 应用\n用户->>应用: 提交数据和建议\n应用-->>用户: 优化功能",
+      "tldr": "用户共创的个人财务应用。",
       "language": "未知",
       "license": "未知",
       "keywords": [
         "个人财务",
-        "开源",
-        "协作"
+        "共创",
+        "应用"
       ],
       "related": [
         "Mint",
@@ -18756,22 +18756,23 @@
       ],
       "action_urgency": "低",
       "degraded": false,
-      "_v": 4
+      "_v": 5
     },
     "obsidianmd/obsidian-skills|trending": {
-      "summary": "训练智能体使用 Obsidian 和开放格式",
+      "summary": "教你的智能体使用 Obsidian 和开放格式，包括 Markdown、Bases、JSON Canvas。",
       "category": "AI基础设施",
-      "highlights": "支持多种开放格式，增强智能体能力",
-      "recommendation": "对智能体训练和应用有兴趣的工程师可能感兴趣",
-      "interpretation": "【解决什么问题】为智能体提供使用 Obsidian 和开放格式的能力，如 Markdown、Bases、JSON Canvas。\n【核心机制】通过训练智能体，使其能够理解和处理这些格式。\n【与竞品的关系】与 LangChain、LlamaIndex 等相比，专注于 Obsidian 格式。\n【值不值得跟进】适合对智能体训练和应用有兴趣的工程师跟进，落地成本中等，风险较低。",
-      "diagram": "sequenceDiagram\n    participant Agent\n    participant Obsidian\nAgent ->> Obsidian: 使用 Markdown\nObsidian --> Agent: 处理结果",
-      "tldr": "训练智能体使用 Obsidian 和 Markdown",
+      "highlights": "为智能体提供使用 Obsidian 的技能。",
+      "recommendation": "对智能体开发和应用有兴趣的工程师。",
+      "interpretation": "【背景与趋势】随着 AI 技术的发展，智能体在各个领域的应用越来越广泛。Obsidian 作为一款强大的知识库工具，也逐渐成为智能体开发的重要辅助工具。【解决什么问题】为智能体提供使用 Obsidian 的技能，使其能够更好地管理和利用知识。【核心机制】通过训练智能体识别和操作 Markdown、Bases、JSON Canvas 等开放格式。【与竞品的关系】与 LangChain、LlamaIndex 等智能体框架相比，该工具专注于 Obsidian 的使用技能。【值不值得跟进】适合对智能体开发和应用有兴趣的工程师跟进，落地成本适中，潜在风险较小，可尝试使用替代方案如其他智能体框架。",
+      "diagram": "sequenceDiagram\n    participant 智能体\n    participant Obsidian\n智能体->>Obsidian: 使用 Markdown\nObsidian-->>智能体: 返回处理结果",
+      "tldr": "训练智能体使用 Obsidian。",
       "language": "Python",
       "license": "未知",
       "keywords": [
         "智能体",
         "Obsidian",
         "Markdown",
+        "Bases",
         "JSON Canvas"
       ],
       "related": [
@@ -18780,16 +18781,16 @@
       ],
       "action_urgency": "中",
       "degraded": false,
-      "_v": 4
+      "_v": 5
     },
     "dream-num/univer|trending": {
-      "summary": "构建自己的 AI 办公室，集成编辑、计算、协作等功能",
+      "summary": "使用 Univer Office SDK 构建自己的 AI 办公室。",
       "category": "AI基础设施",
-      "highlights": "提供全面的办公功能，支持 AI 代理",
-      "recommendation": "对 AI 办公室和 SDK 开发有兴趣的工程师可能感兴趣",
-      "interpretation": "【解决什么问题】为开发者提供构建 AI 办公室的平台，集成编辑、计算、协作等功能。\n【核心机制】基于可扩展的开源核心，提供丰富的 API 和功能模块。\n【与竞品的关系】与 Microsoft 365、Google Workspace 等相比，强调 AI 集成和定制化。\n【值不值得跟进】适合对 AI 办公室和 SDK 开发有兴趣的工程师跟进，落地成本较高，风险中等。",
-      "diagram": "classDiagram\nClass AIOfficeSDK {\n+edit(): 编辑功能\n+calculate(): 计算功能\n+collaborate(): 协作功能\n+fileProcessing(): 文件处理功能\n}",
-      "tldr": "构建 AI 办公室 SDK，集成多种办公功能",
+      "highlights": "提供全面的 AI 办公室功能。",
+      "recommendation": "对 AI 办公室解决方案有兴趣的开发者。",
+      "interpretation": "【背景与趋势】随着 AI 技术的快速发展，AI 办公室成为了一个新兴领域。Univer Office SDK 正是抓住了这一趋势，为开发者提供了一套完整的 AI 办公室解决方案。【解决什么问题】为用户提供一个集编辑、计算、协作和文件处理于一体的 AI 办公室。【核心机制】基于可扩展的开源核心，提供丰富的 API 和工具。【与竞品的关系】与 Microsoft Office、Google Workspace 等传统办公软件相比，Univer Office SDK 更加强调 AI 功能和定制化。【值不值得跟进】适合对 AI 办公室解决方案有兴趣的开发者跟进，落地成本较高，潜在风险较大，但具有较大的市场潜力。",
+      "diagram": "classDiagram\nclass UniverOfficeSDK {\n+编辑\n+计算\n+协作\n+文件处理\n}",
+      "tldr": "AI 办公室 SDK，支持编辑、计算、协作和文件处理。",
       "language": "未知",
       "license": "未知",
       "keywords": [
@@ -18800,36 +18801,36 @@
         "协作"
       ],
       "related": [
-        "Microsoft 365",
+        "Microsoft Office",
         "Google Workspace"
       ],
       "action_urgency": "中",
       "degraded": false,
-      "_v": 4
+      "_v": 5
     },
     "kajisho5/ffmpeg-skill|trending": {
-      "summary": "本地视频编辑工具，提供 FFmpeg 工具和机器可读合同",
-      "category": "其他",
-      "highlights": "提供丰富的 FFmpeg 工具，无需云服务",
-      "recommendation": "对视频编辑和 FFmpeg 有兴趣的用户可能感兴趣",
-      "interpretation": "【解决什么问题】为视频编辑提供丰富的 FFmpeg 工具，无需依赖云服务。\n【核心机制】提供 42 个 FFmpeg 工具，以及机器可读合同和 MCP 服务器。\n【与竞品的关系】与 Adobe Premiere Pro、Final Cut Pro 等相比，更专注于 FFmpeg 工具的使用。\n【值不值得跟进】适合对视频编辑和 FFmpeg 有兴趣的用户跟进，落地成本较低，风险较小。",
-      "diagram": "flowchart LR\nA[视频编辑需求] --> B[FFmpeg 工具]\nB --> C[本地编辑]\nC --> D[输出结果]",
-      "tldr": "本地视频编辑工具，提供 FFmpeg 工具和机器可读合同",
+      "summary": "本地视频编辑器，为编码智能体提供 42 个 FFmpeg 工具。",
+      "category": "AI基础设施",
+      "highlights": "为智能体提供丰富的视频编辑功能。",
+      "recommendation": "对智能体视频处理有兴趣的工程师。",
+      "interpretation": "【背景与趋势】随着 AI 技术的发展，智能体在视频处理领域的应用越来越广泛。ffmpeg-skill 提供了一套丰富的视频编辑工具，为智能体视频处理提供了便利。【解决什么问题】为智能体提供本地视频编辑功能，使其能够进行视频剪辑、添加字幕等操作。【核心机制】通过 FFmpeg 工具集和机器可读合同，实现视频编辑的自动化和智能化。【与竞品的关系】与 OpenCV、MediaPipe 等视频处理库相比，ffmpeg-skill 更专注于视频编辑功能。【值不值得跟进】适合对智能体视频处理有兴趣的工程师跟进，落地成本适中，潜在风险较小，可尝试使用替代方案如其他视频处理库。",
+      "diagram": "flowchart LR\nA[智能体] --> B[调用 FFmpeg 工具]\nB --> C[视频编辑]\nC --> D[输出结果]",
+      "tldr": "为智能体提供本地视频编辑工具。",
       "language": "Python",
       "license": "未知",
       "keywords": [
         "视频编辑",
         "FFmpeg",
-        "本地工具",
-        "机器可读合同"
+        "智能体",
+        "本地编辑"
       ],
       "related": [
-        "Adobe Premiere Pro",
-        "Final Cut Pro"
+        "OpenCV",
+        "MediaPipe"
       ],
-      "action_urgency": "低",
+      "action_urgency": "中",
       "degraded": false,
-      "_v": 4
+      "_v": 5
     },
     "antfu/img-auto-parallax|trending": {
       "summary": "img-auto-parallax：图片自动视差效果组件",
@@ -19124,13 +19125,13 @@
       "_v": 4
     },
     "Tracer-Cloud/opensre|trending": {
-      "summary": "开源 CI/CD 可靠性代理",
+      "summary": "开源的 CI/CD 可靠性代理",
       "category": "DevOps",
-      "highlights": "开源代理，专注于提升 CI/CD 流程的可靠性",
-      "recommendation": "关注 CI/CD 可靠性解决方案的工程师",
-      "interpretation": "【解决什么问题】该代理旨在解决 CI/CD 流程中常见的可靠性问题，如失败重试、资源不足等。\n【核心机制】通过监控和自动调整 CI/CD 流程，提高流程的稳定性和效率。\n【与竞品的关系】与 Jenkins、GitLab CI 等相比，该代理更专注于可靠性，而非全面功能。\n【值不值得跟进】适合关注 CI/CD 可靠性的工程师跟进，落地成本较低，潜在风险较小。",
-      "diagram": "flowchart LR\nA[开始] --> B[创建任务]\nB --> C{任务执行成功?}\nC -->|是| D[结束]\nC -->|否| E[重试任务]\nE --> C",
-      "tldr": "提升 CI/CD 可靠性",
+      "highlights": "开源代理，专注于 CI/CD 可靠性",
+      "recommendation": "了解 DevOps 工具的最新动态",
+      "interpretation": "【背景与趋势】随着 DevOps 的普及，CI/CD 流程的可靠性变得越来越重要。Tracer-Cloud/opensre 作为一款开源代理，旨在提升 CI/CD 流程的可靠性，符合当前 DevOps 领域对稳定性和效率的追求。【解决什么问题】它解决了 CI/CD 流程中可能出现的不稳定性和错误，提高了构建和部署的可靠性。【核心机制】通过监控和自动化的方式，确保 CI/CD 流程的稳定运行。【与竞品的关系】与 Jenkins、GitLab CI 等工具相比，Tracer-Cloud/opensre 专注于可靠性，具有独特的定位。【值不值得跟进】适合关注 DevOps 工具的工程师跟进，了解其在可靠性方面的改进。",
+      "diagram": "flowchart LR\nA[CI/CD] --> B[构建]\nB --> C[测试]\nC --> D[部署]\nD --> E[反馈]\nE --> A",
+      "tldr": "提升 CI/CD 可靠性，适合关注 DevOps 工具的工程师",
       "language": "未知",
       "license": "未知",
       "keywords": [
@@ -19144,22 +19145,23 @@
       ],
       "action_urgency": "中",
       "degraded": false,
-      "_v": 4
+      "_v": 5
     },
     "toeverything/AFFiNE|trending": {
       "summary": "新一代知识库，集规划、整理和创建于一体",
       "category": "其他",
-      "highlights": "隐私优先，开源，可定制",
-      "recommendation": "寻求多功能知识库的工程师",
-      "interpretation": "【解决什么问题】该知识库旨在解决信息碎片化和协作效率低的问题。\n【核心机制】通过整合规划、整理和创建功能，提高信息管理和协作效率。\n【与竞品的关系】与 Notion、Miro 等相比，该知识库更注重隐私和定制化。\n【值不值得跟进】适合寻求多功能知识库且关注隐私的工程师跟进，落地成本适中，潜在风险较小。",
-      "diagram": "classDiagram\nClass KnowledgeBase {\n+String name\n+String description\n+List<Note> notes\n+void createNote(Note note)\n+void updateNote(Note note)\n+void deleteNote(Note note)\n}",
-      "tldr": "多功能知识库，隐私优先",
-      "language": "未知",
-      "license": "未知",
+      "highlights": "多功能知识库，注重隐私和定制化",
+      "recommendation": "探索新一代知识库的潜力",
+      "interpretation": "【背景与趋势】知识库工具正逐渐成为团队协作和知识管理的核心。toeverything/AFFiNE 作为新一代知识库，结合了规划、整理和创建功能，符合当前知识管理工具的发展趋势。【解决什么问题】它解决了传统知识库功能单一、协作不便的问题。【核心机制】通过 TypeScript 构建，提供丰富的 API 和插件系统，支持自定义和扩展。【与竞品的关系】与 Notion 和 Miro 相比，AFFiNE 更注重隐私和协作功能。【值不值得跟进】适合需要多功能知识库和隐私保护的团队跟进。",
+      "diagram": "sequenceDiagram\n    participant Developer\nDeveloper ->> AFFiNE: 创建项目\nAFFiNE ->> Developer: 项目创建成功\nDeveloper ->> AFFiNE: 添加团队成员\nAFFiNE ->> Developer: 团队成员添加成功",
+      "tldr": "多功能知识库，适合需要协作和隐私保护的用户",
+      "language": "TypeScript",
+      "license": "MIT",
       "keywords": [
         "知识库",
-        "规划",
-        "整理"
+        "协作",
+        "隐私",
+        "开源"
       ],
       "related": [
         "Notion",
@@ -19167,91 +19169,94 @@
       ],
       "action_urgency": "中",
       "degraded": false,
-      "_v": 4
+      "_v": 5
     },
     "XiaoYouChR/Ghost-Downloader-3|trending": {
       "summary": "下载器集大成者",
       "category": "其他",
-      "highlights": "集大成者，功能全面",
-      "recommendation": "寻求多功能下载器的用户",
-      "interpretation": "【解决什么问题】该下载器旨在解决下载速度慢、功能单一的问题。\n【核心机制】通过整合多种下载功能，提供快速、便捷的下载体验。\n【与竞品的关系】与 IDM、Free Download Manager 等相比，该下载器功能更全面。\n【值不值得跟进】适合寻求多功能下载器的用户跟进，落地成本较低，潜在风险较小。",
-      "diagram": "flowchart LR\nA[开始] --> B[选择下载源]\nB --> C[下载文件]\nC --> D[文件下载完成]\nD --> E[结束]",
-      "tldr": "多功能下载器",
+      "highlights": "多功能下载器，提供丰富的下载功能",
+      "recommendation": "了解下载器工具的最新发展",
+      "interpretation": "【背景与趋势】下载器工具在互联网时代仍然具有广泛的应用。XiaoYouChR/Ghost-Downloader-3 作为一款多功能下载器，提供了丰富的下载功能，符合当前用户对下载工具的需求。【解决什么问题】它解决了用户在下载资源时遇到的多种问题，如下载速度慢、下载失败等。【核心机制】通过多线程下载和智能下载策略，提高下载效率和成功率。【与竞品的关系】与 IDM、uGet 等工具相比，Ghost-Downloader-3 在功能上更为全面。【值不值得跟进】适合需要下载资源的用户跟进，了解其在下载功能上的改进。",
+      "diagram": "flowchart LR\nA[用户] --> B[下载请求]\nB --> C[下载任务]\nC --> D[下载完成]\nD --> E[资源保存]",
+      "tldr": "多功能下载器，适合需要下载资源的用户",
       "language": "未知",
       "license": "未知",
       "keywords": [
         "下载器",
-        "多功能",
-        "集大成者"
+        "资源",
+        "开源"
       ],
       "related": [
         "IDM",
-        "Free Download Manager"
+        "uGet"
       ],
       "action_urgency": "低",
       "degraded": false,
-      "_v": 4
+      "_v": 5
     },
     "zhouxiaoka/autoclip|trending": {
       "summary": "开源 AI 视频剪辑桌面工具",
       "category": "前端",
-      "highlights": "一键出片，生成字幕、封面和发布文案",
-      "recommendation": "视频内容创作者",
-      "interpretation": "【解决什么问题】该工具旨在解决视频内容创作中视频剪辑的痛点，如效率低、操作复杂等。\n【核心机制】利用 AI 技术实现一键视频剪辑，自动生成字幕、封面和发布文案。\n【与竞品的关系】与 Filmora、Adobe Premiere Pro 等相比，该工具更注重易用性和自动化。\n【值不值得跟进】适合视频内容创作者跟进，落地成本适中，潜在风险较小。",
-      "diagram": "sequenceDiagram\n    participant Developer\nDeveloper ->> AI: 提供视频素材\nAI ->> Developer: 生成剪辑建议\nDeveloper ->> AI: 执行剪辑\nAI ->> Developer: 返回剪辑结果",
-      "tldr": "一键生成短视频",
+      "highlights": "AI 视频剪辑，一键生成短视频",
+      "recommendation": "探索 AI 在视频剪辑领域的应用",
+      "interpretation": "【背景与趋势】AI 技术在视频处理领域的应用越来越广泛。zhouxiaoka/autoclip 作为一款开源 AI 视频剪辑工具，将长视频自动剪成短视频，符合当前内容创作领域对效率和质量的需求。【解决什么问题】它解决了内容创作者在视频剪辑上的时间和精力投入问题。【核心机制】通过深度学习和自然语言处理技术，实现视频内容的自动剪辑和字幕生成。【与竞品的关系】与 Filmora、DaVinci Resolve 等工具相比，autoclip 在 AI 功能上具有优势。【值不值得跟进】适合内容创作者跟进，了解 AI 在视频剪辑领域的应用。",
+      "diagram": "sequenceDiagram\n    participant ContentCreator\nContentCreator ->> autoclip: 上传视频\nautoclip ->> ContentCreator: 自动剪辑完成\nContentCreator ->> autoclip: 生成字幕\nautoclip ->> ContentCreator: 字幕生成完成",
+      "tldr": "AI 视频剪辑工具，适合内容创作者",
       "language": "Python",
-      "license": "GPL-3.0",
+      "license": "未知",
       "keywords": [
         "AI",
         "视频剪辑",
-        "短视频"
+        "内容创作",
+        "开源"
       ],
       "related": [
         "Filmora",
-        "Adobe Premiere Pro"
+        "DaVinci Resolve"
       ],
       "action_urgency": "中",
       "degraded": false,
-      "_v": 4
+      "_v": 5
     },
     "backnotprop/plannotator|trending": {
       "summary": "AI 代理工作空间",
       "category": "其他",
-      "highlights": "一站式协作，提高效率",
-      "recommendation": "AI 代理开发者",
-      "interpretation": "【解决什么问题】该工作空间旨在解决 AI 代理开发中的协作效率问题。\n【核心机制】提供从形状设计、决策、计划到代码审查、团队协作和反馈的一站式服务。\n【与竞品的关系】与 AgentGPT、AgentX 等相比，该工作空间更注重协作和效率。\n【值不值得跟进】适合 AI 代理开发者跟进，落地成本适中，潜在风险较小。",
-      "diagram": "sequenceDiagram\n    participant Developer\n    participant CI_CD系统\n    participant 智能体引擎\nDeveloper ->> CI_CD系统: 提交代码\nCI_CD系统 ->> 智能体引擎: 代码审查\n智能体引擎 ->> Developer: 反馈结果",
-      "tldr": "AI 代理协作平台",
+      "highlights": "AI 代理工作空间，支持代码审查和团队协作",
+      "recommendation": "了解 AI 代理工作空间的应用场景",
+      "interpretation": "【背景与趋势】AI 代理技术正在逐渐应用于各个领域。backnotprop/plannotator 作为一款 AI 代理工作空间，支持代码审查和团队协作，符合当前软件开发领域对效率和质量的需求。【解决什么问题】它解决了团队在代码审查和协作上的痛点。【核心机制】通过集成 AI 代理和代码审查工具，实现高效的代码审查和团队协作。【与竞品的关系】与 LangChain、LlamaIndex 等工具相比，plannotator 在工作空间功能上具有优势。【值不值得跟进】适合需要 AI 代理工作空间的团队跟进。",
+      "diagram": "sequenceDiagram\n    participant Developer\n    participant CI_CD系统\n    participant 智能体引擎\nDeveloper ->> CI_CD系统: 提交代码\nCI_CD系统 ->> 智能体引擎: 代码审查\n智能体引擎 ->> CI_CD系统: 审查结果\nCI_CD系统 ->> Developer: 审查反馈",
+      "tldr": "AI 代理工作空间，适合需要协作的用户",
       "language": "未知",
       "license": "未知",
       "keywords": [
-        "AI",
-        "代理",
-        "工作空间"
+        "AI 代理",
+        "工作空间",
+        "协作",
+        "开源"
       ],
       "related": [
-        "AgentGPT",
-        "AgentX"
+        "LangChain",
+        "LlamaIndex"
       ],
       "action_urgency": "中",
       "degraded": false,
-      "_v": 4
+      "_v": 5
     },
     "GoogleChrome/modern-web-guidance-src|trending": {
-      "summary": "最新 Web 最佳实践指南",
+      "summary": "现代 Web 最佳实践指南",
       "category": "前端",
-      "highlights": "保持编码与最新实践同步",
-      "recommendation": "Web 开发者",
-      "interpretation": "【解决什么问题】该指南旨在帮助 Web 开发者了解和掌握最新的 Web 开发最佳实践。\n【核心机制】通过提供最新的 Web 标准、规范和实践，帮助开发者提升代码质量和开发效率。\n【与竞品的关系】与 MDN Web Docs、W3C 等相比，该指南更注重实践和实用性。\n【值不值得跟进】适合所有 Web 开发者跟进，落地成本较低，潜在风险较小。",
-      "diagram": "flowchart LR\nA[开始] --> B[学习最佳实践]\nB --> C[应用实践]\nC --> D[提升代码质量]\nD --> E[结束]",
-      "tldr": "Web 开发最佳实践",
+      "highlights": "提供最新的 Web 开发最佳实践",
+      "recommendation": "了解 Web 开发的最新趋势",
+      "interpretation": "【背景与趋势】Web 开发技术不断演进，最佳实践也在不断更新。GoogleChrome/modern-web-guidance-src 作为一份现代 Web 最佳实践指南，旨在帮助开发者跟上最新的技术趋势。【解决什么问题】它解决了开发者对最新 Web 开发技术的困惑和迷茫。【核心机制】通过 TypeScript 构建，提供详细的指南和示例代码。【与竞品的关系】与 MDN Web Docs、W3C 等资源相比，modern-web-guidance-src 更注重实践和实用性。【值不值得跟进】适合 Web 开发者跟进，了解最新的 Web 开发最佳实践。",
+      "diagram": "flowchart LR\nA[开发者] --> B[学习指南]\nB --> C[实践应用]\nC --> D[技术提升]\nD --> A",
+      "tldr": "Web 开发最佳实践指南，适合 Web 开发者",
       "language": "TypeScript",
       "license": "Apache-2.0",
       "keywords": [
-        "Web",
+        "Web 开发",
         "最佳实践",
-        "指南"
+        "指南",
+        "开源"
       ],
       "related": [
         "MDN Web Docs",
@@ -19259,53 +19264,53 @@
       ],
       "action_urgency": "中",
       "degraded": false,
-      "_v": 4
+      "_v": 5
     },
     "n8n-io/nod|trending": {
-      "summary": "开源个人智能代理，拥有自己的计算机。",
+      "summary": "开源个人智能代理，拥有自己的计算机，可自动处理账单、准备通话和取消试用。",
       "category": "AI基础设施",
-      "highlights": "基于用户选择的模型运行，可执行发票催收、电话准备和取消试用等任务。",
-      "recommendation": "关注个人智能代理技术的发展。",
-      "interpretation": "【解决什么问题】个人智能代理旨在解决用户日常任务自动化的问题，如发票催收、电话准备等。【核心机制】该代理通过用户选择的模型在本地机器上运行，实现自动化操作。【与竞品的关系】与现有智能代理相比，n8n更注重个人化和本地化。【值不值得跟进】适合对个人智能代理技术感兴趣的工程师跟进，落地成本相对较低，但需关注数据安全和隐私保护。",
-      "diagram": "sequenceDiagram\n    participant 用户\n    participant n8n\n用户->>n8n: 发起任务\nn8n->>用户: 执行任务\nn8n->>用户: 完成任务",
+      "highlights": "基于用户选择的模型运行，可处理多种日常任务。",
+      "recommendation": "关注个人智能代理技术发展。",
+      "interpretation": "{'【背景与趋势】': '随着人工智能技术的发展，个人智能代理成为趋势，旨在帮助用户自动化日常任务，提高效率。', '【解决什么问题】': '解决用户在处理日常事务时的繁琐和低效问题。', '【核心机制】': '使用用户选择的模型，通过内置的计算机自动执行任务。', '【与竞品的关系】': '与AutoGPT和AgentGPT相比，n8n更注重个人用户的使用场景。', '【值不值得跟进】': '适合对个人智能代理技术感兴趣的工程师跟进，可关注其更新和社区反馈。'}",
+      "diagram": "sequenceDiagram\n    participant 用户\n    participant n8n\n用户->>n8n: 执行任务\nn8n-->>用户: 完成任务",
       "tldr": "个人智能代理，自动化日常任务。",
       "language": "未知",
       "license": "未知",
       "keywords": [
         "智能代理",
         "自动化",
-        "个人助手"
+        "个人助理"
       ],
       "related": [
-        "AgentGPT",
-        "MyLifeAI"
+        "AutoGPT",
+        "AgentGPT"
       ],
       "action_urgency": "中",
       "degraded": false,
-      "_v": 4
+      "_v": 5
     },
     "alibaba/open-code-review|trending": {
-      "summary": "安全、快速、高效的混合架构代码审查工具。",
+      "summary": "安全、快速、高效的混合架构代码审查工具，支持确定性管道和LLM代理，提供精确的行级注释。",
       "category": "安全",
-      "highlights": "支持确定性管道和LLM Agent，提供精确的行级注释和内置的多语言规则集。",
-      "recommendation": "关注代码审查工具的更新。",
-      "interpretation": "【解决什么问题】该工具旨在提高代码审查的效率和准确性。【核心机制】结合确定性管道和LLM Agent，实现高效的代码审查流程。【与竞品的关系】在代码审查领域具有竞争力。【值不值得跟进】适合对代码审查和安全感兴趣的工程师跟进，有助于提升代码质量。",
-      "diagram": "sequenceDiagram\n    participant 开发者\n    participant open-code-review\n开发者->>open-code-review: 提交代码\nopen-code-review->>开发者: 审查代码\nopen-code-review->>开发者: 提供反馈",
-      "tldr": "混合架构代码审查工具，支持LLM Agent。",
+      "highlights": "结合LLM代理，提供精确的行级注释。",
+      "recommendation": "关注代码审查工具结合AI技术的趋势。",
+      "interpretation": "{'【背景与趋势】': '代码审查是软件开发的重要环节，结合AI技术可以提高审查效率和准确性。', '【解决什么问题】': '提高代码审查的效率和准确性，减少人为错误。', '【核心机制】': '使用LLM代理进行代码分析，提供精确的行级注释。', '【与竞品的关系】': '与CodeScene和Reviewdog相比，alibaba/open-code-review更强调LLM代理的应用。', '【值不值得跟进】': '适合关注代码审查和AI结合的工程师跟进，可关注其社区反馈和实际应用效果。'}",
+      "diagram": "sequenceDiagram\n    participant 开发者\n    participant alibaba/open-code-review\n开发者->>alibaba/open-code-review: 代码审查请求\nalibaba/open-code-review-->>开发者: 审查结果",
+      "tldr": "混合架构代码审查工具，结合LLM代理。",
       "language": "未知",
       "license": "Apache-2.0",
       "keywords": [
         "代码审查",
-        "LLM Agent",
+        "LLM代理",
         "安全"
       ],
       "related": [
         "CodeScene",
-        "DeepCode"
+        "Reviewdog"
       ],
       "action_urgency": "高",
       "degraded": false,
-      "_v": 4
+      "_v": 5
     },
     "vitejs/vite|new_release": {
       "summary": "vitejs/vite 发布 v8.4.1，更新 CSS 模块大小声明和依赖项",
@@ -19356,5 +19361,5 @@
       "_v": 4
     }
   },
-  "last_run": "2026-12-02T08:10:31.889791+00:00"
+  "last_run": "2026-12-02T08:32:15.046226+00:00"
 }
