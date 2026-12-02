@@ -18,11 +18,12 @@ import requests
 from .collector import Event
 from .config_loader import Settings
 
-BATCH_SIZE = 20         # 每批最多分析的事件数。调大以合并请求：Gemini 免费层每日配额极低，
-                        # 一次请求分析完当天所有条目，可把请求数降到最低（20 条 = 1 次请求）。
+BATCH_SIZE = 6          # 每批最多分析的事件数。智谱 GLM-4-Flash 免费层 TPM 有限，单请求
+                        # 生成 20 条四段式长文解读 + mermaid 会超时（read timeout），故调小到
+                        # 6 条/批：每批生成耗时可控，30 条约 5 批，不触发 TPM 限流也不超时。
 MAX_RETRIES = 3         # 网络/服务端错误的重试次数
-REQUEST_TIMEOUT = 120
-BATCH_INTERVAL = 3      # 批间休眠秒数，降低触发限流的概率
+REQUEST_TIMEOUT = 180   # 单批 6 条长文 + mermaid 留足生成时间
+BATCH_INTERVAL = 5      # 批间休眠秒数，降低 TPM 限流概率（免费层每分钟 token 有限）
 
 PROMPT = """你是技术雷达分析师，读者是做技术预研的工程师。下面是今日 GitHub 上值得关注的事件列表（JSON）。
 请逐条给出中文分析，严格输出 JSON 数组（不要输出任何解释文字，不要用 markdown 代码块包裹），每项包含：
