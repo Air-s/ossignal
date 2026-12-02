@@ -13,24 +13,48 @@
   --red: #A32D2D; --red-bg: #FCEBEB; --purple: #534AB7; --purple-bg: #EEEDFE;
 }
 * { box-sizing: border-box; }
-body { margin: 0; padding: 2rem; background: var(--bg); color: var(--text);
+body { margin: 0; background: var(--bg); color: var(--text);
   font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; line-height: 1.65; }
-.container { max-width: 900px; margin: 0 auto; }
 h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
 .subtitle { color: var(--muted); font-size: 13px; margin: 0 0 1rem; }
 
-/* 顶部总览（方案 C）：技术雷达散点图 */
-.overview { background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-  padding: 1.25rem 1.5rem; margin-bottom: 1.75rem; }
+/* 整体布局：左侧固定侧边栏 + 右侧内容 */
+.layout { display: flex; min-height: 100vh; }
+.sidebar { position: sticky; top: 0; align-self: flex-start; width: 250px; flex-shrink: 0;
+  height: 100vh; padding: 1.25rem 0.75rem; overflow-y: auto;
+  background: var(--surface); border-right: 1px solid var(--border); }
+.sidebar-title { font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 0.5rem; padding: 0 0.75rem; }
+.sb-cat { font-size: 12px; font-weight: 600; color: var(--muted); padding: 8px 10px 4px;
+  margin-top: 6px; border-top: 1px solid var(--border); }
+.sb-cat:first-of-type { border-top: none; margin-top: 0; }
+.sidebar a { display: block; color: var(--text); text-decoration: none; font-size: 12px;
+  padding: 3px 10px; border-radius: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar a:hover { background: var(--accent); color: #fff; }
+.sidebar a.active { background: var(--accent); color: #fff; }
+.sb-star { color: var(--muted); font-size: 10px; margin-left: 4px; }
+.sidebar a:hover .sb-star, .sidebar a.active .sb-star { color: #fff; }
+
+.main { flex: 1; padding: 2rem 2rem 3rem; max-width: 940px; }
+
+/* 顶部总览（方案 A）：分类 + 项目列表 */
+.overview { margin-bottom: 2rem; }
 .overview-title { font-size: 15px; font-weight: 600; margin: 0 0 0.25rem; }
 .overview-sub { color: var(--muted); font-size: 12px; margin: 0 0 1rem; }
-.radar { position: relative; min-height: 200px; }
-.radar-dot { position: absolute; border-radius: 50%; cursor: pointer;
-  transition: transform .12s ease, box-shadow .12s ease; }
-.radar-dot:hover { transform: scale(1.35); box-shadow: 0 0 0 4px rgba(0,0,0,.08); }
-.radar-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 0.75rem; }
-.radar-legend span { font-size: 11px; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; }
-.radar-legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.cat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 0.9rem 1rem; }
+.cat-head { display: flex; align-items: center; gap: 8px; margin-bottom: 0.4rem; }
+.cat-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.cat-title { font-size: 13px; font-weight: 600; }
+.cat-count { font-size: 11px; color: var(--muted); }
+.cat-list { list-style: none; margin: 0; padding: 0; }
+.cat-list li { display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; padding: 2px 0; border-bottom: 1px dashed var(--border); }
+.cat-list li:last-child { border-bottom: none; }
+.cat-repo { color: var(--accent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cat-repo a { color: inherit; text-decoration: none; }
+.cat-repo a:hover { text-decoration: underline; }
+.cat-star { color: var(--muted); font-size: 10px; flex-shrink: 0; margin-left: 8px; }
 
 .section-title { font-size: 16px; font-weight: 600; margin: 2rem 0 1rem;
   padding-left: 10px; border-left: 3px solid var(--accent); }
@@ -88,11 +112,7 @@ details.collapse .collapse-body { padding: 0.8rem; }
 .degraded-note { background: var(--red-bg); color: var(--red); border-radius: 8px;
   padding: 0.6rem 0.9rem; margin: 0.8rem 0 1.5rem; font-size: 13px; }
 
-/* 目录 */
-.toc { background: var(--surface); border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; }
-.toc-title { font-size: 13px; font-weight: 600; margin-bottom: 0.5rem; }
-.toc a { color: var(--accent); text-decoration: none; font-size: 13px; margin-right: 12px; line-height: 1.8; }
-.toc a:hover { text-decoration: underline; }
+/* 目录（已改为左侧侧边栏，见 .sidebar） */
 
 /* 深色模式 */
 @media (prefers-color-scheme: dark) {
@@ -104,18 +124,12 @@ details.collapse .collapse-body { padding: 0.8rem; }
 </style>
 </head>
 <body>
-<div class="container">
+<div class="layout">
+<aside class="sidebar"><div class="sidebar-title">目录</div><div class="sb-cat">AI基础设施</div><a href="#card-obra-superpowers">superpowers<span class="sb-star">331k</span></a><a href="#card-firecrawl-firecrawl">firecrawl<span class="sb-star">215k</span></a><a href="#card-mvanhorn-last30days-skill">last30days-skill<span class="sb-star">79k</span></a><a href="#card-obsidianmd-obsidian-skills">obsidian-skills<span class="sb-star">56k</span></a><a href="#card-dream-num-univer">univer<span class="sb-star">32k</span></a><a href="#card-google-labs-code-stitch-skills">stitch-skills<span class="sb-star">15k</span></a><a href="#card-openvinotoolkit-openvino">openvino<span class="sb-star">14k</span></a><a href="#card-kajisho5-ffmpeg-skill">ffmpeg-skill<span class="sb-star">14k</span></a><a href="#card-tradermonty-claude-trading-skills">claude-trading-skills<span class="sb-star">9k</span></a><a href="#card-n8n-io-nod">nod<span class="sb-star">6k</span></a><div class="sb-cat">大模型</div><a href="#card-jingyaogong-minimind">minimind<span class="sb-star">75k</span></a><div class="sb-cat">DevOps</div><a href="#card-HKUDS-CLI-Anything">CLI-Anything<span class="sb-star">70k</span></a><a href="#card-Tracer-Cloud-opensre">opensre<span class="sb-star">17k</span></a><div class="sb-cat">前端</div><a href="#card-ChromeDevTools-chrome-devtools-mcp">chrome-devtools-mcp<span class="sb-star">60k</span></a><a href="#card-ag-ui-protocol-ag-ui">ag-ui<span class="sb-star">22k</span></a><a href="#card-cursor-plugins">plugins<span class="sb-star">21k</span></a><a href="#card-zhouxiaoka-autoclip">autoclip<span class="sb-star">21k</span></a><a href="#card-GoogleChrome-modern-web-guidance-src">modern-web-guidance-src<span class="sb-star">12k</span></a><div class="sb-cat">安全</div><a href="#card-alibaba-open-code-review">open-code-review<span class="sb-star">58k</span></a><a href="#card-elementalsouls-Claude-BugHunter">Claude-BugHunter<span class="sb-star">32k</span></a><div class="sb-cat">其他</div><a href="#card-toeverything-AFFiNE">AFFiNE<span class="sb-star">81k</span></a><a href="#card-cathrynlavery-diagram-design">diagram-design<span class="sb-star">77k</span></a><a href="#card-meta-astryx">astryx<span class="sb-star">34k</span></a><a href="#card-nginx-nginx">nginx<span class="sb-star">34k</span></a><a href="#card-XiaoYouChR-Ghost-Downloader-3">Ghost-Downloader-3<span class="sb-star">23k</span></a><a href="#card-we-promise-sure">sure<span class="sb-star">19k</span></a><a href="#card-backnotprop-plannotator">plannotator<span class="sb-star">16k</span></a><a href="#card-mjmirza-app-store-compliance">app-store-compliance<span class="sb-star">10k</span></a><a href="#card-pookjw-HermesEnabler">HermesEnabler<span class="sb-star">3k</span></a></aside>
+<main class="main">
 <h1>开源技术雷达日报 <span style="font-weight:400;color:var(--muted)">2026-12-02</span></h1>
 <p class="subtitle">每条动态附带「一句话结论 + 技术解读 + 架构图 + 建议动作」；卡片头「高/中/低」为跟进优先级（高=近期技术浪潮核心，中=值得关注，低=边缘/小众）</p>
-<div class="toc"><div class="toc-title">今日分类</div>
-<a href="#cat-AI基础设施">AI基础设施（10）</a>
-<a href="#cat-大模型">大模型（1）</a>
-<a href="#cat-DevOps">DevOps（2）</a>
-<a href="#cat-前端">前端（5）</a>
-<a href="#cat-安全">安全（2）</a>
-<a href="#cat-其他">其他（9）</a>
-</div>
-<div class="overview"><div class="overview-title">今日技术雷达</div><div class="overview-sub">气泡大小 = Star 数，颜色 = 分类，点击跳转到对应卡片</div><div class="radar"><span class="radar-dot" title="elementalsouls/Claude-BugHunter · 32232★" style="left:65.33333333333334%;top:15%;width:18.516821333333333px;height:18.516821333333333px;background:#E24B4A" onclick="location.hash='#card-elementalsouls-Claude-BugHunter'"></span><span class="radar-dot" title="obra/superpowers · 330863★" style="left:4.0%;top:15%;width:44.0px;height:44.0px;background:#378ADD" onclick="location.hash='#card-obra-superpowers'"></span><span class="radar-dot" title="HKUDS/CLI-Anything · 69633★" style="left:34.66666666666667%;top:15%;width:21.708373333333334px;height:21.708373333333334px;background:#D85A30" onclick="location.hash='#card-HKUDS-CLI-Anything'"></span><span class="radar-dot" title="jingyaogong/minimind · 74530★" style="left:19.333333333333336%;top:15%;width:22.126250666666667px;height:22.126250666666667px;background:#534AB7" onclick="location.hash='#card-jingyaogong-minimind'"></span><span class="radar-dot" title="cursor/plugins · 20933★" style="left:50.0%;top:15%;width:17.55264px;height:17.55264px;background:#D4537E" onclick="location.hash='#card-cursor-plugins'"></span><span class="radar-dot" title="firecrawl/firecrawl · 214827★" style="left:4.0%;top:37%;width:34.09826133333333px;height:34.09826133333333px;background:#378ADD" onclick="location.hash='#card-firecrawl-firecrawl'"></span><span class="radar-dot" title="nginx/nginx · 34199★" style="left:80.66666666666667%;top:15%;width:18.684672px;height:18.684672px;background:#888780" onclick="location.hash='#card-nginx-nginx'"></span><span class="radar-dot" title="openvinotoolkit/openvino · 13533★" style="left:4.0%;top:59%;width:16.921173333333332px;height:16.921173333333332px;background:#378ADD" onclick="location.hash='#card-openvinotoolkit-openvino'"></span><span class="radar-dot" title="cathrynlavery/diagram-design · 77422★" style="left:80.66666666666667%;top:37%;width:22.373034666666666px;height:22.373034666666666px;background:#888780" onclick="location.hash='#card-cathrynlavery-diagram-design'"></span><span class="radar-dot" title="mvanhorn/last30days-skill · 79171★" style="left:4.0%;top:81%;width:22.522282666666666px;height:22.522282666666666px;background:#378ADD" onclick="location.hash='#card-mvanhorn-last30days-skill'"></span><span class="radar-dot" title="google-labs-code/stitch-skills · 15417★" style="left:4.0%;top:15%;width:17.081941333333333px;height:17.081941333333333px;background:#378ADD" onclick="location.hash='#card-google-labs-code-stitch-skills'"></span><span class="radar-dot" title="mjmirza/app-store-compliance · 10337★" style="left:80.66666666666667%;top:59%;width:16.648448px;height:16.648448px;background:#888780" onclick="location.hash='#card-mjmirza-app-store-compliance'"></span><span class="radar-dot" title="Tracer-Cloud/opensre · 17429★" style="left:34.66666666666667%;top:37%;width:17.253632px;height:17.253632px;background:#D85A30" onclick="location.hash='#card-Tracer-Cloud-opensre'"></span><span class="radar-dot" title="toeverything/AFFiNE · 81457★" style="left:80.66666666666667%;top:81%;width:22.717354666666665px;height:22.717354666666665px;background:#888780" onclick="location.hash='#card-toeverything-AFFiNE'"></span><span class="radar-dot" title="XiaoYouChR/Ghost-Downloader-3 · 23043★" style="left:80.66666666666667%;top:15%;width:17.732693333333334px;height:17.732693333333334px;background:#888780" onclick="location.hash='#card-XiaoYouChR-Ghost-Downloader-3'"></span><span class="radar-dot" title="zhouxiaoka/autoclip · 20551★" style="left:50.0%;top:37%;width:17.520042666666665px;height:17.520042666666665px;background:#D4537E" onclick="location.hash='#card-zhouxiaoka-autoclip'"></span><span class="radar-dot" title="backnotprop/plannotator · 16117★" style="left:80.66666666666667%;top:37%;width:17.141674666666667px;height:17.141674666666667px;background:#888780" onclick="location.hash='#card-backnotprop-plannotator'"></span><span class="radar-dot" title="GoogleChrome/modern-web-guidance-src · 12309★" style="left:50.0%;top:59%;width:16.816725333333334px;height:16.816725333333334px;background:#D4537E" onclick="location.hash='#card-GoogleChrome-modern-web-guidance-src'"></span><span class="radar-dot" title="n8n-io/nod · 6078★" style="left:4.0%;top:37%;width:16.285013333333332px;height:16.285013333333332px;background:#378ADD" onclick="location.hash='#card-n8n-io-nod'"></span><span class="radar-dot" title="alibaba/open-code-review · 57800★" style="left:65.33333333333334%;top:37%;width:20.698624px;height:20.698624px;background:#E24B4A" onclick="location.hash='#card-alibaba-open-code-review'"></span><span class="radar-dot" title="ChromeDevTools/chrome-devtools-mcp · 60148★" style="left:50.0%;top:81%;width:20.898986666666666px;height:20.898986666666666px;background:#D4537E" onclick="location.hash='#card-ChromeDevTools-chrome-devtools-mcp'"></span><span class="radar-dot" title="tradermonty/claude-trading-skills · 9431★" style="left:4.0%;top:59%;width:16.571136px;height:16.571136px;background:#378ADD" onclick="location.hash='#card-tradermonty-claude-trading-skills'"></span><span class="radar-dot" title="ag-ui-protocol/ag-ui · 22434★" style="left:50.0%;top:15%;width:17.680725333333335px;height:17.680725333333335px;background:#D4537E" onclick="location.hash='#card-ag-ui-protocol-ag-ui'"></span><span class="radar-dot" title="meta/astryx · 34364★" style="left:80.66666666666667%;top:59%;width:18.698752px;height:18.698752px;background:#888780" onclick="location.hash='#card-meta-astryx'"></span><span class="radar-dot" title="pookjw/HermesEnabler · 2738★" style="left:80.66666666666667%;top:81%;width:16.0px;height:16.0px;background:#888780" onclick="location.hash='#card-pookjw-HermesEnabler'"></span><span class="radar-dot" title="we-promise/sure · 18758★" style="left:80.66666666666667%;top:15%;width:17.36704px;height:17.36704px;background:#888780" onclick="location.hash='#card-we-promise-sure'"></span><span class="radar-dot" title="obsidianmd/obsidian-skills · 55715★" style="left:4.0%;top:81%;width:20.520704000000002px;height:20.520704000000002px;background:#378ADD" onclick="location.hash='#card-obsidianmd-obsidian-skills'"></span><span class="radar-dot" title="dream-num/univer · 32367★" style="left:4.0%;top:15%;width:18.528341333333334px;height:18.528341333333334px;background:#378ADD" onclick="location.hash='#card-dream-num-univer'"></span><span class="radar-dot" title="kajisho5/ffmpeg-skill · 13503★" style="left:4.0%;top:37%;width:16.918613333333333px;height:16.918613333333333px;background:#378ADD" onclick="location.hash='#card-kajisho5-ffmpeg-skill'"></span></div><div class="radar-legend"><span><i style="background:#378ADD"></i>AI基础设施</span><span><i style="background:#534AB7"></i>大模型</span><span><i style="background:#D85A30"></i>DevOps</span><span><i style="background:#D4537E"></i>前端</span><span><i style="background:#E24B4A"></i>安全</span><span><i style="background:#888780"></i>其他</span></div></div>
+<div class="overview"><div class="overview-title">今日技术雷达</div><div class="overview-sub">共 29 条动态 · 按分类与热度展示，点击项目名跳转</div><div class="cat-grid"><div class="cat-card"><div class="cat-head"><span class="cat-dot" style="background:#378ADD"></span><span class="cat-title">AI基础设施</span><span class="cat-count">10 项</span></div><ul class="cat-list"><li><span class="cat-repo"><a href="#card-obra-superpowers">obra/superpowers</a></span><span class="cat-star">330,902★</span></li><li><span class="cat-repo"><a href="#card-firecrawl-firecrawl">firecrawl/firecrawl</a></span><span class="cat-star">214,848★</span></li><li><span class="cat-repo"><a href="#card-mvanhorn-last30days-skill">mvanhorn/last30days-skill</a></span><span class="cat-star">79,194★</span></li><li><span class="cat-repo"><a href="#card-obsidianmd-obsidian-skills">obsidianmd/obsidian-skills</a></span><span class="cat-star">55,722★</span></li><li><span class="cat-repo"><a href="#card-dream-num-univer">dream-num/univer</a></span><span class="cat-star">32,370★</span></li><li><span class="cat-repo"><a href="#card-google-labs-code-stitch-skills">google-labs-code/stitch-skills</a></span><span class="cat-star">15,427★</span></li><li><span class="cat-repo"><a href="#card-openvinotoolkit-openvino">openvinotoolkit/openvino</a></span><span class="cat-star">13,537★</span></li><li><span class="cat-repo"><a href="#card-kajisho5-ffmpeg-skill">kajisho5/ffmpeg-skill</a></span><span class="cat-star">13,516★</span></li><li><span class="cat-repo"><a href="#card-tradermonty-claude-trading-skills">tradermonty/claude-trading-skills</a></span><span class="cat-star">9,433★</span></li><li><span class="cat-repo"><a href="#card-n8n-io-nod">n8n-io/nod</a></span><span class="cat-star">6,089★</span></li></ul></div><div class="cat-card"><div class="cat-head"><span class="cat-dot" style="background:#534AB7"></span><span class="cat-title">大模型</span><span class="cat-count">1 项</span></div><ul class="cat-list"><li><span class="cat-repo"><a href="#card-jingyaogong-minimind">jingyaogong/minimind</a></span><span class="cat-star">74,558★</span></li></ul></div><div class="cat-card"><div class="cat-head"><span class="cat-dot" style="background:#D85A30"></span><span class="cat-title">DevOps</span><span class="cat-count">2 项</span></div><ul class="cat-list"><li><span class="cat-repo"><a href="#card-HKUDS-CLI-Anything">HKUDS/CLI-Anything</a></span><span class="cat-star">69,651★</span></li><li><span class="cat-repo"><a href="#card-Tracer-Cloud-opensre">Tracer-Cloud/opensre</a></span><span class="cat-star">17,435★</span></li></ul></div><div class="cat-card"><div class="cat-head"><span class="cat-dot" style="background:#D4537E"></span><span class="cat-title">前端</span><span class="cat-count">5 项</span></div><ul class="cat-list"><li><span class="cat-repo"><a href="#card-ChromeDevTools-chrome-devtools-mcp">ChromeDevTools/chrome-devtools-mcp</a></span><span class="cat-star">60,152★</span></li><li><span class="cat-repo"><a href="#card-ag-ui-protocol-ag-ui">ag-ui-protocol/ag-ui</a></span><span class="cat-star">22,440★</span></li><li><span class="cat-repo"><a href="#card-cursor-plugins">cursor/plugins</a></span><span class="cat-star">20,942★</span></li><li><span class="cat-repo"><a href="#card-zhouxiaoka-autoclip">zhouxiaoka/autoclip</a></span><span class="cat-star">20,586★</span></li><li><span class="cat-repo"><a href="#card-GoogleChrome-modern-web-guidance-src">GoogleChrome/modern-web-guidance-src</a></span><span class="cat-star">12,317★</span></li></ul></div><div class="cat-card"><div class="cat-head"><span class="cat-dot" style="background:#E24B4A"></span><span class="cat-title">安全</span><span class="cat-count">2 项</span></div><ul class="cat-list"><li><span class="cat-repo"><a href="#card-alibaba-open-code-review">alibaba/open-code-review</a></span><span class="cat-star">57,809★</span></li><li><span class="cat-repo"><a href="#card-elementalsouls-Claude-BugHunter">elementalsouls/Claude-BugHunter</a></span><span class="cat-star">32,286★</span></li></ul></div><div class="cat-card"><div class="cat-head"><span class="cat-dot" style="background:#888780"></span><span class="cat-title">其他</span><span class="cat-count">9 项</span></div><ul class="cat-list"><li><span class="cat-repo"><a href="#card-toeverything-AFFiNE">toeverything/AFFiNE</a></span><span class="cat-star">81,469★</span></li><li><span class="cat-repo"><a href="#card-cathrynlavery-diagram-design">cathrynlavery/diagram-design</a></span><span class="cat-star">77,445★</span></li><li><span class="cat-repo"><a href="#card-meta-astryx">meta/astryx</a></span><span class="cat-star">34,367★</span></li><li><span class="cat-repo"><a href="#card-nginx-nginx">nginx/nginx</a></span><span class="cat-star">34,199★</span></li><li><span class="cat-repo"><a href="#card-XiaoYouChR-Ghost-Downloader-3">XiaoYouChR/Ghost-Downloader-3</a></span><span class="cat-star">23,075★</span></li><li><span class="cat-repo"><a href="#card-we-promise-sure">we-promise/sure</a></span><span class="cat-star">18,763★</span></li><li><span class="cat-repo"><a href="#card-backnotprop-plannotator">backnotprop/plannotator</a></span><span class="cat-star">16,123★</span></li><li><span class="cat-repo"><a href="#card-mjmirza-app-store-compliance">mjmirza/app-store-compliance</a></span><span class="cat-star">10,353★</span></li><li><span class="cat-repo"><a href="#card-pookjw-HermesEnabler">pookjw/HermesEnabler</a></span><span class="cat-star">2,742★</span></li></ul></div></div></div>
 <h2 class="section-title" id="cat-AI基础设施">AI基础设施</h2>
 <div class="card" id="card-obra-superpowers">
 <div class="card-head">
@@ -126,7 +140,7 @@ details.collapse .collapse-body { padding: 0.8rem; }
 </div>
 <div class="tldr"><b>一句话结论：</b>superpowers 是一个旨在提高软件开发效率的智能体技能框架。</div>
 <div class="metrics">
-<div class="metric"><div class="label">Stars</div><div class="value">330863</div></div>
+<div class="metric"><div class="label">Stars</div><div class="value">330902</div></div>
 </div>
 <div class="field"><span class="key">定位：</span>superpowers 是一个智能体技能框架和软件开发方法论。</div>
 <div class="kw"><span>智能体</span><span>技能框架</span><span>软件开发</span><span>方法论</span><span>AI</span></div>
@@ -153,7 +167,7 @@ superpowers--&gt;&gt;Developer: Deployment Automation</pre></div></div></div>
 </div>
 <div class="tldr"><b>一句话结论：</b>firecrawl 是一个连接智能体到网络和知识库的知识基础设施。</div>
 <div class="metrics">
-<div class="metric"><div class="label">Stars</div><div class="value">214827</div></div>
+<div class="metric"><div class="label">Stars</div><div class="value">214848</div></div>
 <div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Python</div></div>
 </div>
 <div class="field"><span class="key">定位：</span>firecrawl 是一个知识基础设施，连接智能体到网络和 Alexandria 图书馆。</div>
@@ -184,7 +198,7 @@ Alexandria--&gt;&gt;Agent: Knowledge</pre></div></div></div>
 </div>
 <div class="tldr"><b>一句话结论：</b>OpenVINO™助力AI推理优化和部署</div>
 <div class="metrics">
-<div class="metric"><div class="label">Stars</div><div class="value">13533</div></div>
+<div class="metric"><div class="label">Stars</div><div class="value">13537</div></div>
 <div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">C++</div></div>
 <div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">Apache-2.0</div></div>
 </div>
@@ -207,7 +221,7 @@ Alexandria--&gt;&gt;Agent: Knowledge</pre></div></div></div>
 </div>
 <div class="tldr"><b>一句话结论：</b>AI智能体技能助力快速获取信息</div>
 <div class="metrics">
-<div class="metric"><div class="label">Stars</div><div class="value">79171</div></div>
+<div class="metric"><div class="label">Stars</div><div class="value">79194</div></div>
 <div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Python</div></div>
 <div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
 </div>
@@ -230,7 +244,7 @@ Alexandria--&gt;&gt;Agent: Knowledge</pre></div></div></div>
 </div>
 <div class="tldr"><b>一句话结论：</b>Agent Skills库助力AI编程辅助工具开发</div>
 <div class="metrics">
-<div class="metric"><div class="label">Stars</div><div class="value">15417</div></div>
+<div class="metric"><div class="label">Stars</div><div class="value">15427</div></div>
 <div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">TypeScript</div></div>
 <div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
 </div>
@@ -253,7 +267,7 @@ Alexandria--&gt;&gt;Agent: Knowledge</pre></div></div></div>
 </div>
 <div class="tldr"><b>一句话结论：</b>个人智能代理，自动化日常任务。</div>
 <div class="metrics">
-<div class="metric"><div class="label">Stars</div><div class="value">6078</div></div>
+<div class="metric"><div class="label">Stars</div><div class="value">6089</div></div>
 </div>
 <div class="field"><span class="key">定位：</span>开源个人智能代理，拥有自己的计算机，可自动处理账单、准备通话和取消试用。</div>
 <div class="kw"><span>智能代理</span><span>自动化</span><span>个人助理</span></div>
@@ -278,7 +292,7 @@ n8n--&gt;&gt;用户: 完成任务</pre></div></div></div>
 </div>
 <div class="tldr"><b>一句话结论：</b>Claude Code技能，为股票交易提供辅助。</div>
 <div class="metrics">
-<div class="metric"><div class="label">Stars</div><div class="value">9431</div></div>
+<div class="metric"><div class="label">Stars</div><div class="value">9433</div></div>
 </div>
 <div class="field"><span class="key">定位：</span>Claude Code技能，为股票投资者和交易者提供市场分析、技术图表、经济日历、筛选器和交易策略开发。</div>
 <div class="kw"><span>股票交易</span><span>市场分析</span><span>AI辅助</span></div>
@@ -303,7 +317,7 @@ tradermonty/claude-trading-skills--&gt;&gt;投资者: 分析结果</pre></div></
 </div>
 <div class="tldr"><b>一句话结论：</b>训练智能体使用 Obsidian。</div>
 <div class="metrics">
-<div class="metric"><div class="label">Stars</div><div class="value">55715</div></div>
+<div class="metric"><div class="label">Stars</div><div class="value">55722</div></div>
 <div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Python</div></div>
 </div>
 <div class="field"><span class="key">定位：</span>教你的智能体使用 Obsidian 和开放格式，包括 Markdown、Bases、JSON Canvas。</div>
@@ -329,7 +343,7 @@ Obsidian--&gt;&gt;智能体: 返回处理结果</pre></div></div></div>
 </div>
 <div class="tldr"><b>一句话结论：</b>AI 办公室 SDK，支持编辑、计算、协作和文件处理。</div>
 <div class="metrics">
-<div class="metric"><div class="label">Stars</div><div class="value">32367</div></div>
+<div class="metric"><div class="label">Stars</div><div class="value">32370</div></div>
 </div>
 <div class="field"><span class="key">定位：</span>使用 Univer Office SDK 构建自己的 AI 办公室。</div>
 <div class="kw"><span>AI 办公室</span><span>SDK</span><span>编辑</span><span>计算</span><span>协作</span></div>
@@ -356,7 +370,7 @@ class UniverOfficeSDK {
 </div>
 <div class="tldr"><b>一句话结论：</b>为智能体提供本地视频编辑工具。</div>
 <div class="metrics">
-<div class="metric"><div class="label">Stars</div><div class="value">13503</div></div>
+<div class="metric"><div class="label">Stars</div><div class="value">13516</div></div>
 <div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Python</div></div>
 </div>
 <div class="field"><span class="key">定位：</span>本地视频编辑器，为编码智能体提供 42 个 FFmpeg 工具。</div>
@@ -382,7 +396,7 @@ C --&gt; D[输出结果]</pre></div></div></div>
 </div>
 <div class="tldr"><b>一句话结论：</b>minimind 是一个快速训练大模型的工具。</div>
 <div class="metrics">
-<div class="metric"><div class="label">Stars</div><div class="value">74530</div></div>
+<div class="metric"><div class="label">Stars</div><div class="value">74558</div></div>
 <div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Python</div></div>
 </div>
 <div class="field"><span class="key">定位：</span>minimind 是一个两小时内从零训练出 64M 大模型的工具。</div>
@@ -392,10 +406,10 @@ C --&gt; D[输出结果]</pre></div></div></div>
 <div class="collapse-body"><div class="interp"><div class="i-title">背景与趋势</div><div class="i-body">随着大模型技术的发展，训练大模型需要大量的计算资源和时间。minimind 的出现，为工程师提供了一个快速训练大模型的工具。</div><div class="i-title">解决什么问题</div><div class="i-body">minimind 解决了训练大模型所需的时间和资源问题，使得大模型更容易被工程师使用。</div><div class="i-title">核心机制</div><div class="i-body">该工具通过优化训练算法和模型结构，实现了快速训练大模型。</div><div class="i-title">与竞品的关系</div><div class="i-body">与 GPT-3、LaMDA 和 Jasper 等竞品相比，minimind 更注重训练速度。</div><div class="i-title">值不值得跟进</div><div class="i-body">对于想要快速训练大模型的工程师来说，这是一个值得跟进的项目。</div></div><div class="diagram"><div class="d-title">技术架构 / 数据流</div><div class="mermaid-box"><pre class="mermaid">flowchart LR
 	subgraph 训练过程
 		Start((开始))
-		|--&gt; 训练数据准备
-		|--&gt; 训练模型
-		|--&gt; 模型评估
-		|--&gt; End((结束))
+		Start((开始)) --&gt; 训练数据准备
+		训练数据准备 --&gt; 训练模型
+		训练模型 --&gt; 模型评估
+		模型评估 --&gt; End((结束))
 	end
 	Start --&gt; 训练数据准备
 	训练数据准备 --&gt; 训练模型
@@ -416,7 +430,7 @@ C --&gt; D[输出结果]</pre></div></div></div>
 </div>
 <div class="tldr"><b>一句话结论：</b>CLI-Anything 使所有软件可以通过命令行接口与智能体交互。</div>
 <div class="metrics">
-<div class="metric"><div class="label">Stars</div><div class="value">69633</div></div>
+<div class="metric"><div class="label">Stars</div><div class="value">69651</div></div>
 </div>
 <div class="field"><span class="key">定位：</span>CLI-Anything 是一个使所有软件智能体原生化的命令行接口。</div>
 <div class="kw"><span>命令行接口</span><span>智能体</span><span>软件</span><span>自动化</span><span>DevOps</span></div>
@@ -443,7 +457,7 @@ CLI-Anything--&gt;&gt;Developer: Report</pre></div></div></div>
 </div>
 <div class="tldr"><b>一句话结论：</b>提升 CI/CD 可靠性，适合关注 DevOps 工具的工程师</div>
 <div class="metrics">
-<div class="metric"><div class="label">Stars</div><div class="value">17429</div></div>
+<div class="metric"><div class="label">Stars</div><div class="value">17435</div></div>
 </div>
 <div class="field"><span class="key">定位：</span>开源的 CI/CD 可靠性代理</div>
 <div class="kw"><span>CI/CD</span><span>可靠性</span><span>代理</span></div>
@@ -470,7 +484,7 @@ E --&gt; A</pre></div></div></div>
 </div>
 <div class="tldr"><b>一句话结论：</b>cursor/plugins 提供了 Cursor 插件规范和官方插件。</div>
 <div class="metrics">
-<div class="metric"><div class="label">Stars</div><div class="value">20933</div></div>
+<div class="metric"><div class="label">Stars</div><div class="value">20942</div></div>
 <div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">TypeScript</div></div>
 </div>
 <div class="field"><span class="key">定位：</span>cursor/plugins 提供了 Cursor 插件规范和官方插件。</div>
@@ -505,7 +519,7 @@ class PluginManager {
 </div>
 <div class="tldr"><b>一句话结论：</b>AI 视频剪辑工具，适合内容创作者</div>
 <div class="metrics">
-<div class="metric"><div class="label">Stars</div><div class="value">20551</div></div>
+<div class="metric"><div class="label">Stars</div><div class="value">20586</div></div>
 <div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Python</div></div>
 </div>
 <div class="field"><span class="key">定位：</span>开源 AI 视频剪辑桌面工具</div>
@@ -532,7 +546,7 @@ autoclip -&gt;&gt; ContentCreator: 字幕生成完成</pre></div></div></div>
 </div>
 <div class="tldr"><b>一句话结论：</b>Web 开发最佳实践指南，适合 Web 开发者</div>
 <div class="metrics">
-<div class="metric"><div class="label">Stars</div><div class="value">12309</div></div>
+<div class="metric"><div class="label">Stars</div><div class="value">12317</div></div>
 <div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">TypeScript</div></div>
 <div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">Apache-2.0</div></div>
 </div>
@@ -559,7 +573,7 @@ D --&gt; A</pre></div></div></div>
 </div>
 <div class="tldr"><b>一句话结论：</b>Chrome DevTools支持智能代理开发。</div>
 <div class="metrics">
-<div class="metric"><div class="label">Stars</div><div class="value">60148</div></div>
+<div class="metric"><div class="label">Stars</div><div class="value">60152</div></div>
 <div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">JavaScript</div></div>
 </div>
 <div class="field"><span class="key">定位：</span>Chrome DevTools用于编码智能代理。</div>
@@ -585,7 +599,7 @@ ChromeDevTools/chrome-devtools-mcp--&gt;&gt;开发者: 智能代理开发支持<
 </div>
 <div class="tldr"><b>一句话结论：</b>AG-UI协议，将智能代理引入前端应用。</div>
 <div class="metrics">
-<div class="metric"><div class="label">Stars</div><div class="value">22434</div></div>
+<div class="metric"><div class="label">Stars</div><div class="value">22440</div></div>
 <div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">TypeScript</div></div>
 <div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
 </div>
@@ -614,7 +628,7 @@ ChromeDevTools/chrome-devtools-mcp--&gt;&gt;开发者: 智能代理开发支持<
 </div>
 <div class="tldr"><b>一句话结论：</b>Claude-BugHunter 是一款针对漏洞挖掘和红队工作的 Claude 代码技能包。</div>
 <div class="metrics">
-<div class="metric"><div class="label">Stars</div><div class="value">32232</div></div>
+<div class="metric"><div class="label">Stars</div><div class="value">32286</div></div>
 <div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Python</div></div>
 </div>
 <div class="field"><span class="key">定位：</span>Claude-BugHunter 提供了用于漏洞挖掘和红队工作的 Claude 代码技能包。</div>
@@ -642,7 +656,7 @@ Security_Engineer--&gt;&gt;Claude-BugHunter: Complete</pre></div></div></div>
 </div>
 <div class="tldr"><b>一句话结论：</b>混合架构代码审查工具，结合LLM代理。</div>
 <div class="metrics">
-<div class="metric"><div class="label">Stars</div><div class="value">57800</div></div>
+<div class="metric"><div class="label">Stars</div><div class="value">57809</div></div>
 <div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">Apache-2.0</div></div>
 </div>
 <div class="field"><span class="key">定位：</span>安全、快速、高效的混合架构代码审查工具，支持确定性管道和LLM代理，提供精确的行级注释。</div>
@@ -692,7 +706,7 @@ alibaba/open-code-review--&gt;&gt;开发者: 审查结果</pre></div></div></div
 </div>
 <div class="tldr"><b>一句话结论：</b>图表设计工具助力AI编程辅助工具</div>
 <div class="metrics">
-<div class="metric"><div class="label">Stars</div><div class="value">77422</div></div>
+<div class="metric"><div class="label">Stars</div><div class="value">77445</div></div>
 <div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">TypeScript</div></div>
 <div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
 </div>
@@ -715,7 +729,7 @@ alibaba/open-code-review--&gt;&gt;开发者: 审查结果</pre></div></div></div
 </div>
 <div class="tldr"><b>一句话结论：</b>应用商店合规指南助力应用上架</div>
 <div class="metrics">
-<div class="metric"><div class="label">Stars</div><div class="value">10337</div></div>
+<div class="metric"><div class="label">Stars</div><div class="value">10353</div></div>
 <div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Python</div></div>
 <div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
 </div>
@@ -738,7 +752,7 @@ alibaba/open-code-review--&gt;&gt;开发者: 审查结果</pre></div></div></div
 </div>
 <div class="tldr"><b>一句话结论：</b>多功能知识库，适合需要协作和隐私保护的用户</div>
 <div class="metrics">
-<div class="metric"><div class="label">Stars</div><div class="value">81457</div></div>
+<div class="metric"><div class="label">Stars</div><div class="value">81469</div></div>
 <div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">TypeScript</div></div>
 <div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
 </div>
@@ -766,7 +780,7 @@ AFFiNE -&gt;&gt; Developer: 团队成员添加成功</pre></div></div></div>
 </div>
 <div class="tldr"><b>一句话结论：</b>多功能下载器，适合需要下载资源的用户</div>
 <div class="metrics">
-<div class="metric"><div class="label">Stars</div><div class="value">23043</div></div>
+<div class="metric"><div class="label">Stars</div><div class="value">23075</div></div>
 </div>
 <div class="field"><span class="key">定位：</span>下载器集大成者</div>
 <div class="kw"><span>下载器</span><span>资源</span><span>开源</span></div>
@@ -791,7 +805,7 @@ D --&gt; E[资源保存]</pre></div></div></div>
 </div>
 <div class="tldr"><b>一句话结论：</b>AI 代理工作空间，适合需要协作的用户</div>
 <div class="metrics">
-<div class="metric"><div class="label">Stars</div><div class="value">16117</div></div>
+<div class="metric"><div class="label">Stars</div><div class="value">16123</div></div>
 </div>
 <div class="field"><span class="key">定位：</span>AI 代理工作空间</div>
 <div class="kw"><span>AI 代理</span><span>工作空间</span><span>协作</span><span>开源</span></div>
@@ -819,7 +833,7 @@ CI_CD系统 -&gt;&gt; Developer: 审查反馈</pre></div></div></div>
 </div>
 <div class="tldr"><b>一句话结论：</b>开源设计系统，支持智能代理。</div>
 <div class="metrics">
-<div class="metric"><div class="label">Stars</div><div class="value">34364</div></div>
+<div class="metric"><div class="label">Stars</div><div class="value">34367</div></div>
 <div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">TypeScript</div></div>
 <div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
 </div>
@@ -846,7 +860,7 @@ meta/astryx--&gt;&gt;开发者: 设计系统</pre></div></div></div>
 </div>
 <div class="tldr"><b>一句话结论：</b>为 Apple Watch 用户提供更多表盘选择。</div>
 <div class="metrics">
-<div class="metric"><div class="label">Stars</div><div class="value">2738</div></div>
+<div class="metric"><div class="label">Stars</div><div class="value">2742</div></div>
 </div>
 <div class="field"><span class="key">定位：</span>Hermes 表面启用器，允许在所有 Apple Watch 设备上使用 Hermès 表面。</div>
 <div class="kw"><span>Apple Watch</span><span>Hermès</span><span>表盘</span></div>
@@ -870,7 +884,7 @@ C --&gt; D[使用 Hermès 表面]</pre></div></div></div>
 </div>
 <div class="tldr"><b>一句话结论：</b>用户共创的个人财务应用。</div>
 <div class="metrics">
-<div class="metric"><div class="label">Stars</div><div class="value">18758</div></div>
+<div class="metric"><div class="label">Stars</div><div class="value">18763</div></div>
 </div>
 <div class="field"><span class="key">定位：</span>Sure 是一款个人财务应用，由用户共同创建。</div>
 <div class="kw"><span>个人财务</span><span>共创</span><span>应用</span></div>
@@ -886,9 +900,11 @@ C --&gt; D[使用 Hermès 表面]</pre></div></div></div>
 <div class="field"><span class="key">关联/竞品：</span>Mint、YNAB</div>
 <div class="action-box"><strong>建议动作：</strong>对个人财务管理有需求且喜欢参与共创的用户。</div>
 </div>
+</main>
 </div>
 <script>
 mermaid.initialize({ startOnLoad: true, theme: 'default', flowchart: { curve: 'basis' } });
+window.addEventListener('scroll', function(){var links=document.querySelectorAll('.sidebar a'),cur=null;links.forEach(function(l){var id=l.getAttribute('href').slice(1);var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<120)cur=l;});links.forEach(function(l){l.classList.remove('active');});if(cur)cur.classList.add('active');});
 </script>
 </body>
 </html>
