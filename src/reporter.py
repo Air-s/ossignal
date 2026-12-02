@@ -470,7 +470,8 @@ def _render_overview(body: list[Analysis]) -> str:
         # 半径
         r = 8 + 14 * (a.event.stars - smin) / span
         color = _CATEGORY_COLORS.get(cat, "#888780")
-        anchor = f"card-{_html_escape(re.sub(r'[^\w.-]', '-', a.event.repo))}"
+        safe_repo = re.sub(r"[^\w.-]", "-", a.event.repo)
+        anchor = f"card-{_html_escape(safe_repo)}"
         parts.append(
             f'<span class="radar-dot" title="{_html_escape(a.event.repo)} · {a.event.stars}★" '
             f'style="left:{x_pct}%;top:{y_pct}%;width:{2*r}px;height:{2*r}px;background:{color}" '
