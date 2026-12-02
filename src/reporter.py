@@ -319,8 +319,34 @@ details.collapse .collapse-body { padding: 0.8rem; }
 """
 
 
+def _clean_interpretation(interpretation: str) -> str:
+    """清洗 LLM 误输出的 interpretation 格式。
+
+    实测 LLM 偶发把 interpretation 输出成 Python dict 字面量（形如
+    {'**背景与趋势** ': '...', '**解决什么问题** ': '...'}），
+    这里把它还原成正常的「【小标题】正文」纯文本段落。
+    """
+    if not interpretation:
+        return ""
+    text = interpretation.strip()
+    # 只处理 dict 字面量：以 { 开头、} 结尾，内部含 'key': 'value' 结构
+    if not (text.startswith("{") and text.endswith("}")):
+        return interpretation
+    # 提取所有 '**标题** ': '正文' 对（标题含 ** 加粗标记，正文到下一个 , 或 } 前）
+    parts = re.findall(r"\*\*(.+?)\*\*[^:]*:\s*['\"](.+?)['\"]", text, re.DOTALL)
+    if not parts:
+        return interpretation
+    out = []
+    for title, body in parts:
+        body = body.strip()
+        if body:
+            out.append(f"【{title.strip()}】{body}")
+    return "\n".join(out) if out else interpretation
+
+
 def _interp_blocks(interpretation: str) -> list[tuple[str, str]]:
     """把 interpretation 按【小标题】拆成 (标题, 正文) 段；无小标题则整体作为一段。"""
+    interpretation = _clean_interpretation(interpretation)
     if not interpretation:
         return []
     # 匹配 "【解决什么问题】xxx" 形式，允许正文跨到下一个标题前

@@ -199,6 +199,20 @@ def test_interp_blocks_without_headings_is_single_block():
     assert blocks == [("", "没有小标题的一段解读")]
 
 
+def test_interp_blocks_cleans_dict_literal():
+    """LLM 偶发把 interpretation 输出成 dict 字面量 → 还原为【小标题】段落。"""
+    text = "{'**背景与趋势** ': '随着AI发展，个人代理成为趋势。', '**解决什么问题** ': '解决日常事务繁琐低效。'}"
+    blocks = _interp_blocks(text)
+    assert blocks == [
+        ("背景与趋势", "随着AI发展，个人代理成为趋势。"),
+        ("解决什么问题", "解决日常事务繁琐低效。"),
+    ]
+    # 不应残留 dict 的引号/花括号
+    joined = " ".join(b for _, b in blocks)
+    assert "'" not in joined
+    assert "{" not in joined
+
+
 def test_render_html_contains_card_and_mermaid():
     a = ana("x/1", "大模型")
     a.interpretation = "【解决什么问题】痛点A。【核心机制】机制B。"
