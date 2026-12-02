@@ -322,9 +322,10 @@ details.collapse .collapse-body { padding: 0.8rem; }
 def _clean_interpretation(interpretation: str) -> str:
     """清洗 LLM 误输出的 interpretation 格式。
 
-    实测 LLM 偶发把 interpretation 输出成 Python dict 字面量（形如
-    {'**背景与趋势** ': '...', '**解决什么问题** ': '...'}），
-    这里把它还原成正常的「【小标题】正文」纯文本段落。
+    实测 LLM 偶发把 interpretation 输出成 Python dict 字面量，key 有两种写法：
+    1. {'【背景与趋势】': '...', '【解决什么问题】': '...'}
+    2. {'**背景与趋势** ': '...', '**解决什么问题** ': '...'}
+    这里统一还原成正常的「【小标题】正文」纯文本段落。
     """
     if not interpretation:
         return ""
@@ -332,15 +333,19 @@ def _clean_interpretation(interpretation: str) -> str:
     # 只处理 dict 字面量：以 { 开头、} 结尾，内部含 'key': 'value' 结构
     if not (text.startswith("{") and text.endswith("}")):
         return interpretation
-    # 提取所有 '**标题** ': '正文' 对（标题含 ** 加粗标记，正文到下一个 , 或 } 前）
-    parts = re.findall(r"\*\*(.+?)\*\*[^:]*:\s*['\"](.+?)['\"]", text, re.DOTALL)
+    # 两种 key 写法：'【标题】': '正文' 或 '**标题** ': '正文'
+    parts = re.findall(
+        r"(?:【([^】]+)】|\*\*(.+?)\*\*)\s*['\"]?\s*:\s*['\"]([^'\"]+)['\"]",
+        text, re.DOTALL,
+    )
     if not parts:
         return interpretation
     out = []
-    for title, body in parts:
-        body = body.strip()
-        if body:
-            out.append(f"【{title.strip()}】{body}")
+    for m in parts:
+        title = (m[0] or m[1]).strip()
+        body = m[2].strip()
+        if title and body:
+            out.append(f"【{title}】{body}")
     return "\n".join(out) if out else interpretation
 
 
