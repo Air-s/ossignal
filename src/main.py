@@ -1,7 +1,7 @@
 """oss-radar 入口：编排 采集 -> 分析 -> 报告 -> 通知。"""
 import argparse
 import os
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 from .analyzer import NoopAnalyzer, analyze_with_cache, create_analyzer
@@ -73,10 +73,12 @@ def run_daily(dry_run: bool = False, signal: str = "all") -> int:
         print(report)
         return 0
 
-    # 快报（signal=fast）写独立的 -fast 文件，不覆盖每日日报
+    # 快报（signal=fast）写独立的 -fast-HHMM 文件，不覆盖每日日报，也避免当天多次快报互相覆盖
     if signal == "fast":
-        write_report(report, BASE_DIR / "reports", today, suffix="-fast")
-        html_path = write_html_report(html_report, BASE_DIR / "reports", today, suffix="-fast")
+        stamp = datetime.now().strftime("%H%M")
+        suffix = f"-fast-{stamp}"
+        write_report(report, BASE_DIR / "reports", today, suffix=suffix)
+        html_path = write_html_report(html_report, BASE_DIR / "reports", today, suffix=suffix)
         report_kind = "fast"
     else:
         write_report(report, BASE_DIR / "reports", today)

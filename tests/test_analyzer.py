@@ -10,7 +10,6 @@ from src.analyzer import (
     NoopAnalyzer,
     _parse_analyses,
     _strip_code_fence,
-    _strip_mermaid_fence,
     analyze_with_cache,
     create_analyzer,
 )
@@ -293,11 +292,26 @@ def test_parse_analyses_strips_mermaid_fence_from_diagram():
     assert result[0].diagram == "flowchart LR\n  A-->B"
 
 
-def test_strip_mermaid_fence_variants():
-    assert _strip_mermaid_fence("```mermaid\nflowchart LR\n```") == "flowchart LR"
-    assert _strip_mermaid_fence("```\nflowchart LR\n```") == "flowchart LR"
-    assert _strip_mermaid_fence("flowchart LR") == "flowchart LR"
-    assert _strip_mermaid_fence("") == ""
+def test_parse_analyses_parses_new_fields():
+    raw = json.dumps([{
+        "index": 0, "summary": "s", "category": "数据库",
+        "tldr": "结论", "language": "Rust", "license": "MIT",
+        "keywords": ["RAG", "向量"], "related": ["LangChain"],
+        "action_urgency": "高",
+    }])
+    result = _parse_analyses(raw, [ev()])
+    assert result[0].tldr == "结论"
+    assert result[0].language == "Rust"
+    assert result[0].license == "MIT"
+    assert result[0].keywords == ["RAG", "向量"]
+    assert result[0].related == ["LangChain"]
+    assert result[0].action_urgency == "高"
+
+
+def test_parse_analyses_normalizes_invalid_urgency():
+    raw = json.dumps([{"index": 0, "action_urgency": "紧急"}])
+    result = _parse_analyses(raw, [ev()])
+    assert result[0].action_urgency == "中"
 
 
 def test_github_models_analyzer_handles_empty_content(monkeypatch):

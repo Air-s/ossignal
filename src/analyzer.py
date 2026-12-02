@@ -25,11 +25,23 @@ MAX_RETRIES = 3         # 网络/服务端错误的重试次数
 REQUEST_TIMEOUT = 180   # 单批 6 条长文 + mermaid 留足生成时间
 BATCH_INTERVAL = 5      # 批间休眠秒数，降低 TPM 限流概率（免费层每分钟 token 有限）
 
+# 分析缓存 schema 版本：Analysis 字段 / PROMPT 结构变化时递增，旧缓存自动失效。
+# v2：新增 tldr/language/license/keywords/related/action_urgency，diagram 改为结构化 JSON。
+# v3：diagram 回退为 mermaid 代码（并支持按项目类型选图型），旧 JSON 图缓存需失效重算。
+ANALYSIS_SCHEMA_VERSION = 3
+
 PROMPT = """你是技术雷达分析师，读者是做技术预研的工程师。下面是今日 GitHub 上值得关注的事件列表（JSON）。
 请逐条给出中文分析，严格输出 JSON 数组（不要输出任何解释文字，不要用 markdown 代码块包裹），每项包含：
+
 - index: 输入事件的 index（原样返回，必须为整数）
 - summary: 一句话定位（<=50字）：这个仓库/动态是什么
+- tldr: 一句话结论（<=40字）：这条动态对读者最重要的一个判断（比 summary 更"结论式"）
 - category: 技术分类，从以下选择（只允许这 7 个值之一）: AI基础设施 / 大模型 / 数据库 / DevOps / 前端 / 安全 / 其他
+- language: 主要编程语言（如 Python / TypeScript / Rust / Go，未知填 "未知"）
+- license: 开源许可证（如 MIT / Apache-2.0 / GPL-3.0，未知填 "未知"）
+- keywords: 技术关键词数组（3~6 个，如 ["RAG", "向量数据库", "Agent"]）
+- related: 关联/竞品项目数组（2~4 个主流同领域项目名，如 ["LangChain", "LlamaIndex"]）
+- action_urgency: 跟进紧迫度，只能是 "高" / "中" / "低" 三者之一（高=近期技术浪潮核心，低=边缘/小众）
 - highlights: 亮点（<=80字）：技术上有什么值得注意的点
 - recommendation: 推荐理由（<=50字）：为什么今天值得关注
 - interpretation: 技术解读，是一段连贯的中文小作文（250~400字），必须包含以下内容且用「【】」小标题分段：
@@ -37,10 +49,18 @@ PROMPT = """你是技术雷达分析师，读者是做技术预研的工程师�
   【核心机制】关键技术点、实现原理、本次更新的具体改动
   【与竞品的关系】和同领域已有方案（如相关主流项目）的差异与定位
   【值不值得跟进】适合谁跟进、落地成本、潜在风险
-- diagram: 一段 Mermaid 代码（flowchart 类型，用 flowchart LR 或 TB，8~15 个节点），
-  描述该项目的核心技术架构或关键数据流，节点文字用中文，只输出 mermaid 代码本身（不含 ``` 围栏）
+- diagram: 一段 Mermaid 代码，描述该项目的核心技术架构或关键数据流。要求：
+  1. 根据项目性质选择最贴切的图型（不是所有项目都用 flowchart）：
+     - 处理流水线 / 数据流（如爬虫、ETL、消息队列）→ flowchart LR 或 TB
+     - 组件间有明确时序交互（如协议、请求-响应、RPC 调用链）→ sequenceDiagram
+     - 有状态机 / 生命周期（如任务调度、连接状态、编译阶段）→ stateDiagram-v2
+     - 面向对象 / 模块关系清晰（如 SDK、框架）→ classDiagram
+  2. 节点 6~15 个，节点文字用中文且精炼（<=10字）
+  3. 用 subgraph 对相关节点分组（如「采集层」「存储层」「推理层」），体现分层结构
+  4. 只输出 mermaid 代码本身，不含 ``` 围栏，不要有任何解释文字
+  5. 图要能体现「核心技术机制」，不要画成流水账；语法必须正确（sequenceDiagram 参与者名不能含空格，用中文时也要避免特殊字符）
 
-要求：interpretation 不要写成要点列表，要连成有信息量的段落；diagram 必须语法正确、节点不宜过多；
+要求：interpretation 不要写成要点列表，要连成有信息量的段落；diagram 必须是语法正确的 mermaid；
 信息不足时基于领域常识合理推断，但不要编造具体版本号或精确数字。
 
 事件列表：
@@ -59,6 +79,12 @@ class Analysis:
     recommendation: str
     interpretation: str = ""
     diagram: str = ""               # LLM 生成的 Mermaid 代码（描述技术架构/数据流）
+    tldr: str = ""                  # 一句话结论
+    language: str = ""              # 主要编程语言
+    license: str = ""               # 开源许可证
+    keywords: list[str] = field(default_factory=list)   # 技术关键词
+    related: list[str] = field(default_factory=list)    # 关联竞品
+    action_urgency: str = ""        # 跟进紧迫度：高/中/低
     degraded: bool = False          # True 表示本条为降级产物（LLM 分析失败）
 
 
@@ -101,22 +127,6 @@ def _strip_code_fence(text: str) -> str:
     return text.strip()
 
 
-def _strip_mermaid_fence(text: str) -> str:
-    """去除 diagram 字段可能带上的 ```mermaid / ``` 围栏，只保留 mermaid 源码。"""
-    if not text:
-        return ""
-    text = text.strip()
-    if text.startswith("```"):
-        first_newline = text.find("\n")
-        text = text[first_newline + 1:] if first_newline != -1 else text[3:]
-        # 若第一行是 "mermaid"，去掉它
-        if text.lstrip().lower().startswith("mermaid"):
-            text = text.lstrip()[len("mermaid"):].lstrip()
-    if text.endswith("```"):
-        text = text[:-3]
-    return text.strip()
-
-
 def _parse_analyses(raw: str, events: list[Event]) -> list[Analysis]:
     """解析 LLM 返回的 JSON 数组，逐条校验；无法解析时抛异常交由调用方降级。"""
     text = _strip_code_fence(raw)
@@ -139,6 +149,9 @@ def _parse_analyses(raw: str, events: list[Event]) -> list[Analysis]:
         category = item.get("category", "其他")
         if category not in VALID_CATEGORIES:
             category = "其他"
+        urgency = item.get("action_urgency", "中")
+        if urgency not in ("高", "中", "低"):
+            urgency = "中"
         result.append(Analysis(
             event=events[index],
             summary=str(item.get("summary", "")).strip(),
@@ -146,9 +159,40 @@ def _parse_analyses(raw: str, events: list[Event]) -> list[Analysis]:
             highlights=str(item.get("highlights", "")).strip(),
             recommendation=str(item.get("recommendation", "")).strip(),
             interpretation=str(item.get("interpretation", "")).strip(),
-            diagram=_strip_mermaid_fence(str(item.get("diagram", "")).strip()),
+            diagram=_strip_mermaid_fence(str(item.get("diagram", ""))),
+            tldr=str(item.get("tldr", "")).strip(),
+            language=str(item.get("language", "")).strip(),
+            license=str(item.get("license", "")).strip(),
+            keywords=_as_str_list(item.get("keywords")),
+            related=_as_str_list(item.get("related")),
+            action_urgency=urgency,
         ))
     return result
+
+
+def _as_str_list(value) -> list[str]:
+    """把 LLM 返回的数组规整为字符串列表，容忍非列表输入。"""
+    if isinstance(value, list):
+        return [str(x).strip() for x in value if str(x).strip()]
+    if isinstance(value, str) and value.strip():
+        return [value.strip()]
+    return []
+
+
+def _strip_mermaid_fence(text: str) -> str:
+    """去除 diagram 字段可能带上的 ```mermaid / ``` 围栏，只保留 mermaid 源码。"""
+    if not text:
+        return ""
+    text = text.strip()
+    if text.startswith("```"):
+        first_newline = text.find("\n")
+        text = text[first_newline + 1:] if first_newline != -1 else text[3:]
+        # 若第一行是 "mermaid"，去掉它
+        if text.lstrip().lower().startswith("mermaid"):
+            text = text.lstrip()[len("mermaid"):].lstrip()
+    if text.endswith("```"):
+        text = text[:-3]
+    return text.strip()
 
 
 def _noop_analysis(e: Event) -> Analysis:
@@ -169,6 +213,12 @@ def _analysis_to_cache(a: Analysis) -> dict:
         "recommendation": a.recommendation,
         "interpretation": a.interpretation,
         "diagram": a.diagram,
+        "tldr": a.tldr,
+        "language": a.language,
+        "license": a.license,
+        "keywords": a.keywords,
+        "related": a.related,
+        "action_urgency": a.action_urgency,
         "degraded": a.degraded,
     }
 
@@ -183,6 +233,12 @@ def _analysis_from_cache(e: Event, cached: dict) -> Analysis:
         recommendation=cached.get("recommendation", ""),
         interpretation=cached.get("interpretation", ""),
         diagram=cached.get("diagram", ""),
+        tldr=cached.get("tldr", ""),
+        language=cached.get("language", ""),
+        license=cached.get("license", ""),
+        keywords=cached.get("keywords", []),
+        related=cached.get("related", []),
+        action_urgency=cached.get("action_urgency", ""),
         degraded=cached.get("degraded", False),
     )
 
@@ -201,7 +257,8 @@ def analyze_with_cache(analyzer: "BaseAnalyzer", events: list[Event], state) -> 
 
     for e in events:
         cached = state.get_cached_analysis(e.fingerprint())
-        if cached is not None and not cached.get("degraded"):
+        if cached is not None and not cached.get("degraded") \
+                and cached.get("_v") == ANALYSIS_SCHEMA_VERSION:
             cached_analyses.append(_analysis_from_cache(e, cached))
         else:
             to_analyze.append(e)
@@ -212,7 +269,9 @@ def analyze_with_cache(analyzer: "BaseAnalyzer", events: list[Event], state) -> 
     # 回写缓存：成功的分析结果写入缓存，降级的不写
     for a in fresh:
         if not a.degraded:
-            state.cache_analysis(a.event.fingerprint(), _analysis_to_cache(a))
+            entry = _analysis_to_cache(a)
+            entry["_v"] = ANALYSIS_SCHEMA_VERSION
+            state.cache_analysis(a.event.fingerprint(), entry)
 
     # 合并：按原 events 顺序输出，保证与输入顺序一致
     fresh_map = {a.event.fingerprint(): a for a in fresh}

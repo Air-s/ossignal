@@ -35,6 +35,21 @@ def test_render_empty_day():
     assert "今日无值得关注的新动态" in md
 
 
+def test_render_md_overview_stats_and_table():
+    a1 = ana("x/1", "大模型")
+    a1.action_urgency = "高"
+    a2 = ana("x/2", "数据库")
+    a2.action_urgency = "中"
+    md = render_daily_report(DAY, [a1, a2], [])
+    assert "## 今日总览" in md
+    assert "2" in md  # 收录条数
+    assert "| 分类 | 数量 |" in md
+    assert "| 大模型 | 1 |" in md
+    assert "| 数据库 | 1 |" in md
+    # 紧迫度分布
+    assert "高" in md and "中" in md
+
+
 def test_render_includes_failures_section():
     md = render_daily_report(DAY, [], ["org google: boom"])
     assert "## 采集异常" in md
@@ -57,9 +72,10 @@ def test_archive_docs_sanitizes_filenames(tmp_path):
 
 def test_render_interpretation_field():
     a = ana("x/1", "大模型")
-    a.interpretation = "解决XX问题，与YY对比，值得跟进"
+    a.interpretation = "【解决什么问题】解决XX问题。【核心机制】与YY对比。"
     md = render_daily_report(DAY, [a], [])
-    assert "技术解读: 解决XX问题" in md
+    assert "技术解读" in md
+    assert "解决什么问题" in md
     assert "定位: 简介" in md
 
 
@@ -141,7 +157,7 @@ def test_redact_output_preserves_repo_name():
     assert "已脱敏" in redact_text("AIzaSyA1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ")
 
 
-# ---- mermaid 与 HTML 卡片渲染 ----
+# ---- mermaid 架构图与 HTML 卡片渲染 ----
 
 def test_render_includes_mermaid_block_when_diagram_present():
     a = ana("x/1", "大模型")
@@ -176,13 +192,16 @@ def test_render_html_contains_card_and_mermaid():
     a = ana("x/1", "大模型")
     a.interpretation = "【解决什么问题】痛点A。【核心机制】机制B。"
     a.diagram = "flowchart LR\n  A-->B"
+    a.tldr = "这是一个结论"
+    a.action_urgency = "高"
     html_out = render_daily_html(DAY, [a], [])
     assert "<!DOCTYPE html>" in html_out
     assert 'class="card"' in html_out
-    assert "mermaid" in html_out
+    assert "mermaid" in html_out            # 架构图用 mermaid 渲染
     assert "flowchart LR" in html_out
     assert "解决什么问题" in html_out
     assert "核心机制" in html_out
+    assert "一句话结论" in html_out         # TL;DR
 
 
 def test_render_html_escapes_html_in_content():
@@ -191,6 +210,15 @@ def test_render_html_escapes_html_in_content():
     html_out = render_daily_html(DAY, [a], [])
     assert "<script>alert(1)</script>" not in html_out
     assert "&lt;script&gt;" in html_out
+
+
+def test_render_html_has_overview_radar():
+    """方案 C：首页应有技术雷达总览。"""
+    a = ana("x/1", "大模型")
+    a.action_urgency = "中"
+    html_out = render_daily_html(DAY, [a], [])
+    assert "今日技术雷达" in html_out
+    assert "radar-dot" in html_out
 
 
 def test_write_html_report_creates_file(tmp_path):
