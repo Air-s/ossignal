@@ -17,6 +17,21 @@ def test_load_settings_defaults_on_empty_file(tmp_path):
     assert s.github_models_model == "glm-4-flash"
     assert s.max_items_per_run == 30
     assert s.notifier_enabled is False
+    # 默认信号间隔：快 6h、慢 24h
+    assert s.fast_interval_hours == 6
+    assert s.slow_interval_hours == 24
+
+
+def test_load_settings_reads_signal_intervals(tmp_path):
+    cfg_dir = _write_config_dir(
+        tmp_path,
+        "signals:\n  fast:\n    interval_hours: 2\n  slow:\n    interval_hours: 24\n",
+        "orgs: []\n",
+        "repos: []\n",
+    )
+    s = load_settings(cfg_dir)
+    assert s.fast_interval_hours == 2
+    assert s.slow_interval_hours == 24
 
 
 def test_load_settings_reads_values(tmp_path):

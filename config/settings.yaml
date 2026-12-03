@@ -11,6 +11,11 @@ analysis:
   trending_days: 7          # 趋势仓库时间窗（天），放宽以提升召回
   trending_min_stars: 50    # 趋势仓库最小 star，降低阈值避免漏报
   trending_limit: 20        # 趋势仓库最多采集条数
+signals:
+  fast:
+    interval_hours: 2       # 快信号（精选仓库增量）采集间隔，对应 fast.yml 的 cron 频率
+  slow:
+    interval_hours: 24      # 慢信号（榜单+组织新仓库）采集间隔，对应 daily.yml 的日频
 notifier:
   enabled: false            # 配置 WEBHOOK_URL secret 后改为 true
   type: feishu              # feishu | serverchan

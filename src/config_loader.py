@@ -19,8 +19,10 @@ class Settings:
     trending_days: int
     trending_min_stars: int
     trending_limit: int
-    notifier_enabled: bool
-    notifier_type: str
+    fast_interval_hours: int = 6
+    slow_interval_hours: int = 24
+    notifier_enabled: bool = False
+    notifier_type: str = "feishu"
 
 
 @dataclass(frozen=True)
@@ -47,6 +49,9 @@ def load_settings(config_dir: Path = CONFIG_DIR) -> Settings:
     raw = _load_yaml(config_dir / "settings.yaml")
     llm = raw.get("llm", {})
     notifier = raw.get("notifier", {})
+    signals = raw.get("signals", {})
+    fast = signals.get("fast", {})
+    slow = signals.get("slow", {})
     return Settings(
         llm_provider=llm.get("provider", "auto"),
         github_models_model=llm.get("openai", {}).get("model", "glm-4-flash"),
@@ -57,6 +62,8 @@ def load_settings(config_dir: Path = CONFIG_DIR) -> Settings:
         trending_days=raw.get("analysis", {}).get("trending_days", 7),
         trending_min_stars=raw.get("analysis", {}).get("trending_min_stars", 50),
         trending_limit=raw.get("analysis", {}).get("trending_limit", 20),
+        fast_interval_hours=fast.get("interval_hours", 6),
+        slow_interval_hours=slow.get("interval_hours", 24),
         notifier_enabled=notifier.get("enabled", False),
         notifier_type=notifier.get("type", "feishu"),
     )

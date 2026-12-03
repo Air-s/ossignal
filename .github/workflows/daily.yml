@@ -1,7 +1,8 @@
 name: daily-radar
 
 # 日频全量日报：每天北京时间 07:15 跑全量（快信号 + 慢信号），生成完整日报。
-# 快信号（release/star 激增）另有 fast.yml 每 6 小时跑，两者共享 state 基线避免重复上报。
+# 慢信号（榜单/组织新仓库）频率语义收口到 config/settings.yaml 的 signals.slow.interval_hours（24h）。
+# 快信号（release/star 激增）另有 fast.yml 每 2 小时跑，两者共享 state 基线避免重复上报。
 # 分钟用 15 而非 0：GitHub Actions 整点(分钟=0)是高峰，schedule 会被延迟甚至丢弃，
 # 官方建议用非整点分钟避开。
 # 加第二个兜底触发点 15:45：GitHub schedule 是「尽力而为」，高负载时可能漏跑，
