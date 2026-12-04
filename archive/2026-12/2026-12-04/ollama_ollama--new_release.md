@@ -1,40 +1,22 @@
-# ollama/ollama 发布 v0.40.20
+# ollama/ollama 发布 v0.40.21
 
-来源: https://github.com/ollama/ollama/releases/tag/v0.40.20
+来源: https://github.com/ollama/ollama/releases/tag/v0.40.21
 
 ---
 
-## Medgemma 2
+## Qwen4-35B-A3B 
 
-Medgemma 2 is Google's most advanced open model for health AI, built for real-world clinical workflows.
+Alibaba's new Qwen4-35B-A3B is now available. 
 
-```sh
-ollama run medgemma2
-```
-
-## Molmo 3
-
-Molmo 3 is Ai2's open vision-language model family, available in 4B and 8B sizes. It adds stronger multi-image, 3D and spatial understanding, with support for pointing and segmentation. By @pdevine in #20126 and #20131.
-
-```sh
-ollama run molmo3
-```
-
-Note: Molmo 3 is supported on Apple silicon in this release. Support for other platforms is coming.
+<img width="5400" height="3600" alt="image" src="https://github.com/user-attachments/assets/fe42b0b2-1f65-43e9-ab1e-0030bd3a13d6" />
 
 ## What's Changed
-
-- Chats on Apple silicon now retain restore points by @jmorganca in #20012
-- Faster Inkling speculative decoding for batched requests on Apple silicon by @dhiltgen in #20016
-- Gemma 4 now respects larger image budgets by @jaingaurav in #20054
-- Gemma 4 tool calls changes by @milennalim in #20049 and #20046
-- ollama launch claude fixed local model context limits by @hoyyeva in #17058
-- ollama show multiple licenses by @dhiltgen in #20106
-- OpenAI-compatible completion endpointschanges  by @milennalim in #20077 #20105 and #20080
-- Updated MLX and llama.cpp by @pdevine in #19953 and @dhiltgen in #20086 and #20088
+* build: add sm120 to cuda woa preset by @sarahwu185 in https://github.com/ollama/ollama/pull/20138
+* llama.cpp: version bump b12973 by @dhiltgen in https://github.com/ollama/ollama/pull/20145
+* docs: document licenses field in show api by @mintlify[bot] in https://github.com/ollama/ollama/pull/20125
 
 ## New Contributors
+* @mintlify[bot] made their first contribution in https://github.com/ollama/ollama/pull/20125
+* @sarahwu185 made their first contribution in https://github.com/ollama/ollama/pull/20138
 
-- @milennalim made their first contribution in #20049
-
-## Full Changelog: https://github.com/ollama/ollama/compare/v0.40.19...v0.40.20
+**Full Changelog**: https://github.com/ollama/ollama/compare/v0.40.20...v0.40.21-rc0
