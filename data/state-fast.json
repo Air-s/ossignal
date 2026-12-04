@@ -1,346 +1,4 @@
 {
-  "repos": {
-    "vllm-project/vllm": {
-      "stars": 98072,
-      "last_release": "v0.34.0",
-      "readme_sha": "d01261427d0535d9e8f2494f1fc6704e6488bbf4"
-    },
-    "ollama/ollama": {
-      "stars": 188925,
-      "last_release": "v0.40.19",
-      "readme_sha": "2a7dd787dc04fad1536797c7a64f9c3d85fa0782"
-    },
-    "langchain-ai/langchain": {
-      "stars": 150323,
-      "last_release": "langchain-core==1.8.5",
-      "readme_sha": "aeea8c38765f4a33c777e8755ac2f439132ffbb0"
-    },
-    "huggingface/transformers": {
-      "stars": 169556,
-      "last_release": "v5.25.1",
-      "readme_sha": "e00f070c625cf2effd2d48b6535e42107ec1c52d"
-    },
-    "modelscope/modelscope": {
-      "stars": 9240,
-      "last_release": "v1.40.3",
-      "readme_sha": "d230b6c0ad3a26b49b68b93737c2d652a1e56828"
-    },
-    "sgl-project/sglang": {
-      "stars": 39320,
-      "last_release": "v0.5.23",
-      "readme_sha": "81cbca3fe2f2dc3f0f9f06ed24d2dab8f14f04d2"
-    },
-    "ggml-org/llama.cpp": {
-      "stars": 137069,
-      "last_release": "v1.1.0",
-      "readme_sha": "8f2b101415404dd3572543d2750ba6e957ceba5f"
-    },
-    "lm-sys/FastChat": {
-      "stars": 39548,
-      "last_release": "v0.2.36",
-      "readme_sha": "6510b8ab70acc61e2bf23ff826a7f6f4ad53b71a"
-    },
-    "pytorch/pytorch": {
-      "stars": 105924,
-      "last_release": "v2.15.0",
-      "readme_sha": "ba8042230e7e1ee0c64ada29878aac14773b328c"
-    },
-    "tensorflow/tensorflow": {
-      "stars": 201647,
-      "last_release": "v2.22.0",
-      "readme_sha": "2ada91b134b2bc6daa60ca6265f1290f38a748c1"
-    },
-    "apache/mxnet": {
-      "stars": 20787,
-      "last_release": "1.9.1",
-      "readme_sha": "be91fc0696e9933d530a1bffc59e21508f2a3eaf"
-    },
-    "jax-ml/jax": {
-      "stars": 36717,
-      "last_release": "jax-v0.12.1",
-      "readme_sha": "6c1da50d9a243065cf6a24245ecc4d757379262c"
-    },
-    "kubernetes/kubernetes": {
-      "stars": 129169,
-      "last_release": "v1.37.3",
-      "readme_sha": "831bf0164f8e625d70c35a99ae23fd3522870f52"
-    },
-    "envoyproxy/envoy": {
-      "stars": 29342,
-      "last_release": "v1.40.2",
-      "readme_sha": "f65c07de163af632b5483215623ba9fe140ae118"
-    },
-    "istio/istio": {
-      "stars": 38553,
-      "last_release": "1.32.1",
-      "readme_sha": "b661e415aeefb569a3ea002ce9b29e226df2bfdb"
-    },
-    "redis/redis": {
-      "stars": 77933,
-      "last_release": "8.12.0",
-      "readme_sha": "fcc7c29a1c93f4ac9e3688c2b26ac36c25351675"
-    },
-    "valkey-io/valkey": {
-      "stars": 27971,
-      "last_release": "9.2.1",
-      "readme_sha": "70351d4789027f73dbcd4baba1299ad77c33efda"
-    },
-    "mongodb/mongo": {
-      "stars": 28806,
-      "last_release": null,
-      "readme_sha": "c2728e8d826161aa0d8557717a57c603e3b85cda"
-    },
-    "grafana/grafana": {
-      "stars": 78430,
-      "last_release": "v13.3.2",
-      "readme_sha": "7b768e029f8ad89feae45d31bce9a57d42d9cf5c"
-    },
-    "prometheus/prometheus": {
-      "stars": 68127,
-      "last_release": "v3.16.0",
-      "readme_sha": "a3aca0783c2aa0ee679234c86e74fc934da08f9d"
-    },
-    "milvus-io/milvus": {
-      "stars": 46793,
-      "last_release": "v3.0.7",
-      "readme_sha": "fd07f01107c1ddfa1605e1e70b730b909820928a"
-    },
-    "pingcap/tidb": {
-      "stars": 40802,
-      "last_release": "v7.5.8",
-      "readme_sha": "11b967a80bf823b4f28a5b11167102de50185156"
-    },
-    "facebook/react-native": {
-      "stars": 127036,
-      "last_release": "v0.88.1",
-      "readme_sha": "299f449a06cd730673cf7bb62f8e793274a5853a"
-    },
-    "vuejs/core": {
-      "stars": 55268,
-      "last_release": "v3.5.46",
-      "readme_sha": "7fa7ccea105f40c3823e3c89de0a07f8fb15ef73"
-    },
-    "sveltejs/svelte": {
-      "stars": 90172,
-      "last_release": "svelte@5.60.0",
-      "readme_sha": "7ea71647521ae850fd0933665f94760806ac5b29"
-    },
-    "vitejs/vite": {
-      "stars": 84324,
-      "last_release": "v8.4.1",
-      "readme_sha": "069c468a98123f873f4626f6fb5a666389cdfb45"
-    },
-    "denoland/deno": {
-      "stars": 109119,
-      "last_release": "v2.9.8",
-      "readme_sha": "8173eb951062916cc112a8fb7c0e120b1c945975"
-    },
-    "oven-sh/bun": {
-      "stars": 97191,
-      "last_release": "bun-v1.4.5",
-      "readme_sha": "59c54adabd9da252b7bd9959680bc08592202092"
-    },
-    "biomejs/biome": {
-      "stars": 26308,
-      "last_release": "@biomejs/biome@2.6.9",
-      "readme_sha": "234aa55742c2ba6e72bd513956c7d205b4feb550"
-    },
-    "getsentry/sentry": {
-      "stars": 45921,
-      "last_release": "26.11.0",
-      "readme_sha": "0ec9c2b65d4612c3a9c70eaca316ee870570c905"
-    },
-    "grafana/loki": {
-      "stars": 29326,
-      "last_release": "v3.7.11",
-      "readme_sha": "32e1eedc9a9fb2d26b731ce5ae5214a52e289207"
-    },
-    "containerd/containerd": {
-      "stars": 21556,
-      "last_release": "v2.4.2",
-      "readme_sha": "801f4aeeabc41548de919493b71edeb7a5b22f41"
-    }
-  },
-  "seen_new_repos": [
-    "Arekejoker/sprite-turntable",
-    "Ash793318/windows-hardware-monitor",
-    "AttilaHuff/roblox-executor-x64",
-    "Codelab781/windows-clipboard-sync-manager",
-    "DoubleGhosty/cool_fox",
-    "EchoStretch/kstuff-ng",
-    "HSgod/ps5-fpsunlocker-gta6",
-    "Leaf82770/windows-mica-backdrop-customizer",
-    "Loris-593/notebook-fan-control-windows",
-    "MadisonMattsson163/grand-theft-auto-iv-the-complete-trainer-mod-menu",
-    "Minho34667/d4-diablo-iv-trainer-mod-menu",
-    "MisaWagner/swbf2-star-wars-battlefront-ii-trainer-mod-menu",
-    "NarongWalker839/skyrim-special-edition-trainer-mod-menu",
-    "Nwflower/Reims-Go",
-    "Pedro77323/cs2-external",
-    "Quill400/windows-image-viewer",
-    "QuixiAI/nvdriver",
-    "Red2076-arch/waifu2x-image-upscaler-windows",
-    "Reukix/Reloc",
-    "Riven-639/windows-dwm-blur-glass-customizer",
-    "Riyak312/valorant-colorbot",
-    "Robbyant/lingbot-map-v2",
-    "SanaRusso559/bo6-cheat",
-    "SanaZawadzki/r6-cheat",
-    "Sandra61310/gta-5-mod-menu",
-    "SanjayWu26480/delta-luau-workspace",
-    "Schmidt42/solana-sniper-bot",
-    "Scholz53/pump-fun-bot",
-    "SecoteFiv29/polymarket-bot",
-    "Sinano80909/postman-enterprise-desktop-pro-patcher-installer",
-    "SoyeonKaraca/no-mercy-trainer-mod-menu",
-    "Tencent/OmniEVIE",
-    "TheFoxGames/xeno-rbx-babemar",
-    "Wangdev0/ebti",
-    "ZiZc3/VI-Patch",
-    "ZigZagBoi1/ScarlettPort",
-    "adrianpanagiotou/hyperliquid-trading-bot",
-    "agarnier471/base-uniswap-sniper-bot",
-    "alesha-pro/llm.asm",
-    "ali1814alali-coder/fl-studio-installer-ralelor",
-    "antfu/img-auto-parallax",
-    "baidu/Unlimited-SVG",
-    "beautifulrem/tdl-next",
-    "dazacode/vilauncher",
-    "eikkapine/jaxe",
-    "ewabennett38892/xeno-luau-ide",
-    "flint63-code/gitdesk-windows",
-    "fxceless/victory-fork",
-    "gary23w/f-ck_data_brokers",
-    "gokayfem/glsl-studies",
-    "gomakhalid92-bot/robrun-money-dupe-undetect",
-    "gsmkhulna/cinema-4d-saralen",
-    "hollow-445/windows-keyboard-manager",
-    "leaf7684/windows-modern-media-player",
-    "lindawu10389/cs2-cheat",
-    "lobomfz/VIctory-xmem",
-    "mikaelsiekiera/dressmaker-trainer-mod-menu",
-    "mioannidis40347/oblivion-tes4-the-elder-scrolls-iv-trainer-mod-menu",
-    "mist-8659/windows-mouse-keyboard-sharing-kvm",
-    "mobilelegendsak47-sketch/rob-run-cheat",
-    "nWatanabe8281/horizon-forbidden-west-trainer-mod-menu",
-    "ndamase107/robrun-mod-trainer",
-    "nexu-io/opengame",
-    "niteshnandan790/robrun-cheat",
-    "nocta1554/windows-video-downloader-gui",
-    "oatraven/pro-tools-audio-x64",
-    "openai/mcpfs",
-    "paipiange/uncensored-nsfw-ai-zh",
-    "park969/elite-dangerous-trainer-mod-menu",
-    "quartzdev666/windows-pdf-editor",
-    "rJain655/apex-legends-cheat",
-    "readmet3xt-lab/foxhound",
-    "riveran0226/windows-explorer-blur-mica",
-    "riyasasaki450/fortnite-spoofer",
-    "ryu61903/rust-cheat",
-    "sara75512/wave-luau-workspace",
-    "sblanchard352/overwatch-2-cheat",
-    "schmidt21402/hwid-spoofer",
-    "sergeijang/windows-11-activator",
-    "sgray58/exitlag",
-    "shahroz-0/robrun-cheat-undetect",
-    "sherwinvishesh/clara",
-    "sol1560/Captae",
-    "stonemillkeystone33/nsp-box-emulator-x64",
-    "trustno1-coder/VIctory-NVIDIA",
-    "tylerk9406/forsaken-roblox-script",
-    "wespreadjam/openaeo",
-    "ziosatya/rob-run-aim"
-  ],
-  "seen_since": {
-    "gokayfem/glsl-studies": "2026-12-02T02:42:17.691230+00:00",
-    "shahroz-0/robrun-cheat-undetect": "2026-11-27T11:32:42.523401+00:00",
-    "mist-8659/windows-mouse-keyboard-sharing-kvm": "2026-11-30T03:04:13.140448+00:00",
-    "gomakhalid92-bot/robrun-money-dupe-undetect": "2026-11-27T11:32:42.523437+00:00",
-    "ziosatya/rob-run-aim": "2026-11-27T11:32:42.523429+00:00",
-    "readmet3xt-lab/foxhound": "2026-12-01T10:05:15.671493+00:00",
-    "ryu61903/rust-cheat": "2026-11-28T04:30:54.711852+00:00",
-    "Red2076-arch/waifu2x-image-upscaler-windows": "2026-12-01T10:05:15.671517+00:00",
-    "Arekejoker/sprite-turntable": "2026-11-27T11:32:42.523481+00:00",
-    "ndamase107/robrun-mod-trainer": "2026-11-27T11:32:42.523477+00:00",
-    "dazacode/vilauncher": "2026-11-27T11:32:42.523502+00:00",
-    "antfu/img-auto-parallax": "2026-12-02T02:51:17.930956+00:00",
-    "Robbyant/lingbot-map-v2": "2026-12-02T02:42:17.691329+00:00",
-    "EchoStretch/kstuff-ng": "2026-12-02T02:42:17.691280+00:00",
-    "sblanchard352/overwatch-2-cheat": "2026-11-28T04:30:54.711931+00:00",
-    "nexu-io/opengame": "2026-11-30T03:04:13.140317+00:00",
-    "sgray58/exitlag": "2026-11-28T04:30:54.711890+00:00",
-    "Wangdev0/ebti": "2026-12-02T02:42:17.691211+00:00",
-    "ewabennett38892/xeno-luau-ide": "2026-11-28T10:59:54.431956+00:00",
-    "schmidt21402/hwid-spoofer": "2026-11-28T04:30:54.711834+00:00",
-    "mioannidis40347/oblivion-tes4-the-elder-scrolls-iv-trainer-mod-menu": "2026-11-28T10:59:54.432052+00:00",
-    "sherwinvishesh/clara": "2026-12-02T07:57:59.051336+00:00",
-    "openai/mcpfs": "2026-12-02T18:12:03.348980+00:00",
-    "trustno1-coder/VIctory-NVIDIA": "2026-11-30T03:04:13.140256+00:00",
-    "Minho34667/d4-diablo-iv-trainer-mod-menu": "2026-11-28T10:59:54.432061+00:00",
-    "gsmkhulna/cinema-4d-saralen": "2026-11-27T11:32:42.523457+00:00",
-    "MadisonMattsson163/grand-theft-auto-iv-the-complete-trainer-mod-menu": "2026-11-28T10:59:54.432046+00:00",
-    "SecoteFiv29/polymarket-bot": "2026-11-28T04:30:54.711844+00:00",
-    "mikaelsiekiera/dressmaker-trainer-mod-menu": "2026-11-28T10:59:54.432064+00:00",
-    "tylerk9406/forsaken-roblox-script": "2026-11-28T04:30:54.711864+00:00",
-    "oatraven/pro-tools-audio-x64": "2026-12-02T02:42:17.691298+00:00",
-    "DoubleGhosty/cool_fox": "2026-12-02T02:42:17.691195+00:00",
-    "stonemillkeystone33/nsp-box-emulator-x64": "2026-12-02T02:42:17.691283+00:00",
-    "AttilaHuff/roblox-executor-x64": "2026-12-02T02:42:17.691324+00:00",
-    "Riyak312/valorant-colorbot": "2026-11-28T04:30:54.711938+00:00",
-    "Reukix/Reloc": "2026-11-30T03:04:13.140342+00:00",
-    "alesha-pro/llm.asm": "2026-11-30T03:04:13.140309+00:00",
-    "eikkapine/jaxe": "2026-12-02T02:42:17.691265+00:00",
-    "beautifulrem/tdl-next": "2026-12-01T10:05:15.671522+00:00",
-    "agarnier471/base-uniswap-sniper-bot": "2026-11-28T04:30:54.711882+00:00",
-    "fxceless/victory-fork": "2026-11-30T03:04:13.140351+00:00",
-    "riyasasaki450/fortnite-spoofer": "2026-11-28T04:30:54.711942+00:00",
-    "hollow-445/windows-keyboard-manager": "2026-11-30T03:04:13.140416+00:00",
-    "park969/elite-dangerous-trainer-mod-menu": "2026-11-28T10:59:54.432041+00:00",
-    "Sandra61310/gta-5-mod-menu": "2026-11-28T04:30:54.711912+00:00",
-    "ZigZagBoi1/ScarlettPort": "2026-11-30T03:04:13.140403+00:00",
-    "SoyeonKaraca/no-mercy-trainer-mod-menu": "2026-11-28T04:30:54.711918+00:00",
-    "lindawu10389/cs2-cheat": "2026-11-28T04:30:54.711828+00:00",
-    "Nwflower/Reims-Go": "2026-12-02T02:42:17.691145+00:00",
-    "Quill400/windows-image-viewer": "2026-11-30T03:04:13.140427+00:00",
-    "niteshnandan790/robrun-cheat": "2026-11-27T11:32:42.523444+00:00",
-    "adrianpanagiotou/hyperliquid-trading-bot": "2026-11-28T04:30:54.711872+00:00",
-    "rJain655/apex-legends-cheat": "2026-11-28T04:30:54.711922+00:00",
-    "baidu/Unlimited-SVG": "2026-12-01T10:04:40.384778+00:00",
-    "Loris-593/notebook-fan-control-windows": "2026-11-30T03:04:13.140479+00:00",
-    "leaf7684/windows-modern-media-player": "2026-12-01T10:05:15.671511+00:00",
-    "Sinano80909/postman-enterprise-desktop-pro-patcher-installer": "2026-11-28T10:59:54.431993+00:00",
-    "mobilelegendsak47-sketch/rob-run-cheat": "2026-11-27T11:32:42.523454+00:00",
-    "nWatanabe8281/horizon-forbidden-west-trainer-mod-menu": "2026-11-28T10:59:54.432035+00:00",
-    "Leaf82770/windows-mica-backdrop-customizer": "2026-11-30T03:04:13.140367+00:00",
-    "QuixiAI/nvdriver": "2026-12-01T10:05:15.671477+00:00",
-    "sara75512/wave-luau-workspace": "2026-11-28T10:59:54.432018+00:00",
-    "Pedro77323/cs2-external": "2026-11-28T04:30:54.711857+00:00",
-    "SanaRusso559/bo6-cheat": "2026-11-28T04:30:54.711934+00:00",
-    "Schmidt42/solana-sniper-bot": "2026-11-28T04:30:54.711905+00:00",
-    "flint63-code/gitdesk-windows": "2026-11-30T03:04:13.140459+00:00",
-    "Riven-639/windows-dwm-blur-glass-customizer": "2026-11-30T03:04:13.140490+00:00",
-    "paipiange/uncensored-nsfw-ai-zh": "2026-12-02T18:13:02.626650+00:00",
-    "riveran0226/windows-explorer-blur-mica": "2026-11-30T03:04:13.140437+00:00",
-    "TheFoxGames/xeno-rbx-babemar": "2026-11-27T11:32:42.523469+00:00",
-    "nocta1554/windows-video-downloader-gui": "2026-11-30T03:04:13.140469+00:00",
-    "wespreadjam/openaeo": "2026-12-02T02:42:17.691321+00:00",
-    "sergeijang/windows-11-activator": "2026-11-28T04:30:54.711790+00:00",
-    "MisaWagner/swbf2-star-wars-battlefront-ii-trainer-mod-menu": "2026-11-28T10:59:54.432031+00:00",
-    "quartzdev666/windows-pdf-editor": "2026-11-30T03:04:13.140379+00:00",
-    "Codelab781/windows-clipboard-sync-manager": "2026-11-30T03:04:13.140391+00:00",
-    "lobomfz/VIctory-xmem": "2026-12-02T02:42:17.691260+00:00",
-    "ZiZc3/VI-Patch": "2026-12-02T02:42:17.691248+00:00",
-    "Ash793318/windows-hardware-monitor": "2026-11-30T03:04:13.140511+00:00",
-    "SanjayWu26480/delta-luau-workspace": "2026-11-28T10:59:54.432024+00:00",
-    "sol1560/Captae": "2026-11-30T03:04:13.140500+00:00",
-    "NarongWalker839/skyrim-special-edition-trainer-mod-menu": "2026-11-28T10:59:54.432057+00:00",
-    "Tencent/OmniEVIE": "2026-11-30T03:03:44.966811+00:00",
-    "gary23w/f-ck_data_brokers": "2026-11-30T03:04:13.140354+00:00",
-    "ali1814alali-coder/fl-studio-installer-ralelor": "2026-11-27T11:32:42.523448+00:00",
-    "Scholz53/pump-fun-bot": "2026-11-28T04:30:54.711897+00:00",
-    "SanaZawadzki/r6-cheat": "2026-11-28T04:30:54.711926+00:00",
-    "HSgod/ps5-fpsunlocker-gta6": "2026-12-02T02:42:17.691311+00:00"
-  },
   "http_cache": {
     "/repos/vllm-project/vllm?": {
       "etag": "W/\"c9b708a77c2f39af5c4dcaeb83bb07458dbf0847e6ef62c8e0702b0a5a8486a9\"",
@@ -19495,5 +19153,167 @@
       "_v": 5
     }
   },
-  "last_run": "2026-12-03T05:33:59.957168+00:00"
+  "last_run": "2026-12-04T01:49:58.762726+00:00",
+  "repos": {
+    "vllm-project/vllm": {
+      "stars": 98072,
+      "last_release": "v0.34.0",
+      "readme_sha": "d01261427d0535d9e8f2494f1fc6704e6488bbf4"
+    },
+    "ollama/ollama": {
+      "stars": 188925,
+      "last_release": "v0.40.19",
+      "readme_sha": "2a7dd787dc04fad1536797c7a64f9c3d85fa0782"
+    },
+    "langchain-ai/langchain": {
+      "stars": 150323,
+      "last_release": "langchain-core==1.8.5",
+      "readme_sha": "aeea8c38765f4a33c777e8755ac2f439132ffbb0"
+    },
+    "huggingface/transformers": {
+      "stars": 169556,
+      "last_release": "v5.25.1",
+      "readme_sha": "e00f070c625cf2effd2d48b6535e42107ec1c52d"
+    },
+    "modelscope/modelscope": {
+      "stars": 9240,
+      "last_release": "v1.40.3",
+      "readme_sha": "d230b6c0ad3a26b49b68b93737c2d652a1e56828"
+    },
+    "sgl-project/sglang": {
+      "stars": 39320,
+      "last_release": "v0.5.23",
+      "readme_sha": "81cbca3fe2f2dc3f0f9f06ed24d2dab8f14f04d2"
+    },
+    "ggml-org/llama.cpp": {
+      "stars": 137069,
+      "last_release": "v1.1.0",
+      "readme_sha": "8f2b101415404dd3572543d2750ba6e957ceba5f"
+    },
+    "lm-sys/FastChat": {
+      "stars": 39548,
+      "last_release": "v0.2.36",
+      "readme_sha": "6510b8ab70acc61e2bf23ff826a7f6f4ad53b71a"
+    },
+    "pytorch/pytorch": {
+      "stars": 105924,
+      "last_release": "v2.15.0",
+      "readme_sha": "ba8042230e7e1ee0c64ada29878aac14773b328c"
+    },
+    "tensorflow/tensorflow": {
+      "stars": 201647,
+      "last_release": "v2.22.0",
+      "readme_sha": "2ada91b134b2bc6daa60ca6265f1290f38a748c1"
+    },
+    "apache/mxnet": {
+      "stars": 20787,
+      "last_release": "1.9.1",
+      "readme_sha": "be91fc0696e9933d530a1bffc59e21508f2a3eaf"
+    },
+    "jax-ml/jax": {
+      "stars": 36717,
+      "last_release": "jax-v0.12.1",
+      "readme_sha": "6c1da50d9a243065cf6a24245ecc4d757379262c"
+    },
+    "kubernetes/kubernetes": {
+      "stars": 129169,
+      "last_release": "v1.37.3",
+      "readme_sha": "831bf0164f8e625d70c35a99ae23fd3522870f52"
+    },
+    "envoyproxy/envoy": {
+      "stars": 29342,
+      "last_release": "v1.40.2",
+      "readme_sha": "f65c07de163af632b5483215623ba9fe140ae118"
+    },
+    "istio/istio": {
+      "stars": 38553,
+      "last_release": "1.32.1",
+      "readme_sha": "b661e415aeefb569a3ea002ce9b29e226df2bfdb"
+    },
+    "redis/redis": {
+      "stars": 77933,
+      "last_release": "8.12.0",
+      "readme_sha": "fcc7c29a1c93f4ac9e3688c2b26ac36c25351675"
+    },
+    "valkey-io/valkey": {
+      "stars": 27971,
+      "last_release": "9.2.1",
+      "readme_sha": "70351d4789027f73dbcd4baba1299ad77c33efda"
+    },
+    "mongodb/mongo": {
+      "stars": 28806,
+      "last_release": null,
+      "readme_sha": "c2728e8d826161aa0d8557717a57c603e3b85cda"
+    },
+    "grafana/grafana": {
+      "stars": 78430,
+      "last_release": "v13.3.2",
+      "readme_sha": "7b768e029f8ad89feae45d31bce9a57d42d9cf5c"
+    },
+    "prometheus/prometheus": {
+      "stars": 68127,
+      "last_release": "v3.16.0",
+      "readme_sha": "a3aca0783c2aa0ee679234c86e74fc934da08f9d"
+    },
+    "milvus-io/milvus": {
+      "stars": 46793,
+      "last_release": "v3.0.7",
+      "readme_sha": "fd07f01107c1ddfa1605e1e70b730b909820928a"
+    },
+    "pingcap/tidb": {
+      "stars": 40802,
+      "last_release": "v7.5.8",
+      "readme_sha": "11b967a80bf823b4f28a5b11167102de50185156"
+    },
+    "facebook/react-native": {
+      "stars": 127036,
+      "last_release": "v0.88.1",
+      "readme_sha": "299f449a06cd730673cf7bb62f8e793274a5853a"
+    },
+    "vuejs/core": {
+      "stars": 55268,
+      "last_release": "v3.5.46",
+      "readme_sha": "7fa7ccea105f40c3823e3c89de0a07f8fb15ef73"
+    },
+    "sveltejs/svelte": {
+      "stars": 90172,
+      "last_release": "svelte@5.60.0",
+      "readme_sha": "7ea71647521ae850fd0933665f94760806ac5b29"
+    },
+    "vitejs/vite": {
+      "stars": 84324,
+      "last_release": "v8.4.1",
+      "readme_sha": "069c468a98123f873f4626f6fb5a666389cdfb45"
+    },
+    "denoland/deno": {
+      "stars": 109119,
+      "last_release": "v2.9.8",
+      "readme_sha": "8173eb951062916cc112a8fb7c0e120b1c945975"
+    },
+    "oven-sh/bun": {
+      "stars": 97191,
+      "last_release": "bun-v1.4.5",
+      "readme_sha": "59c54adabd9da252b7bd9959680bc08592202092"
+    },
+    "biomejs/biome": {
+      "stars": 26308,
+      "last_release": "@biomejs/biome@2.6.9",
+      "readme_sha": "234aa55742c2ba6e72bd513956c7d205b4feb550"
+    },
+    "getsentry/sentry": {
+      "stars": 45921,
+      "last_release": "26.11.0",
+      "readme_sha": "0ec9c2b65d4612c3a9c70eaca316ee870570c905"
+    },
+    "grafana/loki": {
+      "stars": 29326,
+      "last_release": "v3.7.11",
+      "readme_sha": "32e1eedc9a9fb2d26b731ce5ae5214a52e289207"
+    },
+    "containerd/containerd": {
+      "stars": 21556,
+      "last_release": "v2.4.2",
+      "readme_sha": "801f4aeeabc41548de919493b71edeb7a5b22f41"
+    }
+  }
 }

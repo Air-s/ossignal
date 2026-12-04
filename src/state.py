@@ -5,6 +5,11 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 STATE_PATH = BASE_DIR / "data" / "state.json"
+# 分文件状态：fast/daily 各自独立写，避免两个 workflow 并发写同一文件产生 rebase 冲突。
+# fast 独占 repos（仓库快照），daily 独占 seen_new_repos（已见新仓库）；
+# analysis_cache / http_cache 为共享字段，两个文件都写，加载时取并集。
+FAST_STATE_PATH = BASE_DIR / "data" / "state-fast.json"
+DAILY_STATE_PATH = BASE_DIR / "data" / "state-daily.json"
 
 # seen 软治理：只保留最近 N 天内见过的仓库，避免旧仓库被永久屏蔽、同时防止无限膨胀。
 SEEN_MAX_AGE_DAYS = 90
@@ -28,6 +33,26 @@ class State:
             return cls()
         with open(path, encoding="utf-8") as f:
             return cls(json.load(f))
+
+    @classmethod
+    def load_merged(cls, fast_path: Path = FAST_STATE_PATH, daily_path: Path = DAILY_STATE_PATH) -> "State":
+        """合并读分文件状态：repos 取自 fast 文件，seen 取自 daily 文件，共享字段取并集。
+
+        analysis_cache / http_cache 是两个 workflow 都会写的共享字段，
+        合并时以 daily 为准、fast 补充 daily 缺失的条目（daily 全量更全）。
+        """
+        fast = cls.load(fast_path)
+        daily = cls.load(daily_path)
+        merged = cls()
+        # repos 归 fast 独占
+        merged.repos = fast.repos
+        # seen 归 daily 独占
+        merged.seen_new_repos = daily.seen_new_repos
+        merged.seen_since = daily.seen_since
+        # 共享字段：daily 优先，fast 补充缺失
+        merged.http_cache = {**fast.http_cache, **daily.http_cache}
+        merged.analysis_cache = {**fast.analysis_cache, **daily.analysis_cache}
+        return merged
 
     def mark_seen(self, full_name: str) -> None:
         """记录一个仓库已见，并附带时间戳用于 TTL 治理。"""
@@ -78,6 +103,32 @@ class State:
             "analysis_cache": self.analysis_cache,
             "last_run": datetime.now(timezone.utc).isoformat(),
         }
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, indent=2)
+
+    def save_split(self, signal: str, path: Path) -> None:
+        """按信号写分文件状态，避免 fast/daily 并发写同一文件产生冲突。
+
+        - fast：写 repos（fast 独占）+ 共享字段（http_cache/analysis_cache），不含 seen。
+        - slow / all（daily）：写 seen（daily 独占）+ 共享字段，不含 repos。
+        只写自己负责的字段，加载时靠 load_merged 合并。
+        """
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self.prune_seen()
+        self.prune_analysis_cache()
+        base = {
+            "http_cache": self.http_cache,
+            "analysis_cache": self.analysis_cache,
+            "last_run": datetime.now(timezone.utc).isoformat(),
+        }
+        if signal == "fast":
+            payload = {**base, "repos": self.repos}
+        else:  # slow / all（daily）
+            payload = {
+                **base,
+                "seen_new_repos": sorted(self.seen_new_repos),
+                "seen_since": self.seen_since,
+            }
         with open(path, "w", encoding="utf-8") as f:
             json.dump(payload, f, ensure_ascii=False, indent=2)
 

@@ -20,7 +20,7 @@ from .reporter import (
     write_html_report,
     write_report,
 )
-from .state import State
+from .state import DAILY_STATE_PATH, FAST_STATE_PATH, State
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -29,7 +29,8 @@ def run_daily(dry_run: bool = False, signal: str = "all") -> int:
     settings = load_settings()
     org_cfg = load_orgs()
     repo_cfg = load_repos()
-    state = State.load()
+    # 分文件状态：fast 写 state-fast.json，daily 写 state-daily.json，合并读避免并发写冲突。
+    state = State.load_merged()
 
     client = GitHubClient(cache=state.http_cache)
     if signal == "fast":
@@ -62,7 +63,7 @@ def run_daily(dry_run: bool = False, signal: str = "all") -> int:
 
     # 快报模式（signal=fast）：无增量时不产出文件、不推送，避免高频噪音。
     if signal == "fast" and not events:
-        state.save()
+        state.save_split("fast", FAST_STATE_PATH)
         print("快信号无新动态，跳过产出")
         return 0
 
@@ -86,7 +87,14 @@ def run_daily(dry_run: bool = False, signal: str = "all") -> int:
         report_kind = "daily"
 
     archive_docs(analyses, BASE_DIR / "archive", today)
-    state.save()
+    # 分文件落盘：fast 独占 repos，daily 独占 seen；all（全量）两者都采集，故两文件都写。
+    if signal == "fast":
+        state.save_split("fast", FAST_STATE_PATH)
+    elif signal == "all":
+        state.save_split("fast", FAST_STATE_PATH)   # repos（快信号）→ fast 文件
+        state.save_split("slow", DAILY_STATE_PATH)  # seen（慢信号）→ daily 文件
+    else:  # slow
+        state.save_split("slow", DAILY_STATE_PATH)
 
     webhook = os.environ.get("WEBHOOK_URL")
     if settings.notifier_enabled and webhook:
