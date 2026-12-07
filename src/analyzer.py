@@ -264,6 +264,13 @@ def _sanitize_sequence_diagram(lines: list[str]) -> str:
         m = re.match(r"participant\s+(.+?)(?:\s+as\s+(.+))?$", s, re.IGNORECASE)
         if m:
             raw = m.group(1).strip()
+            # 被污染的 participant 声明：声明里混入了箭头/冒号（LLM 把 participant 声明
+            # 与交互行拼成一行，如 `participant 开发者_->>_bitcoin: 文本`）。
+            # 只保留第一个合法 participant 名（箭头/冒号前），丢弃污染部分。
+            if re.search(r"-+>+|\s*:\s*", raw):
+                raw = re.split(r"-+>+|\s*:\s*", raw)[0].strip().rstrip("_")
+                if not raw:
+                    continue  # 提取不出合法名，丢弃该行
             if " " in raw:
                 # 含空格：构造合法 id（空格→下划线），并用 as 保留显示名
                 safe_id = re.sub(r"\s+", "_", raw)
@@ -405,6 +412,12 @@ def _sanitize_class_diagram(lines: list[str]) -> str:
                 out.extend(pending_members)
                 out.append("}")
             pending_members = []
+
+        # 关系行修复：`A --| uses | B`（--| 后跟非 > 的错误写法）→ `A --> B : uses`
+        rel = re.match(r"^(\S+)\s*--\|\s*([^|]+)\|\s*(\S+)\s*$", s)
+        if rel:
+            src, label, dst = rel.group(1), rel.group(2).strip(), rel.group(3)
+            s = f"{src} --> {dst} : {label}" if label else f"{src} --> {dst}"
 
         out.append(s)
 

@@ -636,6 +636,40 @@ def test_sanitize_class_keeps_clean_class():
     assert "Foo" in out
 
 
+def test_sanitize_sequence_fixes_polluted_participant():
+    """participant 声明行被污染（声明 + 交互混在一行）→ 拆成合法 participant + 交互行。"""
+    d = """sequenceDiagram
+    participant 开发者_->>_bitcoin/bitcoin:_集成和预发布 as 开发者 ->> bitcoin/bitcoin: 集成和预发布
+bitcoin/bitcoin ->> 开发者: 提供集成和预发布功能
+"""
+    out = _sanitize_mermaid(d)
+    # 不应再含被污染的 participant 名（含 ->> 的 participant 声明）
+    assert "participant 开发者_-" not in out
+    # 应包含合法的 participant 声明
+    assert "participant 开发者" in out
+    # 交互行保留
+    assert "bitcoin/bitcoin ->> 开发者" in out
+
+
+def test_sanitize_class_fixes_invalid_relation():
+    """classDiagram 关系语法错误（--| uses |）→ 修复为合法关系或丢弃。"""
+    d = """classDiagram
+class Blender {
++modelingEngine
+}
+class AIAgent {
++useBlender
+}
+Blender --| uses | AIAgent
+"""
+    out = _sanitize_mermaid(d)
+    # 不应再含错误的 --| uses | 关系
+    assert "--| uses |" not in out
+    # 类声明保留
+    assert "class Blender" in out
+    assert "class AIAgent" in out
+
+
 def test_parse_analyses_sanitizes_diagram():
     raw = json.dumps([{
         "index": 0,
