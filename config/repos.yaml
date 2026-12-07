@@ -1,38 +1,63 @@
 repos:
-  # —— 大模型推理 / 框架 ——
-  - vllm-project/vllm
-  - ollama/ollama
-  - langchain-ai/langchain
-  - huggingface/transformers
-  - modelscope/modelscope
-  - sgl-project/sglang
-  - ggml-org/llama.cpp
-  - lm-sys/FastChat
-  # —— 深度学习框架 ——
-  - pytorch/pytorch
-  - tensorflow/tensorflow
-  - apache/mxnet
-  - jax-ml/jax
-  # —— 基础设施 / 数据库 ——
-  - kubernetes/kubernetes
-  - envoyproxy/envoy
-  - istio/istio
-  - redis/redis
-  - valkey-io/valkey
-  - mongodb/mongo
-  - grafana/grafana
-  - prometheus/prometheus
-  - milvus-io/milvus
-  - pingcap/tidb
-  # —— 前端 / 工具链 ——
-  - facebook/react-native
-  - vuejs/core
-  - sveltejs/svelte
-  - vitejs/vite
-  - denoland/deno
-  - oven-sh/bun
-  - biomejs/biome
-  # —— 安全 / 其他 ——
-  - getsentry/sentry
-  - grafana/loki
-  - containerd/containerd
+- DEEIX-AI/cpui
+- EchoStretch/kstuff-ng
+- Futureppo/fuck_baidunetdisk
+- Nwflower/Reims-Go
+- Reukix/Reloc
+- Wangdev0/ebti
+- ZiZc3/VI-Patch
+- alesha-pro/llm.asm
+- apache/mxnet
+- baidu/Unlimited-SVG
+- beautifulrem/tdl-next
+- biomejs/biome
+- containerd/containerd
+- denoland/deno
+- envoyproxy/envoy
+- facebook/react-native
+- gary23w/f-ck_data_brokers
+- getsentry/sentry
+- ggml-org/llama.cpp
+- gokayfem/glsl-studies
+- grafana/grafana
+- grafana/loki
+- huggingface/transformers
+- ibelick/skills
+- isaac-btw/AmericasLauncher
+- istio/istio
+- jax-ml/jax
+- kubernetes/kubernetes
+- langchain-ai/langchain
+- larpcity/larp
+- linjiejim/ohmwork
+- lm-sys/FastChat
+- lobomfz/VIctory-xmem
+- lsernau/grh-lean
+- luka0x12/Lyra
+- milvus-io/milvus
+- modelscope/modelscope
+- mongodb/mongo
+- mxhm11cr/WSM
+- nexu-io/opengame
+- nvdriver/nvdriver
+- okimesem1983/blender-ai-mcp-addon
+- ollama/ollama
+- openai/mcpfs
+- oven-sh/bun
+- paipiange/uncensored-nsfw-ai-zh
+- pingcap/tidb
+- prometheus/prometheus
+- pytorch/pytorch
+- redis/redis
+- rokartur/vsrustium
+- seeARMS/keystone
+- sgl-project/sglang
+- sol1560/Captae
+- sveltejs/svelte
+- tensorflow/tensorflow
+- tyr0nsur/Darner
+- valkey-io/valkey
+- vitejs/vite
+- vllm-project/vllm
+- vuejs/core
+- wrong-nebula/forma
