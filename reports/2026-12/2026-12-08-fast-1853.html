@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>开源技术雷达日报 2026-12-08</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root {
+  --bg: #ffffff; --surface: #f7f7f5; --text: #1a1a1a; --muted: #666666;
+  --border: #e5e5e0; --accent: #378ADD; --accent-bg: #E6F1FB;
+  --teal: #0F6E56; --teal-bg: #E1F5EE; --amber: #854F0B; --amber-bg: #FAEEDA;
+  --red: #A32D2D; --red-bg: #FCEBEB; --purple: #534AB7; --purple-bg: #EEEDFE;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; line-height: 1.65; }
+h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+.subtitle { color: var(--muted); font-size: 13px; margin: 0 0 1rem; }
+
+/* 整体布局：左侧固定侧边栏 + 右侧内容 */
+.layout { display: flex; min-height: 100vh; }
+.sidebar { position: sticky; top: 0; align-self: flex-start; width: 250px; flex-shrink: 0;
+  height: 100vh; padding: 1.25rem 0.75rem; overflow-y: auto;
+  background: var(--surface); border-right: 1px solid var(--border); }
+.sidebar-title { font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 0.5rem; padding: 0 0.75rem; }
+.sb-cat { font-size: 12px; font-weight: 600; color: var(--muted); padding: 8px 10px 4px;
+  margin-top: 6px; border-top: 1px solid var(--border); }
+.sb-cat:first-of-type { border-top: none; margin-top: 0; }
+.sidebar a { display: block; color: var(--text); text-decoration: none; font-size: 12px;
+  padding: 3px 10px; border-radius: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar a:hover { background: var(--accent); color: #fff; }
+.sidebar a.active { background: var(--accent); color: #fff; }
+.sb-star { color: var(--muted); font-size: 10px; margin-left: 4px; }
+.sidebar a:hover .sb-star, .sidebar a.active .sb-star { color: #fff; }
+
+.main { flex: 1; padding: 2rem 2rem 3rem; max-width: 940px; }
+
+/* 顶部总览（方案 A）：分类 + 项目列表 */
+.overview { margin-bottom: 2rem; }
+.overview-title { font-size: 15px; font-weight: 600; margin: 0 0 0.25rem; }
+.overview-sub { color: var(--muted); font-size: 12px; margin: 0 0 1rem; }
+.cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.cat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 0.9rem 1rem; }
+.cat-head { display: flex; align-items: center; gap: 8px; margin-bottom: 0.4rem; }
+.cat-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.cat-title { font-size: 13px; font-weight: 600; }
+.cat-count { font-size: 11px; color: var(--muted); }
+.cat-list { list-style: none; margin: 0; padding: 0; }
+.cat-list li { display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; padding: 2px 0; border-bottom: 1px dashed var(--border); }
+.cat-list li:last-child { border-bottom: none; }
+.cat-repo { color: var(--accent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cat-repo a { color: inherit; text-decoration: none; }
+.cat-repo a:hover { text-decoration: underline; }
+.cat-star { color: var(--muted); font-size: 10px; flex-shrink: 0; margin-left: 8px; }
+
+.section-title { font-size: 16px; font-weight: 600; margin: 2rem 0 1rem;
+  padding-left: 10px; border-left: 3px solid var(--accent); }
+.card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+  padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; scroll-margin-top: 1rem; }
+.card-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.repo-name { font-size: 16px; font-weight: 600; color: var(--accent); }
+.repo-name a { color: inherit; text-decoration: none; }
+.repo-name a:hover { text-decoration: underline; }
+.tag { font-size: 11px; padding: 1px 8px; border-radius: 10px;
+  background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+.tag-urg { border: none; color: #fff; font-weight: 500; }
+.tag-h { background: var(--red); } .tag-m { background: var(--amber); } .tag-l { background: var(--teal); }
+
+.tldr { background: var(--accent-bg); border-left: 3px solid var(--accent); border-radius: 6px;
+  padding: 0.55rem 0.8rem; margin: 0.75rem 0; font-size: 13px; color: #185FA5; }
+.tldr b { font-weight: 600; }
+
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px; margin: 0.9rem 0; }
+.metric { background: var(--surface); border-radius: 8px; padding: 0.6rem 0.8rem; }
+.metric .label { font-size: 11px; color: var(--muted); }
+.metric .value { font-size: 17px; font-weight: 600; }
+
+.field { margin: 0.5rem 0; font-size: 14px; }
+.field .key { font-weight: 600; color: var(--text); }
+.kw { display: flex; flex-wrap: wrap; gap: 6px; margin: 0.5rem 0; }
+.kw span { font-size: 11px; padding: 2px 9px; border-radius: 6px;
+  background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+
+.interp { margin: 0.5rem 0; font-size: 14px; }
+.interp .i-title { font-weight: 600; color: var(--teal); }
+.interp .i-title::before { content: ""; display: inline-block; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--teal); margin-right: 6px; vertical-align: middle; }
+.interp .i-body { color: var(--text); margin: 0.2rem 0 0.6rem; }
+
+/* 折叠卡片 */
+details.collapse { margin: 0.75rem 0; border: 1px solid var(--border); border-radius: 8px; }
+details.collapse summary { cursor: pointer; padding: 0.55rem 0.8rem; font-size: 13px;
+  font-weight: 600; color: var(--teal); background: var(--surface); border-radius: 8px;
+  list-style: none; }
+details.collapse summary::before { content: "▸"; margin-right: 6px; color: var(--muted); }
+details.collapse[open] summary::before { content: "▾"; }
+details.collapse[open] summary { border-bottom: 1px solid var(--border); border-radius: 8px 8px 0 0; }
+details.collapse .collapse-body { padding: 0.8rem; }
+
+/* 结构化架构图（mermaid）：在线由 mermaid.js 渲染 */
+.diagram { margin: 1rem 0; }
+.diagram .d-title { font-size: 13px; font-weight: 600; margin: 1rem 0 0.5rem; color: var(--teal); }
+.mermaid-box { background: var(--surface); border-radius: 8px; padding: 1rem; overflow-x: auto; }
+.mermaid-box svg { max-width: 100%; height: auto; }
+
+.action-box { background: var(--amber-bg); color: var(--amber); border-radius: 8px;
+  padding: 0.6rem 0.9rem; margin-top: 0.8rem; font-size: 13px; }
+.degraded-note { background: var(--red-bg); color: var(--red); border-radius: 8px;
+  padding: 0.6rem 0.9rem; margin: 0.8rem 0 1.5rem; font-size: 13px; }
+
+/* 目录（已改为左侧侧边栏，见 .sidebar） */
+
+/* 深色模式 */
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1a1a1a; --surface: #242424; --text: #e6e6e6; --muted: #9a9a9a;
+    --border: #3a3a3a; --accent: #85B7EB; --accent-bg: #0C447C; --teal: #5DCAA5;
+    --teal-bg: #085041; --amber: #FAC775; --amber-bg: #633806; --red: #F09595; --red-bg: #791F1F; }
+  .tldr { color: #B5D4F4; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar"><div class="sidebar-title">目录</div><div class="sb-cat">AI基础设施</div><a href="#card-ggml-org-llama.cpp">llama.cpp<span class="sb-star">138k</span></a><div class="sb-cat">大模型</div><a href="#card-vllm-project-vllm">vllm<span class="sb-star">98k</span></a><div class="sb-cat">数据库</div><a href="#card-redis-redis">redis<span class="sb-star">78k</span></a><div class="sb-cat">DevOps</div><a href="#card-grafana-grafana">grafana<span class="sb-star">79k</span></a></aside>
+<main class="main">
+<h1>开源技术雷达日报 <span style="font-weight:400;color:var(--muted)">2026-12-08</span></h1>
+<p class="subtitle">每条动态附带「一句话结论 + 技术解读 + 架构图 + 建议动作」；卡片头「高/中/低」为跟进优先级（高=近期技术浪潮核心，中=值得关注，低=边缘/小众）</p>
+<div class="overview"><div class="overview-title">今日技术雷达</div><div class="overview-sub">共 4 条动态 · 按分类与热度展示，点击项目名跳转</div><div class="cat-grid"><div class="cat-card"><div class="cat-head"><span class="cat-dot" style="background:#378ADD"></span><span class="cat-title">AI基础设施</span><span class="cat-count">1 项</span></div><ul class="cat-list"><li><span class="cat-repo"><a href="#card-ggml-org-llama.cpp">ggml-org/llama.cpp</a></span><span class="cat-star">138,236★</span></li></ul></div><div class="cat-card"><div class="cat-head"><span class="cat-dot" style="background:#534AB7"></span><span class="cat-title">大模型</span><span class="cat-count">1 项</span></div><ul class="cat-list"><li><span class="cat-repo"><a href="#card-vllm-project-vllm">vllm-project/vllm</a></span><span class="cat-star">98,495★</span></li></ul></div><div class="cat-card"><div class="cat-head"><span class="cat-dot" style="background:#1D9E75"></span><span class="cat-title">数据库</span><span class="cat-count">1 项</span></div><ul class="cat-list"><li><span class="cat-repo"><a href="#card-redis-redis">redis/redis</a></span><span class="cat-star">78,056★</span></li></ul></div><div class="cat-card"><div class="cat-head"><span class="cat-dot" style="background:#D85A30"></span><span class="cat-title">DevOps</span><span class="cat-count">1 项</span></div><ul class="cat-list"><li><span class="cat-repo"><a href="#card-grafana-grafana">grafana/grafana</a></span><span class="cat-star">78,543★</span></li></ul></div></div></div>
+<h2 class="section-title" id="cat-AI基础设施">AI基础设施</h2>
+<div class="card" id="card-ggml-org-llama.cpp">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener">ggml-org/llama.cpp</a></span>
+<span class="tag">README 更新</span>
+<span class="tag">AI基础设施</span>
+<span class="tag tag-urg tag-m" title="跟进优先级：值得关注">中</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>提供 C/C++ 环境下的 LLM 推理工具</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">138236</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">C++</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
+<div class="metric" style="grid-column:1/-1"><div class="label">动态</div><div class="value" style="font-size:13px">ggml-org/llama.cpp README 更新</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>ggml-org/llama.cpp 更新 README 文件，提供 C/C++ 环境下的 LLM 推理</div>
+<div class="kw"><span>LLM推理</span><span>C/C++</span><span>开源</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">背景与趋势</div><div class="i-body">随着AI技术的发展，LLM推理在C/C++环境下的应用越来越广泛。ggml-org/llama.cpp的更新，为开发者提供了在C/C++环境下进行LLM推理的工具，有助于推动LLM在更多领域的应用。</div><div class="i-title">解决什么问题</div><div class="i-body">为C/C++开发者提供LLM推理解决方案。</div><div class="i-title">核心机制</div><div class="i-body">提供C/C++接口，支持LLM推理。</div><div class="i-title">与竞品的关系</div><div class="i-body">与TensorFlow、PyTorch等竞品相比，ggml-org/llama.cpp在C/C++环境下具有优势。</div><div class="i-title">值不值得跟进</div><div class="i-body">适合关注LLM在C/C++环境下应用的工程师跟进，可关注其功能和性能优化。</div></div><div class="diagram"><div class="d-title">技术架构 / 数据流</div><div class="mermaid-box"><pre class="mermaid">sequenceDiagram
+    participant Developer
+Developer -&gt;&gt; ggml-org/llama.cpp: 编写代码
+ggml-org/llama.cpp -&gt;&gt; Developer: 运行推理</pre></div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>支持MIT许可证，提供C/C++环境下的LLM推理功能</div>
+<div class="field"><span class="key">关联/竞品：</span>TensorFlow、PyTorch</div>
+<div class="action-box"><strong>建议动作：</strong>关注LLM在C/C++环境下的应用</div>
+</div>
+<h2 class="section-title" id="cat-大模型">大模型</h2>
+<div class="card" id="card-vllm-project-vllm">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/vllm-project/vllm/releases/tag/v0.35.0" target="_blank" rel="noopener">vllm-project/vllm</a></span>
+<span class="tag">新发布</span>
+<span class="tag">大模型</span>
+<span class="tag tag-urg tag-h" title="跟进优先级：近期技术浪潮核心">高</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>新增多款模型，支持更多硬件平台</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">98495</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Python</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">Apache-2.0</div></div>
+<div class="metric" style="grid-column:1/-1"><div class="label">动态</div><div class="value" style="font-size:13px">vllm-project/vllm 发布 v0.35.0</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>vllm-project/vllm 发布新版本，新增多个模型和功能</div>
+<div class="kw"><span>大模型</span><span>模型发布</span><span>硬件支持</span><span>多模态</span><span>解码</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">背景与趋势</div><div class="i-body">随着大模型技术的发展，模型性能和硬件支持成为关键。vllm-project/vllm此次更新，展示了大模型在多硬件平台上的兼容性和新模型的推出速度，体现了大模型领域的活跃态势。</div><div class="i-title">解决什么问题</div><div class="i-body">为用户提供更多选择，满足不同硬件和场景的需求。</div><div class="i-title">核心机制</div><div class="i-body">新增模型支持，优化解码和硬件兼容性，提升模型性能。</div><div class="i-title">与竞品的关系</div><div class="i-body">与Tencent HY4、NVIDIA Nemotron等竞品相比，vllm-project/vllm在模型多样性和硬件支持方面具有优势。</div><div class="i-title">值不值得跟进</div><div class="i-body">适合关注大模型技术发展和硬件兼容性的工程师跟进，可关注模型更新和性能优化。</div></div><div class="diagram"><div class="d-title">技术架构 / 数据流</div><div class="mermaid-box"><pre class="mermaid">flowchart LR
+A[模型训练] --&gt; B[模型评估]
+B --&gt; C{硬件支持}
+C --&gt;|支持情况| D[模型部署]
+D --&gt; E[模型应用]</pre></div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>新增1709个提交，571位贡献者参与，支持多种硬件和模型</div>
+<div class="field"><span class="key">关联/竞品：</span>Tencent HY4、NVIDIA Nemotron</div>
+<div class="action-box"><strong>建议动作：</strong>关注模型更新和硬件支持情况</div>
+</div>
+<h2 class="section-title" id="cat-数据库">数据库</h2>
+<div class="card" id="card-redis-redis">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/redis/redis" target="_blank" rel="noopener">redis/redis</a></span>
+<span class="tag">README 更新</span>
+<span class="tag">数据库</span>
+<span class="tag tag-urg tag-l" title="跟进优先级：边缘/小众">低</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>提供 Redis 数据库的快速入门指南</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">78056</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">C</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">GPL-3.0</div></div>
+<div class="metric" style="grid-column:1/-1"><div class="label">动态</div><div class="value" style="font-size:13px">redis/redis README 更新</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>redis/redis 更新 README 文件，提供 Redis 数据库的快速入门指南</div>
+<div class="kw"><span>Redis</span><span>数据库</span><span>开源</span><span>快速入门</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">背景与趋势</div><div class="i-body">Redis作为一款高性能的内存数据库，在实时数据处理和缓存方面有着广泛的应用。redis/redis的更新，为用户提供了一份详细的快速入门指南，有助于新用户快速上手。</div><div class="i-title">解决什么问题</div><div class="i-body">为用户提供Redis数据库的快速入门指南。</div><div class="i-title">核心机制</div><div class="i-body">提供Redis数据库的基本概念和操作指南。</div><div class="i-title">与竞品的关系</div><div class="i-body">与Memcached、MongoDB等竞品相比，Redis在性能和功能上具有优势。</div><div class="i-title">值不值得跟进</div><div class="i-body">适合新用户了解Redis，可关注其性能优化和功能扩展。</div></div><div class="diagram"><div class="d-title">技术架构 / 数据流</div><div class="mermaid-box"><pre class="mermaid">flowchart LR
+A[数据写入] --&gt; B[数据存储]
+B --&gt; C[数据查询]
+C --&gt; D[数据更新]
+D --&gt; E[数据删除]</pre></div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>提供Redis数据库的快速入门指南，方便用户学习和使用</div>
+<div class="field"><span class="key">关联/竞品：</span>Memcached、MongoDB</div>
+<div class="action-box"><strong>建议动作：</strong>适合新用户了解Redis</div>
+</div>
+<h2 class="section-title" id="cat-DevOps">DevOps</h2>
+<div class="card" id="card-grafana-grafana">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/grafana/grafana/releases/tag/v13.4.0" target="_blank" rel="noopener">grafana/grafana</a></span>
+<span class="tag">新发布</span>
+<span class="tag">DevOps</span>
+<span class="tag tag-urg tag-m" title="跟进优先级：值得关注">中</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>修复安全漏洞并添加新功能</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">78543</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Go</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">Apache-2.0</div></div>
+<div class="metric" style="grid-column:1/-1"><div class="label">动态</div><div class="value" style="font-size:13px">grafana/grafana 发布 v13.4.0</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>grafana/grafana 发布新版本，修复安全漏洞并添加新功能</div>
+<div class="kw"><span>Grafana</span><span>监控</span><span>安全</span><span>新功能</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">背景与趋势</div><div class="i-body">Grafana作为一款流行的监控工具，在DevOps领域有着广泛的应用。此次更新修复了安全漏洞，并添加了多项新功能，体现了Grafana在安全性和功能上的持续优化。</div><div class="i-title">解决什么问题</div><div class="i-body">修复CVE-2026-88965安全漏洞，提升监控工具的安全性。</div><div class="i-title">核心机制</div><div class="i-body">修复安全漏洞，添加新功能，如Alerting、AuthN等。</div><div class="i-title">与竞品的关系</div><div class="i-body">与Prometheus、Zabbix等竞品相比，Grafana在易用性和功能上具有优势。</div><div class="i-title">值不值得跟进</div><div class="i-body">适合关注监控工具的工程师跟进，可关注其安全性和功能更新。</div></div><div class="diagram"><div class="d-title">技术架构 / 数据流</div><div class="mermaid-box"><pre class="mermaid">sequenceDiagram
+    participant CI_CD系统
+CI_CD系统 -&gt;&gt; Grafana: 收集监控数据
+Grafana -&gt;&gt; CI_CD系统: 处理监控数据</pre></div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>修复CVE-2026-88965安全漏洞，添加多项新功能</div>
+<div class="field"><span class="key">关联/竞品：</span>Prometheus、Zabbix</div>
+<div class="action-box"><strong>建议动作：</strong>关注监控工具的安全性和新功能</div>
+</div>
+</main>
+</div>
+<script>
+mermaid.initialize({ startOnLoad: true, theme: 'default', flowchart: { curve: 'basis' } });
+window.addEventListener('scroll', function(){var links=document.querySelectorAll('.sidebar a'),cur=null;links.forEach(function(l){var id=l.getAttribute('href').slice(1);var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<120)cur=l;});links.forEach(function(l){l.classList.remove('active');});if(cur)cur.classList.add('active');});
+</script>
+</body>
+</html>
