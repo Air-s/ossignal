@@ -691,3 +691,14 @@ def test_events_payload_carries_enrichment_fields():
     assert item["topics"] == ["llm"]
     assert item["language"] == "Python"
     assert item["license"] == "MIT"
+
+
+def test_prompt_enforces_grounded_writing():
+    """prompt 应禁止推测、允许字数弹性、允许 diagram 为空，且不再让 LLM 猜语言/许可证。"""
+    from src.analyzer import PROMPT
+    assert "README 未披露" in PROMPT          # 未披露实现的明示写法
+    assert "禁止推测" in PROMPT
+    assert "领域常识" not in PROMPT           # 删掉旧的「基于领域常识合理推断」
+    assert "- language:" not in PROMPT        # 语言/许可证不再由 LLM 输出
+    assert "- license:" not in PROMPT
+    assert "空字符串" in PROMPT               # diagram 允许为空
