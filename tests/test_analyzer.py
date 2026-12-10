@@ -716,3 +716,23 @@ def test_analysis_schema_version_is_6():
     """prompt 结构 / 字段来源 / 指纹规则均变，缓存版本应为 v6（旧缓存失效重算）。"""
     from src.analyzer import ANALYSIS_SCHEMA_VERSION
     assert ANALYSIS_SCHEMA_VERSION == 6
+
+
+def test_parse_analyses_salvages_truncated_output():
+    """LLM 输出被 max_tokens 截断时，应抢救出已完整的条目，而不是整批降级。"""
+    events = [ev("a/b"), ev("c/d"), ev("e/f")]
+    full = json.dumps([
+        {"index": 0, "summary": "s0", "category": "数据库", "highlights": "h0", "recommendation": "r0"},
+        {"index": 1, "summary": "s1", "category": "大模型", "highlights": "h1", "recommendation": "r1"},
+    ], ensure_ascii=False)
+    truncated = full + ',\n  {"index": 2, "summary": "s2", "category": "前'  # 第 3 条写到一半被截断
+    result = _parse_analyses(truncated, events)
+    assert [a.summary for a in result] == ["s0", "s1"]
+    assert result[0].event is events[0]
+
+
+def test_parse_analyses_raises_when_nothing_salvageable():
+    """完全无法抢救（无任何完整对象）时仍抛异常，由调用方降级。"""
+    with pytest.raises(ValueError):
+        _parse_analyses('[{"index": 0, "summary": "unterminated', [ev()])
+

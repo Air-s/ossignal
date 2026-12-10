@@ -18,11 +18,11 @@ import requests
 from .collector import Event
 from .config_loader import Settings
 
-BATCH_SIZE = 6          # 每批最多分析的事件数。智谱 GLM-4-Flash 免费层 TPM 有限，单请求
-                        # 生成 20 条四段式长文解读 + mermaid 会超时（read timeout），故调小到
-                        # 6 条/批：每批生成耗时可控，30 条约 5 批，不触发 TPM 限流也不超时。
+BATCH_SIZE = 3          # 每批最多分析的事件数。富化 README 后单条解读显著变长（5 段 + 架构图），
+                        # 6 条/批会撑爆模型 max_tokens 导致 JSON 被截断、整批降级，故降到 3。
+MAX_OUTPUT_TOKENS = 3000  # 显式抬高输出上限（默认值偏低会截断长文本解读），3 条/批可完整放下
 MAX_RETRIES = 3         # 网络/服务端错误的重试次数
-REQUEST_TIMEOUT = 180   # 单批 6 条长文 + mermaid 留足生成时间
+REQUEST_TIMEOUT = 180   # 单批 3 条长文 + mermaid 留足生成时间
 BATCH_INTERVAL = 5      # 批间休眠秒数，降低 TPM 限流概率（免费层每分钟 token 有限）
 
 # 分析缓存 schema 版本：Analysis 字段 / PROMPT 结构变化时递增，旧缓存自动失效。
@@ -154,6 +154,26 @@ def _strip_code_fence(text: str) -> str:
     return text.strip()
 
 
+def _salvage_json_array(text: str) -> list | None:
+    """从被 max_tokens 截断的 JSON 数组输出中抢救完整对象，避免整批降级。
+
+    LLM 输出超长时会在字符串中间被硬截断，导致整个数组非法、6 条全丢。
+    这里从后往前逐个回退到上一个 '}' 并补 ']'，返回第一个能解析成功的前缀数组。
+    抢救出的条目数量可能少于请求数，缺失条目由调用方按既有逻辑标记降级。
+    """
+    end = len(text)
+    while True:
+        idx = text.rfind("}", 0, end)
+        if idx == -1:
+            return None
+        try:
+            data = json.loads(text[:idx + 1] + "]")
+        except json.JSONDecodeError:
+            end = idx
+            continue
+        return data if isinstance(data, list) else None
+
+
 def _parse_analyses(raw: str, events: list[Event]) -> list[Analysis]:
     """解析 LLM 返回的 JSON 数组，逐条校验；无法解析时抛异常交由调用方降级。"""
     text = _strip_code_fence(raw)
@@ -162,7 +182,9 @@ def _parse_analyses(raw: str, events: list[Event]) -> list[Analysis]:
     try:
         data = json.loads(text)
     except json.JSONDecodeError as e:
-        raise ValueError(f"LLM 返回不是合法 JSON: {e}") from e
+        data = _salvage_json_array(text)
+        if data is None:
+            raise ValueError(f"LLM 返回不是合法 JSON: {e}") from e
     if not isinstance(data, list):
         raise ValueError(f"LLM 返回不是 JSON 数组: {type(data).__name__}")
 
@@ -587,6 +609,7 @@ class GitHubModelsAnalyzer(BaseAnalyzer):
             "model": self.model,
             "messages": [{"role": "user", "content": PROMPT.format(events=_events_payload(events))}],
             "temperature": 0.3,
+            "max_tokens": MAX_OUTPUT_TOKENS,
             # 强制 JSON 结构输出（针对 OpenAI 兼容接口）
             "response_format": {"type": "json_object"},
         }
@@ -614,7 +637,8 @@ class GeminiAnalyzer(BaseAnalyzer):
         payload = {
             "contents": [{"parts": [{"text": PROMPT.format(events=_events_payload(events))}]}],
             # 强制 JSON 输出；temperature 已被 Gemini 3.x 废弃，不再传采样参数
-            "generationConfig": {"responseMimeType": "application/json"},
+            "generationConfig": {"responseMimeType": "application/json",
+                                  "maxOutputTokens": MAX_OUTPUT_TOKENS},
         }
         return self._gemini_batch(events, url, payload)
 
@@ -673,6 +697,7 @@ class OpenAICompatAnalyzer(BaseAnalyzer):
             "model": self.model,
             "messages": [{"role": "user", "content": PROMPT.format(events=_events_payload(events))}],
             "temperature": 0.3,
+            "max_tokens": MAX_OUTPUT_TOKENS,
             "response_format": {"type": "json_object"},
         }
         resp_json = _post_json(
