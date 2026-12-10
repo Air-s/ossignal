@@ -701,6 +701,104 @@ def test_events_payload_carries_enrichment_fields():
     assert item["license"] == "MIT"
 
 
+def test_clean_readme_removes_badges_and_html():
+    """README 清洗应去掉徽章/图片/HTML 标签，保留标题与代码块。"""
+    from src.analyzer import _clean_readme
+    raw = """# Project
+<!-- hidden -->
+[![Build](https://img.shields.io/badge/x)](https://ci)
+![logo](https://x/logo.png)
+<img src="https://x/a.png" />
+## Usage
+```bash
+pip install foo
+```
+"""
+    cleaned = _clean_readme(raw)
+    assert "# Project" in cleaned
+    assert "## Usage" in cleaned
+    assert "pip install foo" in cleaned
+    assert "shields.io" not in cleaned
+    assert "logo.png" not in cleaned
+    assert "<img" not in cleaned
+    assert "hidden" not in cleaned
+
+
+def test_clean_readme_truncates():
+    from src.analyzer import _clean_readme
+    assert len(_clean_readme("a" * 100, max_chars=10)) == 10
+
+
+def test_parse_analyses_tolerates_invalid_escape_and_raw_newline():
+    """模型输出的非法转义（\\s）与字符串内裸换行不应导致整批降级。"""
+    raw = '[{"index": 0, "summary": "路径 C:\\some\\path", "interpretation": "第一行\n第二行"}]'
+    result = _parse_analyses(raw, [ev()])
+    assert len(result) == 1
+    assert "C:\\some\\path" in result[0].summary
+    assert "第一行\n第二行" in result[0].interpretation
+
+
+def test_parse_analyses_flattens_dict_interpretation():
+    """模型偶尔把 interpretation 输出成 dict，应转成纯文本而不是 dict 字面量。"""
+    raw = json.dumps([{"index": 0, "interpretation": {"项目定位": "A", "核心机制": "B"}}],
+                     ensure_ascii=False)
+    result = _parse_analyses(raw, [ev()])
+    assert "{" not in result[0].interpretation
+    assert "项目定位" in result[0].interpretation
+
+
+def test_parse_fact_cards_aligns_by_index():
+    from src.analyzer import _parse_fact_cards
+    events = [ev("a/b"), ev("c/d")]
+    raw = json.dumps([{
+        "index": 1, "what": "做 X", "audience": "工程师",
+        "modules": ["src/main.py：入口"], "mechanism": ["src/main.py → 数据库"],
+        "competitors": [], "not_disclosed": ["未说明索引结构"],
+    }], ensure_ascii=False)
+    cards = _parse_fact_cards(raw, events)
+    assert cards[0] == {}
+    assert cards[1]["what"] == "做 X"
+    assert cards[1]["modules"] == ["src/main.py：入口"]
+
+
+def test_two_stage_analyze_feeds_facts_into_writer():
+    """两段式分析：先抽取事实卡，再把事实卡喂给撰写阶段，撰写阶段不应再携带完整 README。"""
+    from src.analyzer import BaseAnalyzer
+
+    class _Stub(BaseAnalyzer):
+        def __init__(self):
+            super().__init__()
+            self.prompts = []
+
+        def _call_llm(self, prompt, max_tokens):
+            self.prompts.append(prompt)
+            if "技术资料抽取器" in prompt:
+                return json.dumps([{
+                    "index": 0, "what": "做 X", "audience": "工程师",
+                    "problem": ["痛点"],
+                    "modules": ["src/main.py：入口"],
+                    "mechanism": ["src/main.py → PostgreSQL"],
+                    "architecture_evidence": ["src/main.py → PostgreSQL"],
+                    "competitors": [], "not_disclosed": [],
+                }], ensure_ascii=False)
+            return json.dumps([{
+                "index": 0, "summary": "s", "category": "数据库",
+                "highlights": "src/main.py 负责入口", "recommendation": "r",
+                "interpretation": "【项目定位】做 X",
+            }], ensure_ascii=False)
+
+    e = Event(kind="trending", repo="a/b", title="t", url="u", detail="d", stars=1,
+              readme="README 内容")
+    stub = _Stub()
+    result = stub.analyze([e])
+    assert len(stub.prompts) == 2
+    assert "src/main.py" in stub.prompts[1]      # 事实卡已传给撰写阶段
+    assert "README 内容" not in stub.prompts[1]   # 撰写阶段不再塞完整 README
+    assert result[0].summary == "s"
+    assert result[0].degraded is False
+
+
+
 def test_prompt_enforces_grounded_writing():
     """prompt 应禁止推测、允许字数弹性、允许 diagram 为空，且不再让 LLM 猜语言/许可证。"""
     from src.analyzer import PROMPT
@@ -712,10 +810,10 @@ def test_prompt_enforces_grounded_writing():
     assert "空字符串" in PROMPT               # diagram 允许为空
 
 
-def test_analysis_schema_version_is_7():
-    """提示词整体重写后缓存版本应为 v7（旧解读缓存失效重算）。"""
+def test_analysis_schema_version_is_8():
+    """两段式（抽取 → 撰写）落地后缓存版本应为 v8（旧解读缓存失效重算）。"""
     from src.analyzer import ANALYSIS_SCHEMA_VERSION
-    assert ANALYSIS_SCHEMA_VERSION == 7
+    assert ANALYSIS_SCHEMA_VERSION == 8
 
 
 def test_parse_analyses_salvages_truncated_output():

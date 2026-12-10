@@ -1,10 +1,17 @@
 """LLM 分析：可插拔 provider（GitHub Models / Gemini / OpenAI 兼容），无 Key 时降级为原始信息。
 
+两段式分析（先抽取、再撰写）：
+1. 抽取（PROMPT_EXTRACT）：从清洗后的 README 中抽取结构化事实卡（做了什么 / 模块 / 机制 /
+   架构证据 / 竞品）。只允许抄录与归纳原文，不允许评价。
+2. 撰写（PROMPT_WRITE）：只基于事实卡写研判与架构图，事实卡没有的内容必须写「README 未披露」。
+   这样机制描述被迫落到真实模块名上，也避免模型把所有篇幅花在复述简介。
+
 健壮性设计：
 - 强制 JSON 结构化输出（response_format / responseMimeType / response_format）
 - 重试（网络错误 + 5xx + 429，最多 2 次）
-- 分批（每批最多 BATCH_SIZE 条），单批失败不影响其它批（单条级降级）
-- 解析健壮：空内容 / 自然语言 / 围栏变体均不崩
+- 分批（抽取 4 条/批、撰写 3 条/批），单批失败不影响其它批（单条级降级）
+- 解析健壮：空内容 / 自然语言 / 围栏变体 / 非法转义 / 字符串内裸换行均不崩
+- README 清洗：去 HTML 注释、图片、徽章、标签，保留标题与代码块，控制 prompt 体积
 - 原始响应留痕，便于事后诊断
 """
 import json
@@ -18,12 +25,14 @@ import requests
 from .collector import Event
 from .config_loader import Settings
 
-BATCH_SIZE = 3          # 每批最多分析的事件数。富化 README 后单条解读显著变长（5 段 + 架构图），
-                        # 6 条/批会撑爆模型 max_tokens 导致 JSON 被截断、整批降级，故降到 3。
-MAX_OUTPUT_TOKENS = 3000  # 显式抬高输出上限（默认值偏低会截断长文本解读），3 条/批可完整放下
+EXTRACT_BATCH_SIZE = 4    # 抽取阶段每批事件数。抽取只看 README，输出是短事实卡，可比重写阶段多带一条。
+BATCH_SIZE = 3            # 撰写阶段每批事件数。解读 5 段 + 架构图较长，3 条/批可避免 max_tokens 截断。
+MAX_OUTPUT_TOKENS = 3000  # 撰写阶段输出上限（3 条长文解读 + mermaid）
+MAX_EXTRACT_TOKENS = 2000  # 抽取阶段输出上限（事实卡短，2000 足够，超出通常是模型跑题）
 MAX_RETRIES = 3         # 网络/服务端错误的重试次数
-REQUEST_TIMEOUT = 180   # 单批 3 条长文 + mermaid 留足生成时间
+REQUEST_TIMEOUT = 180   # 单批长文 + mermaid 留足生成时间
 BATCH_INTERVAL = 5      # 批间休眠秒数，降低 TPM 限流概率（免费层每分钟 token 有限）
+README_CLEAN_MAX_CHARS = 4000  # 清洗后 README 保留上限，控制抽取 prompt 体积（4 条/批约 16k 字符）
 
 # 分析缓存 schema 版本：Analysis 字段 / PROMPT 结构变化时递增，旧缓存自动失效。
 # v2：新增 tldr/language/license/keywords/related/action_urgency，diagram 改为结构化 JSON。
@@ -32,70 +41,79 @@ BATCH_INTERVAL = 5      # 批间休眠秒数，降低 TPM 限流概率（免费�
 # v5：interpretation 从 4 段扩充为 5 段（新增【背景与趋势】）+ 字数放宽到 500~800，旧解读缓存需失效重算。
 # v6：prompt 诚实化（禁止推测、字数弹性、diagram 可空）；language/license 改为 Event 直填；
 #     Event 指纹加 detail 摘要。旧缓存全部失效重算。
-# v7：提示词整体重写——角色改为技术选型读者；竞品强制同领域同定位并说明边界差异；
-#     核心机制必须点名 README 中真实模块/文件/命令/算法；架构图由「可空」改为「默认必画」；
-#     篇幅 600~900。旧缓存全部失效重算。
-ANALYSIS_SCHEMA_VERSION = 7
+# v7：提示词整体重写——竞品同域化、机制点名、架构图默认必画。实测内容仍泛化，弃用单段式。
+# v8：改为两段式（事实抽取 → 基于事实卡撰写），README 清洗，移除可被逐字复制的占位模板。
+#     旧缓存全部失效重算。
+ANALYSIS_SCHEMA_VERSION = 8
 
-PROMPT = """你是技术雷达分析师，服务对象是正在做技术选型的资深工程师。他们最反感两件事：没有事实支撑的套话，以及把自己的项目和定位不同的东西硬凑成"竞品"。
+PROMPT_EXTRACT = """你是技术资料抽取器。唯一任务：从给定的 GitHub 仓库材料中抽取可核查的事实，不做评价、不下结论、不写套话。
 
-每条事件都附有真实材料：readme（完整 README，可能为空）、topics、language、license、detail（简介或更新说明）、stars。
-请基于这些材料写出**可核查、可决策**的研判，而不是复述简介。
+输入事件字段：index / repo / kind / title / detail / stars / readme / topics / language / license。
+readme 已清洗（去掉徽章、图片、HTML 标签），可能为空或残缺。
 
-严格输出 JSON 数组（不要任何解释文字，不要用 markdown 代码块包裹），每项字段：
+输出 JSON 数组，每项一张事实卡：
+{{
+  "index": 输入事件的 index（整数，原样返回）,
+  "what": "一句话：这个项目实际做什么。只能改写 readme/detail 中的描述，不加形容词",
+  "audience": "readme 明确提到的目标用户或使用场景；没提就空字符串",
+  "problem": ["readme 明确写出的痛点/要解决的问题，最多 3 条；没提就空数组 []"],
+  "modules": ["真实出现的模块/文件/目录/类/命令/服务名：readme 中描述的职责。每项必须以真实名称开头，例如 'src/retriever.py：负责向量召回'"],
+  "mechanism": ["readme 能支撑的执行链路或数据流步骤，最多 5 条。每条必须含至少一个真实名称（模块/命令/模型/存储），说明输入→处理→输出"],
+  "architecture_evidence": ["能支撑架构图的组件与关系，例如 'CLI → 调度器 → Worker 池 → PostgreSQL'。只写 readme 中真实出现的组件"],
+  "competitors": ["与该仓库同领域、同定位的项目 1~3 个，每项写成 '项目名：定位差异'，差异必须是可验证的类别事实；不确定就空数组 []"],
+  "not_disclosed": ["判断该项目需要、但 readme 完全没写的关键信息，例如 '未说明索引结构'"]
+}}
 
-- index: 输入事件的 index（整数，原样返回）
-- summary: 一句话定位（<=50字）
-- tldr: 一句话结论（<=40字），必须是一个明确判断（做什么用 / 替代谁 / 风险在哪），不能复述简介
-- category: 只能从以下 7 个值中选一个: AI基础设施 / 大模型 / 数据库 / DevOps / 前端 / 安全 / 其他
-- keywords: 技术关键词数组（3~6 个）
-- related: 2~3 个**同领域同定位**的具体项目，每项写成 "项目名：一句话边界差异（谁更适合什么场景）"。
-  严禁塞入定位不同的通用框架（例如做本地推理引擎的项目，不要填 TensorFlow/PyTorch 这类训练框架）；
-  确实没有可比的同类项目时，写 ["暂无直接同类：原因"]。
-- action_urgency: 只能是 "高" / "中" / "低"（高=近期技术浪潮核心，低=边缘/小众）
-- highlights: 亮点（<=80字），必须包含至少一个 README 中的**具体技术事实**：模块名、算法、命令、
-  文件路径、模型名、性能数字，任选其一
-- recommendation: 推荐理由（<=50字），写清"谁在什么场景下该看"
-- interpretation: 技术解读，**必须是纯文本字符串**（绝对不能输出成 dict/json/py 字面量，
-  如 {{'标题': '内容'}} 属于严重错误）。必须包含以下 5 段，用「【】」小标题分段，
-  段标题与正文直接连写（例如「【项目定位】它是一套...」）：
-  【项目定位】一句话说清它是什么、给谁用、属于哪条技术路线（依据 readme/detail）
-  【解决什么问题】readme 中描述的具体痛点与使用场景；没有提及就写「README 未披露」
-  【核心机制】必须点名 readme 中实际出现的具体要素：模块名 / 类名 / 文件 / 命令 / 算法 / 模型 / 关键依赖，
-    并说明它们如何协作（数据流、调用链、关键步骤）。禁止只写「提供直观界面」「优化了性能」这类泛化描述；
-    README 未披露实现细节时，写「README 未披露具体实现」，**禁止推测**
-  【与竞品的关系】基于 related 逐个说明：本项目与它在能力边界、适用场景上的差异，
-    并给出「什么情况下选它、什么情况下选对方」的可操作判断
-  【值不值得跟进】适合什么团队/场景、落地成本（依赖、部署复杂度）、主要风险、建议动作（试用/观望/跳过）
-- diagram: 一段 Mermaid 代码，画出该项目真实的技术架构或数据流。要求：
-  1. 节点必须使用 readme/detail 中实际出现的组件、模块、服务、数据存储名称，不得虚构组件
-  2. 图型按项目性质选择（不要所有项目都用 flowchart）：
-     - 处理流水线 / 数据流（爬虫、ETL、消息队列）→ flowchart LR 或 TB
-     - 组件间有时序交互（协议、请求-响应、RPC 调用链）→ sequenceDiagram
-     - 有状态机 / 生命周期（任务调度、连接状态、编译阶段）→ stateDiagram-v2
-     - 模块 / 类关系清晰（SDK、框架）→ classDiagram
-  3. 节点/参与者文字用中文且精炼（<=10字），数量 6~15 个
-  4. 除非 README 完全是营销文案或纯图片（没有任何技术描述），否则必须画图；
-     禁止只画「输入→处理→输出」这类零信息量的图
-  5. 各图型语法红线（违反则整图无法渲染）：
-     - flowchart：节点用 中文[标签] 或 中文("标签")；箭头用 --> 或 -->|文字|；可用 subgraph 分组
-     - sequenceDiagram：**禁止 subgraph**；participant 名称不能含空格（用下划线或驼峰）；
-       箭头用 ->> 或 -->>；**每条箭头后必须带 ": 消息文本"**；禁止在交互行使用 flowchart 的 A[标签]
-     - stateDiagram-v2：状态用 中文: 描述 或 state 中文 {{ }}；转移用 -->；不要与 flowchart 混用箭头
-     - classDiagram：**关键字必须用小写 class**（大写 Class 会被当类名导致报错）；类名不含空格；
-       成员用 `类名 {{ 成员 }}` 或 `类名 : +成员`，**不能把 +成员 顶格裸写**；方法用 +方法名()
-  6. 只输出 mermaid 源码，不含 ``` 围栏，不要解释文字
-  7. 确实无任何架构线索时，diagram 返回空字符串
-
-篇幅与底线：
-1. readme 充实写 600~900 字；readme 稀疏可缩到 250~400 字，宁短勿水。
-2. interpretation 连成有信息量的段落，不要写成要点列表。
-3. 一切事实性陈述必须有 readme/detail 依据；材料不足就明说，不要用行业套话填充。
-4. 不要编造版本号、精确数字或未出现的 API 名称。
+硬性规则：
+1. 所有内容必须能在 readme/detail 中找到依据；禁止推测、禁止补充行业常识、禁止编造版本号或数字。
+2. modules / mechanism 里出现的名称必须逐字来自 readme；readme 没写实现，就都留空数组，并在 not_disclosed 写明「README 未披露具体实现」。
+3. 任何字段没有内容就用空字符串 "" 或空数组 []，不要写「暂无」「未提及」之类的占位句（not_disclosed 除外）。
+4. 只输出 JSON 数组，不要 markdown 围栏，不要解释。
 
 事件列表：
 {events}
 """
+
+PROMPT_WRITE = """你是技术雷达分析师，读者是正在做技术选型的资深工程师。下面每条事件都附有上一阶段从 README 抽取的**事实卡**（facts）。
+
+写作原则：
+1. 只能使用事实卡里的事实。事实卡没有的信息写「README 未披露」，禁止推测、禁止用行业套话补齐。
+2. 机制描述必须点名 facts.modules / facts.mechanism 中的真实名称，并说明它们如何协作；facts 缺失时直接说明未披露。
+3. facts.competitors 为空时 related 返回空数组 []，不要编造竞品，也不要写「暂无直接同类」之类的占位句。
+4. 输出必须是合法 JSON：字符串内不要出现裸换行，需要换行用 \\n；interpretation 必须是纯文本字符串，不能输出 dict。
+
+严格输出 JSON 数组（不要解释文字，不要 markdown 围栏），每项字段：
+- index: 输入事件的 index（整数，原样返回）
+- summary: 一句话定位（<=50字）
+- tldr: 一句话结论（<=40字），必须是明确判断（做什么用 / 替代谁 / 风险在哪），不能复述简介
+- category: 只能从以下 7 个值中选一个: AI基础设施 / 大模型 / 数据库 / DevOps / 前端 / 安全 / 其他
+- keywords: 技术关键词数组（3~6 个）
+- related: 直接使用 facts.competitors 的内容（可精炼措辞）；facts.competitors 为空则返回 []
+- action_urgency: 只能是 "高" / "中" / "低"（高=近期技术浪潮核心，低=边缘/小众）
+- highlights: 亮点（<=80字），必须包含 facts 里的一个具体技术事实（模块名/命令/算法/模型/数字）
+- recommendation: 推荐理由（<=50字），写清"谁在什么场景下该看"
+- interpretation: 纯文本，含以下 5 段，用「【】」小标题且标题与正文直接连写：
+  【项目定位】是什么、给谁用、属于哪条技术路线
+  【解决什么问题】facts.problem 中的具体痛点；为空写「README 未披露」
+  【核心机制】按 facts.modules 与 facts.mechanism 讲清协作方式，必须点名真实名称；没有就写「README 未披露具体实现」，禁止推测
+  【与竞品的关系】基于 related 逐个说明边界差异与选择条件；related 为空时写「未找到可比的同类项目」，不要硬凑
+  【值不值得跟进】适合的团队/场景、落地成本（依赖、部署复杂度）、主要风险、建议动作（试用/观望/跳过）
+- diagram: 一段 Mermaid 代码，基于 facts.architecture_evidence + facts.modules 画真实架构/数据流。
+  节点必须用 facts 中的真实组件名，不得虚构；图型按项目性质选择（flowchart / sequenceDiagram / stateDiagram-v2 / classDiagram）；
+  中文标签 <=10 字，节点 6~15 个；只输出 mermaid 源码，不带围栏。
+  没有任何架构线索时返回空字符串。
+  语法红线：sequenceDiagram 禁止 subgraph，participant 名不含空格且每条交互必须带 ": 消息"；
+  flowchart 用 --> 箭头；classDiagram 关键字用小写 class。
+
+篇幅：事实充分写 600~900 字；事实稀疏可缩到 250~400 字，宁短勿水。
+底线：不编造版本号、精确数字或 facts 中不存在的 API 名称；一切陈述以 facts 为准。
+
+事件与事实卡：
+{cards}
+"""
+
+# 兼容旧引用（部分测试/工具按 PROMPT 读取撰写约束）。
+PROMPT = PROMPT_WRITE
 
 VALID_CATEGORIES = {"AI基础设施", "大模型", "数据库", "DevOps", "前端", "安全", "其他"}
 
@@ -124,15 +142,109 @@ class _BatchResult:
     errors: list[str] = field(default_factory=list)
 
 
+_HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
+_HTML_TAG_RE = re.compile(r"<[^>]+>")
+_MD_IMAGE_RE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
+_MD_BADGE_LINK_RE = re.compile(r"\[\s*!\[[^\]]*\]\([^)]*\)\s*\]\([^)]*\)")
+
+
+def _clean_readme(text: str, max_chars: int = README_CLEAN_MAX_CHARS) -> str:
+    """清洗 README：去掉 HTML 注释、图片、徽章、HTML 标签与零宽字符，保留标题与代码块。
+
+    README 里大量体积来自徽章与图片链接，且会干扰抽取阶段判断真实技术内容。
+    这里只做确定性清理，尽量不改动正文措辞；最后按字符数截断控制 prompt 体积。
+    """
+    if not text:
+        return ""
+    t = text.replace("\r\n", "\n").replace("\r", "\n")
+    t = _HTML_COMMENT_RE.sub("", t)
+    # 先去掉「徽章链接」（图片外面套一层链接），再逐张去掉图片，避免残留空链接
+    t = _MD_BADGE_LINK_RE.sub("", t)
+    t = _MD_IMAGE_RE.sub("", t)
+    t = _HTML_TAG_RE.sub("", t)
+    t = t.replace("\u200b", "").replace("\ufeff", "")
+    t = "\n".join(line.rstrip() for line in t.splitlines())
+    t = re.sub(r"\n{3,}", "\n\n", t).strip()
+    return t[:max_chars]
+
+
 def _events_payload(events: list[Event]) -> str:
     items = [
         {"index": i, "repo": e.repo, "kind": e.kind, "title": e.title,
          "detail": e.detail[:1000], "stars": e.stars,
-         "readme": e.readme, "topics": e.topics,
+         "readme": _clean_readme(e.readme), "topics": e.topics,
          "language": e.language, "license": e.license}
         for i, e in enumerate(events)
     ]
     return json.dumps(items, ensure_ascii=False, indent=2)
+
+
+def _cards_payload(events: list[Event], cards: list[dict]) -> str:
+    """撰写阶段输入：事件基础字段 + 事实卡（不含 README，避免长材料再次干扰写作）。"""
+    items = [
+        {"index": i, "repo": e.repo, "kind": e.kind, "title": e.title,
+         "detail": e.detail[:500], "stars": e.stars, "topics": e.topics,
+         "language": e.language, "license": e.license,
+         "facts": cards[i] if i < len(cards) else {}}
+        for i, e in enumerate(events)
+    ]
+    return json.dumps(items, ensure_ascii=False, indent=2)
+
+
+# JSON 合法的转义字符；LLM 偶尔输出 \s、\x 等非法转义，需要先修复再解析。
+_VALID_SIMPLE_ESCAPES = '"\\/bfnrt'
+
+
+def _escape_invalid_backslashes(text: str) -> str:
+    """把 JSON 字符串里非法的反斜杠转义（如 \\s、字符串内裸写路径）转成字面反斜杠。
+
+    只保留 JSON 合法转义（\\" \\\\ \\/ \\b \\f \\n \\r \\t 与 \\uXXXX），
+    其余反斜杠补成 \\\\。这样模型输出未转义的 Windows 路径时也能解析。
+    """
+    out: list[str] = []
+    i, n = 0, len(text)
+    while i < n:
+        ch = text[i]
+        if ch != "\\":
+            out.append(ch)
+            i += 1
+            continue
+        nxt = text[i + 1] if i + 1 < n else ""
+        if nxt in _VALID_SIMPLE_ESCAPES:
+            out.append(text[i:i + 2])
+            i += 2
+        elif nxt == "u" and re.fullmatch(r"[0-9a-fA-F]{4}", text[i + 2:i + 6]):
+            out.append(text[i:i + 6])
+            i += 6
+        else:
+            out.append("\\\\")
+            i += 1
+    return "".join(out)
+
+
+def _loads_lenient(text: str):
+    """宽松 JSON 解析：容忍字符串内裸换行（strict=False）与非法反斜杠转义。"""
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        pass
+    try:
+        return json.loads(text, strict=False)
+    except json.JSONDecodeError:
+        return json.loads(_escape_invalid_backslashes(text), strict=False)
+
+
+def _loads_json_array(text: str) -> list:
+    """解析数组，失败时先抢救截断输出，再抛 ValueError。"""
+    try:
+        data = _loads_lenient(text)
+    except json.JSONDecodeError as e:
+        data = _salvage_json_array(text)
+        if data is None:
+            raise ValueError(f"LLM 返回不是合法 JSON: {e}") from e
+    if not isinstance(data, list):
+        raise ValueError(f"LLM 返回不是 JSON 数组: {type(data).__name__}")
+    return data
 
 
 def _strip_code_fence(text: str) -> str:
@@ -172,11 +284,28 @@ def _salvage_json_array(text: str) -> list | None:
         if idx == -1:
             return None
         try:
-            data = json.loads(text[:idx + 1] + "]")
+            data = _loads_lenient(text[:idx + 1] + "]")
         except json.JSONDecodeError:
             end = idx
             continue
         return data if isinstance(data, list) else None
+
+
+def _as_text(value) -> str:
+    """把 LLM 字段规整为纯文本：dict（模型误输出）按值拼接，避免把 dict 字面量塞进日报。"""
+    if value is None:
+        return ""
+    if isinstance(value, str):
+        return value.strip()
+    if isinstance(value, dict):
+        parts = []
+        for k, v in value.items():
+            text = str(v).strip()
+            if not text:
+                continue
+            parts.append(f"【{k}】{text}" if str(k).strip() else text)
+        return "；".join(parts)
+    return str(value).strip()
 
 
 def _parse_analyses(raw: str, events: list[Event]) -> list[Analysis]:
@@ -184,14 +313,7 @@ def _parse_analyses(raw: str, events: list[Event]) -> list[Analysis]:
     text = _strip_code_fence(raw)
     if not text:
         raise ValueError("LLM 返回内容为空")
-    try:
-        data = json.loads(text)
-    except json.JSONDecodeError as e:
-        data = _salvage_json_array(text)
-        if data is None:
-            raise ValueError(f"LLM 返回不是合法 JSON: {e}") from e
-    if not isinstance(data, list):
-        raise ValueError(f"LLM 返回不是 JSON 数组: {type(data).__name__}")
+    data = _loads_json_array(text)
 
     result: list[Analysis] = []
     for item in data:
@@ -208,13 +330,13 @@ def _parse_analyses(raw: str, events: list[Event]) -> list[Analysis]:
             urgency = "中"
         result.append(Analysis(
             event=events[index],
-            summary=str(item.get("summary", "")).strip(),
+            summary=_as_text(item.get("summary")),
             category=category,
-            highlights=str(item.get("highlights", "")).strip(),
-            recommendation=str(item.get("recommendation", "")).strip(),
-            interpretation=str(item.get("interpretation", "")).strip(),
-            diagram=_sanitize_mermaid(_strip_mermaid_fence(str(item.get("diagram", "")))),
-            tldr=str(item.get("tldr", "")).strip(),
+            highlights=_as_text(item.get("highlights")),
+            recommendation=_as_text(item.get("recommendation")),
+            interpretation=_as_text(item.get("interpretation")),
+            diagram=_sanitize_mermaid(_strip_mermaid_fence(_as_text(item.get("diagram")))),
+            tldr=_as_text(item.get("tldr")),
             language=events[index].language,
             license=events[index].license,
             keywords=_as_str_list(item.get("keywords")),
@@ -231,6 +353,36 @@ def _as_str_list(value) -> list[str]:
     if isinstance(value, str) and value.strip():
         return [value.strip()]
     return []
+
+
+def _parse_fact_cards(raw: str, events: list[Event]) -> list[dict]:
+    """解析抽取阶段的事实卡，返回与 events 等长、按 index 对齐的列表。
+
+    无法解析时抛 ValueError；缺失的 index 保留为空 dict，由调用方按「未抽取到」降级。
+    """
+    text = _strip_code_fence(raw)
+    if not text:
+        raise ValueError("抽取阶段返回内容为空")
+    data = _loads_json_array(text)
+
+    cards: list[dict] = [{} for _ in events]
+    for item in data:
+        if not isinstance(item, dict):
+            continue
+        index = item.get("index")
+        if not isinstance(index, int) or not (0 <= index < len(events)):
+            continue
+        cards[index] = {
+            "what": _as_text(item.get("what")),
+            "audience": _as_text(item.get("audience")),
+            "problem": _as_str_list(item.get("problem")),
+            "modules": _as_str_list(item.get("modules")),
+            "mechanism": _as_str_list(item.get("mechanism")),
+            "architecture_evidence": _as_str_list(item.get("architecture_evidence")),
+            "competitors": _as_str_list(item.get("competitors")),
+            "not_disclosed": _as_str_list(item.get("not_disclosed")),
+        }
+    return cards
 
 
 def _strip_mermaid_fence(text: str) -> str:
@@ -553,8 +705,32 @@ class BaseAnalyzer:
     def __init__(self):
         self.last_errors: list[str] = []
 
-    def analyze(self, events: list[Event]) -> list[Analysis]:
+    def _call_llm(self, prompt: str, max_tokens: int) -> str:
+        """调用具体 provider 并返回文本内容；由子类实现。"""
         raise NotImplementedError
+
+    def _extract_batch(self, events: list[Event]) -> list[dict]:
+        """阶段一：从 README 抽取事实卡。解析失败抛 ValueError，由调用方整批降级。"""
+        raw = self._call_llm(
+            PROMPT_EXTRACT.format(events=_events_payload(events)), MAX_EXTRACT_TOKENS,
+        )
+        try:
+            return _parse_fact_cards(raw, events)
+        except ValueError as e:
+            raise ValueError(f"事实抽取解析失败（原始返回前 200 字: {raw[:200]!r}）: {e}") from e
+
+    def _write_batch(self, events: list[Event], cards: list[dict]) -> _BatchResult:
+        """阶段二：只基于事实卡撰写研判与架构图。"""
+        raw = self._call_llm(
+            PROMPT_WRITE.format(cards=_cards_payload(events, cards)), MAX_OUTPUT_TOKENS,
+        )
+        try:
+            return _BatchResult(analyses=_parse_analyses(raw, events))
+        except ValueError as e:
+            return _BatchResult(errors=[f"撰写解析失败（原始返回前 200 字: {raw[:200]!r}）: {e}"])
+
+    def analyze(self, events: list[Event]) -> list[Analysis]:
+        return _analyze_in_batches(self, events)
 
 
 def _post_json(url: str, payload: dict, headers: dict, timeout: int = REQUEST_TIMEOUT) -> dict:
@@ -606,15 +782,16 @@ class GitHubModelsAnalyzer(BaseAnalyzer):
     ENDPOINT = "https://models.github.ai/inference/chat/completions"
 
     def __init__(self, token: str, model: str):
+        super().__init__()
         self.token = token
         self.model = model
 
-    def _analyze_batch(self, events: list[Event]) -> _BatchResult:
+    def _call_llm(self, prompt: str, max_tokens: int) -> str:
         payload = {
             "model": self.model,
-            "messages": [{"role": "user", "content": PROMPT.format(events=_events_payload(events))}],
+            "messages": [{"role": "user", "content": prompt}],
             "temperature": 0.3,
-            "max_tokens": MAX_OUTPUT_TOKENS,
+            "max_tokens": max_tokens,
             # 强制 JSON 结构输出（针对 OpenAI 兼容接口）
             "response_format": {"type": "json_object"},
         }
@@ -622,32 +799,23 @@ class GitHubModelsAnalyzer(BaseAnalyzer):
             self.ENDPOINT, payload,
             {"Authorization": f"Bearer {self.token}", "Content-Type": "application/json"},
         )
-        content = resp_json["choices"][0]["message"]["content"]
-        try:
-            return _BatchResult(analyses=_parse_analyses(content, events))
-        except ValueError as e:
-            return _BatchResult(errors=[f"解析失败（原始返回前 200 字: {content[:200]!r}）: {e}"])
-
-    def analyze(self, events: list[Event]) -> list[Analysis]:
-        return _analyze_in_batches(self, events)
+        return resp_json["choices"][0]["message"]["content"]
 
 
 class GeminiAnalyzer(BaseAnalyzer):
     def __init__(self, api_key: str, model: str):
+        super().__init__()
         self.api_key = api_key
         self.model = model
 
-    def _analyze_batch(self, events: list[Event]) -> _BatchResult:
+    def _call_llm(self, prompt: str, max_tokens: int) -> str:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent"
         payload = {
-            "contents": [{"parts": [{"text": PROMPT.format(events=_events_payload(events))}]}],
+            "contents": [{"parts": [{"text": prompt}]}],
             # 强制 JSON 输出；temperature 已被 Gemini 3.x 废弃，不再传采样参数
             "generationConfig": {"responseMimeType": "application/json",
-                                  "maxOutputTokens": MAX_OUTPUT_TOKENS},
+                                  "maxOutputTokens": max_tokens},
         }
-        return self._gemini_batch(events, url, payload)
-
-    def _gemini_batch(self, events: list[Event], url: str, payload: dict) -> _BatchResult:
         last_exc: Exception | None = None
         for attempt in range(MAX_RETRIES + 1):
             try:
@@ -661,15 +829,11 @@ class GeminiAnalyzer(BaseAnalyzer):
                     _backoff(attempt)
                     continue
                 resp.raise_for_status()
-                content = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-                try:
-                    return _BatchResult(analyses=_parse_analyses(content, events))
-                except ValueError as e:
-                    return _BatchResult(errors=[f"解析失败（原始返回前 200 字: {content[:200]!r}）: {e}"])
+                return resp.json()["candidates"][0]["content"]["parts"][0]["text"]
             except requests.RequestException as e:
                 last_exc = _sanitize_request_error(e)
                 _backoff(attempt)
-        return _BatchResult(errors=[f"LLM 请求失败（重试 {MAX_RETRIES} 次后）: {last_exc}"])
+        raise RuntimeError(f"LLM 请求失败（重试 {MAX_RETRIES} 次后）: {last_exc}")
 
     @staticmethod
     def _describe_http_error(resp) -> str:
@@ -685,66 +849,82 @@ class GeminiAnalyzer(BaseAnalyzer):
             body = ""
         return f"HTTP {resp.status_code}" + (f" | body: {body}" if body else "")
 
-    def analyze(self, events: list[Event]) -> list[Analysis]:
-        return _analyze_in_batches(self, events)
-
-
 class OpenAICompatAnalyzer(BaseAnalyzer):
     """OpenAI 兼容端点（自定义 base_url + model + api_key）。"""
 
     def __init__(self, base_url: str, api_key: str, model: str):
+        super().__init__()
         self.base_url = base_url.rstrip("/") + "/chat/completions"
         self.api_key = api_key
         self.model = model
 
-    def _analyze_batch(self, events: list[Event]) -> _BatchResult:
+    def _call_llm(self, prompt: str, max_tokens: int) -> str:
         payload = {
             "model": self.model,
-            "messages": [{"role": "user", "content": PROMPT.format(events=_events_payload(events))}],
+            "messages": [{"role": "user", "content": prompt}],
             "temperature": 0.3,
-            "max_tokens": MAX_OUTPUT_TOKENS,
+            "max_tokens": max_tokens,
             "response_format": {"type": "json_object"},
         }
         resp_json = _post_json(
             self.base_url, payload,
             {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"},
         )
-        content = resp_json["choices"][0]["message"]["content"]
-        try:
-            return _BatchResult(analyses=_parse_analyses(content, events))
-        except ValueError as e:
-            return _BatchResult(errors=[f"解析失败（原始返回前 200 字: {content[:200]!r}）: {e}"])
-
-    def analyze(self, events: list[Event]) -> list[Analysis]:
-        return _analyze_in_batches(self, events)
+        return resp_json["choices"][0]["message"]["content"]
 
 
 def _analyze_in_batches(analyzer, events: list[Event]) -> list[Analysis]:
-    """分批分析，逐批降级：单批失败只降级该批，不影响其它批。错误写入 analyzer.last_errors。"""
+    """两段式分批分析，逐批降级：单批失败只降级该批，不影响其它批。
+
+    阶段一按 EXTRACT_BATCH_SIZE 抽取事实卡；阶段二按 BATCH_SIZE 撰写。
+    抽取失败或某条事件缺失事实卡时，该批/该条直接降级，避免用空事实写出套话。
+    错误统一写入 analyzer.last_errors。
+    """
     if not events:
         return []
     analyzer.last_errors = []
-    results: list[Analysis] = []
-    for i, start in enumerate(range(0, len(events), BATCH_SIZE)):
-        batch = events[start:start + BATCH_SIZE]
+
+    # 阶段一：抽取事实卡（失败的事件记入 failed，不参与撰写）
+    cards_by_fp: dict[str, dict] = {}
+    for i, start in enumerate(range(0, len(events), EXTRACT_BATCH_SIZE)):
+        batch = events[start:start + EXTRACT_BATCH_SIZE]
         if i > 0:
             time.sleep(BATCH_INTERVAL)  # 批间休眠，降低限流
         try:
-            br = analyzer._analyze_batch(batch)  # type: ignore[attr-defined]
-        except Exception as e:  # noqa: BLE001 - 单批失败降级该批
+            cards = analyzer._extract_batch(batch)  # type: ignore[attr-defined]
+        except Exception as e:  # noqa: BLE001 - 单批抽取失败降级该批
+            analyzer.last_errors.append(f"事实抽取失败：{e}")
+            continue
+        for e_, card in zip(batch, cards):
+            if card:
+                cards_by_fp[e_.fingerprint()] = card
+            else:
+                analyzer.last_errors.append(f"{e_.repo} 未抽取到事实卡，已降级")
+
+    # 阶段二：基于事实卡撰写（按原顺序分批，保持相邻事件同批）
+    writable = [e_ for e_ in events if e_.fingerprint() in cards_by_fp]
+    written: dict[str, Analysis] = {}
+    for i, start in enumerate(range(0, len(writable), BATCH_SIZE)):
+        batch = writable[start:start + BATCH_SIZE]
+        if i > 0:
+            time.sleep(BATCH_INTERVAL)
+        try:
+            br = analyzer._write_batch(  # type: ignore[attr-defined]
+                batch, [cards_by_fp[e_.fingerprint()] for e_ in batch],
+            )
+        except Exception as e:  # noqa: BLE001 - 单批撰写失败降级该批
             br = _BatchResult(errors=[str(e)])
         if br.errors:
-            results.extend(_noop_analysis(e) for e in batch)
             analyzer.last_errors.extend(br.errors)
-        else:
-            results.extend(br.analyses)
-            # 补齐漏掉的 index（LLM 少返回的条目），打标降级
-            covered = {a.event.repo for a in br.analyses}
-            for e in batch:
-                if e.repo not in covered:
-                    results.append(_noop_analysis(e))
-                    analyzer.last_errors.append(f"{e.repo} 未在 LLM 返回中出现，已降级")
-    return results
+            continue
+        for a in br.analyses:
+            written[a.event.fingerprint()] = a
+        covered = {a.event.repo for a in br.analyses}
+        for e_ in batch:
+            if e_.repo not in covered:
+                analyzer.last_errors.append(f"{e_.repo} 未在 LLM 返回中出现，已降级")
+
+    return [written.get(e_.fingerprint()) or _noop_analysis(e_) for e_ in events]
 
 
 class NoopAnalyzer(BaseAnalyzer):
