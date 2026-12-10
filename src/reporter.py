@@ -212,10 +212,10 @@ def archive_docs(analyses: list[Analysis], archive_dir: Path, day: date) -> list
         safe_name = re.sub(r"[^\w.-]", "_", a.event.repo)
         path = archive_dir / day.strftime("%Y-%m") / day.isoformat() / f"{safe_name}--{a.event.kind}.md"
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(
-            f"# {a.event.title}\n\n来源: {a.event.url}\n\n---\n\n{_redact(a.event.detail)}\n",
-            encoding="utf-8",
-        )
+        body = f"# {a.event.title}\n\n来源: {a.event.url}\n\n---\n\n{_redact(a.event.detail)}\n"
+        if a.event.readme:
+            body += f"\n## README 摘录\n\n{_redact(a.event.readme)}\n"
+        path.write_text(body, encoding="utf-8")
         written.append(path)
     return written
 

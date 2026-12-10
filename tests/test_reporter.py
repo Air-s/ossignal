@@ -274,3 +274,20 @@ def test_write_html_report_creates_file(tmp_path):
     path = write_html_report("<!DOCTYPE html><html></html>", tmp_path / "reports", DAY)
     assert path.name == "2026-11-18.html"
     assert path.read_text(encoding="utf-8") == "<!DOCTYPE html><html></html>"
+
+
+def test_archive_docs_includes_readme(tmp_path):
+    """归档应带上 README 摘录，便于追溯 LLM 当时看到的材料。"""
+    a = ana("owner/repo", "大模型")
+    a.event.readme = "# 项目 README\n核心模块 A -> B"
+    written = archive_docs([a], tmp_path, DAY)
+    content = written[0].read_text(encoding="utf-8")
+    assert "## README 摘录" in content
+    assert "核心模块 A -> B" in content
+
+
+def test_archive_docs_without_readme_unchanged(tmp_path):
+    """无 README 时归档内容不含 README 段（保持原样）。"""
+    written = archive_docs([ana("owner/repo2", "大模型")], tmp_path, DAY)
+    content = written[0].read_text(encoding="utf-8")
+    assert "README 摘录" not in content
