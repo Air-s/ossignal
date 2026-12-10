@@ -678,3 +678,16 @@ def test_parse_analyses_sanitizes_diagram():
     result = _parse_analyses(raw, [ev()])
     assert "->>" not in result[0].diagram
     assert "代码库-->代码提交" in result[0].diagram
+
+
+def test_events_payload_carries_enrichment_fields():
+    """payload 应携带 readme/topics/language/license，供 LLM 基于真实材料解读。"""
+    from src.analyzer import _events_payload
+    e = Event(kind="trending", repo="x/y", title="t", url="u", detail="d", stars=1,
+              readme="README 内容", topics=["llm"], language="Python", license="MIT")
+    payload = json.loads(_events_payload([e]))
+    item = payload[0]
+    assert item["readme"] == "README 内容"
+    assert item["topics"] == ["llm"]
+    assert item["language"] == "Python"
+    assert item["license"] == "MIT"

@@ -116,7 +116,9 @@ class _BatchResult:
 def _events_payload(events: list[Event]) -> str:
     items = [
         {"index": i, "repo": e.repo, "kind": e.kind, "title": e.title,
-         "detail": e.detail[:1000], "stars": e.stars}
+         "detail": e.detail[:1000], "stars": e.stars,
+         "readme": e.readme, "topics": e.topics,
+         "language": e.language, "license": e.license}
         for i, e in enumerate(events)
     ]
     return json.dumps(items, ensure_ascii=False, indent=2)
