@@ -14,10 +14,10 @@ Self-hostable CRM template for WhatsApp — shared inbox, contacts, sales pipeli
 > contacts, sales pipelines, broadcasts, and no-code automations on the
 > official WhatsApp Business API. Fork it, brand it, host it.
 
-**Website and docs: [wacrm.tech](https://wacrm.tech)** ·
-[Docs](https://wacrm.tech/docs) ·
-[Compare with Kommo, Trengo, Chatwoot and others](https://wacrm.tech/alternatives) ·
-[Guides](https://wacrm.tech/blog)
+**Website and docs: [wacrm.tech](https://wacrm.tech?utm_source=github&utm_medium=readme)** ·
+[Docs](https://wacrm.tech/docs?utm_source=github&utm_medium=readme) ·
+[Compare with Kommo, Trengo, Chatwoot and others](https://wacrm.tech/alternatives?utm_source=github&utm_medium=readme) ·
+[Guides](https://wacrm.tech/blog?utm_source=github&utm_medium=readme)
 
 <p align="center">
   <a href="https://www.hostinger.com/web-apps-hosting?REFERRALCODE=WACRMHOST">
@@ -30,10 +30,11 @@ Self-hostable CRM template for WhatsApp — shared inbox, contacts, sales pipeli
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)](https://nextjs.org)
 [![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20Auth-3ecf8e?logo=supabase)](https://supabase.com)
 [![Stars](https://img.shields.io/github/stars/ArnasDon/wacrm?style=social)](https://github.com/ArnasDon/wacrm/stargazers)
+[![Deploy on Hostinger](https://img.shields.io/badge/Deploy_on-Hostinger-673DE6?logo=hostinger&logoColor=white)](https://www.hostinger.com/web-apps-hosting?REFERRALCODE=WACRMHOST)
 
 This repo is the product — clone or fork it to run your own CRM. The
 website, self-host docs and comparison guides are at
-[wacrm.tech](https://wacrm.tech).
+[wacrm.tech](https://wacrm.tech?utm_source=github&utm_medium=readme).
 
 > **Not to be confused with** the WACRM Chrome extension, the WACRM
 > Shopify app or wacrm.net. Those are separate products with a similar
@@ -50,13 +51,13 @@ website, self-host docs and comparison guides are at
 | Public API | Included | Often limited to higher plans |
 
 Detailed, sourced head-to-heads, including where each competitor is
-the better pick: [wacrm vs Kommo](https://wacrm.tech/blog/wacrm-vs-kommo) ·
-[vs Trengo](https://wacrm.tech/blog/wacrm-vs-trengo) ·
-[vs Chatwoot](https://wacrm.tech/blog/wacrm-vs-chatwoot) ·
-[vs respond.io](https://wacrm.tech/blog/wacrm-vs-respond-io) ·
-[vs WATI](https://wacrm.tech/blog/wacrm-vs-wati) ·
-[vs Interakt](https://wacrm.tech/blog/wacrm-vs-interakt) ·
-[best open-source WhatsApp CRMs](https://wacrm.tech/blog/best-open-source-whatsapp-crm)
+the better pick: [wacrm vs Kommo](https://wacrm.tech/blog/wacrm-vs-kommo?utm_source=github&utm_medium=readme) ·
+[vs Trengo](https://wacrm.tech/blog/wacrm-vs-trengo?utm_source=github&utm_medium=readme) ·
+[vs Chatwoot](https://wacrm.tech/blog/wacrm-vs-chatwoot?utm_source=github&utm_medium=readme) ·
+[vs respond.io](https://wacrm.tech/blog/wacrm-vs-respond-io?utm_source=github&utm_medium=readme) ·
+[vs WATI](https://wacrm.tech/blog/wacrm-vs-wati?utm_source=github&utm_medium=readme) ·
+[vs Interakt](https://wacrm.tech/blog/wacrm-vs-interakt?utm_source=github&utm_medium=readme) ·
+[best open-source WhatsApp CRMs](https://wacrm.tech/blog/best-open-source-whatsapp-crm?utm_source=github&utm_medium=readme)
 
 ## What you get out of the box
 
@@ -89,18 +90,4 @@ the better pick: [wacrm vs Kommo](https://wacrm.tech/blog/wacrm-vs-kommo) ·
   [docs/public-api.md](./docs/public-api.md).
 - **MCP server** — drive your CRM from Claude, Cursor, and other AI
   assistants over the [Model Context Protocol](https://modelcontextprotocol.io).
-  Read-only by default, opt-in writes. See [docs/mcp.md](./docs/mcp.md)
-  (server in [`mcp-server/`](./mcp-server)).
-
-## Why fork this?
-
-This is a **template**, not a product. Forking means you get:
-
-- **Full ownership** — your code, your Supabase project, your domain,
-  your data. No SaaS lock-in, no seat pricing, no trust dance.
-- **Full customisation** — add the fields your team needs, remove the
-  modules you don't, redesign anything. The stack is boring on
-  purpose (Next.js + Supabase + Tailwind) so the learning curve is
-  short.
-- **Zero ops to start** — [Hostinger](https://www.hostinger.com/web-apps-hosting?REFERRALCODE=WACRMHOST)
-  Managed
+  Read-only by default, opt-in writes. See [
