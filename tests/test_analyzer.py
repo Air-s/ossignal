@@ -293,20 +293,28 @@ def test_parse_analyses_strips_mermaid_fence_from_diagram():
     assert result[0].diagram == "flowchart LR\n  A-->B"
 
 
-def test_parse_analyses_parses_new_fields():
+def test_parse_analyses_language_license_come_from_event():
+    """language/license 以 Event（GitHub API 真实值）为准，LLM 输出的猜测被忽略。"""
+    events = [Event(kind="trending", repo="a/b", title="t", url="u", detail="d", stars=1,
+                    language="Python", license="Apache-2.0")]
     raw = json.dumps([{
         "index": 0, "summary": "s", "category": "数据库",
-        "tldr": "结论", "language": "Rust", "license": "MIT",
-        "keywords": ["RAG", "向量"], "related": ["LangChain"],
-        "action_urgency": "高",
+        "highlights": "h", "recommendation": "r",
+        "tldr": "结论", "language": "Rust", "license": "MIT",  # LLM 猜测，应被忽略
+        "keywords": ["k"], "related": ["r1"], "action_urgency": "高",
     }])
-    result = _parse_analyses(raw, [ev()])
-    assert result[0].tldr == "结论"
-    assert result[0].language == "Rust"
-    assert result[0].license == "MIT"
-    assert result[0].keywords == ["RAG", "向量"]
-    assert result[0].related == ["LangChain"]
-    assert result[0].action_urgency == "高"
+    result = _parse_analyses(raw, events)
+    assert result[0].language == "Python"
+    assert result[0].license == "Apache-2.0"
+
+
+def test_noop_analysis_carries_event_language_license():
+    """降级条目也展示真实语言/许可证（Event 直填，不依赖 LLM）。"""
+    e = Event(kind="trending", repo="x/y", title="t", url="u", detail="d", stars=1,
+              language="Go", license="MIT")
+    a = NoopAnalyzer().analyze([e])[0]
+    assert a.language == "Go"
+    assert a.license == "MIT"
 
 
 def test_parse_analyses_normalizes_invalid_urgency():

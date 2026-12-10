@@ -188,8 +188,8 @@ def _parse_analyses(raw: str, events: list[Event]) -> list[Analysis]:
             interpretation=str(item.get("interpretation", "")).strip(),
             diagram=_sanitize_mermaid(_strip_mermaid_fence(str(item.get("diagram", "")))),
             tldr=str(item.get("tldr", "")).strip(),
-            language=str(item.get("language", "")).strip(),
-            license=str(item.get("license", "")).strip(),
+            language=events[index].language,
+            license=events[index].license,
             keywords=_as_str_list(item.get("keywords")),
             related=_as_str_list(item.get("related")),
             action_urgency=urgency,
@@ -443,6 +443,7 @@ def _noop_analysis(e: Event) -> Analysis:
         event=e, summary=e.title, category="未分类",
         highlights=e.detail[:200], recommendation="",
         interpretation="", degraded=True,
+        language=e.language, license=e.license,
     )
 
 
