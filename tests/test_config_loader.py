@@ -61,6 +61,23 @@ def test_load_settings_reads_values(tmp_path):
     assert r.repos == ["a/b"]
 
 
+def test_settings_reads_readme_max_chars(tmp_path):
+    """analysis.readme_max_chars 应从 settings.yaml 读取，缺省为 5000。"""
+    (tmp_path / "settings.yaml").write_text(
+        "analysis:\n  readme_max_chars: 3000\n", encoding="utf-8"
+    )
+    from src.config_loader import load_settings
+    s = load_settings(tmp_path)
+    assert s.readme_max_chars == 3000
+
+
+def test_settings_readme_max_chars_default(tmp_path):
+    (tmp_path / "settings.yaml").write_text("analysis:\n  trending_days: 7\n", encoding="utf-8")
+    from src.config_loader import load_settings
+    s = load_settings(tmp_path)
+    assert s.readme_max_chars == 5000
+
+
 def test_load_orgs_defaults(tmp_path):
     cfg_dir = _write_config_dir(tmp_path, "", "", "")
     o = load_orgs(cfg_dir)

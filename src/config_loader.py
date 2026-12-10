@@ -19,6 +19,7 @@ class Settings:
     trending_days: int
     trending_min_stars: int
     trending_limit: int
+    readme_max_chars: int = 5000   # 富化 README 截断长度；TPM 吃紧/超时降到 3000
     fast_interval_hours: int = 6
     slow_interval_hours: int = 24
     notifier_enabled: bool = False
@@ -62,6 +63,7 @@ def load_settings(config_dir: Path = CONFIG_DIR) -> Settings:
         trending_days=raw.get("analysis", {}).get("trending_days", 7),
         trending_min_stars=raw.get("analysis", {}).get("trending_min_stars", 50),
         trending_limit=raw.get("analysis", {}).get("trending_limit", 20),
+        readme_max_chars=raw.get("analysis", {}).get("readme_max_chars", 5000),
         fast_interval_hours=fast.get("interval_hours", 6),
         slow_interval_hours=slow.get("interval_hours", 24),
         notifier_enabled=notifier.get("enabled", False),
