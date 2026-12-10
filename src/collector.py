@@ -1,11 +1,12 @@
 """GitHub API 客户端与增量事件采集。"""
 import base64
+import hashlib
 import html as html_lib
 import os
 import re
 import time
 import urllib.parse
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 
 import requests
@@ -49,14 +50,20 @@ class Event:
     url: str
     detail: str
     stars: int = 0
+    readme: str = ""                                 # 富化：README 全文截断
+    topics: list[str] = field(default_factory=list)  # 富化：GitHub topics
+    language: str = ""                               # 富化：真实主要语言（API 值）
+    license: str = ""                                # 富化：真实许可证 SPDX ID（API 值）
 
     def fingerprint(self) -> str:
-        """事件指纹：同一事件（同 repo 同 kind 同实质内容）跨次运行返回相同指纹。
+        """事件指纹：同 repo 同 kind 同实质内容（detail 前 200 字符）跨次运行相同。
 
-        用于分析结果缓存去重——同一事件不重复调 LLM，直接复用上次解读。
-        指纹不依赖 stars（star 数会持续变化），也不依赖 title 里的动态值。
+        用于分析结果缓存去重。指纹含 detail 摘要 hash：同一仓库第二次
+        star_spike / 第二个 release（detail 不同）会生成新指纹重新分析，
+        避免撞旧缓存解读；description 不变的 trending/new_repo 指纹稳定。
         """
-        return f"{self.repo}|{self.kind}"
+        h = hashlib.md5(self.detail[:200].encode("utf-8")).hexdigest()[:8]
+        return f"{self.repo}|{self.kind}|{h}"
 
 
 def _is_ai_farm_repo(item: dict) -> bool:

@@ -367,11 +367,33 @@ def test_slow_signals_excludes_repo_events():
 
 
 def test_event_fingerprint_stable_across_runs():
-    """同一事件（同 repo 同 kind）指纹应稳定，star 变化不影响指纹。"""
+    """同一事件（同 repo 同 kind 同 detail）指纹稳定；stars/title 变化不影响。"""
     e1 = Event(kind="trending", repo="x/y", title="t", url="u", detail="d", stars=100)
-    e2 = Event(kind="trending", repo="x/y", title="t2", url="u2", detail="d2", stars=5000)
-    assert e1.fingerprint() == e2.fingerprint() == "x/y|trending"
+    e2 = Event(kind="trending", repo="x/y", title="t2", url="u2", detail="d", stars=5000)
+    assert e1.fingerprint() == e2.fingerprint()
     # 不同 kind 指纹不同
     e3 = Event(kind="new_release", repo="x/y", title="t", url="u", detail="d", stars=100)
-    assert e3.fingerprint() == "x/y|new_release"
     assert e1.fingerprint() != e3.fingerprint()
+
+
+def test_event_fingerprint_changes_with_detail():
+    """detail 实质变化（新 release notes / 新一轮 star 数）→ 指纹变 → 重新分析。
+    修复：同 repo 第二次 star_spike / 第二个 release 撞旧缓存解读的 bug。"""
+    e1 = Event(kind="new_release", repo="x/y", title="t", url="u", detail="v1.0 notes", stars=100)
+    e2 = Event(kind="new_release", repo="x/y", title="t", url="u", detail="v2.0 notes", stars=100)
+    assert e1.fingerprint() != e2.fingerprint()
+
+
+def test_event_has_enrichment_fields():
+    """Event 新增富化字段 readme/topics/language/license，默认空。"""
+    e = Event(kind="trending", repo="x/y", title="t", url="u", detail="d", stars=1)
+    assert e.readme == ""
+    assert e.topics == []
+    assert e.language == ""
+    assert e.license == ""
+    e2 = Event(kind="trending", repo="x/y", title="t", url="u", detail="d", stars=1,
+               readme="r", topics=["llm"], language="Python", license="MIT")
+    assert e2.readme == "r"
+    assert e2.topics == ["llm"]
+    assert e2.language == "Python"
+    assert e2.license == "MIT"
