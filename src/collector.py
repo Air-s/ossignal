@@ -331,6 +331,48 @@ class GitHubClient:
         raise RuntimeError(f"GitHub Trending 抓取失败: {last_exc}")
 
 
+def _enrich_events(client: GitHubClient, events: list[Event], readme_max_chars: int) -> None:
+    """统一富化：按 repo 去重抓 README；topics 缺失的仓库补调 get_repo。
+
+    - 同一仓库一天多事件（star_spike + new_release + readme_update 三连）只抓一次，
+      结果填回各事件，API 调用从「每事件 2 次」降为「每仓库 ≤2 次」。
+    - 任何单仓库失败静默降级为空值：不阻塞、不进 failures（富化是增强而非必需）。
+    """
+    by_repo: dict[str, list[Event]] = {}
+    for e in events:
+        by_repo.setdefault(e.repo, []).append(e)
+
+    for repo, repo_events in by_repo.items():
+        readme_text = ""
+        try:
+            r = client.get_readme(repo)
+            if r:
+                readme_text = r[0][:readme_max_chars]
+        except Exception:  # noqa: BLE001 - 富化失败静默降级
+            pass
+
+        topics: list[str] = repo_events[0].topics
+        language: str = repo_events[0].language
+        license_id: str = repo_events[0].license
+        if not topics:
+            try:
+                meta = client.get_repo(repo)
+                topics = meta.get("topics") or []
+                language = language or (meta.get("language") or "")
+                license_id = license_id or ((meta.get("license") or {}).get("spdx_id") or "")
+            except Exception:  # noqa: BLE001 - 同上，静默
+                pass
+
+        for e in repo_events:
+            e.readme = readme_text
+            if not e.topics:
+                e.topics = topics
+            if not e.language:
+                e.language = language
+            if not e.license:
+                e.license = license_id
+
+
 def _repo_events(client: GitHubClient, repo: str, cfg: OrgConfig, state: State) -> list[Event]:
     """单个精选仓库的增量事件：star 激增 / 新 release / README 变更。首次运行只记基线。"""
     events: list[Event] = []
@@ -495,14 +537,18 @@ def _collect_trending_events(client: GitHubClient, repo_cfg: RepoConfig, state: 
     return events, failures
 
 
-def collect_fast_signals(client: GitHubClient, org_cfg: OrgConfig, repo_cfg: RepoConfig, state: State) -> tuple[list[Event], list[str]]:
+def collect_fast_signals(client: GitHubClient, org_cfg: OrgConfig, repo_cfg: RepoConfig, state: State,
+                         readme_max_chars: int = 5000) -> tuple[list[Event], list[str]]:
     """采集快信号（变化频繁、适合高频）：精选仓库增量事件。"""
-    return _collect_repo_events(client, org_cfg, repo_cfg, state)
+    events, failures = _collect_repo_events(client, org_cfg, repo_cfg, state)
+    _enrich_events(client, events, readme_max_chars)
+    return events, failures
 
 
 def collect_slow_signals(client: GitHubClient, org_cfg: OrgConfig, repo_cfg: RepoConfig, state: State,
                          trending_days: int = 7, trending_min_stars: int = 50,
-                         trending_limit: int = 20) -> tuple[list[Event], list[str]]:
+                         trending_limit: int = 20,
+                         readme_max_chars: int = 5000) -> tuple[list[Event], list[str]]:
     """采集慢信号（变化缓慢、适合日频）：组织新仓库 + Trending 榜单 + Search 趋势。"""
     events: list[Event] = []
     failures: list[str] = []
@@ -513,12 +559,14 @@ def collect_slow_signals(client: GitHubClient, org_cfg: OrgConfig, repo_cfg: Rep
         ev, fa = fn(*args)
         events.extend(ev)
         failures.extend(fa)
+    _enrich_events(client, events, readme_max_chars)
     return events, failures
 
 
 def collect_events(client: GitHubClient, org_cfg: OrgConfig, repo_cfg: RepoConfig, state: State,
                    trending_days: int = 7, trending_min_stars: int = 50,
-                   trending_limit: int = 20) -> tuple[list[Event], list[str]]:
+                   trending_limit: int = 20,
+                   readme_max_chars: int = 5000) -> tuple[list[Event], list[str]]:
     """全量采集（快 + 慢信号）。单源失败记录到 failures，不影响其他来源。
 
     四路来源：
@@ -528,6 +576,7 @@ def collect_events(client: GitHubClient, org_cfg: OrgConfig, repo_cfg: RepoConfi
     4. Search API 趋势代理（慢信号补充，放宽到近 N 天新建）
 
     分频调度用 collect_fast_signals / collect_slow_signals 分别调用。
+    采集完成后统一富化 README/topics。
     """
     events: list[Event] = []
     failures: list[str] = []
@@ -539,4 +588,5 @@ def collect_events(client: GitHubClient, org_cfg: OrgConfig, repo_cfg: RepoConfi
         ev, fa = fn(*args)
         events.extend(ev)
         failures.extend(fa)
+    _enrich_events(client, events, readme_max_chars)
     return events, failures

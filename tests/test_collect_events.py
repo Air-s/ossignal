@@ -448,3 +448,77 @@ def test_org_new_repo_carries_item_enrichment():
     assert events[0].topics == ["db"]
     assert events[0].language == "Go"
     assert events[0].license == "Apache-2.0"
+
+
+def test_enrich_fills_readme_for_all_events():
+    """所有事件富化后应携带 README 截断。"""
+    state = State()
+    state.update_repo("a/b", stars=100, release=None, readme_sha="old")
+    client = StubClient(
+        repos_meta={"a/b": meta(400)},
+        readmes={"a/b": ("X" * 9000, "newsha")},
+    )
+    events, _ = collect_events(client, ORG_CFG, REPO_CFG, state, readme_max_chars=100)
+    assert events, "应有 star_spike/readme_update 事件"
+    for e in events:
+        assert e.readme == "X" * 100  # 截断到 readme_max_chars
+
+
+def test_enrich_dedupes_same_repo(monkeypatch):
+    """同一仓库多事件只抓一次 README（按 repo 去重）。"""
+    calls = []
+
+    class CountClient(StubClient):
+        def get_readme(self, repo):
+            calls.append(repo)
+            return super().get_readme(repo)
+
+    state = State()
+    state.update_repo("a/b", stars=100, release=None, readme_sha="old")
+    client = CountClient(
+        repos_meta={"a/b": meta(400)},
+        readmes={"a/b": ("readme", "newsha")},
+    )
+    events, _ = collect_events(client, ORG_CFG, REPO_CFG, state)
+    assert len(events) == 2  # star_spike + readme_update
+    # 共 2 次：_repo_events 的 readme_sha 检测 1 次 + _enrich_events 富化 1 次。
+    # 若富化不去重则应为 3 次（每事件各 1 次富化）。
+    assert calls.count("a/b") == 2
+    # 两事件拿到同一份富化结果
+    assert events[0].readme == events[1].readme == "readme"
+
+
+def test_enrich_backfills_topics_for_trending_page():
+    """Trending HTML 事件 topics 为空时，补调 get_repo 拿 topics/license。"""
+    state = State()
+    m = meta(500)
+    m.update({"topics": ["ai"], "language": "Python", "license": {"spdx_id": "MIT"}})
+    client = StubClient(
+        repos_meta={"a/b": meta(0), "x/hot": m},
+        trending_page=[{"full_name": "x/hot", "html_url": "h", "description": "d",
+                        "stargazers_count": 500, "language": "Python"}],
+        readmes={"x/hot": ("readme", "s1")},
+    )
+    events, _ = collect_events(client, ORG_CFG, REPO_CFG, state)
+    hot = [e for e in events if e.repo == "x/hot"][0]
+    assert hot.topics == ["ai"]
+    assert hot.license == "MIT"
+
+
+def test_enrich_failure_silent():
+    """README 抓取异常 → 静默空串，不进 failures，不阻塞其他事件。"""
+    class BoomReadme(StubClient):
+        def get_readme(self, repo):
+            if repo == "x/new":
+                raise RuntimeError("network down")
+            return super().get_readme(repo)  # 精选仓库 a/b 正常，避免 _repo_events 进 failures
+
+    state = State()
+    client = BoomReadme(
+        repos_meta={"a/b": meta(0)},
+        trending=[{"full_name": "x/new", "html_url": "h", "description": "d", "stargazers_count": 300}],
+    )
+    events, failures = collect_events(client, ORG_CFG, REPO_CFG, state)
+    assert [e.repo for e in events] == ["x/new"]
+    assert events[0].readme == ""
+    assert failures == []

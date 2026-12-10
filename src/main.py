@@ -34,13 +34,17 @@ def run_daily(dry_run: bool = False, signal: str = "all") -> int:
 
     client = GitHubClient(cache=state.http_cache)
     if signal == "fast":
-        events, failures = collect_fast_signals(client, org_cfg, repo_cfg, state)
+        events, failures = collect_fast_signals(
+            client, org_cfg, repo_cfg, state,
+            readme_max_chars=settings.readme_max_chars,
+        )
     elif signal == "slow":
         events, failures = collect_slow_signals(
             client, org_cfg, repo_cfg, state,
             trending_days=settings.trending_days,
             trending_min_stars=settings.trending_min_stars,
             trending_limit=settings.trending_limit,
+            readme_max_chars=settings.readme_max_chars,
         )
     else:
         events, failures = collect_events(
@@ -48,6 +52,7 @@ def run_daily(dry_run: bool = False, signal: str = "all") -> int:
             trending_days=settings.trending_days,
             trending_min_stars=settings.trending_min_stars,
             trending_limit=settings.trending_limit,
+            readme_max_chars=settings.readme_max_chars,
         )
 
     analyzer = create_analyzer(settings)
