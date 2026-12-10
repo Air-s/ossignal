@@ -712,10 +712,10 @@ def test_prompt_enforces_grounded_writing():
     assert "空字符串" in PROMPT               # diagram 允许为空
 
 
-def test_analysis_schema_version_is_6():
-    """prompt 结构 / 字段来源 / 指纹规则均变，缓存版本应为 v6（旧缓存失效重算）。"""
+def test_analysis_schema_version_is_7():
+    """提示词整体重写后缓存版本应为 v7（旧解读缓存失效重算）。"""
     from src.analyzer import ANALYSIS_SCHEMA_VERSION
-    assert ANALYSIS_SCHEMA_VERSION == 6
+    assert ANALYSIS_SCHEMA_VERSION == 7
 
 
 def test_parse_analyses_salvages_truncated_output():
