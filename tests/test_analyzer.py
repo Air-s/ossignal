@@ -810,10 +810,10 @@ def test_prompt_enforces_grounded_writing():
     assert "空字符串" in PROMPT               # diagram 允许为空
 
 
-def test_analysis_schema_version_is_8():
-    """两段式（抽取 → 撰写）落地后缓存版本应为 v8（旧解读缓存失效重算）。"""
+def test_analysis_schema_version_is_9():
+    """抽取提示词强化（key_quotes/优先技术段落）后缓存版本应为 v9（旧解读缓存失效重算）。"""
     from src.analyzer import ANALYSIS_SCHEMA_VERSION
-    assert ANALYSIS_SCHEMA_VERSION == 8
+    assert ANALYSIS_SCHEMA_VERSION == 9
 
 
 def test_parse_analyses_salvages_truncated_output():

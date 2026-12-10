@@ -25,10 +25,10 @@ import requests
 from .collector import Event
 from .config_loader import Settings
 
-EXTRACT_BATCH_SIZE = 4    # 抽取阶段每批事件数。抽取只看 README，输出是短事实卡，可比重写阶段多带一条。
+EXTRACT_BATCH_SIZE = 2    # 抽取阶段每批事件数。降低批量让模型对单个 README 读得更深，避免几条互相挤占注意力。
 BATCH_SIZE = 3            # 撰写阶段每批事件数。解读 5 段 + 架构图较长，3 条/批可避免 max_tokens 截断。
 MAX_OUTPUT_TOKENS = 3000  # 撰写阶段输出上限（3 条长文解读 + mermaid）
-MAX_EXTRACT_TOKENS = 2000  # 抽取阶段输出上限（事实卡短，2000 足够，超出通常是模型跑题）
+MAX_EXTRACT_TOKENS = 3000  # 抽取阶段输出上限（2 张含原文引用的事实卡，需要更充足空间）
 MAX_RETRIES = 3         # 网络/服务端错误的重试次数
 REQUEST_TIMEOUT = 180   # 单批长文 + mermaid 留足生成时间
 BATCH_INTERVAL = 5      # 批间休眠秒数，降低 TPM 限流概率（免费层每分钟 token 有限）
@@ -43,32 +43,40 @@ README_CLEAN_MAX_CHARS = 4000  # 清洗后 README 保留上限，控制抽取 pr
 #     Event 指纹加 detail 摘要。旧缓存全部失效重算。
 # v7：提示词整体重写——竞品同域化、机制点名、架构图默认必画。实测内容仍泛化，弃用单段式。
 # v8：改为两段式（事实抽取 → 基于事实卡撰写），README 清洗，移除可被逐字复制的占位模板。
-#     旧缓存全部失效重算。
-ANALYSIS_SCHEMA_VERSION = 8
+# v9：抽取阶段强化——优先精读 How it works / FAQ / Architecture，新增原文引用 key_quotes，
+#     禁止把安装步骤当机制；撰写阶段禁用模板化风险/成本结论。旧缓存全部失效重算。
+ANALYSIS_SCHEMA_VERSION = 9
 
 PROMPT_EXTRACT = """你是技术资料抽取器。唯一任务：从给定的 GitHub 仓库材料中抽取可核查的事实，不做评价、不下结论、不写套话。
 
 输入事件字段：index / repo / kind / title / detail / stars / readme / topics / language / license。
 readme 已清洗（去掉徽章、图片、HTML 标签），可能为空或残缺。
 
+阅读顺序（很重要）：
+- 先找并精读这些段落：How it works / How does it work / Architecture / Design / Under the hood / FAQ / Why / Benchmarks / Technical details / Features。
+- 再读正文其它部分。安装步骤（Get started / Install / Download / curl / pip / docker run）只说明怎么装，**不能当作核心机制**。
+- README 有多个技术段落时，每一段都要覆盖到，不要只看开头。
+
 输出 JSON 数组，每项一张事实卡：
 {{
   "index": 输入事件的 index（整数，原样返回）,
-  "what": "一句话：这个项目实际做什么。只能改写 readme/detail 中的描述，不加形容词",
+  "what": "一句话：这个项目实际做什么。只改写 readme/detail 中的描述，不加形容词",
   "audience": "readme 明确提到的目标用户或使用场景；没提就空字符串",
   "problem": ["readme 明确写出的痛点/要解决的问题，最多 3 条；没提就空数组 []"],
-  "modules": ["真实出现的模块/文件/目录/类/命令/服务名：readme 中描述的职责。每项必须以真实名称开头，例如 'src/retriever.py：负责向量召回'"],
-  "mechanism": ["readme 能支撑的执行链路或数据流步骤，最多 5 条。每条必须含至少一个真实名称（模块/命令/模型/存储），说明输入→处理→输出"],
+  "modules": ["真实出现的模块/文件/目录/类/命令/服务名/算法名：readme 中描述的职责。每项必须以真实名称开头，例如 'src/retriever.py：负责向量召回'"],
+  "mechanism": ["核心机制步骤，最多 6 条。每条必须含至少一个真实名称或数字，并说明输入→处理→输出。若 readme 有 How it works 段落，按其描述逐步拆解，不要概括成一句话"],
+  "key_quotes": ["从 readme 中摘录 2~5 条最能说明技术实现的原文短句（可截取，<=80字），保留其中的术语与数字"],
   "architecture_evidence": ["能支撑架构图的组件与关系，例如 'CLI → 调度器 → Worker 池 → PostgreSQL'。只写 readme 中真实出现的组件"],
-  "competitors": ["与该仓库同领域、同定位的项目 1~3 个，每项写成 '项目名：定位差异'，差异必须是可验证的类别事实；不确定就空数组 []"],
-  "not_disclosed": ["判断该项目需要、但 readme 完全没写的关键信息，例如 '未说明索引结构'"]
+  "competitors": ["与该项目同领域、同定位的 1~3 个知名项目，每项写成 '项目名：它的主打定位'。允许使用你自己的知识补充项目名，但差异只能写类别级定位，不写具体功能、版本或数字；完全不确定就空数组 []"],
+  "not_disclosed": ["判断该项目需要、但 readme 完全没写的关键信息，例如 '未说明索引结构'、'未披露性能数据'"]
 }}
 
 硬性规则：
-1. 所有内容必须能在 readme/detail 中找到依据；禁止推测、禁止补充行业常识、禁止编造版本号或数字。
-2. modules / mechanism 里出现的名称必须逐字来自 readme；readme 没写实现，就都留空数组，并在 not_disclosed 写明「README 未披露具体实现」。
-3. 任何字段没有内容就用空字符串 "" 或空数组 []，不要写「暂无」「未提及」之类的占位句（not_disclosed 除外）。
-4. 只输出 JSON 数组，不要 markdown 围栏，不要解释。
+1. 所有内容必须能在 readme/detail 中找到依据；禁止推测实现细节、禁止编造版本号或数字。
+2. modules / mechanism / key_quotes 里的名称与引文必须逐字或近似逐字来自 readme；readme 没写实现，就留空数组，并在 not_disclosed 写明「README 未披露具体实现」。
+3. 不要用「提供直观界面」「优化了性能」「支持多种模型」这类泛化描述充当机制；宁可在 not_disclosed 里承认没写。
+4. 任何字段没有内容就用空字符串 "" 或空数组 []，不要写「暂无」「未提及」之类的占位句（not_disclosed 除外）。
+5. 只输出 JSON 数组，不要 markdown 围栏，不要解释。
 
 事件列表：
 {events}
@@ -78,9 +86,10 @@ PROMPT_WRITE = """你是技术雷达分析师，读者是正在做技术选型�
 
 写作原则：
 1. 只能使用事实卡里的事实。事实卡没有的信息写「README 未披露」，禁止推测、禁止用行业套话补齐。
-2. 机制描述必须点名 facts.modules / facts.mechanism 中的真实名称，并说明它们如何协作；facts 缺失时直接说明未披露。
-3. facts.competitors 为空时 related 返回空数组 []，不要编造竞品，也不要写「暂无直接同类」之类的占位句。
-4. 输出必须是合法 JSON：字符串内不要出现裸换行，需要换行用 \\n；interpretation 必须是纯文本字符串，不能输出 dict。
+2. 机制描述必须点名 facts.modules / facts.mechanism / facts.key_quotes 中的真实名称、数字或原文术语，并说明它们如何协作；facts 缺失时直接说明未披露。
+3. 禁止写「落地成本取决于具体硬件配置」「主要风险是兼容性问题」「适合对 AI 感兴趣的用户」这类模板句。成本与风险只能来自 facts 中的依赖、部署方式、限制或 not_disclosed；没有就写「README 未披露」。
+4. facts.competitors 为空时 related 返回空数组 []，不要编造竞品，也不要写「暂无直接同类」之类的占位句。
+5. 输出必须是合法 JSON：字符串内不要出现裸换行，需要换行用 \\n；interpretation 必须是纯文本字符串，不能输出 dict。
 
 严格输出 JSON 数组（不要解释文字，不要 markdown 围栏），每项字段：
 - index: 输入事件的 index（整数，原样返回）
@@ -95,9 +104,9 @@ PROMPT_WRITE = """你是技术雷达分析师，读者是正在做技术选型�
 - interpretation: 纯文本，含以下 5 段，用「【】」小标题且标题与正文直接连写：
   【项目定位】是什么、给谁用、属于哪条技术路线
   【解决什么问题】facts.problem 中的具体痛点；为空写「README 未披露」
-  【核心机制】按 facts.modules 与 facts.mechanism 讲清协作方式，必须点名真实名称；没有就写「README 未披露具体实现」，禁止推测
+  【核心机制】按 facts.mechanism 的步骤讲清协作方式，并把 facts.key_quotes 中的术语/数字自然嵌入；至少点名 2 个真实名称。没有事实就写「README 未披露具体实现」，禁止推测
   【与竞品的关系】基于 related 逐个说明边界差异与选择条件；related 为空时写「未找到可比的同类项目」，不要硬凑
-  【值不值得跟进】适合的团队/场景、落地成本（依赖、部署复杂度）、主要风险、建议动作（试用/观望/跳过）
+  【值不值得跟进】必须引用至少一个 facts 中的事实（依赖/部署方式/限制/性能数字）来判断适合场景与风险；facts 没有就写「README 未披露落地成本与风险」，不要给通用结论
 - diagram: 一段 Mermaid 代码，基于 facts.architecture_evidence + facts.modules 画真实架构/数据流。
   节点必须用 facts 中的真实组件名，不得虚构；图型按项目性质选择（flowchart / sequenceDiagram / stateDiagram-v2 / classDiagram）；
   中文标签 <=10 字，节点 6~15 个；只输出 mermaid 源码，不带围栏。
@@ -378,6 +387,7 @@ def _parse_fact_cards(raw: str, events: list[Event]) -> list[dict]:
             "problem": _as_str_list(item.get("problem")),
             "modules": _as_str_list(item.get("modules")),
             "mechanism": _as_str_list(item.get("mechanism")),
+            "key_quotes": _as_str_list(item.get("key_quotes")),
             "architecture_evidence": _as_str_list(item.get("architecture_evidence")),
             "competitors": _as_str_list(item.get("competitors")),
             "not_disclosed": _as_str_list(item.get("not_disclosed")),
