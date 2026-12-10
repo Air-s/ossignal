@@ -347,6 +347,9 @@ def _repo_events(client: GitHubClient, repo: str, cfg: OrgConfig, state: State) 
             url=meta["html_url"],
             detail=f"Stars: {prev_stars} -> {stars}",
             stars=stars,
+            topics=meta.get("topics") or [],
+            language=meta.get("language") or "",
+            license=(meta.get("license") or {}).get("spdx_id") or "",
         ))
 
     release = client.get_latest_release(repo)
@@ -358,6 +361,9 @@ def _repo_events(client: GitHubClient, repo: str, cfg: OrgConfig, state: State) 
             url=release["html_url"],
             detail=(release.get("body") or "")[:3000],
             stars=stars,
+            topics=meta.get("topics") or [],
+            language=meta.get("language") or "",
+            license=(meta.get("license") or {}).get("spdx_id") or "",
         ))
 
     readme = client.get_readme(repo)
@@ -369,6 +375,9 @@ def _repo_events(client: GitHubClient, repo: str, cfg: OrgConfig, state: State) 
             url=meta["html_url"],
             detail=readme[0][:3000],
             stars=stars,
+            topics=meta.get("topics") or [],
+            language=meta.get("language") or "",
+            license=(meta.get("license") or {}).get("spdx_id") or "",
         ))
 
     state.update_repo(repo, stars=stars, release=rel_tag, readme_sha=readme_sha)
@@ -400,6 +409,9 @@ def _new_repo_events(client: GitHubClient, org: str, cfg: OrgConfig, state: Stat
             url=item["html_url"],
             detail=(item.get("description") or "")[:500],
             stars=item["stargazers_count"],
+            topics=item.get("topics") or [],
+            language=item.get("language") or "",
+            license=(item.get("license") or {}).get("spdx_id") or "",
         ))
     return events
 
@@ -453,6 +465,7 @@ def _collect_trending_events(client: GitHubClient, repo_cfg: RepoConfig, state: 
                     url=item["html_url"],
                     detail=(item.get("description") or "")[:500],
                     stars=item["stargazers_count"],
+                    language=item.get("language") or "",
                 ))
     except Exception as e:  # noqa: BLE001
         failures.append(f"trending-page: {e}")
@@ -472,6 +485,9 @@ def _collect_trending_events(client: GitHubClient, repo_cfg: RepoConfig, state: 
                 url=item["html_url"],
                 detail=(item.get("description") or "")[:500],
                 stars=item["stargazers_count"],
+                topics=item.get("topics") or [],
+                language=item.get("language") or "",
+                license=(item.get("license") or {}).get("spdx_id") or "",
             ))
     except Exception as e:  # noqa: BLE001
         failures.append(f"trending-search: {e}")

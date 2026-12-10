@@ -397,3 +397,54 @@ def test_event_has_enrichment_fields():
     assert e2.topics == ["llm"]
     assert e2.language == "Python"
     assert e2.license == "MIT"
+
+
+def test_repo_events_carry_meta_enrichment():
+    """精选仓库事件应携带 meta 中的 topics/language/license（零额外 API）。"""
+    state = State()
+    state.update_repo("a/b", stars=100, release="v1", readme_sha="s1")
+    m = meta(400)
+    m.update({"topics": ["llm", "rag"], "language": "Python", "license": {"spdx_id": "MIT"}})
+    client = StubClient(
+        repos_meta={"a/b": m},
+        releases={"a/b": {"tag_name": "v2", "html_url": "http://r", "body": "notes"}},
+        readmes={"a/b": ("readme text", "s1")},
+    )
+    events, _ = collect_events(client, ORG_CFG, REPO_CFG, state)
+    rel = [e for e in events if e.kind == "new_release"][0]
+    assert rel.topics == ["llm", "rag"]
+    assert rel.language == "Python"
+    assert rel.license == "MIT"
+
+
+def test_repo_events_tolerate_missing_meta_fields():
+    """meta 缺 topics/language/license 时字段为空，不报错。"""
+    state = State()
+    state.update_repo("a/b", stars=100, release="v1", readme_sha="s1")
+    client = StubClient(
+        repos_meta={"a/b": meta(400)},
+        releases={"a/b": {"tag_name": "v2", "html_url": "http://r", "body": "notes"}},
+        readmes={"a/b": ("readme text", "s1")},
+    )
+    events, _ = collect_events(client, ORG_CFG, REPO_CFG, state)
+    rel = [e for e in events if e.kind == "new_release"][0]
+    assert rel.topics == []
+    assert rel.language == ""
+    assert rel.license == ""
+
+
+def test_org_new_repo_carries_item_enrichment():
+    """组织新仓库事件应携带 item 自带的 topics/language/license。"""
+    state = State()
+    client = StubClient(
+        repos_meta={"a/b": meta(0)},
+        org_repos={"bigtech": [
+            {"full_name": "bigtech/hot", "created_at": iso(1), "stargazers_count": 80,
+             "html_url": "h", "description": "d",
+             "topics": ["db"], "language": "Go", "license": {"spdx_id": "Apache-2.0"}},
+        ]},
+    )
+    events, _ = collect_events(client, ORG_CFG, REPO_CFG, state)
+    assert events[0].topics == ["db"]
+    assert events[0].language == "Go"
+    assert events[0].license == "Apache-2.0"
