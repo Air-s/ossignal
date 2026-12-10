@@ -44,8 +44,11 @@ README_CLEAN_MAX_CHARS = 4000  # 清洗后 README 保留上限，控制抽取 pr
 # v7：提示词整体重写——竞品同域化、机制点名、架构图默认必画。实测内容仍泛化，弃用单段式。
 # v8：改为两段式（事实抽取 → 基于事实卡撰写），README 清洗，移除可被逐字复制的占位模板。
 # v9：抽取阶段强化——优先精读 How it works / FAQ / Architecture，新增原文引用 key_quotes，
-#     禁止把安装步骤当机制；撰写阶段禁用模板化风险/成本结论。旧缓存全部失效重算。
-ANALYSIS_SCHEMA_VERSION = 9
+#     禁止把安装步骤当机制；撰写阶段禁用模板化风险/成本结论。
+# v10：竞品改为必填（同类工具，非模型/云服务）并给出类别参考；删除架构图可被复制的示例节点；
+#      无 architecture_evidence 时确定性丢弃 diagram，无 competitors 时清空 related。
+#      旧缓存全部失效重算。
+ANALYSIS_SCHEMA_VERSION = 10
 
 PROMPT_EXTRACT = """你是技术资料抽取器。唯一任务：从给定的 GitHub 仓库材料中抽取可核查的事实，不做评价、不下结论、不写套话。
 
@@ -66,8 +69,8 @@ readme 已清洗（去掉徽章、图片、HTML 标签），可能为空或残�
   "modules": ["真实出现的模块/文件/目录/类/命令/服务名/算法名：readme 中描述的职责。每项必须以真实名称开头，例如 'src/retriever.py：负责向量召回'"],
   "mechanism": ["核心机制步骤，最多 6 条。每条必须含至少一个真实名称或数字，并说明输入→处理→输出。若 readme 有 How it works 段落，按其描述逐步拆解，不要概括成一句话"],
   "key_quotes": ["从 readme 中摘录 2~5 条最能说明技术实现的原文短句（可截取，<=80字），保留其中的术语与数字"],
-  "architecture_evidence": ["能支撑架构图的组件与关系，例如 'CLI → 调度器 → Worker 池 → PostgreSQL'。只写 readme 中真实出现的组件"],
-  "competitors": ["与该项目同领域、同定位的 1~3 个知名项目，每项写成 '项目名：它的主打定位'。允许使用你自己的知识补充项目名，但差异只能写类别级定位，不写具体功能、版本或数字；完全不确定就空数组 []"],
+  "architecture_evidence": ["用 readme 中真实出现的名称，按 '名称 → 名称 → 名称' 列出数据流或调用关系。只用 readme 里出现过的组件；没有就空数组 []"],
+  "competitors": ["**必填（除非是全新品类）**：1~3 个能直接替代本项目的软件/工具/框架，每项写成 '项目名：它的主打定位'。对方必须是同类工具，不能是模型、云服务或 API 平台。差异只写类别级定位，不写具体功能、版本或数字"],
   "not_disclosed": ["判断该项目需要、但 readme 完全没写的关键信息，例如 '未说明索引结构'、'未披露性能数据'"]
 }}
 
@@ -75,8 +78,9 @@ readme 已清洗（去掉徽章、图片、HTML 标签），可能为空或残�
 1. 所有内容必须能在 readme/detail 中找到依据；禁止推测实现细节、禁止编造版本号或数字。
 2. modules / mechanism / key_quotes 里的名称与引文必须逐字或近似逐字来自 readme；readme 没写实现，就留空数组，并在 not_disclosed 写明「README 未披露具体实现」。
 3. 不要用「提供直观界面」「优化了性能」「支持多种模型」这类泛化描述充当机制；宁可在 not_disclosed 里承认没写。
-4. 任何字段没有内容就用空字符串 "" 或空数组 []，不要写「暂无」「未提及」之类的占位句（not_disclosed 除外）。
-5. 只输出 JSON 数组，不要 markdown 围栏，不要解释。
+4. competitors 参考（只按类别匹配，不要硬套）：本地推理/模型运行 → llama.cpp、Ollama、LM Studio、vLLM；编码代理 → Claude Code、Cline、Aider、OpenHands；Agent 框架 → LangGraph、CrewAI、AutoGen；向量数据库 → Qdrant、Weaviate、Milvus；工作流编排 → Airflow、Dagster、Prefect。类别不匹配时不要使用这些名字。
+5. 任何字段没有内容就用空字符串 "" 或空数组 []，不要写「暂无」「未提及」之类的占位句（not_disclosed 除外）。
+6. 只输出 JSON 数组，不要 markdown 围栏，不要解释。
 
 事件列表：
 {events}
@@ -110,7 +114,7 @@ PROMPT_WRITE = """你是技术雷达分析师，读者是正在做技术选型�
 - diagram: 一段 Mermaid 代码，基于 facts.architecture_evidence + facts.modules 画真实架构/数据流。
   节点必须用 facts 中的真实组件名，不得虚构；图型按项目性质选择（flowchart / sequenceDiagram / stateDiagram-v2 / classDiagram）；
   中文标签 <=10 字，节点 6~15 个；只输出 mermaid 源码，不带围栏。
-  没有任何架构线索时返回空字符串。
+  没有任何架构线索、或 facts.architecture_evidence 为空时，diagram 必须返回空字符串，禁止用通用组件（CLI/调度器/Worker/数据库等）补齐。
   语法红线：sequenceDiagram 禁止 subgraph，participant 名不含空格且每条交互必须带 ": 消息"；
   flowchart 用 --> 箭头；classDiagram 关键字用小写 class。
 
@@ -735,9 +739,18 @@ class BaseAnalyzer:
             PROMPT_WRITE.format(cards=_cards_payload(events, cards)), MAX_OUTPUT_TOKENS,
         )
         try:
-            return _BatchResult(analyses=_parse_analyses(raw, events))
+            analyses = _parse_analyses(raw, events)
         except ValueError as e:
             return _BatchResult(errors=[f"撰写解析失败（原始返回前 200 字: {raw[:200]!r}）: {e}"])
+        # 确定性兜底：模型不得在缺少事实时虚构架构图或竞品。
+        card_by_event = {id(e): c for e, c in zip(events, cards)}
+        for a in analyses:
+            card = card_by_event.get(id(a.event), {})
+            if not card.get("architecture_evidence"):
+                a.diagram = ""
+            if not card.get("competitors"):
+                a.related = []
+        return _BatchResult(analyses=analyses)
 
     def analyze(self, events: list[Event]) -> list[Analysis]:
         return _analyze_in_batches(self, events)

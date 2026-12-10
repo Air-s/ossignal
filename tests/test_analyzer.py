@@ -688,6 +688,23 @@ def test_parse_analyses_sanitizes_diagram():
     assert "代码库-->代码提交" in result[0].diagram
 
 
+def test_write_batch_drops_diagram_and_related_without_facts():
+    """事实卡里没有架构证据/竞品时，模型输出的图和竞品必须被确定性丢弃。"""
+    from src.analyzer import BaseAnalyzer
+
+    class _Stub(BaseAnalyzer):
+        def _call_llm(self, prompt, max_tokens):
+            return json.dumps([{
+                "index": 0, "summary": "s", "diagram": "flowchart LR\n  A-->B",
+                "related": ["X：Y"],
+            }], ensure_ascii=False)
+
+    br = _Stub()._write_batch([ev()], [{}])
+    assert br.analyses[0].summary == "s"
+    assert br.analyses[0].diagram == ""
+    assert br.analyses[0].related == []
+
+
 def test_events_payload_carries_enrichment_fields():
     """payload 应携带 readme/topics/language/license，供 LLM 基于真实材料解读。"""
     from src.analyzer import _events_payload
@@ -810,10 +827,10 @@ def test_prompt_enforces_grounded_writing():
     assert "空字符串" in PROMPT               # diagram 允许为空
 
 
-def test_analysis_schema_version_is_9():
-    """抽取提示词强化（key_quotes/优先技术段落）后缓存版本应为 v9（旧解读缓存失效重算）。"""
+def test_analysis_schema_version_is_10():
+    """竞品必填 + 架构图兜底后缓存版本应为 v10（旧解读缓存失效重算）。"""
     from src.analyzer import ANALYSIS_SCHEMA_VERSION
-    assert ANALYSIS_SCHEMA_VERSION == 9
+    assert ANALYSIS_SCHEMA_VERSION == 10
 
 
 def test_parse_analyses_salvages_truncated_output():
