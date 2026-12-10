@@ -32,7 +32,7 @@ BATCH_INTERVAL = 5      # 批间休眠秒数，降低 TPM 限流概率（免费�
 # v5：interpretation 从 4 段扩充为 5 段（新增【背景与趋势】）+ 字数放宽到 500~800，旧解读缓存需失效重算。
 # v6：prompt 诚实化（禁止推测、字数弹性、diagram 可空）；language/license 改为 Event 直填；
 #     Event 指纹加 detail 摘要。旧缓存全部失效重算。
-ANALYSIS_SCHEMA_VERSION = 5
+ANALYSIS_SCHEMA_VERSION = 6
 
 PROMPT = """你是技术雷达分析师，读者是做技术预研的工程师。下面是今日 GitHub 上值得关注的事件列表（JSON）。
 每条事件包含：repo（仓库名）、kind（事件类型）、title、detail（事件详情）、stars、

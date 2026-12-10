@@ -456,7 +456,7 @@ def test_analyze_with_cache_does_not_cache_degraded():
     a = NoopAnalyzer()  # 全部降级
     events = [ev("x/y", "trending")]
     analyze_with_cache(a, events, state)
-    assert state.get_cached_analysis("x/y|trending") is None  # 降级不缓存
+    assert state.analysis_cache == {}  # 降级不缓存
 
 
 # ---- _sanitize_mermaid 校验修复 ----
@@ -710,3 +710,9 @@ def test_prompt_enforces_grounded_writing():
     assert "- language:" not in PROMPT        # 语言/许可证不再由 LLM 输出
     assert "- license:" not in PROMPT
     assert "空字符串" in PROMPT               # diagram 允许为空
+
+
+def test_analysis_schema_version_is_6():
+    """prompt 结构 / 字段来源 / 指纹规则均变，缓存版本应为 v6（旧缓存失效重算）。"""
+    from src.analyzer import ANALYSIS_SCHEMA_VERSION
+    assert ANALYSIS_SCHEMA_VERSION == 6
