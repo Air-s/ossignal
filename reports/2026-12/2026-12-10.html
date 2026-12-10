@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>开源技术雷达日报 2026-12-10</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root {
+  --bg: #ffffff; --surface: #f7f7f5; --text: #1a1a1a; --muted: #666666;
+  --border: #e5e5e0; --accent: #378ADD; --accent-bg: #E6F1FB;
+  --teal: #0F6E56; --teal-bg: #E1F5EE; --amber: #854F0B; --amber-bg: #FAEEDA;
+  --red: #A32D2D; --red-bg: #FCEBEB; --purple: #534AB7; --purple-bg: #EEEDFE;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; line-height: 1.65; }
+h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+.subtitle { color: var(--muted); font-size: 13px; margin: 0 0 1rem; }
+
+/* 整体布局：左侧固定侧边栏 + 右侧内容 */
+.layout { display: flex; min-height: 100vh; }
+.sidebar { position: sticky; top: 0; align-self: flex-start; width: 250px; flex-shrink: 0;
+  height: 100vh; padding: 1.25rem 0.75rem; overflow-y: auto;
+  background: var(--surface); border-right: 1px solid var(--border); }
+.sidebar-title { font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 0.5rem; padding: 0 0.75rem; }
+.sb-cat { font-size: 12px; font-weight: 600; color: var(--muted); padding: 8px 10px 4px;
+  margin-top: 6px; border-top: 1px solid var(--border); }
+.sb-cat:first-of-type { border-top: none; margin-top: 0; }
+.sidebar a { display: block; color: var(--text); text-decoration: none; font-size: 12px;
+  padding: 3px 10px; border-radius: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar a:hover { background: var(--accent); color: #fff; }
+.sidebar a.active { background: var(--accent); color: #fff; }
+.sb-star { color: var(--muted); font-size: 10px; margin-left: 4px; }
+.sidebar a:hover .sb-star, .sidebar a.active .sb-star { color: #fff; }
+
+.main { flex: 1; padding: 2rem 2rem 3rem; max-width: 940px; }
+
+/* 顶部总览（方案 A）：分类 + 项目列表 */
+.overview { margin-bottom: 2rem; }
+.overview-title { font-size: 15px; font-weight: 600; margin: 0 0 0.25rem; }
+.overview-sub { color: var(--muted); font-size: 12px; margin: 0 0 1rem; }
+.cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.cat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 0.9rem 1rem; }
+.cat-head { display: flex; align-items: center; gap: 8px; margin-bottom: 0.4rem; }
+.cat-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.cat-title { font-size: 13px; font-weight: 600; }
+.cat-count { font-size: 11px; color: var(--muted); }
+.cat-list { list-style: none; margin: 0; padding: 0; }
+.cat-list li { display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; padding: 2px 0; border-bottom: 1px dashed var(--border); }
+.cat-list li:last-child { border-bottom: none; }
+.cat-repo { color: var(--accent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cat-repo a { color: inherit; text-decoration: none; }
+.cat-repo a:hover { text-decoration: underline; }
+.cat-star { color: var(--muted); font-size: 10px; flex-shrink: 0; margin-left: 8px; }
+
+.section-title { font-size: 16px; font-weight: 600; margin: 2rem 0 1rem;
+  padding-left: 10px; border-left: 3px solid var(--accent); }
+.card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+  padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; scroll-margin-top: 1rem; }
+.card-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.repo-name { font-size: 16px; font-weight: 600; color: var(--accent); }
+.repo-name a { color: inherit; text-decoration: none; }
+.repo-name a:hover { text-decoration: underline; }
+.tag { font-size: 11px; padding: 1px 8px; border-radius: 10px;
+  background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+.tag-urg { border: none; color: #fff; font-weight: 500; }
+.tag-h { background: var(--red); } .tag-m { background: var(--amber); } .tag-l { background: var(--teal); }
+
+.tldr { background: var(--accent-bg); border-left: 3px solid var(--accent); border-radius: 6px;
+  padding: 0.55rem 0.8rem; margin: 0.75rem 0; font-size: 13px; color: #185FA5; }
+.tldr b { font-weight: 600; }
+
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px; margin: 0.9rem 0; }
+.metric { background: var(--surface); border-radius: 8px; padding: 0.6rem 0.8rem; }
+.metric .label { font-size: 11px; color: var(--muted); }
+.metric .value { font-size: 17px; font-weight: 600; }
+
+.field { margin: 0.5rem 0; font-size: 14px; }
+.field .key { font-weight: 600; color: var(--text); }
+.kw { display: flex; flex-wrap: wrap; gap: 6px; margin: 0.5rem 0; }
+.kw span { font-size: 11px; padding: 2px 9px; border-radius: 6px;
+  background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+
+.interp { margin: 0.5rem 0; font-size: 14px; }
+.interp .i-title { font-weight: 600; color: var(--teal); }
+.interp .i-title::before { content: ""; display: inline-block; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--teal); margin-right: 6px; vertical-align: middle; }
+.interp .i-body { color: var(--text); margin: 0.2rem 0 0.6rem; }
+
+/* 折叠卡片 */
+details.collapse { margin: 0.75rem 0; border: 1px solid var(--border); border-radius: 8px; }
+details.collapse summary { cursor: pointer; padding: 0.55rem 0.8rem; font-size: 13px;
+  font-weight: 600; color: var(--teal); background: var(--surface); border-radius: 8px;
+  list-style: none; }
+details.collapse summary::before { content: "▸"; margin-right: 6px; color: var(--muted); }
+details.collapse[open] summary::before { content: "▾"; }
+details.collapse[open] summary { border-bottom: 1px solid var(--border); border-radius: 8px 8px 0 0; }
+details.collapse .collapse-body { padding: 0.8rem; }
+
+/* 结构化架构图（mermaid）：在线由 mermaid.js 渲染 */
+.diagram { margin: 1rem 0; }
+.diagram .d-title { font-size: 13px; font-weight: 600; margin: 1rem 0 0.5rem; color: var(--teal); }
+.mermaid-box { background: var(--surface); border-radius: 8px; padding: 1rem; overflow-x: auto; }
+.mermaid-box svg { max-width: 100%; height: auto; }
+
+.action-box { background: var(--amber-bg); color: var(--amber); border-radius: 8px;
+  padding: 0.6rem 0.9rem; margin-top: 0.8rem; font-size: 13px; }
+.degraded-note { background: var(--red-bg); color: var(--red); border-radius: 8px;
+  padding: 0.6rem 0.9rem; margin: 0.8rem 0 1.5rem; font-size: 13px; }
+
+/* 目录（已改为左侧侧边栏，见 .sidebar） */
+
+/* 深色模式 */
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1a1a1a; --surface: #242424; --text: #e6e6e6; --muted: #9a9a9a;
+    --border: #3a3a3a; --accent: #85B7EB; --accent-bg: #0C447C; --teal: #5DCAA5;
+    --teal-bg: #085041; --amber: #FAC775; --amber-bg: #633806; --red: #F09595; --red-bg: #791F1F; }
+  .tldr { color: #B5D4F4; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<main class="main">
+<h1>开源技术雷达日报 <span style="font-weight:400;color:var(--muted)">2026-12-10</span></h1>
+<p class="subtitle">每条动态附带「一句话结论 + 技术解读 + 架构图 + 建议动作」；卡片头「高/中/低」为跟进优先级（高=近期技术浪潮核心，中=值得关注，低=边缘/小众）</p>
+<h2 class="section-title">降级条目</h2>
+<div class="degraded-note">以下条目因 LLM 分析失败，仅保留原始信息，未做技术解读。</div>
+<div class="card" id="card-magnitudedev-magnitude">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">magnitudedev/magnitude</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">15475</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Rust</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">Apache-2.0</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>magnitudedev/magnitude</div>
+<div class="field"><span class="key">亮点：</span>Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.</div>
+</div>
+<div class="card" id="card-BitterSecurity-Decepticon">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener">BitterSecurity/Decepticon</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">10270</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Python</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">Apache-2.0</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>BitterSecurity/Decepticon</div>
+<div class="field"><span class="key">亮点：</span>Autonomous Hacking Agent for Red Team</div>
+</div>
+<div class="card" id="card-unslothai-unsloth">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener">unslothai/unsloth</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">83030</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Python</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">Apache-2.0</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>unslothai/unsloth</div>
+<div class="field"><span class="key">亮点：</span>Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.</div>
+</div>
+<div class="card" id="card-hindsightai-hindsight">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/hindsightai/hindsight" target="_blank" rel="noopener">hindsightai/hindsight</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">68858</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Python</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>hindsightai/hindsight</div>
+<div class="field"><span class="key">亮点：</span>Hindsight: Agent Memory That Learns</div>
+</div>
+<div class="card" id="card-ruvnet-ruflo">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/ruvnet/ruflo" target="_blank" rel="noopener">ruvnet/ruflo</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">83941</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">TypeScript</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>ruvnet/ruflo</div>
+<div class="field"><span class="key">亮点：</span>🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. Features adaptive memory, self-learning intelligence, federa</div>
+</div>
+<div class="card" id="card-mksglu-context-mode">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/mksglu/context-mode" target="_blank" rel="noopener">mksglu/context-mode</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">35579</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">JavaScript</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">NOASSERTION</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>mksglu/context-mode</div>
+<div class="field"><span class="key">亮点：</span>Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemin</div>
+</div>
+<div class="card" id="card-PurpleDoubleD-locally-uncensored">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/PurpleDoubleD/locally-uncensored" target="_blank" rel="noopener">PurpleDoubleD/locally-uncensored</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">6700</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">TypeScript</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">AGPL-3.0</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>PurpleDoubleD/locally-uncensored</div>
+<div class="field"><span class="key">亮点：</span>The all-in-one local AI studio for your desktop: chat, image and video generation and a coding agent in one free, open source app. Windows and Linux. No Docker, no terminal, no cloud required.</div>
+</div>
+<div class="card" id="card-ethanplusai-sellbird">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/ethanplusai/sellbird" target="_blank" rel="noopener">ethanplusai/sellbird</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">10080</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Python</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">AGPL-3.0</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>ethanplusai/sellbird</div>
+<div class="field"><span class="key">亮点：</span>Sellbird (formerly Harvey): the open-source outreach platform that runs on your Claude or ChatGPT plan. Finds companies and decision makers, verifies emails, writes personal cold email, sends it and h</div>
+</div>
+<div class="card" id="card-rancher-rancher">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/rancher/rancher" target="_blank" rel="noopener">rancher/rancher</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">26422</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Go</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">Apache-2.0</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>rancher/rancher</div>
+<div class="field"><span class="key">亮点：</span>Complete container management platform</div>
+</div>
+<div class="card" id="card-XiaomingX-ai-money-maker-handbook">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/XiaomingX/ai-money-maker-handbook" target="_blank" rel="noopener">XiaomingX/ai-money-maker-handbook</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">10304</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">CSS</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">Apache-2.0</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>XiaomingX/ai-money-maker-handbook</div>
+<div class="field"><span class="key">亮点：</span>ai副业赚钱大集合，教你如何利用ai做一些副业项目，赚取更多额外收益。The Ultimate Guide to Making Money with AI Side Hustles: Learn how to leverage AI for some cool side gigs and rake in some extra cash. Check out the English version </div>
+</div>
+<div class="card" id="card-elastic-elasticsearch">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/elastic/elasticsearch" target="_blank" rel="noopener">elastic/elasticsearch</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">79304</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Java</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">NOASSERTION</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>elastic/elasticsearch</div>
+<div class="field"><span class="key">亮点：</span>Free and Open Source, Distributed, RESTful Search Engine</div>
+</div>
+<div class="card" id="card-thesysdev-openui">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/thesysdev/openui" target="_blank" rel="noopener">thesysdev/openui</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">22251</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">TypeScript</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>thesysdev/openui</div>
+<div class="field"><span class="key">亮点：</span>The Open Standard for Generative UI</div>
+</div>
+<div class="card" id="card-VoltAgent-awesome-design-md">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener">VoltAgent/awesome-design-md</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">138376</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>VoltAgent/awesome-design-md</div>
+<div class="field"><span class="key">亮点：</span>A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.</div>
+</div>
+<div class="card" id="card-jesdga95-basalt">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/jesdga95/basalt" target="_blank" rel="noopener">jesdga95/basalt</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">5328</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">C++</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>jesdga95/basalt</div>
+<div class="field"><span class="key">亮点：</span>Local inference engine optimized for NVIDIA Blackwell</div>
+</div>
+<div class="card" id="card-Niko1221-Strata">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/Niko1221/Strata" target="_blank" rel="noopener">Niko1221/Strata</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">59283</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">C++</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>Niko1221/Strata</div>
+<div class="field"><span class="key">亮点：</span>Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.</div>
+</div>
+<div class="card" id="card-jundot-omlx">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/jundot/omlx" target="_blank" rel="noopener">jundot/omlx</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">25321</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Python</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">Apache-2.0</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>jundot/omlx</div>
+<div class="field"><span class="key">亮点：</span>LLM inference server with continuous batching &amp; SSD caching for Apple Silicon — managed from the macOS menu bar</div>
+</div>
+<div class="card" id="card-bitcoin-bitcoin">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/bitcoin/bitcoin" target="_blank" rel="noopener">bitcoin/bitcoin</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">92293</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">C++</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>bitcoin/bitcoin</div>
+<div class="field"><span class="key">亮点：</span>Bitcoin Core integration/staging tree</div>
+</div>
+<div class="card" id="card-Infisical-infisical">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/Infisical/infisical" target="_blank" rel="noopener">Infisical/infisical</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">33568</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">TypeScript</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">NOASSERTION</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>Infisical/infisical</div>
+<div class="field"><span class="key">亮点：</span>Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.</div>
+</div>
+<div class="card" id="card-cursor-plugins">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/cursor/plugins" target="_blank" rel="noopener">cursor/plugins</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">22906</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">TypeScript</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>cursor/plugins</div>
+<div class="field"><span class="key">亮点：</span>Cursor plugin specification and official plugins</div>
+</div>
+<div class="card" id="card-ArnasDon-wacrm">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/ArnasDon/wacrm" target="_blank" rel="noopener">ArnasDon/wacrm</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">4191</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">TypeScript</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>ArnasDon/wacrm</div>
+<div class="field"><span class="key">亮点：</span>Self-hostable CRM template for WhatsApp — shared inbox, contacts, sales pipelines, broadcasts, and no-code automations. Fork it, brand it, host it.</div>
+</div>
+<div class="card" id="card-tt-a1i-archify">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/tt-a1i/archify" target="_blank" rel="noopener">tt-a1i/archify</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">107130</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">JavaScript</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">Apache-2.0</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>tt-a1i/archify</div>
+<div class="field"><span class="key">亮点：</span>Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Curso</div>
+</div>
+<div class="card" id="card-mvanhorn-last30days-skill">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noopener">mvanhorn/last30days-skill</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">82985</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Python</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>mvanhorn/last30days-skill</div>
+<div class="field"><span class="key">亮点：</span>The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket &amp; 15+ sources.</div>
+</div>
+<div class="card" id="card-figma-mcp-server-guide">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/figma/mcp-server-guide" target="_blank" rel="noopener">figma/mcp-server-guide</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">2542</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Python</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>figma/mcp-server-guide</div>
+<div class="field"><span class="key">亮点：</span>A guide on how to use the Figma MCP server</div>
+</div>
+<div class="card" id="card-Asymptote-Labs-agent-beacon">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/Asymptote-Labs/agent-beacon" target="_blank" rel="noopener">Asymptote-Labs/agent-beacon</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">4394</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Go</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>Asymptote-Labs/agent-beacon</div>
+<div class="field"><span class="key">亮点：</span>The cross-harness, self-improving memory layer for AI agents. Join our community: https://discord.com/invite/zdNChS2fBu</div>
+</div>
+<div class="card" id="card-kunkundi-crossdesk">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/kunkundi/crossdesk" target="_blank" rel="noopener">kunkundi/crossdesk</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">13205</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">C++</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">GPL-3.0</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>kunkundi/crossdesk</div>
+<div class="field"><span class="key">亮点：</span>A lightweight, cross-platform remote desktop software with support for Web Client access | 一款支持 Web 客户端访问的轻量级跨平台远程桌面软件。</div>
+</div>
+<div class="card" id="card-Aditya1404Sal-wasmdroid">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/Aditya1404Sal/wasmdroid" target="_blank" rel="noopener">Aditya1404Sal/wasmdroid</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">1007</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">JavaScript</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>Aditya1404Sal/wasmdroid</div>
+<div class="field"><span class="key">亮点：</span>📱 Android 17 (LineageOS 24) running entirely in a browser tab, on a real Linux kernel compiled to WebAssembly. No install, no cloud phone: open the page, drop in an APK, and it runs.</div>
+</div>
+<div class="card" id="card-Misakago-langcore-live2d-studio">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/Misakago/langcore-live2d-studio" target="_blank" rel="noopener">Misakago/langcore-live2d-studio</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">908</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">TypeScript</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">AGPL-3.0</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>Misakago/langcore-live2d-studio</div>
+<div class="field"><span class="key">亮点：</span>Zero-SDK WebGL2 Live2D Studio for LangCore (47-part Nano Banana 3 rig, Physics3, local ARKit 52 privacy face tracking, 5-language desktop &amp; mobile UI + Agent Skill)</div>
+</div>
+<div class="card" id="card-bunnymarcus-nano-banana-3-api">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/bunnymarcus/nano-banana-3-api" target="_blank" rel="noopener">bunnymarcus/nano-banana-3-api</a></span>
+<span class="tag">趋势</span>
+<span class="tag">未分类</span>
+</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">801</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Python</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>bunnymarcus/nano-banana-3-api</div>
+<div class="field"><span class="key">亮点：</span>🍌👉 Nano Banana 3 API — Python, Node.js &amp; cURL client for Gemini Nano Banana 3, Nano Banana Pro and Nano Banana 2.1. Transparent PNG, layers, SVG, 8K.</div>
+</div>
+<h2 class="section-title">分析降级说明</h2>
+<div class="card"><ul><li>解析失败（原始返回前 200 字: '[\n  {\n    "index": 0,\n    "summary": "Magnitude是一个开源推理引擎，可以在您的硬件上运行强大的开源模型。",\n    "tldr": "Magnitude使您能够在现有硬件上运行大型开源模型。",\n    "category": "AI基础设施",\n    "keywords": ["模型推理", "跨平台", "GPU加速", "SSD加速", "模'）: LLM 返回不是合法 JSON: Unterminated string starting at: line 39 column 16 (char 2498)</li><li>解析失败（原始返回前 200 字: '[\n  {\n    "index": 0,\n    "summary": "一个集成了聊天、图像和视频生成以及代码代理的本地AI工作室应用。",\n    "tldr": "本地AI工作室，无需云服务。",\n    "category": "AI基础设施",\n    "keywords": ["AI工作室", "本地AI", "聊天", "图像生成", "视频生成", "代码代理"],\n    "r'）: LLM 返回不是合法 JSON: Unterminated string starting at: line 38 column 23 (char 2570)</li><li>解析失败（原始返回前 200 字: '[\n  {\n    "index": 0,\n    "summary": "收集了众多品牌设计系统的 DESIGN.md 文件，用于生成与设计语言一致的 UI。",\n    "tldr": "通过 DESIGN.md 文件快速生成与设计语言一致的 UI。",\n    "category": "前端",\n    "keywords": ["DESIGN.md", "设计系统", "UI 生成", "'）: LLM 返回不是合法 JSON: Unterminated string starting at: line 38 column 23 (char 2269)</li><li>解析失败（原始返回前 200 字: '[\n  {\n    "index": 0,\n    "summary": "Cursor 插件规范和官方插件",\n    "tldr": "Cursor 插件提供丰富的开发者工具和 SaaS 产品插件",\n    "category": "DevOps",\n    "keywords": ["Cursor", "插件", "开发者工具", "SaaS"],\n    "related": ["Git'）: LLM 返回不是合法 JSON: Unterminated string starting at: line 38 column 23 (char 2494)</li><li>解析失败（原始返回前 200 字: '[\n  {\n    "index": 0,\n    "summary": "支持Web客户端访问的轻量级跨平台远程桌面软件。",\n    "tldr": "轻量级跨平台远程桌面软件，支持Web访问。",\n    "category": "其他",\n    "keywords": ["远程桌面", "Web客户端", "轻量级", "跨平台"],\n    "related": ["TeamViewe'）: LLM 返回不是合法 JSON: Unterminated string starting at: line 39 column 16 (char 2467)</li></ul></div>
+</main>
+</div>
+<script>
+mermaid.initialize({ startOnLoad: true, theme: 'default', flowchart: { curve: 'basis' } });
+window.addEventListener('scroll', function(){var links=document.querySelectorAll('.sidebar a'),cur=null;links.forEach(function(l){var id=l.getAttribute('href').slice(1);var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<120)cur=l;});links.forEach(function(l){l.classList.remove('active');});if(cur)cur.classList.add('active');});
+</script>
+</body>
+</html>
