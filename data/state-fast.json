@@ -1,11 +1,7 @@
 {
   "http_cache": {
     "/repos/vllm-project/vllm?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"15dfbaf9b94d97b1d67c4c1c73a6eb18931651fbb4115fa63e8d2f51be93174a\"",
-=======
       "etag": "W/\"a926c54262e423a2848eca120bd6676e609ee0151fae4983efb2bcff22d97ac9\"",
->>>>>>> Stashed changes
       "json": {
         "id": 599547518,
         "node_id": "R_kgDOI7xefg",
@@ -74,11 +70,7 @@
         "releases_url": "https://api.github.com/repos/vllm-project/vllm/releases{/id}",
         "deployments_url": "https://api.github.com/repos/vllm-project/vllm/deployments",
         "created_at": "2023-02-09T11:23:20Z",
-<<<<<<< Updated upstream
-        "updated_at": "2026-12-10T10:30:45Z",
-=======
         "updated_at": "2026-12-10T10:11:35Z",
->>>>>>> Stashed changes
         "pushed_at": "2026-12-10T10:24:57Z",
         "git_url": "git://github.com/vllm-project/vllm.git",
         "ssh_url": "git@github.com:vllm-project/vllm.git",
@@ -99,11 +91,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-<<<<<<< Updated upstream
-        "open_issues_count": 12169,
-=======
         "open_issues_count": 12166,
->>>>>>> Stashed changes
         "license": {
           "key": "apache-2.0",
           "name": "Apache License 2.0",
@@ -139,15 +127,9 @@
           "transformer"
         ],
         "visibility": "public",
-<<<<<<< Updated upstream
-        "forks": 25986,
-        "open_issues": 12169,
-        "watchers": 98588,
-=======
         "forks": 25985,
         "open_issues": 12166,
         "watchers": 98587,
->>>>>>> Stashed changes
         "default_branch": "main",
         "permissions": {
           "admin": false,
@@ -179,20 +161,12 @@
           "user_view_type": "public",
           "site_admin": false
         },
-<<<<<<< Updated upstream
-        "network_count": 25986,
-=======
         "network_count": 25985,
->>>>>>> Stashed changes
         "subscribers_count": 621
       }
     },
     "/repos/vllm-project/vllm/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"8d451d3b5d74fa5007576adbecbed59531a31d2ab4c7054a2b253b8d5a6ff13b\"",
-=======
       "etag": "W/\"1b144b238f5ca4d3ab9987f4cec8faa96c16cfada3e15277bf7243ed4cfde135\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/vllm-project/vllm/releases/473604175",
         "assets_url": "https://api.github.com/repos/vllm-project/vllm/releases/473604175/assets",
@@ -524,11 +498,7 @@
       }
     },
     "/repos/ollama/ollama?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"c4baf235f04ef6b5bfaa63d86c46355c86a3b32ff35b190076d02b43d8f22ef5\"",
-=======
       "etag": "W/\"3f61c0745fb7359943d349d98a242e9fd4f1716fa2ada2cab211dbdb7cf7e1d7\"",
->>>>>>> Stashed changes
       "json": {
         "id": 658928958,
         "node_id": "R_kgDOJ0Z1Pg",
@@ -597,11 +567,7 @@
         "releases_url": "https://api.github.com/repos/ollama/ollama/releases{/id}",
         "deployments_url": "https://api.github.com/repos/ollama/ollama/deployments",
         "created_at": "2023-06-26T19:39:32Z",
-<<<<<<< Updated upstream
-        "updated_at": "2026-12-10T10:31:36Z",
-=======
         "updated_at": "2026-12-10T10:26:05Z",
->>>>>>> Stashed changes
         "pushed_at": "2026-12-10T04:16:02Z",
         "git_url": "git://github.com/ollama/ollama.git",
         "ssh_url": "git@github.com:ollama/ollama.git",
@@ -609,13 +575,8 @@
         "svn_url": "https://github.com/ollama/ollama",
         "homepage": "https://ollama.com",
         "size": 100835,
-<<<<<<< Updated upstream
-        "stargazers_count": 189810,
-        "watchers_count": 189810,
-=======
         "stargazers_count": 189808,
         "watchers_count": 189808,
->>>>>>> Stashed changes
         "language": "Go",
         "has_issues": true,
         "has_projects": false,
@@ -659,11 +620,7 @@
         "visibility": "public",
         "forks": 19503,
         "open_issues": 5054,
-<<<<<<< Updated upstream
-        "watchers": 189810,
-=======
         "watchers": 189808,
->>>>>>> Stashed changes
         "default_branch": "main",
         "permissions": {
           "admin": false,
@@ -700,11 +657,7 @@
       }
     },
     "/repos/ollama/ollama/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"2033b4c226d14839a04aa40f2ed60673764a1d48253f53a1f4ac7407f9fef3e2\"",
-=======
       "etag": "W/\"d9f9e04e6ae0523e7f9e29ed34b7b612c629e9faaad7d2ecff851c6c08c12646\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/ollama/ollama/releases/468643389",
         "assets_url": "https://api.github.com/repos/ollama/ollama/releases/468643389/assets",
@@ -774,11 +727,7 @@
             "state": "uploaded",
             "size": 23242,
             "digest": "sha256:0181d1cdce7a2035dfda368dc6ac25571fe73c0617128059f0dc44adc8f1ccda",
-<<<<<<< Updated upstream
-            "download_count": 109491,
-=======
             "download_count": 109392,
->>>>>>> Stashed changes
             "created_at": "2026-12-04T05:01:21Z",
             "updated_at": "2026-12-04T05:01:22Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.21/install.ps1"
@@ -814,11 +763,7 @@
             "state": "uploaded",
             "size": 15993,
             "digest": "sha256:17659c2456c9e65a3b11056b76da51774911cb822f47bf44f7f3ecc0c40528a8",
-<<<<<<< Updated upstream
-            "download_count": 204108,
-=======
             "download_count": 203869,
->>>>>>> Stashed changes
             "created_at": "2026-12-04T05:01:22Z",
             "updated_at": "2026-12-04T05:01:23Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.21/install.sh"
@@ -854,11 +799,7 @@
             "state": "uploaded",
             "size": 191122583,
             "digest": "sha256:f6eb3742fafa6ed9bfe337ddcb8047a4fc369bb75f4eb4097761624e19c012ac",
-<<<<<<< Updated upstream
-            "download_count": 19997,
-=======
             "download_count": 19981,
->>>>>>> Stashed changes
             "created_at": "2026-12-04T05:01:13Z",
             "updated_at": "2026-12-04T05:01:21Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.21/ollama-darwin.tgz"
@@ -894,11 +835,7 @@
             "state": "uploaded",
             "size": 234230189,
             "digest": "sha256:b5e12ce96e2d391271a1561d03a486b91691e96fd32d232c20d638fcdb509077",
-<<<<<<< Updated upstream
-            "download_count": 1068919,
-=======
             "download_count": 1067750,
->>>>>>> Stashed changes
             "created_at": "2026-12-04T05:01:08Z",
             "updated_at": "2026-12-04T05:01:16Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.21/Ollama-darwin.zip"
@@ -970,11 +907,7 @@
             "state": "uploaded",
             "size": 1065522926,
             "digest": "sha256:84e990b5d562ae4dee488353e5fa3de92e8a4e7ab9da92380b3211598e83c304",
-<<<<<<< Updated upstream
-            "download_count": 17648,
-=======
             "download_count": 17630,
->>>>>>> Stashed changes
             "created_at": "2026-12-04T05:01:15Z",
             "updated_at": "2026-12-04T05:02:01Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.21/ollama-linux-amd64-rocm.tar.zst"
@@ -1010,11 +943,7 @@
             "state": "uploaded",
             "size": 1678084821,
             "digest": "sha256:cd138f8e33433ad7d5c227859e7dc04f6333e69fb1ad1729da5d972602064d7b",
-<<<<<<< Updated upstream
-            "download_count": 214728,
-=======
             "download_count": 214477,
->>>>>>> Stashed changes
             "created_at": "2026-12-04T05:01:16Z",
             "updated_at": "2026-12-04T05:02:47Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.21/ollama-linux-amd64.tar.zst"
@@ -1086,11 +1015,7 @@
             "state": "uploaded",
             "size": 1736527046,
             "digest": "sha256:3c1ea88ea926ff2996ded5d2062a4fca3cccde198b2b3997603b10d121a8be67",
-<<<<<<< Updated upstream
-            "download_count": 23913,
-=======
             "download_count": 23889,
->>>>>>> Stashed changes
             "created_at": "2026-12-04T05:01:18Z",
             "updated_at": "2026-12-04T05:03:14Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.21/ollama-linux-arm64.tar.zst"
@@ -1162,11 +1087,7 @@
             "state": "uploaded",
             "size": 281913360,
             "digest": "sha256:566287d0ea32176ce698e41c793bc9438d929a1cba0b5ae6692751add98a4063",
-<<<<<<< Updated upstream
-            "download_count": 5246,
-=======
             "download_count": 5242,
->>>>>>> Stashed changes
             "created_at": "2026-12-04T05:01:11Z",
             "updated_at": "2026-12-04T05:01:20Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.21/ollama-windows-amd64-rocm.zip"
@@ -1202,11 +1123,7 @@
             "state": "uploaded",
             "size": 1742541101,
             "digest": "sha256:fa72024c5efea1161a595d09838e045f2a100feb8ab0c01f4d5b3c9d92c64130",
-<<<<<<< Updated upstream
-            "download_count": 107293,
-=======
             "download_count": 107186,
->>>>>>> Stashed changes
             "created_at": "2026-12-04T05:01:11Z",
             "updated_at": "2026-12-04T05:02:19Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.21/ollama-windows-amd64.zip"
@@ -1242,11 +1159,7 @@
             "state": "uploaded",
             "size": 463099856,
             "digest": "sha256:6cd6e85c7a18a6d18bd16e0396bb920c8edadbdeda35b8cb021b8c4eb05a5d66",
-<<<<<<< Updated upstream
-            "download_count": 2547,
-=======
             "download_count": 2544,
->>>>>>> Stashed changes
             "created_at": "2026-12-04T05:01:12Z",
             "updated_at": "2026-12-04T05:01:28Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.21/ollama-windows-arm64.zip"
@@ -1282,11 +1195,7 @@
             "state": "uploaded",
             "size": 234932411,
             "digest": "sha256:12f28fe99b7ad87c7cf565fe046f28bc6263c334a324ca799f9ac538fbcff321",
-<<<<<<< Updated upstream
-            "download_count": 42039,
-=======
             "download_count": 42000,
->>>>>>> Stashed changes
             "created_at": "2026-12-04T05:01:20Z",
             "updated_at": "2026-12-04T05:01:30Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.21/Ollama.dmg"
@@ -1322,11 +1231,7 @@
             "state": "uploaded",
             "size": 2027628024,
             "digest": "sha256:613c3d713a2b2e40a24782a96a36748260e147c847d7be2d38a1666752db5cd2",
-<<<<<<< Updated upstream
-            "download_count": 1297890,
-=======
             "download_count": 1296428,
->>>>>>> Stashed changes
             "created_at": "2026-12-04T05:01:19Z",
             "updated_at": "2026-12-04T05:02:33Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.21/OllamaSetup.exe"
@@ -1362,11 +1267,7 @@
             "state": "uploaded",
             "size": 1368,
             "digest": "sha256:cf145626ee790b61dd1bfc468a3e3573399a33d6fb82ba1284fd160aed331724",
-<<<<<<< Updated upstream
-            "download_count": 20449,
-=======
             "download_count": 20432,
->>>>>>> Stashed changes
             "created_at": "2026-12-04T05:03:15Z",
             "updated_at": "2026-12-04T05:03:16Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.21/sha256sum.txt"
@@ -1412,11 +1313,7 @@
       }
     },
     "/repos/langchain-ai/langchain?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"c3bafdc2de6f2e0c3344d56e547bab57d4700cc8a8c409255b05783503aa2a2c\"",
-=======
       "etag": "W/\"b3036c2feab4c2a7c0a7855f6186de99fd1a20ef7d9e9c56a7634bb620bc365f\"",
->>>>>>> Stashed changes
       "json": {
         "id": 552661142,
         "node_id": "R_kgDOIPDwlg",
@@ -1581,11 +1478,7 @@
       }
     },
     "/repos/langchain-ai/langchain/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"d46a89f3b7b76629bca1b4200ea2538ecc0361cf4f81452b3023e2b5ab0da9dd\"",
-=======
       "etag": "W/\"b0fc5fd296719b703d32462560685706b32cbbafe6b5b0680a2e437eef7a67ef\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/langchain-ai/langchain/releases/475711881",
         "assets_url": "https://api.github.com/repos/langchain-ai/langchain/releases/475711881/assets",
@@ -1724,11 +1617,7 @@
       }
     },
     "/repos/huggingface/transformers?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"ab22e74c543e2362c495dd007939a4d5fefe903b9b94a8fe05314ee9c50c6980\"",
-=======
       "etag": "W/\"5d8afae5ebba3bb9a960e6b7aab9d0baca4e5172127e6da85243c9b382f7817c\"",
->>>>>>> Stashed changes
       "json": {
         "id": 155220641,
         "node_id": "MDEwOlJlcG9zaXRvcnkxNTUyMjA2NDE=",
@@ -1798,11 +1687,7 @@
         "deployments_url": "https://api.github.com/repos/huggingface/transformers/deployments",
         "created_at": "2018-10-29T13:56:00Z",
         "updated_at": "2026-12-10T10:25:58Z",
-<<<<<<< Updated upstream
-        "pushed_at": "2026-12-10T10:31:57Z",
-=======
         "pushed_at": "2026-12-10T10:23:12Z",
->>>>>>> Stashed changes
         "git_url": "git://github.com/huggingface/transformers.git",
         "ssh_url": "git@github.com:huggingface/transformers.git",
         "clone_url": "https://github.com/huggingface/transformers.git",
@@ -1822,11 +1707,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-<<<<<<< Updated upstream
-        "open_issues_count": 1284,
-=======
         "open_issues_count": 1281,
->>>>>>> Stashed changes
         "license": {
           "key": "apache-2.0",
           "name": "Apache License 2.0",
@@ -1862,11 +1743,7 @@
         ],
         "visibility": "public",
         "forks": 35445,
-<<<<<<< Updated upstream
-        "open_issues": 1284,
-=======
         "open_issues": 1281,
->>>>>>> Stashed changes
         "watchers": 169752,
         "default_branch": "main",
         "permissions": {
@@ -1904,11 +1781,7 @@
       }
     },
     "/repos/huggingface/transformers/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"7e8ede8c5f7e8be5a15a2ac8d2cf89eb6d992dbf8d4ff8fc8f7e1c1388872168\"",
-=======
       "etag": "W/\"0816499bfa1f1bfb7a57ef30d52567a4f8f670e517d8fb78ac51b777e6091248\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/huggingface/transformers/releases/472603638",
         "assets_url": "https://api.github.com/repos/huggingface/transformers/releases/472603638/assets",
@@ -1987,11 +1860,7 @@
       }
     },
     "/repos/modelscope/modelscope?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"805d7d70153912e46f04b3299a592a7fd7d1215683000a4deb7619eddb5650b6\"",
-=======
       "etag": "W/\"59361dedcdcfa11a45e679d2c81364a283f7afe8a64b60bbcc9208242a861ab7\"",
->>>>>>> Stashed changes
       "json": {
         "id": 517552648,
         "node_id": "R_kgDOHtk6CA",
@@ -2144,11 +2013,7 @@
       }
     },
     "/repos/modelscope/modelscope/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"14691166afff871fdd22f8a0d9f9f60014bae093871a69c64a6b720365b06f1b\"",
-=======
       "etag": "W/\"427321262e661dd7d79577ee907e627af6f84712d60d5c4185e63bfa37bc7096\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/modelscope/modelscope/releases/438952240",
         "assets_url": "https://api.github.com/repos/modelscope/modelscope/releases/438952240/assets",
@@ -2271,11 +2136,7 @@
       "json": []
     },
     "/repos/sgl-project/sglang?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"943a48530c02b5bb085e377687c2e4081a7c32da98c749dfaf54334f4b869a16\"",
-=======
       "etag": "W/\"c33da3d3a0705d08811c7e1792b8b2221e09b8ff73b71cfb5e3e940bfa159f33\"",
->>>>>>> Stashed changes
       "json": {
         "id": 740303686,
         "node_id": "R_kgDOLCAjRg",
@@ -2361,19 +2222,11 @@
         "has_wiki": false,
         "has_pages": false,
         "has_discussions": true,
-<<<<<<< Updated upstream
-        "forks_count": 11393,
-        "mirror_url": null,
-        "archived": false,
-        "disabled": false,
-        "open_issues_count": 8368,
-=======
         "forks_count": 11392,
         "mirror_url": null,
         "archived": false,
         "disabled": false,
         "open_issues_count": 8365,
->>>>>>> Stashed changes
         "license": {
           "key": "apache-2.0",
           "name": "Apache License 2.0",
@@ -2407,13 +2260,8 @@
           "wan"
         ],
         "visibility": "public",
-<<<<<<< Updated upstream
-        "forks": 11393,
-        "open_issues": 8368,
-=======
         "forks": 11392,
         "open_issues": 8365,
->>>>>>> Stashed changes
         "watchers": 39649,
         "default_branch": "main",
         "permissions": {
@@ -2446,20 +2294,12 @@
           "user_view_type": "public",
           "site_admin": false
         },
-<<<<<<< Updated upstream
-        "network_count": 11393,
-=======
         "network_count": 11392,
->>>>>>> Stashed changes
         "subscribers_count": 184
       }
     },
     "/repos/sgl-project/sglang/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"902cf60f968a9c393a8b80279054a9a3c64db1d3ca3a04e1e6987e7b94f5652f\"",
-=======
       "etag": "W/\"4a9d34564be66d0eb2b8b444411fe58563c4bbfec9dd7f137a0c5b5e169b34f1\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/sgl-project/sglang/releases/469786259",
         "assets_url": "https://api.github.com/repos/sgl-project/sglang/releases/469786259/assets",
@@ -2537,11 +2377,7 @@
       }
     },
     "/repos/ggml-org/llama.cpp?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"cea50e4dfcb825acaadecc3ca0c1cfe6d11df3427ced319d4b7ce6e6922ab5b7\"",
-=======
       "etag": "W/\"6e91549d9afc3ab8928bbd2d7588102377c847c0dada2549bbc5bf4f7d7cc74e\"",
->>>>>>> Stashed changes
       "json": {
         "id": 612354784,
         "node_id": "R_kgDOJH_K4A",
@@ -2610,11 +2446,7 @@
         "releases_url": "https://api.github.com/repos/ggml-org/llama.cpp/releases{/id}",
         "deployments_url": "https://api.github.com/repos/ggml-org/llama.cpp/deployments",
         "created_at": "2023-03-10T18:58:00Z",
-<<<<<<< Updated upstream
-        "updated_at": "2026-12-10T10:32:24Z",
-=======
         "updated_at": "2026-12-10T10:23:41Z",
->>>>>>> Stashed changes
         "pushed_at": "2026-12-10T10:24:06Z",
         "git_url": "git://github.com/ggml-org/llama.cpp.git",
         "ssh_url": "git@github.com:ggml-org/llama.cpp.git",
@@ -2622,13 +2454,8 @@
         "svn_url": "https://github.com/ggml-org/llama.cpp",
         "homepage": "https://llama.app",
         "size": 548004,
-<<<<<<< Updated upstream
-        "stargazers_count": 138528,
-        "watchers_count": 138528,
-=======
         "stargazers_count": 138526,
         "watchers_count": 138526,
->>>>>>> Stashed changes
         "language": "C++",
         "has_issues": true,
         "has_projects": true,
@@ -2659,11 +2486,7 @@
         "visibility": "public",
         "forks": 26952,
         "open_issues": 2996,
-<<<<<<< Updated upstream
-        "watchers": 138528,
-=======
         "watchers": 138526,
->>>>>>> Stashed changes
         "default_branch": "master",
         "permissions": {
           "admin": false,
@@ -2700,11 +2523,7 @@
       }
     },
     "/repos/ggml-org/llama.cpp/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"9b60b1e7f491239616a5bfd0d2b0d3ed81d1339683540f06f9f6f8810d71f07c\"",
-=======
       "etag": "W/\"e5b86edcc9a86e7b6f38e869363f833267486611ee57f6119c5799d0c9117e85\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/ggml-org/llama.cpp/releases/468867750",
         "assets_url": "https://api.github.com/repos/ggml-org/llama.cpp/releases/468867750/assets",
@@ -2774,11 +2593,7 @@
             "state": "uploaded",
             "size": 7,
             "digest": "sha256:309288df91dc128bd9512ef5e754a11c08f2adf3fc2b9dbd5da345f1a666b847",
-<<<<<<< Updated upstream
-            "download_count": 51135,
-=======
             "download_count": 51060,
->>>>>>> Stashed changes
             "created_at": "2026-12-04T08:21:50Z",
             "updated_at": "2026-12-04T08:21:50Z",
             "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/v1.1.1/nightly-tag.txt"
@@ -2823,11 +2638,7 @@
       }
     },
     "/repos/lm-sys/FastChat?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"306df2a759356ab1779c1da894d5f53b85c6445f8a88616a8c809a123b572c65\"",
-=======
       "etag": "W/\"47c9136aae6ed1896a49c6507a566e98cdffadb91bd10772438ff94a751af834\"",
->>>>>>> Stashed changes
       "json": {
         "id": 615882673,
         "node_id": "R_kgDOJLWfsQ",
@@ -2971,11 +2782,7 @@
       }
     },
     "/repos/lm-sys/FastChat/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"7df7d926fe25f672631ba052f27305d81813f3a22a473f09889ef461d825115b\"",
-=======
       "etag": "W/\"fc54c0ecac3042246ad090924e0aec44598ad55b1d0295376ff1149d47555c58\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/lm-sys/FastChat/releases/141537910",
         "assets_url": "https://api.github.com/repos/lm-sys/FastChat/releases/141537910/assets",
@@ -3054,11 +2861,7 @@
       }
     },
     "/repos/pytorch/pytorch?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"694eb00466e327d348a61e635c2d3bf4ca8f9105eb6dbb60026369e47b118e9a\"",
-=======
       "etag": "W/\"24819d403f1bd81feb4537fcc4c99f9ad0d7d60e3274ce98ce68a4d23595d36a\"",
->>>>>>> Stashed changes
       "json": {
         "id": 65600975,
         "node_id": "MDEwOlJlcG9zaXRvcnk2NTYwMDk3NQ==",
@@ -3148,11 +2951,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-<<<<<<< Updated upstream
-        "open_issues_count": 19326,
-=======
         "open_issues_count": 19325,
->>>>>>> Stashed changes
         "license": {
           "key": "other",
           "name": "Other",
@@ -3176,13 +2975,8 @@
           "tensor"
         ],
         "visibility": "public",
-<<<<<<< Updated upstream
-        "forks": 30731,
-        "open_issues": 19326,
-=======
         "forks": 30730,
         "open_issues": 19325,
->>>>>>> Stashed changes
         "watchers": 105981,
         "default_branch": "main",
         "permissions": {
@@ -3220,11 +3014,7 @@
       }
     },
     "/repos/pytorch/pytorch/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"9d274e719cab435ee4d48534cb00871778264468dc5a704f3e8ba7c81d375bd6\"",
-=======
       "etag": "W/\"0e0843caeaacf5a5de9fab96644cfdb597aa8ecc8601a926b975ff7bc6e0016f\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/pytorch/pytorch/releases/426958393",
         "assets_url": "https://api.github.com/repos/pytorch/pytorch/releases/426958393/assets",
@@ -3375,11 +3165,7 @@
       }
     },
     "/repos/tensorflow/tensorflow?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"56eed8320d78e3007825f769f03d8c02b6eec3a7f8f1219da54e88089634a767\"",
-=======
       "etag": "W/\"ec3ecb92e4f0d11dfc3c303af7d7f9b1401cdf730918409965d8482a0a90b3ec\"",
->>>>>>> Stashed changes
       "json": {
         "id": 45717250,
         "node_id": "MDEwOlJlcG9zaXRvcnk0NTcxNzI1MA==",
@@ -3449,11 +3235,7 @@
         "deployments_url": "https://api.github.com/repos/tensorflow/tensorflow/deployments",
         "created_at": "2015-11-07T01:19:20Z",
         "updated_at": "2026-12-10T10:21:37Z",
-<<<<<<< Updated upstream
-        "pushed_at": "2026-12-10T10:31:48Z",
-=======
         "pushed_at": "2026-12-10T09:59:04Z",
->>>>>>> Stashed changes
         "git_url": "git://github.com/tensorflow/tensorflow.git",
         "ssh_url": "git@github.com:tensorflow/tensorflow.git",
         "clone_url": "https://github.com/tensorflow/tensorflow.git",
@@ -3545,11 +3327,7 @@
       }
     },
     "/repos/tensorflow/tensorflow/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"97a3838cbfffdabb69600afbf344a6088551f4ee658752c80c906e4a53761d06\"",
-=======
       "etag": "W/\"7722558ba8389556891abdffc25e381d0105f154889823356da4c2762d1a7880\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/tensorflow/tensorflow/releases/463747531",
         "assets_url": "https://api.github.com/repos/tensorflow/tensorflow/releases/463747531/assets",
@@ -3627,11 +3405,7 @@
       }
     },
     "/repos/apache/mxnet?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"80b3428ad9e5822458fd16b627a9fc51e88ba6a00593d5b4c843cbb20df64cab\"",
-=======
       "etag": "W/\"0000db8a9633ab5434d78f0a9a2cd239015e4f6df82a0d1dfd6819355ec88951\"",
->>>>>>> Stashed changes
       "json": {
         "id": 34864402,
         "node_id": "MDEwOlJlcG9zaXRvcnkzNDg2NDQwMg==",
@@ -3777,11 +3551,7 @@
       }
     },
     "/repos/apache/mxnet/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"8b55d126b64c6c38ee7cf43bd519a366d2b5b28520888f522c4b8b103815c2d6\"",
-=======
       "etag": "W/\"615a45535695d5ba494828a37a836275c0003463b7e021c1cb49c2b5759d611e\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/apache/mxnet/releases/66513131",
         "assets_url": "https://api.github.com/repos/apache/mxnet/releases/66513131/assets",
@@ -3847,11 +3617,7 @@
       }
     },
     "/repos/jax-ml/jax?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"3b693ed081643dbd45083a7da117b58b1802cedc9820412116b2b54396e3858c\"",
-=======
       "etag": "W/\"ba6a304d3a1670f3c50401c6527171c7571a65821b0acea3bbf6312e7c799952\"",
->>>>>>> Stashed changes
       "json": {
         "id": 154739597,
         "node_id": "MDEwOlJlcG9zaXRvcnkxNTQ3Mzk1OTc=",
@@ -4003,11 +3769,7 @@
       }
     },
     "/repos/jax-ml/jax/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"362d046fa090996f20ddae30c880aa1caf75b5e2e12403e964546abd5bb9a404\"",
-=======
       "etag": "W/\"3ab9f3674a0e892b023d8d5075f10565ad1728bceca88328fd66a7c2c7515351\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/jax-ml/jax/releases/450071758",
         "assets_url": "https://api.github.com/repos/jax-ml/jax/releases/450071758/assets",
@@ -4085,11 +3847,7 @@
       }
     },
     "/repos/kubernetes/kubernetes?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"c2a93e70fd92312d1e00f33be8b385e2f87008e71f8c6facbbad0fd3fc619aa8\"",
-=======
       "etag": "W/\"8cdb17af4d35710a9cf27e56173dc019fd211ca0134a7c8c310df8b8364ddf70\"",
->>>>>>> Stashed changes
       "json": {
         "id": 20580498,
         "node_id": "MDEwOlJlcG9zaXRvcnkyMDU4MDQ5OA==",
@@ -4158,11 +3916,7 @@
         "releases_url": "https://api.github.com/repos/kubernetes/kubernetes/releases{/id}",
         "deployments_url": "https://api.github.com/repos/kubernetes/kubernetes/deployments",
         "created_at": "2014-06-06T22:56:04Z",
-<<<<<<< Updated upstream
-        "updated_at": "2026-12-10T10:29:55Z",
-=======
         "updated_at": "2026-12-10T10:11:01Z",
->>>>>>> Stashed changes
         "pushed_at": "2026-12-10T05:33:14Z",
         "git_url": "git://github.com/kubernetes/kubernetes.git",
         "ssh_url": "git@github.com:kubernetes/kubernetes.git",
@@ -4170,13 +3924,8 @@
         "svn_url": "https://github.com/kubernetes/kubernetes",
         "homepage": "https://kubernetes.io",
         "size": 1569594,
-<<<<<<< Updated upstream
-        "stargazers_count": 128935,
-        "watchers_count": 128935,
-=======
         "stargazers_count": 128934,
         "watchers_count": 128934,
->>>>>>> Stashed changes
         "language": "Go",
         "has_issues": true,
         "has_projects": true,
@@ -4210,11 +3959,7 @@
         "visibility": "public",
         "forks": 45085,
         "open_issues": 3447,
-<<<<<<< Updated upstream
-        "watchers": 128935,
-=======
         "watchers": 128934,
->>>>>>> Stashed changes
         "default_branch": "master",
         "permissions": {
           "admin": false,
@@ -4251,11 +3996,7 @@
       }
     },
     "/repos/kubernetes/kubernetes/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"408b47dda2641cbb19d594ed7b6f75cec0981cfb99cc8dff2e6b9aef875bd074\"",
-=======
       "etag": "W/\"cee4f72f8b4ac766419d5346f40857980e5f7c8b24acedad1ff5e8a8e9cda29a\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/kubernetes/kubernetes/releases/474516990",
         "assets_url": "https://api.github.com/repos/kubernetes/kubernetes/releases/474516990/assets",
@@ -4333,11 +4074,7 @@
       }
     },
     "/repos/envoyproxy/envoy?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"4fb0ea07c00715aed6bb48859952f2a272c6b22fdc555fdf3a57da494d542a92\"",
-=======
       "etag": "W/\"6db03c2b972aa0580992abe84e81edd93434e9af9abcd1cc7430df970f6597f7\"",
->>>>>>> Stashed changes
       "json": {
         "id": 65214191,
         "node_id": "MDEwOlJlcG9zaXRvcnk2NTIxNDE5MQ==",
@@ -4490,11 +4227,7 @@
       }
     },
     "/repos/envoyproxy/envoy/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"f485dfdb8e391ed5f4b370399572935abf2c0281e1e846c111136310148997c9\"",
-=======
       "etag": "W/\"8065e52fe8278f7e03c2db4c37f76e6b7f5ee25e03a79ff03abfe2d8f08ce011\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/envoyproxy/envoy/releases/424953653",
         "assets_url": "https://api.github.com/repos/envoyproxy/envoy/releases/424953653/assets",
@@ -4636,11 +4369,7 @@
             "state": "uploaded",
             "size": 103837096,
             "digest": "sha256:b9d6d1e06dd5838a3506de9f4deebad3de9a2ce6cadb87cd76222ca286213baf",
-<<<<<<< Updated upstream
-            "download_count": 18304,
-=======
             "download_count": 18288,
->>>>>>> Stashed changes
             "created_at": "2026-10-27T01:51:59Z",
             "updated_at": "2026-10-27T01:52:03Z",
             "browser_download_url": "https://github.com/envoyproxy/envoy/releases/download/v1.40.2/envoy-1.40.2-linux-aarch_64"
@@ -4676,11 +4405,7 @@
             "state": "uploaded",
             "size": 106860504,
             "digest": "sha256:1d64506e25c1844f146162ddb2ece7010fa4e784faddb40a079021491f1f03cc",
-<<<<<<< Updated upstream
-            "download_count": 74216,
-=======
             "download_count": 74184,
->>>>>>> Stashed changes
             "created_at": "2026-10-27T01:52:00Z",
             "updated_at": "2026-10-27T01:52:05Z",
             "browser_download_url": "https://github.com/envoyproxy/envoy/releases/download/v1.40.2/envoy-1.40.2-linux-x86_64"
@@ -4797,11 +4522,7 @@
       }
     },
     "/repos/istio/istio?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"c0080958926733ec91501f8c373e333c0f15dc540754f886ff7c2f796430df2e\"",
-=======
       "etag": "W/\"8b31b1335ba0825c63b6b1cfbd59d5b77f1eeb2106ba53b5fc67f359e0c5ad59\"",
->>>>>>> Stashed changes
       "json": {
         "id": 74175805,
         "node_id": "MDEwOlJlcG9zaXRvcnk3NDE3NTgwNQ==",
@@ -4891,11 +4612,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-<<<<<<< Updated upstream
-        "open_issues_count": 525,
-=======
         "open_issues_count": 524,
->>>>>>> Stashed changes
         "license": {
           "key": "apache-2.0",
           "name": "Apache License 2.0",
@@ -4928,11 +4645,7 @@
         ],
         "visibility": "public",
         "forks": 8479,
-<<<<<<< Updated upstream
-        "open_issues": 525,
-=======
         "open_issues": 524,
->>>>>>> Stashed changes
         "watchers": 38574,
         "default_branch": "master",
         "permissions": {
@@ -4970,11 +4683,7 @@
       }
     },
     "/repos/istio/istio/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"a6545366c981127f948dd5fa328c65259d695558dbfc57919fb21bea422f7252\"",
-=======
       "etag": "W/\"bdc3524727cda8ea7cc8c2989ea1a761bdcd88489e4e6915532146cbe5fa6ee8\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/istio/istio/releases/466481694",
         "assets_url": "https://api.github.com/repos/istio/istio/releases/466481694/assets",
@@ -5044,11 +4753,7 @@
             "state": "uploaded",
             "size": 30873601,
             "digest": "sha256:8bacf029d2aa34503d0af3ed90e4fb1d2721d461840aa4557c0e858a0e3abb50",
-<<<<<<< Updated upstream
-            "download_count": 3748,
-=======
             "download_count": 3741,
->>>>>>> Stashed changes
             "created_at": "2026-12-02T15:06:45Z",
             "updated_at": "2026-12-02T15:06:46Z",
             "browser_download_url": "https://github.com/istio/istio/releases/download/1.32.1/istio-1.32.1-linux-amd64.tar.gz"
@@ -5984,11 +5689,7 @@
             "state": "uploaded",
             "size": 28559402,
             "digest": "sha256:f4d6748e7f01dca0317dc1af9c37bbc00132006637829ea450ce9132ba68b92c",
-<<<<<<< Updated upstream
-            "download_count": 318,
-=======
             "download_count": 317,
->>>>>>> Stashed changes
             "created_at": "2026-12-02T15:07:33Z",
             "updated_at": "2026-12-02T15:07:34Z",
             "browser_download_url": "https://github.com/istio/istio/releases/download/1.32.1/istioctl-1.32.1-osx-arm64.tar.gz"
@@ -6285,11 +5986,7 @@
       }
     },
     "/repos/redis/redis?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"d3742fe8583b5d638f583121315f4259eb791340b1cde7b14b26332517cf623b\"",
-=======
       "etag": "W/\"010cf924caf58647f16813e74f54a8647539e4f27505bd7eaf6baa305a05618a\"",
->>>>>>> Stashed changes
       "json": {
         "id": 156018,
         "node_id": "MDEwOlJlcG9zaXRvcnkxNTYwMTg=",
@@ -6454,11 +6151,7 @@
       }
     },
     "/repos/redis/redis/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"253256a4fb16b7189a32b570c05edca667f4312a682d79762435b1c880b0c001\"",
-=======
       "etag": "W/\"290f9fa00c60d34ac3a1c822dbe352ec51ae2832e7e1cc7ca2a7b325abc3dd32\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/redis/redis/releases/473368082",
         "assets_url": "https://api.github.com/repos/redis/redis/releases/473368082/assets",
@@ -6573,11 +6266,7 @@
       }
     },
     "/repos/valkey-io/valkey?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"2713cc53b0c8aca93ccdde586f1314af24d8c4815cef71ddf8dea664b2b7603b\"",
-=======
       "etag": "W/\"db418550c2fb286f2adb8d5c872d45c96b34cdac61a15d37711a82a9274016ac\"",
->>>>>>> Stashed changes
       "json": {
         "id": 775743011,
         "node_id": "R_kgDOLjzmIw",
@@ -6730,11 +6419,7 @@
       }
     },
     "/repos/valkey-io/valkey/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"6e626020cdaf453a99c4990d854be25d23ee67709d37e50b7504eee47a809707\"",
-=======
       "etag": "W/\"515ff4bb7d4db70feeb52ab704b72747c8f5fb45a8364383e54abebf6c99e001\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/valkey-io/valkey/releases/474610064",
         "assets_url": "https://api.github.com/repos/valkey-io/valkey/releases/474610064/assets",
@@ -6813,11 +6498,7 @@
       }
     },
     "/repos/mongodb/mongo?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"dc0f7ac2a315504e63593bb7387cab1bc269b034df368b932272e486729764f9\"",
-=======
       "etag": "W/\"0337a7f2da00e1128355fc20e40cf0501834ed8cae9c4ee411bc7c9f05b9358e\"",
->>>>>>> Stashed changes
       "json": {
         "id": 108110,
         "node_id": "MDEwOlJlcG9zaXRvcnkxMDgxMTA=",
@@ -6992,11 +6673,7 @@
       }
     },
     "/repos/grafana/grafana?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"6ec257aabfe9370726e4f6091cc99f84e78a4bc073638fbe999db3b8cf6e8842\"",
-=======
       "etag": "W/\"7b044096da3bcf749f0b56f3994e3adffa3bfe9370e657143e0d36bac562a6a9\"",
->>>>>>> Stashed changes
       "json": {
         "id": 15111821,
         "node_id": "MDEwOlJlcG9zaXRvcnkxNTExMTgyMQ==",
@@ -7066,11 +6743,7 @@
         "deployments_url": "https://api.github.com/repos/grafana/grafana/deployments",
         "created_at": "2013-12-11T15:59:56Z",
         "updated_at": "2026-12-10T10:23:11Z",
-<<<<<<< Updated upstream
-        "pushed_at": "2026-12-10T10:31:36Z",
-=======
         "pushed_at": "2026-12-10T10:27:25Z",
->>>>>>> Stashed changes
         "git_url": "git://github.com/grafana/grafana.git",
         "ssh_url": "git@github.com:grafana/grafana.git",
         "clone_url": "https://github.com/grafana/grafana.git",
@@ -7160,11 +6833,7 @@
       }
     },
     "/repos/grafana/grafana/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"a0199e313ed0049eba93718d0b846bcb4a22639d9403f316ff756846b6187b04\"",
-=======
       "etag": "W/\"5c114b81073f85dd1b62e6ed70707ef8dd741d9eaae033577e51ee6e2bed5e8c\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/grafana/grafana/releases/473940594",
         "assets_url": "https://api.github.com/repos/grafana/grafana/releases/473940594/assets",
@@ -7711,11 +7380,7 @@
       }
     },
     "/repos/prometheus/prometheus?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"03d077ed003a6c886caa2182f1935b697938813bf91c33e1b793d597a6e7f59b\"",
-=======
       "etag": "W/\"9e8f7beb270c396c533b8ac54a0af685b4d32304cd7818b48f9dd9bcc68f294c\"",
->>>>>>> Stashed changes
       "json": {
         "id": 6838921,
         "node_id": "MDEwOlJlcG9zaXRvcnk2ODM4OTIx",
@@ -7867,11 +7532,7 @@
       }
     },
     "/repos/prometheus/prometheus/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"5a5660e0e743f4d974da007127f0ea7f3d1e739b785a07c2b05da1688978ed96\"",
-=======
       "etag": "W/\"b72ad7037b1defdbbd93c0c327f1d711798c88ce911e41420edba5b2886b82ef\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/prometheus/prometheus/releases/435394330",
         "assets_url": "https://api.github.com/repos/prometheus/prometheus/releases/435394330/assets",
@@ -8013,11 +7674,7 @@
             "state": "uploaded",
             "size": 111599006,
             "digest": "sha256:f7c71b553316f822bdd860a3ea527ebefb2f8e944e5b7dfd419ae2653cf3ba01",
-<<<<<<< Updated upstream
-            "download_count": 21905,
-=======
             "download_count": 21893,
->>>>>>> Stashed changes
             "created_at": "2026-11-05T15:40:34Z",
             "updated_at": "2026-11-05T15:40:38Z",
             "browser_download_url": "https://github.com/prometheus/prometheus/releases/download/v3.16.0/prometheus-3.16.0.darwin-arm64.tar.gz"
@@ -8341,11 +7998,7 @@
             "state": "uploaded",
             "size": 113671675,
             "digest": "sha256:68727009472a2c02e1ff7f062fd5b3e637285bffc8fc2d340c76fb449d6e0f34",
-<<<<<<< Updated upstream
-            "download_count": 491450,
-=======
             "download_count": 491242,
->>>>>>> Stashed changes
             "created_at": "2026-11-05T15:41:19Z",
             "updated_at": "2026-11-05T15:41:23Z",
             "browser_download_url": "https://github.com/prometheus/prometheus/releases/download/v3.16.0/prometheus-3.16.0.linux-amd64.tar.gz"
@@ -8381,11 +8034,7 @@
             "state": "uploaded",
             "size": 103819916,
             "digest": "sha256:fd8571b8162f4020232d886f17340bcf92e1722985ae3b4c1d096157826c0fbe",
-<<<<<<< Updated upstream
-            "download_count": 46862,
-=======
             "download_count": 46844,
->>>>>>> Stashed changes
             "created_at": "2026-11-05T15:41:24Z",
             "updated_at": "2026-11-05T15:41:27Z",
             "browser_download_url": "https://github.com/prometheus/prometheus/releases/download/v3.16.0/prometheus-3.16.0.linux-arm64.tar.gz"
@@ -9249,11 +8898,7 @@
             "state": "uploaded",
             "size": 3725,
             "digest": "sha256:8ad106c1533afc9c650c8d0c10677c4b8820a20d38ab2ab6eeb9a27a3e06f9a3",
-<<<<<<< Updated upstream
-            "download_count": 85148,
-=======
             "download_count": 85127,
->>>>>>> Stashed changes
             "created_at": "2026-11-05T15:43:07Z",
             "updated_at": "2026-11-05T15:43:07Z",
             "browser_download_url": "https://github.com/prometheus/prometheus/releases/download/v3.16.0/sha256sums.txt"
@@ -9298,11 +8943,7 @@
       }
     },
     "/repos/milvus-io/milvus?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"996aa3d3d5c135f34edf94de798456e3889c1079fb1e7c4894c12fd94dda8592\"",
-=======
       "etag": "W/\"c447127a40f3612a8ae935e69469af3dd4866ceade638a49dc2d3a10c717f614\"",
->>>>>>> Stashed changes
       "json": {
         "id": 208728772,
         "node_id": "MDEwOlJlcG9zaXRvcnkyMDg3Mjg3NzI=",
@@ -9428,11 +9069,7 @@
         "visibility": "public",
         "forks": 4363,
         "open_issues": 1639,
-<<<<<<< Updated upstream
-        "watchers": 46846,
-=======
         "watchers": 46845,
->>>>>>> Stashed changes
         "default_branch": "master",
         "permissions": {
           "admin": false,
@@ -9469,11 +9106,7 @@
       }
     },
     "/repos/milvus-io/milvus/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"3365d4ac2cd092ac06d2e14e01e03b6ebfa5e0d7970a956f0428e881b6244eaa\"",
-=======
       "etag": "W/\"4137a3384a94ba857ebafe129f5c65c7fc0607894217937b403c99e44a268638\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/milvus-io/milvus/releases/462897373",
         "assets_url": "https://api.github.com/repos/milvus-io/milvus/releases/462897373/assets",
@@ -9612,11 +9245,7 @@
       }
     },
     "/repos/pingcap/tidb?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"4dd98aea58044dc0a39a8d9cabace4bb39ebdca9c70d655cd7d5a861125dd202\"",
-=======
       "etag": "W/\"45a379d60aec2ef8bec30a9a24ef2562d02e8324bc8b7bc564fa63e33c74f9b5\"",
->>>>>>> Stashed changes
       "json": {
         "id": 41986369,
         "node_id": "MDEwOlJlcG9zaXRvcnk0MTk4NjM2OQ==",
@@ -9780,11 +9409,7 @@
       }
     },
     "/repos/pingcap/tidb/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"0e87d9636bb9ee010bae930b39d2c0418f41c241c4458866286928ae775b81fa\"",
-=======
       "etag": "W/\"c5a8e55930b663b7570bf5253f32c33f186e06b200d58a4ded27363bcb5b31bc\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/pingcap/tidb/releases/390466527",
         "assets_url": "https://api.github.com/repos/pingcap/tidb/releases/390466527/assets",
@@ -9850,11 +9475,7 @@
       }
     },
     "/repos/facebook/react-native?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"82c7d2cd3a5e165867ec58f1af330752c1b7df68a8276eed348640024fb8b4dd\"",
-=======
       "etag": "W/\"dd6c43cccf4c95fcf41660d1ead0b103b472d5675d0be994874c2645652f1248\"",
->>>>>>> Stashed changes
       "json": {
         "id": 29028775,
         "node_id": "MDEwOlJlcG9zaXRvcnkyOTAyODc3NQ==",
@@ -9923,11 +9544,7 @@
         "releases_url": "https://api.github.com/repos/react/react-native/releases{/id}",
         "deployments_url": "https://api.github.com/repos/react/react-native/deployments",
         "created_at": "2015-01-09T18:10:16Z",
-<<<<<<< Updated upstream
-        "updated_at": "2026-12-10T10:32:38Z",
-=======
         "updated_at": "2026-12-10T08:52:45Z",
->>>>>>> Stashed changes
         "pushed_at": "2026-12-10T10:22:12Z",
         "git_url": "git://github.com/react/react-native.git",
         "ssh_url": "git@github.com:react/react-native.git",
@@ -10011,11 +9628,7 @@
       }
     },
     "/repos/facebook/react-native/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"ea097aab4da822acc17e0ccc87dfa6d50a0700d908544a5740211b941cbcdb66\"",
-=======
       "etag": "W/\"56cf3037ee98fa6d591c5f5a4aad6ef9f7c3530e0509eae9fd3611ce56a5140a\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/react/react-native/releases/475364705",
         "assets_url": "https://api.github.com/repos/react/react-native/releases/475364705/assets",
@@ -10157,11 +9770,7 @@
             "state": "uploaded",
             "size": 122263946,
             "digest": "sha256:1095ad058e99f949a9cbed4b7492d7bab9464a9aa64e456cd9c9cbbde3a22cd2",
-<<<<<<< Updated upstream
-            "download_count": 253,
-=======
             "download_count": 248,
->>>>>>> Stashed changes
             "created_at": "2026-12-09T15:02:20Z",
             "updated_at": "2026-12-09T15:02:25Z",
             "browser_download_url": "https://github.com/react/react-native/releases/download/v0.89.0/React.Native.DevTools-macos-aarch64.tar.gz"
@@ -10197,11 +9806,7 @@
             "state": "uploaded",
             "size": 127287926,
             "digest": "sha256:ecb4268ce9509306e4a8d436b10d41ca506dd65994c903e13087a0c652b71af3",
-<<<<<<< Updated upstream
-            "download_count": 31,
-=======
             "download_count": 28,
->>>>>>> Stashed changes
             "created_at": "2026-12-09T15:02:28Z",
             "updated_at": "2026-12-09T15:02:32Z",
             "browser_download_url": "https://github.com/react/react-native/releases/download/v0.89.0/React.Native.DevTools-macos-x86_64.tar.gz"
@@ -10237,11 +9842,7 @@
             "state": "uploaded",
             "size": 151770092,
             "digest": "sha256:837be702d93d6787c7707b871af0e71e13c18796542a93e4c96ada74fa82fe50",
-<<<<<<< Updated upstream
-            "download_count": 248,
-=======
             "download_count": 243,
->>>>>>> Stashed changes
             "created_at": "2026-12-09T15:02:36Z",
             "updated_at": "2026-12-09T15:02:46Z",
             "browser_download_url": "https://github.com/react/react-native/releases/download/v0.89.0/React.Native.DevTools-windows-x86_64.tar.gz"
@@ -10287,11 +9888,7 @@
       }
     },
     "/repos/vuejs/core?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"5ded0d88425afdcda1c38af1f078dc8556be1ebf48d45ad7a625727f786e8ffa\"",
-=======
       "etag": "W/\"668bcaf9cb457bf61238889648f4faf821145f4270164e7815eef9c50c490ef3\"",
->>>>>>> Stashed changes
       "json": {
         "id": 137078487,
         "node_id": "MDEwOlJlcG9zaXRvcnkxMzcwNzg0ODc=",
@@ -10435,11 +10032,7 @@
       }
     },
     "/repos/vuejs/core/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"0ae24493e4e1a5b11517499f737028cf913b688f469b58a8f9390af26e8a499f\"",
-=======
       "etag": "W/\"0be2618ae9e2916b6565067519b3576d2bbfc91de40d9f57b6c12016fef619cc\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/vuejs/core/releases/467371019",
         "assets_url": "https://api.github.com/repos/vuejs/core/releases/467371019/assets",
@@ -10517,11 +10110,7 @@
       }
     },
     "/repos/sveltejs/svelte?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"9ec8192f6d906c0b6cc8159b98e97f3b84821c562e13a5b960a0e187adb34090\"",
-=======
       "etag": "W/\"96d3f7604a87ccfcf5b6bb1aead8ca239d054ce24bdbbbd4c78460bdc29c9b4c\"",
->>>>>>> Stashed changes
       "json": {
         "id": 74293321,
         "node_id": "MDEwOlJlcG9zaXRvcnk3NDI5MzMyMQ==",
@@ -10590,11 +10179,7 @@
         "releases_url": "https://api.github.com/repos/sveltejs/svelte/releases{/id}",
         "deployments_url": "https://api.github.com/repos/sveltejs/svelte/deployments",
         "created_at": "2016-11-20T18:13:05Z",
-<<<<<<< Updated upstream
-        "updated_at": "2026-12-10T10:32:38Z",
-=======
         "updated_at": "2026-12-10T09:06:26Z",
->>>>>>> Stashed changes
         "pushed_at": "2026-12-10T10:26:04Z",
         "git_url": "git://github.com/sveltejs/svelte.git",
         "ssh_url": "git@github.com:sveltejs/svelte.git",
@@ -10636,11 +10221,7 @@
         "visibility": "public",
         "forks": 5987,
         "open_issues": 1023,
-<<<<<<< Updated upstream
-        "watchers": 90281,
-=======
         "watchers": 90282,
->>>>>>> Stashed changes
         "default_branch": "main",
         "permissions": {
           "admin": false,
@@ -10677,11 +10258,7 @@
       }
     },
     "/repos/sveltejs/svelte/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"61866853ed15643de45a6f2c353c9b5936ec46d45e163e2faa7ad01f49ae0ca0\"",
-=======
       "etag": "W/\"cbdd0bebf2a5de21362f36d67525ab87ad5c509e2c402d5d9877b69407a60c4a\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/sveltejs/svelte/releases/468632539",
         "assets_url": "https://api.github.com/repos/sveltejs/svelte/releases/468632539/assets",
@@ -10759,11 +10336,7 @@
       }
     },
     "/repos/vitejs/vite?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"1693e5d1c41438530edf89731040f6ba1116c04eb182ffc5c8e82f7b21efe561\"",
-=======
       "etag": "W/\"a6869e99d9ac20a147fc2b7d7a4b1b5fe1268c2ccc15f08f60b840c15271d189\"",
->>>>>>> Stashed changes
       "json": {
         "id": 257485422,
         "node_id": "MDEwOlJlcG9zaXRvcnkyNTc0ODU0MjI=",
@@ -10833,11 +10406,7 @@
         "deployments_url": "https://api.github.com/repos/vitejs/vite/deployments",
         "created_at": "2020-04-21T05:03:57Z",
         "updated_at": "2026-12-10T10:15:00Z",
-<<<<<<< Updated upstream
-        "pushed_at": "2026-12-10T10:31:32Z",
-=======
         "pushed_at": "2026-12-10T10:27:45Z",
->>>>>>> Stashed changes
         "git_url": "git://github.com/vitejs/vite.git",
         "ssh_url": "git@github.com:vitejs/vite.git",
         "clone_url": "https://github.com/vitejs/vite.git",
@@ -10917,11 +10486,7 @@
       }
     },
     "/repos/vitejs/vite/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"17e96e5c84a77079138fd04172ff3f8ce7d97645636f1fb371dedbca33ebb332\"",
-=======
       "etag": "W/\"dd0aeee6abe009b1a199816fdc6e0c852302b2d41853778373117cc82141155f\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/vitejs/vite/releases/476503052",
         "assets_url": "https://api.github.com/repos/vitejs/vite/releases/476503052/assets",
@@ -10987,11 +10552,7 @@
       }
     },
     "/repos/denoland/deno?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"55b39abc8b049ef3c92f8dda2c7a3b98725150083c37838cc2270ddc31bc584e\"",
-=======
       "etag": "W/\"eb7ad65af46b46c73c36832f066752ce86944a5af44ad4a9356800736bfa1a36\"",
->>>>>>> Stashed changes
       "json": {
         "id": 133442384,
         "node_id": "MDEwOlJlcG9zaXRvcnkxMzM0NDIzODQ=",
@@ -11140,11 +10701,7 @@
       }
     },
     "/repos/denoland/deno/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"3d8fd9ebfe34efb08fcb1aafcc06bbbfd3b8b74c8ca1c6c1eac1d36b58fc3d61\"",
-=======
       "etag": "W/\"ec20911796bbf86af47f0175cdf0bab7b33017c7690e14678a0915324da1855a\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/denoland/deno/releases/472624464",
         "assets_url": "https://api.github.com/repos/denoland/deno/releases/472624464/assets",
@@ -11322,11 +10879,7 @@
             "state": "uploaded",
             "size": 39730351,
             "digest": "sha256:09a92f9c78ae8f6215631156dd5585f038aa81f9e20d185d6f8a7dcfe925e17f",
-<<<<<<< Updated upstream
-            "download_count": 3782,
-=======
             "download_count": 3759,
->>>>>>> Stashed changes
             "created_at": "2026-12-09T03:04:36Z",
             "updated_at": "2026-12-09T03:04:39Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.9/deno-aarch64-apple-darwin.zip"
@@ -11362,11 +10915,7 @@
             "state": "uploaded",
             "size": 96,
             "digest": "sha256:93db709d6e3e72c2aa901555a53965623715291f82ba7bd2c0501de23d2df48c",
-<<<<<<< Updated upstream
-            "download_count": 647,
-=======
             "download_count": 642,
->>>>>>> Stashed changes
             "created_at": "2026-12-09T03:04:36Z",
             "updated_at": "2026-12-09T03:04:37Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.9/deno-aarch64-apple-darwin.zip.sha256sum"
@@ -11510,11 +11059,7 @@
             "state": "uploaded",
             "size": 42111634,
             "digest": "sha256:ff26a561821d20dde72a982a69d5db2dfc70cec75abdfdf620666f4f076d9d41",
-<<<<<<< Updated upstream
-            "download_count": 332,
-=======
             "download_count": 327,
->>>>>>> Stashed changes
             "created_at": "2026-12-09T10:22:06Z",
             "updated_at": "2026-12-09T10:22:09Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.9/deno-aarch64-pc-windows-msvc.zip"
@@ -11658,11 +11203,7 @@
             "state": "uploaded",
             "size": 71,
             "digest": "sha256:ef63a9ab6d8f0ee931fa93850baea47abd465678dbb4ea5233c4d3f97d22ff0a",
-<<<<<<< Updated upstream
-            "download_count": 195,
-=======
             "download_count": 194,
->>>>>>> Stashed changes
             "created_at": "2026-12-08T14:26:59Z",
             "updated_at": "2026-12-08T14:26:59Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.9/deno-aarch64-unknown-linux-gnu.sha256sum"
@@ -11698,11 +11239,7 @@
             "state": "uploaded",
             "size": 40977444,
             "digest": "sha256:038787cef2029b4c8260abfea17bbfd7b7af2d62e023d4d629d0006848c36df1",
-<<<<<<< Updated upstream
-            "download_count": 5237,
-=======
             "download_count": 5210,
->>>>>>> Stashed changes
             "created_at": "2026-12-08T14:26:59Z",
             "updated_at": "2026-12-08T14:27:01Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.9/deno-aarch64-unknown-linux-gnu.zip"
@@ -11738,11 +11275,7 @@
             "state": "uploaded",
             "size": 101,
             "digest": "sha256:2a9714780a6cc65f2c303406777e7285a9c3be401b92158cef374ab4bcf64bea",
-<<<<<<< Updated upstream
-            "download_count": 489,
-=======
             "download_count": 487,
->>>>>>> Stashed changes
             "created_at": "2026-12-08T14:26:59Z",
             "updated_at": "2026-12-08T14:26:59Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.9/deno-aarch64-unknown-linux-gnu.zip.sha256sum"
@@ -12066,11 +11599,7 @@
             "state": "uploaded",
             "size": 44360302,
             "digest": "sha256:efdeb5d780faba02b4af2dddaaae6b360c188f97f0e43774df56e0240b7aeade",
-<<<<<<< Updated upstream
-            "download_count": 31380,
-=======
             "download_count": 31122,
->>>>>>> Stashed changes
             "created_at": "2026-12-08T14:33:35Z",
             "updated_at": "2026-12-08T14:33:38Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.9/deno-x86_64-pc-windows-msvc.zip"
@@ -12106,11 +11635,7 @@
             "state": "uploaded",
             "size": 177,
             "digest": "sha256:f97ac3a70c009c4bbd57d66ae14eab992019677aa239165136bbb6e40b38a911",
-<<<<<<< Updated upstream
-            "download_count": 5003,
-=======
             "download_count": 4969,
->>>>>>> Stashed changes
             "created_at": "2026-12-08T14:33:35Z",
             "updated_at": "2026-12-08T14:33:35Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.9/deno-x86_64-pc-windows-msvc.zip.sha256sum"
@@ -12146,11 +11671,7 @@
             "state": "uploaded",
             "size": 16460197,
             "digest": "sha256:f1e95292bef527a7cf502931257bab9d64d963e744c00fa52c48171c7f0b6621",
-<<<<<<< Updated upstream
-            "download_count": 1266,
-=======
             "download_count": 1257,
->>>>>>> Stashed changes
             "created_at": "2026-12-08T14:26:24Z",
             "updated_at": "2026-12-08T14:26:25Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.9/deno-x86_64-unknown-linux-gnu.from-2.9.8.bsdiff"
@@ -12186,11 +11707,7 @@
             "state": "uploaded",
             "size": 114,
             "digest": "sha256:b748fc049cb3e920f9b707d72c8c238ddc4e233df8d4355dcdf840193d094fba",
-<<<<<<< Updated upstream
-            "download_count": 1265,
-=======
             "download_count": 1256,
->>>>>>> Stashed changes
             "created_at": "2026-12-08T14:26:24Z",
             "updated_at": "2026-12-08T14:26:24Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.9/deno-x86_64-unknown-linux-gnu.from-2.9.8.bsdiff.sha256sum"
@@ -12226,11 +11743,7 @@
             "state": "uploaded",
             "size": 71,
             "digest": "sha256:ca5e3864c2282261aa4d6f8ba7f184ad93522328015addf0493d5774d99d3067",
-<<<<<<< Updated upstream
-            "download_count": 1281,
-=======
             "download_count": 1272,
->>>>>>> Stashed changes
             "created_at": "2026-12-08T14:26:24Z",
             "updated_at": "2026-12-08T14:26:24Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.9/deno-x86_64-unknown-linux-gnu.sha256sum"
@@ -12266,11 +11779,7 @@
             "state": "uploaded",
             "size": 43134427,
             "digest": "sha256:96d071a7efe3104f3aab665ea4cfd7be8268a9b0e1ecdb4648b0108da91dd909",
-<<<<<<< Updated upstream
-            "download_count": 50815,
-=======
             "download_count": 50457,
->>>>>>> Stashed changes
             "created_at": "2026-12-08T14:26:24Z",
             "updated_at": "2026-12-08T14:26:26Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.9/deno-x86_64-unknown-linux-gnu.zip"
@@ -12306,11 +11815,7 @@
             "state": "uploaded",
             "size": 100,
             "digest": "sha256:e341b0af90eed62f00ab6dbe11e86381eb00cad76d8237dbc5cc5e24e9824277",
-<<<<<<< Updated upstream
-            "download_count": 3649,
-=======
             "download_count": 3626,
->>>>>>> Stashed changes
             "created_at": "2026-12-08T14:26:24Z",
             "updated_at": "2026-12-08T14:26:24Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.9/deno-x86_64-unknown-linux-gnu.zip.sha256sum"
@@ -13291,11 +12796,7 @@
       }
     },
     "/repos/oven-sh/bun?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"b4dbeaabf9fb9c201fb05b3c8e7fba519ef36cfde9606fde0b87c9d09253650b\"",
-=======
       "etag": "W/\"b5f1d0df684a77a3029fb6f9b3e875737465eba3ac9d19e3914f3306dc22b5ad\"",
->>>>>>> Stashed changes
       "json": {
         "id": 357728969,
         "node_id": "MDEwOlJlcG9zaXRvcnkzNTc3Mjg5Njk=",
@@ -13452,11 +12953,7 @@
       }
     },
     "/repos/oven-sh/bun/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"e78fb8150d04738ba9ef44250892c1b622326e77dfb90cc0f6bcdcdc105a63a4\"",
-=======
       "etag": "W/\"7497c83e9c10fe59002d6068b0d405ff876d79aa664498fe85b85f2f1d1e0085\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/oven-sh/bun/releases/451031435",
         "assets_url": "https://api.github.com/repos/oven-sh/bun/releases/451031435/assets",
@@ -13562,11 +13059,7 @@
             "state": "uploaded",
             "size": 39827261,
             "digest": "sha256:b5d6bc2e13caf14e57c89661e89efd073ff16165b41bfe43882616410609cd10",
-<<<<<<< Updated upstream
-            "download_count": 407951,
-=======
             "download_count": 407781,
->>>>>>> Stashed changes
             "created_at": "2026-11-19T07:58:34Z",
             "updated_at": "2026-11-19T07:58:35Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-aarch64.zip"
@@ -13710,11 +13203,7 @@
             "state": "uploaded",
             "size": 43473769,
             "digest": "sha256:a4972e778cce4b6a194d7d289f326aa61576d71d80b7a53e9da2f3739566e5fd",
-<<<<<<< Updated upstream
-            "download_count": 36114,
-=======
             "download_count": 36098,
->>>>>>> Stashed changes
             "created_at": "2026-11-19T07:58:34Z",
             "updated_at": "2026-11-19T07:58:35Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-x64.zip"
@@ -14146,11 +13635,7 @@
             "state": "uploaded",
             "size": 51133631,
             "digest": "sha256:18656a3bf0ea5641f5796ae4213b75255579a70a0fded2f337933785568cdf84",
-<<<<<<< Updated upstream
-            "download_count": 567318,
-=======
             "download_count": 567098,
->>>>>>> Stashed changes
             "created_at": "2026-11-19T07:58:34Z",
             "updated_at": "2026-11-19T07:58:36Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-aarch64.zip"
@@ -14366,11 +13851,7 @@
             "state": "uploaded",
             "size": 51336091,
             "digest": "sha256:dcb23a18a1c2fff12d57bcef696dbbb42eb67fde29f43816ecb595459a24c463",
-<<<<<<< Updated upstream
-            "download_count": 477254,
-=======
             "download_count": 477046,
->>>>>>> Stashed changes
             "created_at": "2026-11-19T07:58:58Z",
             "updated_at": "2026-11-19T07:59:00Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64-baseline.zip"
@@ -14442,11 +13923,7 @@
             "state": "uploaded",
             "size": 48273337,
             "digest": "sha256:96fb94108eed872ff623ed39007d6b5699a83a5d0086fcfba84921c18145e3e6",
-<<<<<<< Updated upstream
-            "download_count": 13416,
-=======
             "download_count": 13411,
->>>>>>> Stashed changes
             "created_at": "2026-11-19T07:59:00Z",
             "updated_at": "2026-11-19T07:59:03Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64-musl-baseline.zip"
@@ -14518,11 +13995,7 @@
             "state": "uploaded",
             "size": 48273301,
             "digest": "sha256:9b6bdba1fa0914b6adfe48e4438212e2c106d9199b77ba642a9b8a3968a49a59",
-<<<<<<< Updated upstream
-            "download_count": 40008,
-=======
             "download_count": 39985,
->>>>>>> Stashed changes
             "created_at": "2026-11-19T07:58:39Z",
             "updated_at": "2026-11-19T07:58:41Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64-musl.zip"
@@ -14594,11 +14067,7 @@
             "state": "uploaded",
             "size": 51336055,
             "digest": "sha256:94559b3b528995a49452f9f2404cec74f2efd7d06e0a000a8cd214b02c3666eb",
-<<<<<<< Updated upstream
-            "download_count": 2056689,
-=======
             "download_count": 2055832,
->>>>>>> Stashed changes
             "created_at": "2026-11-19T07:58:36Z",
             "updated_at": "2026-11-19T07:58:38Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64.zip"
@@ -14742,11 +14211,7 @@
             "state": "uploaded",
             "size": 54438042,
             "digest": "sha256:3c081c73865e7a3453a9d514cc2ba3d699880621bcf67bb17241ff5194cb1d4b",
-<<<<<<< Updated upstream
-            "download_count": 109875,
-=======
             "download_count": 109851,
->>>>>>> Stashed changes
             "created_at": "2026-11-19T07:59:07Z",
             "updated_at": "2026-11-19T07:59:09Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-x64-baseline.zip"
@@ -14818,11 +14283,7 @@
             "state": "uploaded",
             "size": 54437990,
             "digest": "sha256:815ab45ec7f549abf87e6869584b506eab088e24225683957b7e150b47d6de30",
-<<<<<<< Updated upstream
-            "download_count": 400366,
-=======
             "download_count": 400185,
->>>>>>> Stashed changes
             "created_at": "2026-11-19T07:58:50Z",
             "updated_at": "2026-11-19T07:58:52Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-x64.zip"
@@ -14858,11 +14319,7 @@
             "state": "uploaded",
             "size": 3431,
             "digest": "sha256:d7bb41dfb7becdc2d3d33f0d518e5693c62fba9ac14749426c68fe6e76a2c19d",
-<<<<<<< Updated upstream
-            "download_count": 532102,
-=======
             "download_count": 531848,
->>>>>>> Stashed changes
             "created_at": "2026-11-19T08:48:43Z",
             "updated_at": "2026-11-19T08:48:43Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/SHASUMS256.txt"
@@ -14898,11 +14355,7 @@
             "state": "uploaded",
             "size": 3709,
             "digest": "sha256:2091113b267a5a7d5c9859820e91425d37418855f65886d25a785dea27774976",
-<<<<<<< Updated upstream
-            "download_count": 38784,
-=======
             "download_count": 38765,
->>>>>>> Stashed changes
             "created_at": "2026-11-19T08:48:44Z",
             "updated_at": "2026-11-19T08:48:44Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/SHASUMS256.txt.asc"
@@ -14947,11 +14400,7 @@
       }
     },
     "/repos/biomejs/biome?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"3dd17d09cf8d1fe94a84a6c0164ae9d38ccdb85998585e7c33e90ddbebe9a81d\"",
-=======
       "etag": "W/\"f405c31276fba30d7cf7d747d6cf72656ed7a8f50499082f54bf45a3cc7508db\"",
->>>>>>> Stashed changes
       "json": {
         "id": 671654508,
         "node_id": "R_kgDOKAiibA",
@@ -15105,11 +14554,7 @@
       }
     },
     "/repos/biomejs/biome/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"e9923e215d3675b2b69dce05d07616bc91e39fa62794884179aebb25842f20e2\"",
-=======
       "etag": "W/\"468f71a73a482484f0a17359dd1c6a0c3537d3576f11f5ce06d99ce69df4d4cc\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/biomejs/biome/releases/467500408",
         "assets_url": "https://api.github.com/repos/biomejs/biome/releases/467500408/assets",
@@ -15179,11 +14624,7 @@
             "state": "uploaded",
             "size": 76112592,
             "digest": "sha256:2021b7210f3c6325b815ad53b2dbc6a51cad3938780968b938e992039abe24a4",
-<<<<<<< Updated upstream
-            "download_count": 1892,
-=======
             "download_count": 1889,
->>>>>>> Stashed changes
             "created_at": "2026-12-03T09:22:10Z",
             "updated_at": "2026-12-03T09:22:16Z",
             "browser_download_url": "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.10/biome-darwin-arm64"
@@ -15219,11 +14660,7 @@
             "state": "uploaded",
             "size": 79787480,
             "digest": "sha256:9c30ff311ce77153e89357f8149fcdaf8241290269f727250a08a334e94d4fdc",
-<<<<<<< Updated upstream
-            "download_count": 583,
-=======
             "download_count": 582,
->>>>>>> Stashed changes
             "created_at": "2026-12-03T09:22:10Z",
             "updated_at": "2026-12-03T09:22:15Z",
             "browser_download_url": "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.10/biome-darwin-x64"
@@ -15259,11 +14696,7 @@
             "state": "uploaded",
             "size": 79568112,
             "digest": "sha256:3ffda97c1aaaf5bb7a5feb769a5ecd33abacc6bba2fd0ee78eefc97f73fdb823",
-<<<<<<< Updated upstream
-            "download_count": 1989,
-=======
             "download_count": 1988,
->>>>>>> Stashed changes
             "created_at": "2026-12-03T09:22:10Z",
             "updated_at": "2026-12-03T09:22:15Z",
             "browser_download_url": "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.10/biome-linux-arm64"
@@ -15299,11 +14732,7 @@
             "state": "uploaded",
             "size": 74917888,
             "digest": "sha256:a68bcddffa701c1ef6f2fb745aff09b4c9a6dfd2147aff22ed0e702c8bf1fedf",
-<<<<<<< Updated upstream
-            "download_count": 260,
-=======
             "download_count": 259,
->>>>>>> Stashed changes
             "created_at": "2026-12-03T09:22:10Z",
             "updated_at": "2026-12-03T09:22:16Z",
             "browser_download_url": "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.10/biome-linux-arm64-musl"
@@ -15339,11 +14768,7 @@
             "state": "uploaded",
             "size": 87397592,
             "digest": "sha256:9a81ccc455f1705939cd3220f8b5bc77cd726e2ab81cb7e9e60ecf1b1421bfc6",
-<<<<<<< Updated upstream
-            "download_count": 25228,
-=======
             "download_count": 25190,
->>>>>>> Stashed changes
             "created_at": "2026-12-03T09:22:10Z",
             "updated_at": "2026-12-03T09:22:15Z",
             "browser_download_url": "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.10/biome-linux-x64"
@@ -15379,11 +14804,7 @@
             "state": "uploaded",
             "size": 83545640,
             "digest": "sha256:560c8abd9d0d3de7f38ec43dc22e34fce94201ff8fc8bde4ba62d6d599afee1c",
-<<<<<<< Updated upstream
-            "download_count": 1312,
-=======
             "download_count": 1311,
->>>>>>> Stashed changes
             "created_at": "2026-12-03T09:22:10Z",
             "updated_at": "2026-12-03T09:22:16Z",
             "browser_download_url": "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.10/biome-linux-x64-musl"
@@ -15455,11 +14876,7 @@
             "state": "uploaded",
             "size": 106627584,
             "digest": "sha256:446814a3b7984c30b6dd97691ce5be77656f1971ca682d3d8c367d0ea09a95ff",
-<<<<<<< Updated upstream
-            "download_count": 1986,
-=======
             "download_count": 1985,
->>>>>>> Stashed changes
             "created_at": "2026-12-03T09:22:10Z",
             "updated_at": "2026-12-03T09:22:17Z",
             "browser_download_url": "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.10/biome-win32-x64.exe"
@@ -15505,11 +14922,7 @@
       }
     },
     "/repos/getsentry/sentry?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"fb77a6b6c00bf157006e3944fd3945c8933d37aa4a57b440c62d56b3ad121e2b\"",
-=======
       "etag": "W/\"a270f4f860179dfa044c77bff97c0b3ce4df60d97d04449d3fa852dfb410631c\"",
->>>>>>> Stashed changes
       "json": {
         "id": 873328,
         "node_id": "MDEwOlJlcG9zaXRvcnk4NzMzMjg=",
@@ -15578,26 +14991,16 @@
         "releases_url": "https://api.github.com/repos/getsentry/sentry/releases{/id}",
         "deployments_url": "https://api.github.com/repos/getsentry/sentry/deployments",
         "created_at": "2010-08-30T22:06:41Z",
-<<<<<<< Updated upstream
-        "updated_at": "2026-12-10T10:31:13Z",
-        "pushed_at": "2026-12-10T10:32:32Z",
-=======
         "updated_at": "2026-12-10T08:34:39Z",
         "pushed_at": "2026-12-10T10:21:51Z",
->>>>>>> Stashed changes
         "git_url": "git://github.com/getsentry/sentry.git",
         "ssh_url": "git@github.com:getsentry/sentry.git",
         "clone_url": "https://github.com/getsentry/sentry.git",
         "svn_url": "https://github.com/getsentry/sentry",
         "homepage": "https://sentry.io",
         "size": 1039654,
-<<<<<<< Updated upstream
-        "stargazers_count": 45971,
-        "watchers_count": 45971,
-=======
         "stargazers_count": 45972,
         "watchers_count": 45972,
->>>>>>> Stashed changes
         "language": "Python",
         "has_issues": true,
         "has_projects": true,
@@ -15609,11 +15012,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-<<<<<<< Updated upstream
-        "open_issues_count": 2330,
-=======
         "open_issues_count": 2331,
->>>>>>> Stashed changes
         "license": {
           "key": "other",
           "name": "Other",
@@ -15645,13 +15044,8 @@
         ],
         "visibility": "public",
         "forks": 5009,
-<<<<<<< Updated upstream
-        "open_issues": 2330,
-        "watchers": 45971,
-=======
         "open_issues": 2331,
         "watchers": 45972,
->>>>>>> Stashed changes
         "default_branch": "master",
         "permissions": {
           "admin": false,
@@ -15691,11 +15085,7 @@
       }
     },
     "/repos/getsentry/sentry/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"0eb7ab2445b7bcb3c4d1ac88df0a0fb607df017c1e005df4e9c066053ae4307c\"",
-=======
       "etag": "W/\"fefb22e1d1ddf5d26f85e323203cafae1ffc896dcec579812d5117a3c5f1a592\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/getsentry/sentry/releases/446223113",
         "assets_url": "https://api.github.com/repos/getsentry/sentry/releases/446223113/assets",
@@ -15762,11 +15152,7 @@
       }
     },
     "/repos/grafana/loki?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"353e5aa6245999364eccf9e79ad8b7b78f4e388ce117c2f387a91e0c401f76e5\"",
-=======
       "etag": "W/\"ce6799a3052a99486512a999606f8ea796ab89f549a31bd366cc4a3d7b3e68be\"",
->>>>>>> Stashed changes
       "json": {
         "id": 129717717,
         "node_id": "MDEwOlJlcG9zaXRvcnkxMjk3MTc3MTc=",
@@ -15836,11 +15222,7 @@
         "deployments_url": "https://api.github.com/repos/grafana/loki/deployments",
         "created_at": "2018-04-16T09:22:48Z",
         "updated_at": "2026-12-10T10:23:16Z",
-<<<<<<< Updated upstream
-        "pushed_at": "2026-12-10T10:29:04Z",
-=======
         "pushed_at": "2026-12-10T10:25:13Z",
->>>>>>> Stashed changes
         "git_url": "git://github.com/grafana/loki.git",
         "ssh_url": "git@github.com:grafana/loki.git",
         "clone_url": "https://github.com/grafana/loki.git",
@@ -15921,11 +15303,7 @@
       }
     },
     "/repos/grafana/loki/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"a1e4c130c08d29986b83b1360dff6f359cb94ddc032655954bfae07da6f088e2\"",
-=======
       "etag": "W/\"0e42eca0fae1e9a3c7ab0be5c0c33e8753d38ede1b7929bd87e6f93f0149fc74\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/grafana/loki/releases/460731924",
         "assets_url": "https://api.github.com/repos/grafana/loki/releases/460731924/assets",
@@ -16211,11 +15589,7 @@
             "state": "uploaded",
             "size": 39229608,
             "digest": "sha256:105e26da6cc476a204fc7f5e65d81f9f3b8e8da15ae58da14e2b45cc5514aae9",
-<<<<<<< Updated upstream
-            "download_count": 3736,
-=======
             "download_count": 3730,
->>>>>>> Stashed changes
             "created_at": "2026-11-27T14:51:32Z",
             "updated_at": "2026-11-27T14:51:34Z",
             "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/logcli-linux-amd64.zip"
@@ -16359,11 +15733,7 @@
             "state": "uploaded",
             "size": 39838686,
             "digest": "sha256:d4f0e76f77bc00b6cf65d7ee0bf619de1f6b95ec08f17cfb4121ad319ff7da2e",
-<<<<<<< Updated upstream
-            "download_count": 2739,
-=======
             "download_count": 2737,
->>>>>>> Stashed changes
             "created_at": "2026-11-27T14:51:34Z",
             "updated_at": "2026-11-27T14:51:36Z",
             "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/logcli_3.7.11_amd64.deb"
@@ -17155,11 +16525,7 @@
             "state": "uploaded",
             "size": 48290618,
             "digest": "sha256:85063c20203a7c1f24c2eaab3b057ae088a849118a1ee7828351785ce195af79",
-<<<<<<< Updated upstream
-            "download_count": 12987,
-=======
             "download_count": 12974,
->>>>>>> Stashed changes
             "created_at": "2026-11-27T14:51:41Z",
             "updated_at": "2026-11-27T14:51:43Z",
             "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/loki-linux-amd64.zip"
@@ -17231,11 +16597,7 @@
             "state": "uploaded",
             "size": 42566280,
             "digest": "sha256:d298898ecc1452337db75a5eef71250a541d1d18b8277730ce5987920ec8d1e3",
-<<<<<<< Updated upstream
-            "download_count": 1163,
-=======
             "download_count": 1155,
->>>>>>> Stashed changes
             "created_at": "2026-11-27T14:51:42Z",
             "updated_at": "2026-11-27T14:51:44Z",
             "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/loki-linux-arm64.zip"
@@ -17451,11 +16813,7 @@
             "state": "uploaded",
             "size": 31100963,
             "digest": "sha256:7d16c5dc159b412ea5d460cba5623e50f2120152cc508e3e02a724fa057cc079",
-<<<<<<< Updated upstream
-            "download_count": 6643,
-=======
             "download_count": 6639,
->>>>>>> Stashed changes
             "created_at": "2026-11-27T14:51:46Z",
             "updated_at": "2026-11-27T14:51:47Z",
             "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/lokitool-linux-amd64.zip"
@@ -17707,11 +17065,7 @@
             "state": "uploaded",
             "size": 2559,
             "digest": "sha256:d90ccd535425d462fd646ca871e4d815708956d49157e832b40e937a684552d1",
-<<<<<<< Updated upstream
-            "download_count": 6535,
-=======
             "download_count": 6534,
->>>>>>> Stashed changes
             "created_at": "2026-11-27T14:51:30Z",
             "updated_at": "2026-11-27T14:51:30Z",
             "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/SHA256SUMS"
@@ -17756,11 +17110,7 @@
       }
     },
     "/repos/containerd/containerd?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"61f72a6f0502018c21c09d672e7558e4de2b58b72a4a0d6384c4853424e832a8\"",
-=======
       "etag": "W/\"df842e700d5360f5c9fe0ad8972aec9c135531f88dd261991c02798caa7c6170\"",
->>>>>>> Stashed changes
       "json": {
         "id": 46089560,
         "node_id": "MDEwOlJlcG9zaXRvcnk0NjA4OTU2MA==",
@@ -17913,11 +17263,7 @@
       }
     },
     "/repos/containerd/containerd/releases/latest?": {
-<<<<<<< Updated upstream
-      "etag": "W/\"5c8cc648a5824d4710222a8e02f144b3d00f19523e19a9fafd6420497b44d700\"",
-=======
       "etag": "W/\"6eeec136c99494310dff7569f1e60537de1427dc79a03e595d43451bb2aab4b3\"",
->>>>>>> Stashed changes
       "json": {
         "url": "https://api.github.com/repos/containerd/containerd/releases/467305366",
         "assets_url": "https://api.github.com/repos/containerd/containerd/releases/467305366/assets",
@@ -18023,11 +17369,7 @@
             "state": "uploaded",
             "size": 35960863,
             "digest": "sha256:6dd3ba14eaf09019fc38e75a37943f1465d042044587919e3423214775c46f3c",
-<<<<<<< Updated upstream
-            "download_count": 9019,
-=======
             "download_count": 9000,
->>>>>>> Stashed changes
             "created_at": "2026-12-03T05:42:38Z",
             "updated_at": "2026-12-03T05:42:41Z",
             "browser_download_url": "https://github.com/containerd/containerd/releases/download/v2.4.3/containerd-2.4.3-linux-amd64.tar.gz"
@@ -27381,11 +26723,7 @@
       "_v": 10
     }
   },
-<<<<<<< Updated upstream
-  "last_run": "2026-12-10T10:34:51.378365+00:00",
-=======
   "last_run": "2026-12-10T10:47:07.436109+00:00",
->>>>>>> Stashed changes
   "repos": {
     "vllm-project/vllm": {
       "stars": 98588,
@@ -27393,11 +26731,7 @@
       "readme_sha": "d01261427d0535d9e8f2494f1fc6704e6488bbf4"
     },
     "ollama/ollama": {
-<<<<<<< Updated upstream
-      "stars": 189810,
-=======
       "stars": 189808,
->>>>>>> Stashed changes
       "last_release": "v0.40.21",
       "readme_sha": "2a7dd787dc04fad1536797c7a64f9c3d85fa0782"
     },
@@ -27422,11 +26756,7 @@
       "readme_sha": "81cbca3fe2f2dc3f0f9f06ed24d2dab8f14f04d2"
     },
     "ggml-org/llama.cpp": {
-<<<<<<< Updated upstream
-      "stars": 138528,
-=======
       "stars": 138526,
->>>>>>> Stashed changes
       "last_release": "v1.1.1",
       "readme_sha": "b34994f0e72758460d90913ff5f76ae42e0ff963"
     },
@@ -27456,11 +26786,7 @@
       "readme_sha": "bac7ffa43b5916a4df3960bc884d90083f3ba6fd"
     },
     "kubernetes/kubernetes": {
-<<<<<<< Updated upstream
-      "stars": 128935,
-=======
       "stars": 128934,
->>>>>>> Stashed changes
       "last_release": "v1.37.4",
       "readme_sha": "831bf0164f8e625d70c35a99ae23fd3522870f52"
     },
@@ -27526,11 +26852,7 @@
     },
     "vitejs/vite": {
       "stars": 84584,
-<<<<<<< Updated upstream
-      "last_release": "plugin-legacy@8.2.5",
-=======
       "last_release": "v8.4.2",
->>>>>>> Stashed changes
       "readme_sha": "069c468a98123f873f4626f6fb5a666389cdfb45"
     },
     "denoland/deno": {
