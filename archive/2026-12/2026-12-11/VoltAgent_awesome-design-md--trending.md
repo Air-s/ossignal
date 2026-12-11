@@ -32,6 +32,16 @@ A collection of DESIGN.md files analysis by popular brand design systems. Drop o
 [![Discord](https://img.shields.io/discord/1361559153780195478.svg?label=&logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2)](https://s.voltagent.dev/discord)
 [![Official MCP Servers](https://img.shields.io/badge/Official-MCP%20Servers-c2410c?style=classic&logo=github&logoColor=white&labelColor=24292f)](https://github.com/VoltAgent/official-mcp-servers)
 
+<p align="center">
+ <a href="https://www.star-history.com/voltagent/awesome-design-md">
+  <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=VoltAgent/awesome-design-md&type=rank&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=VoltAgent/awesome-design-md&type=rank" />
+   <img alt="Star History Rank" src="https://api.star-history.com/badge?repo=VoltAgent/awesome-design-md&type=rank" />
+  </picture>
+ </a>
+</p>
+
 </div>
 </div>
 
@@ -59,13 +69,6 @@ It's just a markdown file. No Figma exports, no JSON schemas, no special tooling
 
 You can [request a DESIGN.md](https://getdesign.md/request) for specific website, including private requests delivered exclusively to you.
 
-<br/>
-
-<a href="https://getdesign.md/website-starter-kit">
-<img src="https://cdn.voltagent.dev/awesome-repo/website-starter-kit-banner-dark-0315e5f9c1.png" alt="launchkit"  /><br/>
-</a>
-
-<br/>
 
 
 <div align="center">
@@ -106,7 +109,4 @@ You can [request a DESIGN.md](https://getdesign.md/request) for specific website
 - [**Hugging Face**](https://getdesign.md/huggingface/design-md) - AI model hub. Developer-dense white hub, black pill buttons, IBM Plex Mono repo names
 - [**Jobright**](https://getdesign.md/jobright/design-md) - AI job-hunting platform. Spring-mint green, black pill buttons, condensed Titillium headlines
 - [**LangChain**](https://getdesign.md/langchain/design-md) - Agent engineering platform. Near-black canvas lit in ice blue, ultra-light headlines, monospaced UI voice
-- [**Midjourney**](https://getdesign.md/midjourney/design-md) - AI image generation. Midnight-indigo landing in JetBrains Mono, glass pill buttons, near-white app shell
-- [**Minimax**](https://getdesign.md/minimax/design-md) - AI model provider. Bold dark interface with neon accents
-- [**Mistral AI**](https://getdesign.md/mistral.ai/design-md) - Open-weight LLM provider. French-engineered minimalism, purple-toned
-- [**Ollama**](https://getdesign.md/ollama/design-md) - Run LLMs loc
+- [**Midjourney**](https://getdesign.md/midjourney/design-md) - AI image generation. Midnight-indigo landing in JetBrains Mono, glass pill buttons

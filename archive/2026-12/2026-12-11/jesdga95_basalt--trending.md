@@ -46,7 +46,7 @@ To build from source:
 ```sh
 git clone https://github.com/jesdga95/basalt && cd basalt
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBASALT_MODELS=all
-cmake --build build                     # bin/basalt, bin/basalt-bench, bin/basalt-probe, bin/basalt-vision
+cmake --build build                     # bin/basalt, bin/basalt-bench, bin/basalt-vision
                                         # Windows: from an x64 VS 2022 prompt, an Arm64 machine from an Arm64 one
                                         # ([platforms](docs/platforms.md#building-on-windows))
                                         # Ninja runs one compile a CPU thread; another generator: [building](docs/building.md#the-generator)
@@ -90,4 +90,4 @@ $body = '{"model":"qwen4","messages":[{"role":"user","content":"Reply with the w
 (Invoke-RestMethod -Uri 'http://127.0.0.1:8080/v1/chat/completions' -Method Post -ContentType 'application/json' -Body $body).choices[0].message.content
 ```
 
-See [configuration](docs/configuration/index.md) and [example configurations](docs/configuration/examples.md) for other context
+See [configuration](docs/configuration/index.md) and [example configurations](docs/configuration/examples.md) for other context sizes and multi-G
