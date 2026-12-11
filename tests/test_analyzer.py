@@ -548,6 +548,80 @@ def test_sanitize_flowchart_keeps_pipe_label_arrow():
     assert "A -->|是| B" in out
 
 
+def test_sanitize_flowchart_fixes_colon_label_and_spaces():
+    """flowchart 的 `A --> B: 文字` 与含空格节点名都要修成合法语法。"""
+    d = "flowchart\n  User --> App: Input\n  App --> GPU VRAM"
+    out = _sanitize_mermaid(d)
+    assert out.startswith("flowchart TD")
+    assert "User -->|Input| App" in out
+    assert 'GPU_VRAM["GPU VRAM"]' in out
+
+
+def test_sanitize_sequence_fixes_bare_step_lines():
+    """时序图里裸写 `A: 文字`（缺箭头）→ 转成自消息。"""
+    d = "sequenceDiagram\nparticipant A\nA: 开始处理\nA->>A: 完成"
+    out = _sanitize_mermaid(d)
+    assert "A->>A: 开始处理" in out
+
+
+def test_strip_bare_mermaid_word_in_diagram():
+    """模型不加围栏、只写一行 mermaid 时也要剥掉。"""
+    raw = json.dumps([{"index": 0, "diagram": "mermaid\nflowchart TD\n  A-->B"}])
+    result = _parse_analyses(raw, [ev()])
+    assert result[0].diagram.startswith("flowchart TD")
+
+
+def test_sparse_readme_goes_direct_and_drops_invented_artifacts():
+    """稀疏 README 走单段直写，且模型编的图/竞品被确定性丢弃。"""
+    from src.analyzer import BaseAnalyzer
+
+    class _Stub(BaseAnalyzer):
+        def __init__(self):
+            super().__init__()
+            self.prompts = []
+
+        def _call_llm(self, prompt, max_tokens):
+            self.prompts.append(prompt)
+            return json.dumps([{
+                "index": 0, "summary": "做 X", "category": "其他",
+                "interpretation": "【项目定位】做 X。【它提供什么】提供 A 和 B。【适合谁与风险】适合需要 A 的团队。",
+                "diagram": "flowchart LR\n  A-->B", "related": ["Y：同类"],
+            }], ensure_ascii=False)
+
+    stub = _Stub()
+    result = stub.analyze([ev()])  # readme 为空 → 稀疏
+    assert len(stub.prompts) == 1
+    assert "README 缺失或非常稀疏" in stub.prompts[0]
+    assert result[0].degraded is False
+    assert result[0].diagram == ""
+    assert result[0].related == []
+
+
+def test_extraction_failure_falls_back_to_direct():
+    """事实抽取失败时不降级，改走单段直写。"""
+    from src.analyzer import BaseAnalyzer
+
+    class _Stub(BaseAnalyzer):
+        def __init__(self):
+            super().__init__()
+            self.prompts = []
+
+        def _call_llm(self, prompt, max_tokens):
+            self.prompts.append(prompt)
+            if "技术资料抽取器" in prompt:
+                raise RuntimeError("boom")
+            return json.dumps([{"index": 0, "summary": "直写结果", "category": "其他"}],
+                              ensure_ascii=False)
+
+    e = Event(kind="trending", repo="a/b", title="t", url="u", detail="d", stars=1,
+              readme="long readme " * 30)
+    stub = _Stub()
+    result = stub.analyze([e])
+    assert len(stub.prompts) == 2
+    assert result[0].summary == "直写结果"
+    assert result[0].degraded is False
+
+
 def test_sanitize_empty_returns_empty():
     assert _sanitize_mermaid("") == ""
     assert _sanitize_mermaid("   ") == ""
@@ -805,7 +879,7 @@ def test_two_stage_analyze_feeds_facts_into_writer():
             }], ensure_ascii=False)
 
     e = Event(kind="trending", repo="a/b", title="t", url="u", detail="d", stars=1,
-              readme="README 内容")
+              readme="README 内容 " * 30)  # 超过稀疏阈值，走完整两段式
     stub = _Stub()
     result = stub.analyze([e])
     assert len(stub.prompts) == 2
@@ -827,10 +901,10 @@ def test_prompt_enforces_grounded_writing():
     assert "空字符串" in PROMPT               # diagram 允许为空
 
 
-def test_analysis_schema_version_is_10():
-    """竞品必填 + 架构图兜底后缓存版本应为 v10（旧解读缓存失效重算）。"""
+def test_analysis_schema_version_is_11():
+    """单段直写兜底 + mermaid 修复后缓存版本应为 v11（旧解读缓存失效重算）。"""
     from src.analyzer import ANALYSIS_SCHEMA_VERSION
-    assert ANALYSIS_SCHEMA_VERSION == 10
+    assert ANALYSIS_SCHEMA_VERSION == 11
 
 
 def test_parse_analyses_salvages_truncated_output():

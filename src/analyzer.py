@@ -33,6 +33,7 @@ MAX_RETRIES = 3         # 网络/服务端错误的重试次数
 REQUEST_TIMEOUT = 180   # 单批长文 + mermaid 留足生成时间
 BATCH_INTERVAL = 5      # 批间休眠秒数，降低 TPM 限流概率（免费层每分钟 token 有限）
 README_CLEAN_MAX_CHARS = 4000  # 清洗后 README 保留上限，控制抽取 prompt 体积（4 条/批约 16k 字符）
+SPARSE_README_CHARS = 200      # 清洗后 README 短于该阈值视为稀疏：跳过抽取，直接走单段兜底撰写
 
 # 分析缓存 schema 版本：Analysis 字段 / PROMPT 结构变化时递增，旧缓存自动失效。
 # v2：新增 tldr/language/license/keywords/related/action_urgency，diagram 改为结构化 JSON。
@@ -47,8 +48,10 @@ README_CLEAN_MAX_CHARS = 4000  # 清洗后 README 保留上限，控制抽取 pr
 #     禁止把安装步骤当机制；撰写阶段禁用模板化风险/成本结论。
 # v10：竞品改为必填（同类工具，非模型/云服务）并给出类别参考；删除架构图可被复制的示例节点；
 #      无 architecture_evidence 时确定性丢弃 diagram，无 competitors 时清空 related。
+# v11：README 稀疏（<200 字）或事实抽取失败时，不再降级为裸条目，改走单段直写兜底；
+#      修复 flowchart 冒号标签/空格节点、时序图裸步骤、裸 mermaid 词等高频坏图。
 #      旧缓存全部失效重算。
-ANALYSIS_SCHEMA_VERSION = 10
+ANALYSIS_SCHEMA_VERSION = 11
 
 PROMPT_EXTRACT = """你是技术资料抽取器。唯一任务：从给定的 GitHub 仓库材料中抽取可核查的事实，不做评价、不下结论、不写套话。
 
@@ -125,6 +128,34 @@ PROMPT_WRITE = """你是技术雷达分析师，读者是正在做技术选型�
 {cards}
 """
 
+# 单段直写兜底：README 稀疏或事实抽取失败时使用，保证条目仍有可读解读而不是裸信息。
+PROMPT_DIRECT = """你是技术雷达分析师，读者是正在做技术选型的资深工程师。
+这一批事件的 README 缺失或非常稀疏，无法先做事实抽取。请直接基于 detail / title / topics / stars / README 残片写一份**可读、诚实**的研判，不要整条只写「README 未披露」。
+
+写作原则：
+1. 能用 detail / topics / title 确认的定位、用途、目标用户，必须写清楚；不要因为 README 短就放弃解读。
+2. 机制、架构、性能等 README 没写的内容，明确写「README 未披露具体实现」，但同时说明它对外声称提供哪些能力（来自 detail / topics / README 列表），不能整段只剩一句「未披露」。
+3. 不要编造模块名、文件名、版本号、性能数字；不要硬凑竞品，找不到同类就返回空数组 []。
+4. 每条 interpretation 至少写满 3 段（项目定位 / 它提供什么 / 适合谁与风险），每段 40 字以上，禁止整段只写「README 未披露」。
+5. 输出必须是合法 JSON：字符串内不要出现裸换行，需要换行用 \\n；interpretation 必须是纯文本字符串，不能输出 dict。
+
+严格输出 JSON 数组（不要解释文字，不要 markdown 围栏），每项字段：
+- index: 输入事件的 index（整数，原样返回）
+- summary: 一句话定位（<=50字）
+- tldr: 一句话结论（<=40字），明确判断（做什么用 / 替代谁 / 风险在哪）
+- category: 只能从以下 7 个值中选一个: AI基础设施 / 大模型 / 数据库 / DevOps / 前端 / 安全 / 其他
+- keywords: 技术关键词数组（3~6 个）
+- related: 确实可比的同类工具（可空数组 []）
+- action_urgency: 只能是 "高" / "中" / "低"
+- highlights: 亮点（<=80字），至少包含一个来自 detail / topics / README 的事实
+- recommendation: 推荐理由（<=50字），写清"谁在什么场景下该看"
+- interpretation: 纯文本，用「【项目定位】【它提供什么】【适合谁与风险】」三个小标题，标题与正文直接连写
+- diagram: 返回空字符串（README 稀疏，没有可靠架构证据，不要画图）
+
+事件列表：
+{events}
+"""
+
 # 兼容旧引用（部分测试/工具按 PROMPT 读取撰写约束）。
 PROMPT = PROMPT_WRITE
 
@@ -190,6 +221,11 @@ def _events_payload(events: list[Event]) -> str:
         for i, e in enumerate(events)
     ]
     return json.dumps(items, ensure_ascii=False, indent=2)
+
+
+def _is_sparse_event(e: Event) -> bool:
+    """README 缺失或清洗后过短：跳过事实抽取，直接走单段直写兜底。"""
+    return len(_clean_readme(e.readme).strip()) < SPARSE_README_CHARS
 
 
 def _cards_payload(events: list[Event], cards: list[dict]) -> str:
@@ -404,6 +440,8 @@ def _strip_mermaid_fence(text: str) -> str:
     if not text:
         return ""
     text = text.strip()
+    # 模型有时不加围栏、只写一行语言标识（裸 "mermaid"），先剥掉这行
+    text = re.sub(r"^mermaid\s*(?:\n|$)", "", text, count=1, flags=re.IGNORECASE).lstrip()
     if text.startswith("```"):
         first_newline = text.find("\n")
         text = text[first_newline + 1:] if first_newline != -1 else text[3:]
@@ -431,8 +469,14 @@ def _sanitize_mermaid(diagram: str) -> str:
     if not diagram:
         return ""
     lines = diagram.strip().splitlines()
+    # 容忍首行裸 "mermaid"（未加围栏的模型输出）
+    while lines and lines[0].strip().lower() == "mermaid":
+        lines.pop(0)
     if not lines:
         return ""
+    # flowchart/graph 缺少方向时补默认 TD，否则部分渲染器会解析失败
+    if lines[0].strip().lower() in ("flowchart", "graph"):
+        lines[0] = lines[0].rstrip() + " TD"
 
     # 识别图型（取首行关键字，容忍前导空白）
     first = lines[0].strip().lower()
@@ -479,6 +523,12 @@ def _sanitize_sequence_diagram(lines: list[str]) -> str:
                 out.append(f"    participant {safe_id} as {raw}")
             else:
                 out.append(f"    participant {raw}")
+            continue
+        # 裸写 "A: 文本"（缺少箭头）→ 转成自消息，避免整图解析失败
+        m_step = re.match(r"^([\w\u4e00-\u9fff.-]+)\s*:\s*(.+)$", s)
+        if m_step:
+            actor = m_step.group(1)
+            out.append(f"{actor}->>{actor}: {m_step.group(2).strip()}")
             continue
         # 普通交互行，保留
         out.append(s)
@@ -532,17 +582,83 @@ def _sanitize_sequence_diagram(lines: list[str]) -> str:
     return "\n".join(final)
 
 
+_FLOWCHART_ARROW_RE = re.compile(r"(\s*(?:<-->|-->|-\.->|==>|---)\s*)")
+_FLOWCHART_SAFE_NODE_RE = re.compile(r"[\w.-]+")
+
+
+def _flowchart_label_from_colon(s: str) -> str:
+    """把 `A --> B: 文字` 转成合法的 `A -->|文字| B`。
+
+    flowchart 的边标签必须写成 `-->|文字|`，`A --> B: 文字` 是时序图写法，
+    放进 flowchart 会导致解析失败。
+    """
+    m = re.match(r"^(.+?)\s*(<-->|-->|-\.->|==>|---)\s*([^|:]+?)\s*:\s*(.+)$", s)
+    if not m or "|" in m.group(1):
+        return s
+    src, arrow, dst, label = (g.strip() for g in m.groups())
+    return f"{src} {arrow}|{label}| {dst}"
+
+
+def _flowchart_safe_node(seg: str) -> str:
+    """把含空格/斜杠等非法字符的裸节点名转成 `id["原名"]`。
+
+    `GPU VRAM`、`GPUs/CPUs` 这类裸节点在 flowchart 中非法，会导致整图渲染失败。
+    """
+    if not seg or any(ch in seg for ch in '[](){}"'):
+        return seg
+    if _FLOWCHART_SAFE_NODE_RE.fullmatch(seg):
+        return seg
+    slug = re.sub(r"[^\w.-]+", "_", seg).strip("_")
+    if not slug:
+        return seg
+    if slug.isdigit():
+        slug = f"N{slug}"
+    return f'{slug}["{seg}"]'
+
+
+def _flowchart_fix_nodes(s: str) -> str:
+    """逐段规范化节点名，保留原始空格与箭头写法，避免破坏已有合法语法。"""
+    if "&" in s:  # `A & B --> C` 组合语法不处理，避免误伤
+        return s
+    parts = _FLOWCHART_ARROW_RE.split(s)
+    out: list[str] = []
+    for part in parts:
+        if not part or _FLOWCHART_ARROW_RE.fullmatch(part):
+            out.append(part)
+            continue
+        lead = part[: len(part) - len(part.lstrip())]
+        trail = part[len(part.rstrip()):]
+        seg = part.strip()
+        label = ""
+        if seg.startswith("|"):
+            end = seg.find("|", 1)
+            if end != -1:
+                label = seg[: end + 1]
+                seg = seg[end + 1:].strip()
+        fixed = _flowchart_safe_node(seg)
+        if label:
+            fixed = f"{label} {fixed}" if fixed else label
+        out.append(f"{lead}{fixed}{trail}")
+    return "".join(out)
+
+
 def _sanitize_flowchart(lines: list[str]) -> str:
     """修复 flowchart 的常见语法错误。
 
     1. 时序图专用箭头 ->> / -->> 换成 -->（flowchart 用 -+>+）。
     2. 行首孤立的 |--> 箭头（LLM 把「带标签箭头 -->|文字|」误拆成独立行，
        前面没有源节点）→ 与前一个节点连成合法链式箭头。
+    3. `A --> B: 文字` 的时序图标签写法 → `A -->|文字| B`。
+    4. 含空格/斜杠的裸节点名 → `id["原名"]`，避免 Lexical error。
     """
     out: list[str] = []
     prev_node: str | None = None
-    for line in lines:
+    for idx, line in enumerate(lines):
         s = line.strip()
+        # 首行是图型声明，原样保留，不能当节点名处理
+        if idx == 0 and s.lower().startswith(("flowchart", "graph")):
+            out.append(line.rstrip())
+            continue
         indent = line[: len(line) - len(line.lstrip())]
         # 行首 |--> 节点：与前一个节点连成链
         m = re.match(r"^\|-->+\s*(.+)$", s)
@@ -555,8 +671,10 @@ def _sanitize_flowchart(lines: list[str]) -> str:
                 # 前面没有节点（首个即 |-->），无法连，丢弃该行避免坏图
                 prev_node = target
             continue
-        # 普通行：先把 ->> 等时序箭头换成 -->
+        # 普通行：先统一箭头，再修标签写法与非法节点名
         fixed = re.sub(r"-+>+", "-->", s)
+        fixed = _flowchart_label_from_colon(fixed)
+        fixed = _flowchart_fix_nodes(fixed)
         out.append(f"{indent}{fixed}")
         # 记录本行的源节点（取 --> 左侧，作为后续 |--> 的「前节点」）
         if "-->" in fixed and not fixed.startswith("|"):
@@ -752,6 +870,21 @@ class BaseAnalyzer:
                 a.related = []
         return _BatchResult(analyses=analyses)
 
+    def _write_direct_batch(self, events: list[Event]) -> _BatchResult:
+        """单段直写兜底：README 稀疏或抽取失败时，直接用原始材料生成研判。"""
+        raw = self._call_llm(
+            PROMPT_DIRECT.format(events=_events_payload(events)), MAX_OUTPUT_TOKENS,
+        )
+        try:
+            analyses = _parse_analyses(raw, events)
+        except ValueError as e:
+            return _BatchResult(errors=[f"直写解析失败（原始返回前 200 字: {raw[:200]!r}）: {e}"])
+        # 稀疏 README 没有可靠架构证据，确定性丢弃模型可能编造的图与竞品
+        for a in analyses:
+            a.diagram = ""
+            a.related = []
+        return _BatchResult(analyses=analyses)
+
     def analyze(self, events: list[Event]) -> list[Analysis]:
         return _analyze_in_batches(self, events)
 
@@ -897,36 +1030,43 @@ class OpenAICompatAnalyzer(BaseAnalyzer):
 
 
 def _analyze_in_batches(analyzer, events: list[Event]) -> list[Analysis]:
-    """两段式分批分析，逐批降级：单批失败只降级该批，不影响其它批。
+    """两段式分析 + 单段直写兜底，尽量不让条目降级。
 
-    阶段一按 EXTRACT_BATCH_SIZE 抽取事实卡；阶段二按 BATCH_SIZE 撰写。
-    抽取失败或某条事件缺失事实卡时，该批/该条直接降级，避免用空事实写出套话。
-    错误统一写入 analyzer.last_errors。
+    - README 稀疏（清洗后 < SPARSE_README_CHARS）跳过抽取，直接走单段直写；
+    - 事实抽取失败或某条未返回事实卡时，该条进入单段直写队列，而不是变成裸条目；
+    - 只有单段直写也失败时，才退化为 _noop_analysis。
+    错误统一写入 analyzer.last_errors，便于事后诊断。
     """
     if not events:
         return []
     analyzer.last_errors = []
 
-    # 阶段一：抽取事实卡（失败的事件记入 failed，不参与撰写）
+    sparse = [e_ for e_ in events if _is_sparse_event(e_)]
+    rich = [e_ for e_ in events if not _is_sparse_event(e_)]
     cards_by_fp: dict[str, dict] = {}
-    for i, start in enumerate(range(0, len(events), EXTRACT_BATCH_SIZE)):
-        batch = events[start:start + EXTRACT_BATCH_SIZE]
+    fallback: list[Event] = list(sparse)
+
+    # 阶段一：只对 README 充足的事件抽取事实卡
+    for i, start in enumerate(range(0, len(rich), EXTRACT_BATCH_SIZE)):
+        batch = rich[start:start + EXTRACT_BATCH_SIZE]
         if i > 0:
             time.sleep(BATCH_INTERVAL)  # 批间休眠，降低限流
         try:
             cards = analyzer._extract_batch(batch)  # type: ignore[attr-defined]
-        except Exception as e:  # noqa: BLE001 - 单批抽取失败降级该批
-            analyzer.last_errors.append(f"事实抽取失败：{e}")
+        except Exception as e:  # noqa: BLE001 - 抽取失败转单段直写
+            analyzer.last_errors.append(f"事实抽取失败，改用单段直写：{e}")
+            fallback.extend(batch)
             continue
         for e_, card in zip(batch, cards):
             if card:
                 cards_by_fp[e_.fingerprint()] = card
             else:
-                analyzer.last_errors.append(f"{e_.repo} 未抽取到事实卡，已降级")
+                fallback.append(e_)
+                analyzer.last_errors.append(f"{e_.repo} 未抽取到事实卡，改用单段直写")
 
-    # 阶段二：基于事实卡撰写（按原顺序分批，保持相邻事件同批）
-    writable = [e_ for e_ in events if e_.fingerprint() in cards_by_fp]
+    # 阶段二：基于事实卡撰写
     written: dict[str, Analysis] = {}
+    writable = [e_ for e_ in rich if e_.fingerprint() in cards_by_fp]
     for i, start in enumerate(range(0, len(writable), BATCH_SIZE)):
         batch = writable[start:start + BATCH_SIZE]
         if i > 0:
@@ -935,7 +1075,28 @@ def _analyze_in_batches(analyzer, events: list[Event]) -> list[Analysis]:
             br = analyzer._write_batch(  # type: ignore[attr-defined]
                 batch, [cards_by_fp[e_.fingerprint()] for e_ in batch],
             )
-        except Exception as e:  # noqa: BLE001 - 单批撰写失败降级该批
+        except Exception as e:  # noqa: BLE001 - 撰写失败转单段直写
+            br = _BatchResult(errors=[str(e)])
+        if br.errors:
+            analyzer.last_errors.extend(br.errors)
+            fallback.extend(batch)
+            continue
+        for a in br.analyses:
+            written[a.event.fingerprint()] = a
+        covered = {a.event.repo for a in br.analyses}
+        for e_ in batch:
+            if e_.repo not in covered:
+                fallback.append(e_)
+                analyzer.last_errors.append(f"{e_.repo} 未在 LLM 返回中出现，改用单段直写")
+
+    # 阶段三：单段直写兜底（稀疏 README + 前两阶段失败的事件）
+    for i, start in enumerate(range(0, len(fallback), BATCH_SIZE)):
+        batch = fallback[start:start + BATCH_SIZE]
+        if i > 0:
+            time.sleep(BATCH_INTERVAL)
+        try:
+            br = analyzer._write_direct_batch(batch)  # type: ignore[attr-defined]
+        except Exception as e:  # noqa: BLE001 - 直写失败才最终降级
             br = _BatchResult(errors=[str(e)])
         if br.errors:
             analyzer.last_errors.extend(br.errors)
@@ -945,7 +1106,7 @@ def _analyze_in_batches(analyzer, events: list[Event]) -> list[Analysis]:
         covered = {a.event.repo for a in br.analyses}
         for e_ in batch:
             if e_.repo not in covered:
-                analyzer.last_errors.append(f"{e_.repo} 未在 LLM 返回中出现，已降级")
+                analyzer.last_errors.append(f"{e_.repo} 直写未返回结果，已降级")
 
     return [written.get(e_.fingerprint()) or _noop_analysis(e_) for e_ in events]
 
