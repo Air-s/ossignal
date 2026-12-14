@@ -1,38 +1,63 @@
 repos:
-  # —— 大模型推理 / 框架 ——
-  - vllm-project/vllm
-  - ollama/ollama
-  - langchain-ai/langchain
-  - huggingface/transformers
-  - modelscope/modelscope
-  - sgl-project/sglang
-  - ggml-org/llama.cpp
-  - lm-sys/FastChat
-  # —— 深度学习框架 ——
-  - pytorch/pytorch
-  - tensorflow/tensorflow
-  - apache/mxnet
-  - jax-ml/jax
-  # —— 基础设施 / 数据库 ——
-  - kubernetes/kubernetes
-  - envoyproxy/envoy
-  - istio/istio
-  - redis/redis
-  - valkey-io/valkey
-  - mongodb/mongo
-  - grafana/grafana
-  - prometheus/prometheus
-  - milvus-io/milvus
-  - pingcap/tidb
-  # —— 前端 / 工具链 ——
-  - facebook/react-native
-  - vuejs/core
-  - sveltejs/svelte
-  - vitejs/vite
-  - denoland/deno
-  - oven-sh/bun
-  - biomejs/biome
-  # —— 安全 / 其他 ——
-  - getsentry/sentry
-  - grafana/loki
-  - containerd/containerd
+- 51bodila/all-uncensored-ai
+- 51bodila/quant-trading-math
+- ACE-Music/ACE-Music-V1-Flash
+- BilibiliSponsorBlock/plugin
+- Covex-Code/covex-neuron
+- HKUDS/Game-Anything
+- LewisOrton/tailremote
+- MiniMax-AI/MFlashKV
+- Misakago/banana-live2d-studio
+- QwenLM/Qwen-SVG
+- QwinkleTee/fastsh
+- RitOnchain/awesome-claude-trading
+- RitOnchain/awesome-free-ai-apis
+- anomalyco/blood
+- anomalyco/tear
+- anshpay/simbox
+- apache/mxnet
+- atomsprout/vphone-windows
+- biomejs/biome
+- containerd/containerd
+- datawhalechina/how-agentic
+- denoland/deno
+- envoyproxy/envoy
+- facebook/react-native
+- getsentry/sentry
+- ggml-org/llama.cpp
+- grafana/grafana
+- grafana/loki
+- huggingface/transformers
+- istio/istio
+- jax-ml/jax
+- kubernetes/kubernetes
+- langchain-ai/langchain
+- larpcity/larp
+- lm-sys/FastChat
+- luka0x12/Lyra
+- milvus-io/milvus
+- modelscope/modelscope
+- mongodb/mongo
+- mrnote-ai/MRNote
+- mxhm11cr/WSM
+- ollama/ollama
+- openai/mcpfs
+- oven-sh/bun
+- paipiange/uncensored-nsfw-ai-zh
+- pingcap/tidb
+- prometheus/prometheus
+- pytorch/pytorch
+- redis/redis
+- sai2fast/zword
+- sgl-project/sglang
+- shengshu-ai/Vidu-S3
+- skuza-oss/vodka
+- sveltejs/svelte
+- tensorflow/tensorflow
+- tiann/iDroid
+- valkey-io/valkey
+- vitejs/vite
+- vllm-project/vllm
+- vuejs/core
+- wrong-nebula/sculta
+- xikhar/pixelcore
