@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>开源技术雷达日报 2026-12-14</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+:root {
+  --bg: #ffffff; --surface: #f7f7f5; --text: #1a1a1a; --muted: #666666;
+  --border: #e5e5e0; --accent: #378ADD; --accent-bg: #E6F1FB;
+  --teal: #0F6E56; --teal-bg: #E1F5EE; --amber: #854F0B; --amber-bg: #FAEEDA;
+  --red: #A32D2D; --red-bg: #FCEBEB; --purple: #534AB7; --purple-bg: #EEEDFE;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; line-height: 1.65; }
+h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+.subtitle { color: var(--muted); font-size: 13px; margin: 0 0 1rem; }
+
+/* 整体布局：左侧固定侧边栏 + 右侧内容 */
+.layout { display: flex; min-height: 100vh; }
+.sidebar { position: sticky; top: 0; align-self: flex-start; width: 250px; flex-shrink: 0;
+  height: 100vh; padding: 1.25rem 0.75rem; overflow-y: auto;
+  background: var(--surface); border-right: 1px solid var(--border); }
+.sidebar-title { font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 0.5rem; padding: 0 0.75rem; }
+.sb-cat { font-size: 12px; font-weight: 600; color: var(--muted); padding: 8px 10px 4px;
+  margin-top: 6px; border-top: 1px solid var(--border); }
+.sb-cat:first-of-type { border-top: none; margin-top: 0; }
+.sidebar a { display: block; color: var(--text); text-decoration: none; font-size: 12px;
+  padding: 3px 10px; border-radius: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar a:hover { background: var(--accent); color: #fff; }
+.sidebar a.active { background: var(--accent); color: #fff; }
+.sb-star { color: var(--muted); font-size: 10px; margin-left: 4px; }
+.sidebar a:hover .sb-star, .sidebar a.active .sb-star { color: #fff; }
+
+.main { flex: 1; padding: 2rem 2rem 3rem; max-width: 940px; }
+
+/* 顶部总览（方案 A）：分类 + 项目列表 */
+.overview { margin-bottom: 2rem; }
+.overview-title { font-size: 15px; font-weight: 600; margin: 0 0 0.25rem; }
+.overview-sub { color: var(--muted); font-size: 12px; margin: 0 0 1rem; }
+.cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.cat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 0.9rem 1rem; }
+.cat-head { display: flex; align-items: center; gap: 8px; margin-bottom: 0.4rem; }
+.cat-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.cat-title { font-size: 13px; font-weight: 600; }
+.cat-count { font-size: 11px; color: var(--muted); }
+.cat-list { list-style: none; margin: 0; padding: 0; }
+.cat-list li { display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; padding: 2px 0; border-bottom: 1px dashed var(--border); }
+.cat-list li:last-child { border-bottom: none; }
+.cat-repo { color: var(--accent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cat-repo a { color: inherit; text-decoration: none; }
+.cat-repo a:hover { text-decoration: underline; }
+.cat-star { color: var(--muted); font-size: 10px; flex-shrink: 0; margin-left: 8px; }
+
+.section-title { font-size: 16px; font-weight: 600; margin: 2rem 0 1rem;
+  padding-left: 10px; border-left: 3px solid var(--accent); }
+.card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+  padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; scroll-margin-top: 1rem; }
+.card-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.repo-name { font-size: 16px; font-weight: 600; color: var(--accent); }
+.repo-name a { color: inherit; text-decoration: none; }
+.repo-name a:hover { text-decoration: underline; }
+.tag { font-size: 11px; padding: 1px 8px; border-radius: 10px;
+  background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+.tag-urg { border: none; color: #fff; font-weight: 500; }
+.tag-h { background: var(--red); } .tag-m { background: var(--amber); } .tag-l { background: var(--teal); }
+
+.tldr { background: var(--accent-bg); border-left: 3px solid var(--accent); border-radius: 6px;
+  padding: 0.55rem 0.8rem; margin: 0.75rem 0; font-size: 13px; color: #185FA5; }
+.tldr b { font-weight: 600; }
+
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px; margin: 0.9rem 0; }
+.metric { background: var(--surface); border-radius: 8px; padding: 0.6rem 0.8rem; }
+.metric .label { font-size: 11px; color: var(--muted); }
+.metric .value { font-size: 17px; font-weight: 600; }
+
+.field { margin: 0.5rem 0; font-size: 14px; }
+.field .key { font-weight: 600; color: var(--text); }
+.kw { display: flex; flex-wrap: wrap; gap: 6px; margin: 0.5rem 0; }
+.kw span { font-size: 11px; padding: 2px 9px; border-radius: 6px;
+  background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+
+.interp { margin: 0.5rem 0; font-size: 14px; }
+.interp .i-title { font-weight: 600; color: var(--teal); }
+.interp .i-title::before { content: ""; display: inline-block; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--teal); margin-right: 6px; vertical-align: middle; }
+.interp .i-body { color: var(--text); margin: 0.2rem 0 0.6rem; }
+
+/* 折叠卡片 */
+details.collapse { margin: 0.75rem 0; border: 1px solid var(--border); border-radius: 8px; }
+details.collapse summary { cursor: pointer; padding: 0.55rem 0.8rem; font-size: 13px;
+  font-weight: 600; color: var(--teal); background: var(--surface); border-radius: 8px;
+  list-style: none; }
+details.collapse summary::before { content: "▸"; margin-right: 6px; color: var(--muted); }
+details.collapse[open] summary::before { content: "▾"; }
+details.collapse[open] summary { border-bottom: 1px solid var(--border); border-radius: 8px 8px 0 0; }
+details.collapse .collapse-body { padding: 0.8rem; }
+
+/* 结构化架构图（mermaid）：在线由 mermaid.js 渲染 */
+.diagram { margin: 1rem 0; }
+.diagram .d-title { font-size: 13px; font-weight: 600; margin: 1rem 0 0.5rem; color: var(--teal); }
+.mermaid-box { background: var(--surface); border-radius: 8px; padding: 1rem; overflow-x: auto; }
+.mermaid-box svg { max-width: 100%; height: auto; }
+
+.action-box { background: var(--amber-bg); color: var(--amber); border-radius: 8px;
+  padding: 0.6rem 0.9rem; margin-top: 0.8rem; font-size: 13px; }
+.degraded-note { background: var(--red-bg); color: var(--red); border-radius: 8px;
+  padding: 0.6rem 0.9rem; margin: 0.8rem 0 1.5rem; font-size: 13px; }
+
+/* 目录（已改为左侧侧边栏，见 .sidebar） */
+
+/* 深色模式 */
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1a1a1a; --surface: #242424; --text: #e6e6e6; --muted: #9a9a9a;
+    --border: #3a3a3a; --accent: #85B7EB; --accent-bg: #0C447C; --teal: #5DCAA5;
+    --teal-bg: #085041; --amber: #FAC775; --amber-bg: #633806; --red: #F09595; --red-bg: #791F1F; }
+  .tldr { color: #B5D4F4; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar"><div class="sidebar-title">目录</div><div class="sb-cat">AI基础设施</div><a href="#card-NousResearch-hermes-agent">hermes-agent<span class="sb-star">272k</span></a><a href="#card-unslothai-unsloth">unsloth<span class="sb-star">84k</span></a><a href="#card-hindsightai-hindsight">hindsight<span class="sb-star">73k</span></a><a href="#card-Niko1221-Strata">Strata<span class="sb-star">63k</span></a><a href="#card-shiyu-coder-Kronos">Kronos<span class="sb-star">49k</span></a><a href="#card-AlexsJones-llmfit">llmfit<span class="sb-star">40k</span></a><a href="#card-jundot-omlx">omlx<span class="sb-star">26k</span></a><a href="#card-magnitudedev-magnitude">magnitude<span class="sb-star">19k</span></a><a href="#card-MervinPraison-PraisonAI">PraisonAI<span class="sb-star">10k</span></a><a href="#card-PurpleDoubleD-locally-uncensored">locally-uncensored<span class="sb-star">9k</span></a><a href="#card-jesdga95-basalt">basalt<span class="sb-star">7k</span></a><a href="#card-mikutyan4-P-Accept">P-Accept<span class="sb-star">972</span></a><div class="sb-cat">DevOps</div><a href="#card-cloudflare-security-audit-skill">security-audit-skill<span class="sb-star">87k</span></a><a href="#card-mksglu-context-mode">context-mode<span class="sb-star">40k</span></a><div class="sb-cat">前端</div><a href="#card-VoltAgent-awesome-design-md">awesome-design-md<span class="sb-star">140k</span></a><a href="#card-vitejs-vite">vite<span class="sb-star">85k</span></a><a href="#card-thesysdev-openui">openui<span class="sb-star">24k</span></a><div class="sb-cat">安全</div><a href="#card-KeygraphHQ-shannon">shannon<span class="sb-star">54k</span></a><a href="#card-Infisical-infisical">infisical<span class="sb-star">34k</span></a><a href="#card-BitterSecurity-Decepticon">Decepticon<span class="sb-star">13k</span></a><a href="#card-antoniaci-blackbird">blackbird<span class="sb-star">11k</span></a><div class="sb-cat">其他</div><a href="#card-DietrichGebert-ponytail">ponytail<span class="sb-star">213k</span></a><a href="#card-tt-a1i-archify">archify<span class="sb-star">110k</span></a><a href="#card-koala73-worldmonitor">worldmonitor<span class="sb-star">95k</span></a><a href="#card-jackwener-OpenCLI">OpenCLI<span class="sb-star">33k</span></a><a href="#card-twobirdsfly-Hentai-Park">Hentai-Park<span class="sb-star">14k</span></a><a href="#card-RinDig-icm-architect">icm-architect<span class="sb-star">12k</span></a><a href="#card-abhinavxd-libredesk">libredesk<span class="sb-star">5k</span></a><a href="#card-Misakago-banana-live2d-studio">banana-live2d-studio<span class="sb-star">3k</span></a><a href="#card-ShintoKosei-Opusetta">Opusetta<span class="sb-star">860</span></a></aside>
+<main class="main">
+<h1>开源技术雷达日报 <span style="font-weight:400;color:var(--muted)">2026-12-14</span></h1>
+<p class="subtitle">每条动态附带「一句话结论 + 技术解读 + 架构图 + 建议动作」；卡片头「高/中/低」为跟进优先级（高=近期技术浪潮核心，中=值得关注，低=边缘/小众）</p>
+<div class="overview"><div class="overview-title">今日技术雷达</div><div class="overview-sub">共 30 条动态 · 按分类与热度展示，点击项目名跳转</div><div class="cat-grid"><div class="cat-card"><div class="cat-head"><span class="cat-dot" style="background:#378ADD"></span><span class="cat-title">AI基础设施</span><span class="cat-count">12 项</span></div><ul class="cat-list"><li><span class="cat-repo"><a href="#card-NousResearch-hermes-agent">NousResearch/hermes-agent</a></span><span class="cat-star">271,956★</span></li><li><span class="cat-repo"><a href="#card-unslothai-unsloth">unslothai/unsloth</a></span><span class="cat-star">83,942★</span></li><li><span class="cat-repo"><a href="#card-hindsightai-hindsight">hindsightai/hindsight</a></span><span class="cat-star">72,837★</span></li><li><span class="cat-repo"><a href="#card-Niko1221-Strata">Niko1221/Strata</a></span><span class="cat-star">63,034★</span></li><li><span class="cat-repo"><a href="#card-shiyu-coder-Kronos">shiyu-coder/Kronos</a></span><span class="cat-star">49,227★</span></li><li><span class="cat-repo"><a href="#card-AlexsJones-llmfit">AlexsJones/llmfit</a></span><span class="cat-star">40,495★</span></li><li><span class="cat-repo"><a href="#card-jundot-omlx">jundot/omlx</a></span><span class="cat-star">25,706★</span></li><li><span class="cat-repo"><a href="#card-magnitudedev-magnitude">magnitudedev/magnitude</a></span><span class="cat-star">19,309★</span></li><li><span class="cat-repo"><a href="#card-MervinPraison-PraisonAI">MervinPraison/PraisonAI</a></span><span class="cat-star">10,458★</span></li><li><span class="cat-repo"><a href="#card-PurpleDoubleD-locally-uncensored">PurpleDoubleD/locally-uncensored</a></span><span class="cat-star">8,862★</span></li><li><span class="cat-repo"><a href="#card-jesdga95-basalt">jesdga95/basalt</a></span><span class="cat-star">6,955★</span></li><li><span class="cat-repo"><a href="#card-mikutyan4-P-Accept">mikutyan4/P-Accept</a></span><span class="cat-star">972★</span></li></ul></div><div class="cat-card"><div class="cat-head"><span class="cat-dot" style="background:#D85A30"></span><span class="cat-title">DevOps</span><span class="cat-count">2 项</span></div><ul class="cat-list"><li><span class="cat-repo"><a href="#card-cloudflare-security-audit-skill">cloudflare/security-audit-skill</a></span><span class="cat-star">87,417★</span></li><li><span class="cat-repo"><a href="#card-mksglu-context-mode">mksglu/context-mode</a></span><span class="cat-star">39,812★</span></li></ul></div><div class="cat-card"><div class="cat-head"><span class="cat-dot" style="background:#D4537E"></span><span class="cat-title">前端</span><span class="cat-count">3 项</span></div><ul class="cat-list"><li><span class="cat-repo"><a href="#card-VoltAgent-awesome-design-md">VoltAgent/awesome-design-md</a></span><span class="cat-star">140,382★</span></li><li><span class="cat-repo"><a href="#card-vitejs-vite">vitejs/vite</a></span><span class="cat-star">84,558★</span></li><li><span class="cat-repo"><a href="#card-thesysdev-openui">thesysdev/openui</a></span><span class="cat-star">23,551★</span></li></ul></div><div class="cat-card"><div class="cat-head"><span class="cat-dot" style="background:#E24B4A"></span><span class="cat-title">安全</span><span class="cat-count">4 项</span></div><ul class="cat-list"><li><span class="cat-repo"><a href="#card-KeygraphHQ-shannon">KeygraphHQ/shannon</a></span><span class="cat-star">53,747★</span></li><li><span class="cat-repo"><a href="#card-Infisical-infisical">Infisical/infisical</a></span><span class="cat-star">34,063★</span></li><li><span class="cat-repo"><a href="#card-BitterSecurity-Decepticon">BitterSecurity/Decepticon</a></span><span class="cat-star">12,824★</span></li><li><span class="cat-repo"><a href="#card-antoniaci-blackbird">antoniaci/blackbird</a></span><span class="cat-star">11,145★</span></li></ul></div><div class="cat-card"><div class="cat-head"><span class="cat-dot" style="background:#888780"></span><span class="cat-title">其他</span><span class="cat-count">9 项</span></div><ul class="cat-list"><li><span class="cat-repo"><a href="#card-DietrichGebert-ponytail">DietrichGebert/ponytail</a></span><span class="cat-star">212,787★</span></li><li><span class="cat-repo"><a href="#card-tt-a1i-archify">tt-a1i/archify</a></span><span class="cat-star">109,957★</span></li><li><span class="cat-repo"><a href="#card-koala73-worldmonitor">koala73/worldmonitor</a></span><span class="cat-star">94,604★</span></li><li><span class="cat-repo"><a href="#card-jackwener-OpenCLI">jackwener/OpenCLI</a></span><span class="cat-star">33,424★</span></li><li><span class="cat-repo"><a href="#card-twobirdsfly-Hentai-Park">twobirdsfly/Hentai-Park</a></span><span class="cat-star">13,781★</span></li><li><span class="cat-repo"><a href="#card-RinDig-icm-architect">RinDig/icm-architect</a></span><span class="cat-star">12,150★</span></li><li><span class="cat-repo"><a href="#card-abhinavxd-libredesk">abhinavxd/libredesk</a></span><span class="cat-star">4,550★</span></li><li><span class="cat-repo"><a href="#card-Misakago-banana-live2d-studio">Misakago/banana-live2d-studio</a></span><span class="cat-star">3,179★</span></li><li><span class="cat-repo"><a href="#card-ShintoKosei-Opusetta">ShintoKosei/Opusetta</a></span><span class="cat-star">860★</span></li></ul></div></div></div>
+<h2 class="section-title" id="cat-AI基础设施">AI基础设施</h2>
+<div class="card" id="card-AlexsJones-llmfit">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/AlexsJones/llmfit" target="_blank" rel="noopener">AlexsJones/llmfit</a></span>
+<span class="tag">趋势</span>
+<span class="tag">AI基础设施</span>
+<span class="tag tag-urg tag-m" title="跟进优先级：值得关注">中</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>用于检测硬件兼容性，替代手动测试。</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">40495</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Rust</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>llmfit 是一个用于检测硬件配置与大型语言模型兼容性的工具。</div>
+<div class="kw"><span>LLM</span><span>硬件兼容性</span><span>基准测试</span><span>模型推荐</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">llmfit 是一个针对大型语言模型 (LLM) 硬件兼容性检测的工具，适用于对硬件配置和模型性能感兴趣的工程师。</div><div class="i-title">解决什么问题</div><div class="i-body">帮助用户确定哪些 LLM 可以在特定硬件上运行，并理解不同 LLM 的硬件要求。</div><div class="i-title">核心机制</div><div class="i-body">通过输入硬件规格，llmfit 检查硬件配置，分析模型参数和系统资源，输出兼容的 LLM 和性能估计。</div><div class="i-title">与竞品的关系</div><div class="i-body">与 LLAMA.cpp 和 Ollama 相比，llmfit 提供了更全面的硬件检测和模型推荐功能。</div><div class="i-title">值不值得跟进</div><div class="i-body">llmfit 提供了详细的硬件检测和模型推荐，适合需要快速确定硬件兼容性的场景。</div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>llmfit 检查 CPU、系统 RAM、GPU(s)、VRAM 和加速器配置，推荐适合的模型。</div>
+<div class="field"><span class="key">关联/竞品：</span>LLAMA.cpp、Ollama</div>
+<div class="action-box"><strong>建议动作：</strong>硬件配置检测者，适合需要快速确定硬件兼容性的工程师。</div>
+</div>
+<div class="card" id="card-NousResearch-hermes-agent">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">NousResearch/hermes-agent</a></span>
+<span class="tag">趋势</span>
+<span class="tag">AI基础设施</span>
+<span class="tag tag-urg tag-m" title="跟进优先级：值得关注">中</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>支持自我学习和改进的 AI 代理，适用于多种基础设施</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">271956</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Python</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">NOASSERTION</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>NousResearch 的自我提升 AI 代理</div>
+<div class="kw"><span>AI 代理</span><span>自我提升</span><span>多平台支持</span><span>基础设施</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">NousResearch 的 AI 代理，适用于个人和职业使用，支持自我学习和改进。</div><div class="i-title">解决什么问题</div><div class="i-body">当前 AI 代理缺乏学习和改进能力，平台限制，管理复杂。</div><div class="i-title">核心机制</div><div class="i-body">代理从经验中学习，支持多种基础设施，支持自动化和并行工作流。</div><div class="i-title">与竞品的关系</div><div class="i-body">无直接竞品。</div><div class="i-title">值不值得跟进</div><div class="i-body">适合寻求跨平台 AI 代理的用户。</div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>代理从经验中创建技能并改进，支持多种基础设施</div>
+<div class="action-box"><strong>建议动作：</strong>适合寻求跨平台 AI 代理的用户</div>
+</div>
+<div class="card" id="card-shiyu-coder-Kronos">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/shiyu-coder/Kronos" target="_blank" rel="noopener">shiyu-coder/Kronos</a></span>
+<span class="tag">趋势</span>
+<span class="tag">AI基础设施</span>
+<span class="tag tag-urg tag-l" title="跟进优先级：边缘/小众">低</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>用于金融市场数据分析和预测。</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">49227</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Python</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>Kronos 是一个用于金融市场语言的基础模型。</div>
+<div class="kw"><span>金融市场</span><span>基础模型</span><span>K线数据</span><span>Transformer</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">Kronos 是一个针对金融市场语言的基础模型，适用于金融分析师和研究人员。</div><div class="i-title">解决什么问题</div><div class="i-body">Kronos 通过量化 K 线数据，提供金融市场的预测结果。</div><div class="i-title">核心机制</div><div class="i-body">KronosTokenizer 将 K 线数据量化为离散标记，然后 Transformer 模型生成预测结果。</div><div class="i-title">与竞品的关系</div><div class="i-body">未找到可比的同类项目。</div><div class="i-title">值不值得跟进</div><div class="i-body">Kronos 提供了基于 K 线数据的金融市场预测，适合需要分析金融市场数据的场景。</div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>Kronos 是第一个开源的金融 K 线数据基础模型，基于超过 45 个全球交易所的数据训练。</div>
+<div class="action-box"><strong>建议动作：</strong>金融分析师和研究人员，适合需要分析金融市场数据的场景。</div>
+</div>
+<div class="card" id="card-MervinPraison-PraisonAI">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/MervinPraison/PraisonAI" target="_blank" rel="noopener">MervinPraison/PraisonAI</a></span>
+<span class="tag">趋势</span>
+<span class="tag">AI基础设施</span>
+<span class="tag tag-urg tag-m" title="跟进优先级：值得关注">中</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>PraisonAI提供离线运行的AI代理框架，适用于高度监管团队和个人用户</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">10458</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Python</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>开源AI代理框架PraisonAI发布，支持离线运行</div>
+<div class="kw"><span>AI代理</span><span>离线运行</span><span>Python</span><span>高度监管</span><span>PraisonAI</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">PraisonAI是一个开源的AI代理框架，适用于高度监管团队和希望在自己的计算机上使用AI的个人。</div><div class="i-title">解决什么问题</div><div class="i-body">PraisonAI解决了数据安全性和隐私问题，以及高度监管环境下的AI代理需求。</div><div class="i-title">核心机制</div><div class="i-body">PraisonAI通过praisonaiagents、praisonai-bot、praisonai-code等模块，实现了团队、工作流程、记忆和工具的管理，以及与Telegram、Discord、Slack和WhatsApp等平台的集成。</div><div class="i-title">与竞品的关系</div><div class="i-body">PraisonAI与LangGraph、CrewAI、AutoGen等竞品相比，其优势在于离线运行能力和丰富的模块功能。</div><div class="i-title">值不值得跟进</div><div class="i-body">PraisonAI提供了离线运行能力和丰富的模块，适合高度监管团队和个人用户。</div></div><div class="diagram"><div class="d-title">技术架构 / 数据流</div><div class="mermaid-box"><pre class="mermaid">flowchart TD
+A[PraisonAI] --&gt; B[praisonaiagents]
+A --&gt; C[praisonai-bot]
+A --&gt; D[praisonai-code]
+A --&gt; E[praisonai-mcp]
+A --&gt; F[praisonai-train]
+A --&gt; G[praisonai[dashboard]]</pre></div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>PraisonAI支持在本地GPU上微调开放模型和训练代理，无需API密钥</div>
+<div class="field"><span class="key">关联/竞品：</span>LangGraph、CrewAI、AutoGen</div>
+<div class="action-box"><strong>建议动作：</strong>高度监管团队和个人用户在需要离线运行的AI代理框架时应关注</div>
+</div>
+<div class="card" id="card-magnitudedev-magnitude">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">magnitudedev/magnitude</a></span>
+<span class="tag">趋势</span>
+<span class="tag">AI基础设施</span>
+<span class="tag tag-urg tag-m" title="跟进优先级：值得关注">中</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>magnitude 支持在多种硬件上运行强大的开源模型</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">19309</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Rust</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">Apache-2.0</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>开源模型推理引擎 magnitude 支持跨平台运行</div>
+<div class="kw"><span>magnitude</span><span>模型推理</span><span>跨平台</span><span>GPU</span><span>SSD</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">magnitude 是一个开源模型推理引擎，旨在在各种硬件上运行强大的开源模型。</div><div class="i-title">解决什么问题</div><div class="i-body">README 未披露</div><div class="i-title">核心机制</div><div class="i-body">magnitude 通过将模型分布到 GPU VRAM、system RAM 和 NVMe SSD 上，实现模型的跨平台运行。</div><div class="i-title">与竞品的关系</div><div class="i-body">README 未披露</div><div class="i-title">值不值得跟进</div><div class="i-body">magnitude 支持多种硬件平台，适合需要跨平台运行模型的场景</div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>magnitude 可以将模型分布到 GPU、RAM 和 SSD 上，支持多种硬件平台</div>
+<div class="action-box"><strong>建议动作：</strong>需要跨平台运行模型的工程师</div>
+</div>
+<div class="card" id="card-jesdga95-basalt">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/jesdga95/basalt" target="_blank" rel="noopener">jesdga95/basalt</a></span>
+<span class="tag">趋势</span>
+<span class="tag">AI基础设施</span>
+<span class="tag tag-urg tag-m" title="跟进优先级：值得关注">中</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>为NVIDIA Blackwell GPU提供本地推理引擎，支持OpenAI和Anthropic API。</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">6955</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">C++</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>Basalt是一个针对NVIDIA Blackwell GPU优化的本地推理引擎。</div>
+<div class="kw"><span>本地推理</span><span>NVIDIA Blackwell</span><span>OpenAI API</span><span>Anthropic API</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">Basalt是一个本地推理引擎，专为NVIDIA Blackwell GPU设计，适用于Linux和Windows x64操作系统。它属于AI基础设施类别，旨在优化大型语言模型的推理过程。</div><div class="i-title">解决什么问题</div><div class="i-body">Basalt解决了在NVIDIA Blackwell GPU上推理大型语言模型的问题，并优化了VRAM和系统RAM的使用，支持OpenAI和Anthropic API。</div><div class="i-title">核心机制</div><div class="i-body">Basalt通过接收用户请求，调用模型进行推理，并输出推理结果。它还负责加载模型参数到内存，格式化推理结果，并监控资源使用情况。</div><div class="i-title">与竞品的关系</div><div class="i-body">Basalt与llama.cpp、Ollama和LM Studio等竞品相比，提供了对NVIDIA Blackwell GPU的优化支持，以及OpenAI和Anthropic API的兼容性。</div><div class="i-title">值不值得跟进</div><div class="i-body">Basalt适合需要本地推理大型语言模型，并希望利用NVIDIA Blackwell GPU的工程师跟进。</div></div><div class="diagram"><div class="d-title">技术架构 / 数据流</div><div class="mermaid-box"><pre class="mermaid">sequenceDiagram
+    participant User
+    participant Server
+    participant Model
+    participant Client
+User-&gt;&gt;Server: Request
+Server-&gt;&gt;Model: Inference
+Model-&gt;&gt;Server: Result
+Server-&gt;&gt;Client: Formatted Result
+User-&gt;&gt;Client: Resource Usage Report</pre></div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>Basalt是一个本地推理引擎，运行在NVIDIA Blackwell GPU上，支持OpenAI和Anthropic API。</div>
+<div class="field"><span class="key">关联/竞品：</span>llama.cpp、Ollama、LM Studio</div>
+<div class="action-box"><strong>建议动作：</strong>对在NVIDIA Blackwell GPU上运行大型语言模型感兴趣的工程师。</div>
+</div>
+<div class="card" id="card-Niko1221-Strata">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/Niko1221/Strata" target="_blank" rel="noopener">Niko1221/Strata</a></span>
+<span class="tag">趋势</span>
+<span class="tag">AI基础设施</span>
+<span class="tag tag-urg tag-m" title="跟进优先级：值得关注">中</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>在任意消费级硬件上运行强大的AI模型。</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">63034</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">C++</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>Niko1221/Strata是一个支持所有硬件的AI模型运行平台。</div>
+<div class="kw"><span>AI模型</span><span>消费级硬件</span><span>跨平台</span><span>一键安装</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">Niko1221/Strata是一个AI模型运行平台，允许用户在任意消费级硬件上运行强大的AI模型。</div><div class="i-title">解决什么问题</div><div class="i-body">该平台解决了在本地运行强大AI模型的需求，提供了跨平台支持和易于安装使用的特性。</div><div class="i-title">核心机制</div><div class="i-body">Strata推理引擎处理模型选择、硬件选择、内存大小、图形卡大小，并输出适合硬件的模型包和模型运行结果。</div><div class="i-title">与竞品的关系</div><div class="i-body">未找到可比的同类项目。</div><div class="i-title">值不值得跟进</div><div class="i-body">对于需要跨平台运行AI模型的用户来说，Strata是一个值得跟进的项目。</div></div><div class="diagram"><div class="d-title">技术架构 / 数据流</div><div class="mermaid-box"><pre class="mermaid">sequenceDiagram
+    participant User
+    participant Strata_Inference_Engine
+    participant Model
+    participant Hardware
+    participant Memory
+    participant Graphics_Card
+User-&gt;&gt;Strata_Inference_Engine: Input
+Strata_Inference_Engine-&gt;&gt;Model: Select Model
+Strata_Inference_Engine-&gt;&gt;Hardware: Select Hardware
+Strata_Inference_Engine-&gt;&gt;Memory: Select Memory
+Strata_Inference_Engine-&gt;&gt;Graphics_Card: Select Graphics_Card
+Strata_Inference_Engine-&gt;&gt;Model: Output Model Package
+Model-&gt;&gt;Strata_Inference_Engine: Run Model
+Strata_Inference_Engine-&gt;&gt;User: Output Result</pre></div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>Strata推理引擎支持所有Intel、AMD、Nvidia和Apple硬件。</div>
+<div class="action-box"><strong>建议动作：</strong>需要跨平台运行AI模型的桌面或编码工具用户。</div>
+</div>
+<div class="card" id="card-PurpleDoubleD-locally-uncensored">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/PurpleDoubleD/locally-uncensored" target="_blank" rel="noopener">PurpleDoubleD/locally-uncensored</a></span>
+<span class="tag">趋势</span>
+<span class="tag">AI基础设施</span>
+<span class="tag tag-urg tag-m" title="跟进优先级：值得关注">中</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>适用于需要本地 AI 工作室的工程师。</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">8862</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">TypeScript</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">AGPL-3.0</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>locally-uncensored 是一个桌面 AI 工作室，提供聊天、图像和视频生成以及编码代理。</div>
+<div class="kw"><span>AI工作室</span><span>聊天</span><span>图像生成</span><span>视频生成</span><span>编码代理</span><span>本地AI</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">locally-uncensored 是一个桌面 AI 工作室，适用于希望在没有终端、Docker 或配置文件的情况下使用本地 AI 的人。</div><div class="i-title">解决什么问题</div><div class="i-body">需要本地 AI 而不是云服务，希望避免使用终端、Docker 或配置文件，希望有一个免费且开源的应用程序。</div><div class="i-title">核心机制</div><div class="i-body">用户选择模型 → 应用程序加载模型 → 用户输入聊天内容 → 应用程序处理输入并生成响应；用户选择图像生成模型 → 应用程序处理用户输入并生成图像；用户选择视频生成模型 → 应用程序处理用户输入并生成视频；用户使用编码代理 → 应用程序执行代码并返回结果。</div><div class="i-title">与竞品的关系</div><div class="i-body">LangGraph、CrewAI 和 AutoGen 是其竞品，但它们提供的服务与 locally-uncensored 有所不同。</div><div class="i-title">值不值得跟进</div><div class="i-body">未披露性能数据，但该项目提供免费且开源，适合对本地 AI 工作室感兴趣的工程师。</div></div><div class="diagram"><div class="d-title">技术架构 / 数据流</div><div class="mermaid-box"><pre class="mermaid">sequenceDiagram
+User-&gt;Application: 选择模型
+Application-&gt;Model: 加载
+User-&gt;Application: 输入聊天内容
+Application-&gt;Application: 处理输入
+Application-&gt;User: 生成响应
+User-&gt;Application: 选择图像生成模型
+Application-&gt;Application: 处理用户输入
+Application-&gt;Application: 生成图像
+User-&gt;Application: 选择视频生成模型
+Application-&gt;Application: 处理用户输入
+Application-&gt;Application: 生成视频
+User-&gt;Coding Agent: 使用编码代理
+Coding Agent-&gt;Application: 执行代码
+Application-&gt;User: 返回结果</pre></div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>提供聊天、图像和视频生成以及编码代理。</div>
+<div class="field"><span class="key">关联/竞品：</span>LangGraph、CrewAI、AutoGen</div>
+<div class="action-box"><strong>建议动作：</strong>适用于需要本地 AI 工作室的工程师。</div>
+</div>
+<div class="card" id="card-unslothai-unsloth">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener">unslothai/unsloth</a></span>
+<span class="tag">趋势</span>
+<span class="tag">AI基础设施</span>
+<span class="tag tag-urg tag-m" title="跟进优先级：值得关注">中</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>运行和训练 LLMs 和扩散模型的本地 UI。</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">83942</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Python</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">Apache-2.0</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>unslothai/unsloth 是一个运行和训练 LLMs 和扩散模型的本地 UI。</div>
+<div class="kw"><span>llm</span><span>diffusion-model</span><span>ui</span><span>local-training</span><span>multi-gpu</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">unslothai/unsloth 是一个运行和训练 LLMs 和扩散模型的本地 UI，适用于需要本地训练的用户。</div><div class="i-title">解决什么问题</div><div class="i-body">README 未披露具体问题。</div><div class="i-title">核心机制</div><div class="i-body">README 未披露具体实现。</div><div class="i-title">与竞品的关系</div><div class="i-body">未找到可比的同类项目。</div><div class="i-title">值不值得跟进</div><div class="i-body">支持多种模型和GPU设置，适合有高性能计算需求的环境。</div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>支持多种模型和GPU设置，适用于需要本地训练LLMs和扩散模型的用户。</div>
+<div class="action-box"><strong>建议动作：</strong>需要本地训练LLMs和扩散模型的用户考虑。</div>
+</div>
+<div class="card" id="card-hindsightai-hindsight">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/hindsightai/hindsight" target="_blank" rel="noopener">hindsightai/hindsight</a></span>
+<span class="tag">趋势</span>
+<span class="tag">AI基础设施</span>
+<span class="tag tag-urg tag-m" title="跟进优先级：值得关注">中</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>提供智能代理记忆功能，支持长期记忆任务</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">72837</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Python</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>Hindsight：智能代理记忆系统</div>
+<div class="kw"><span>代理记忆</span><span>RAG</span><span>知识图谱</span><span>长期记忆</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">Hindsight 是一个智能代理记忆系统，旨在创建随着时间的推移而学习的智能代理。</div><div class="i-title">解决什么问题</div><div class="i-body">回忆对话历史，RAG 和知识图谱的不足，长期记忆任务性能问题。</div><div class="i-title">核心机制</div><div class="i-body">输入 → 从记忆中检索 → 生成响应，输入 → 编码 → 存储在记忆中，输入 → 解码 → 从记忆中检索。</div><div class="i-title">与竞品的关系</div><div class="i-body">与 LangGraph、CrewAI、AutoGen 等代理框架有相似之处，但更专注于长期记忆任务。</div><div class="i-title">值不值得跟进</div><div class="i-body">适合代理开发者使用。</div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>提供智能代理记忆功能，消除 RAG 和知识图谱的不足</div>
+<div class="field"><span class="key">关联/竞品：</span>LangGraph、CrewAI、AutoGen</div>
+<div class="action-box"><strong>建议动作：</strong>适合代理开发者使用</div>
+</div>
+<div class="card" id="card-jundot-omlx">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/jundot/omlx" target="_blank" rel="noopener">jundot/omlx</a></span>
+<span class="tag">趋势</span>
+<span class="tag">AI基础设施</span>
+<span class="tag tag-urg tag-m" title="跟进优先级：值得关注">中</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>为 MacOS 用户提供的 LLM 推理服务器，支持连续批处理和 SSD 缓存。</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">25706</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Python</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">Apache-2.0</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>oMLX 是针对 Apple Silicon 的 LLM 推理服务器，支持连续批处理和 SSD 缓存。</div>
+<div class="kw"><span>LLM</span><span>推理服务器</span><span>Apple Silicon</span><span>连续批处理</span><span>SSD 缓存</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">oMLX 是一个针对 MacOS 的 LLM 推理服务器，适用于需要高性能 LLM 推理的 MacOS 用户。</div><div class="i-title">解决什么问题</div><div class="i-body">oMLX 解决了在 LLM 服务器中用户需要在便利性和控制之间做出选择的问题，并提供了连续批处理和 SSD 缓存功能。</div><div class="i-title">核心机制</div><div class="i-body">oMLX 通过从内存或 SSD 缓存中检索模型，执行模型推理，并更新内存或缓存中的模型和上下文。</div><div class="i-title">与竞品的关系</div><div class="i-body">oMLX 与 llama.cpp、Ollama 和 LM Studio 等竞品相比，提供了更优的连续批处理和 SSD 缓存功能。</div><div class="i-title">值不值得跟进</div><div class="i-body">oMLX 适用于需要 MacOS 上 LLM 推理服务的工程师，特别是那些需要高性能和便利性的用户。</div></div><div class="diagram"><div class="d-title">技术架构 / 数据流</div><div class="mermaid-box"><pre class="mermaid">sequenceDiagram
+User-&gt;oMLX App: 请求模型推理
+oMLX App-&gt;Model Cache: 检索模型
+Model Cache-&gt;oMLX App: 返回模型
+oMLX App-&gt;Model Executor: 执行推理
+Model Executor-&gt;oMLX App: 返回结果
+oMLX App-&gt;User: 输出结果</pre></div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>oMLX 支持连续批处理和分层 KV 缓存，优化了 Mac 上的 LLM 推理。</div>
+<div class="field"><span class="key">关联/竞品：</span>llama.cpp、Ollama、LM Studio</div>
+<div class="action-box"><strong>建议动作：</strong>对需要 MacOS 上 LLM 推理服务的工程师推荐。</div>
+</div>
+<div class="card" id="card-mikutyan4-P-Accept">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/mikutyan4/P-Accept" target="_blank" rel="noopener">mikutyan4/P-Accept</a></span>
+<span class="tag">趋势</span>
+<span class="tag">AI基础设施</span>
+<span class="tag tag-urg tag-m" title="跟进优先级：值得关注">中</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>P-Accept 为 AI 会议论文作者提供论文接受概率与定位服务。</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">972</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Python</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>P-Accept 提供论文接受概率与定位服务。</div>
+<div class="kw"><span>P-Accept</span><span>论文接受概率</span><span>定位服务</span><span>AI 会议</span><span>同行评审</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">P-Accept 是一个为 AI 会议论文作者提供论文接受概率与定位服务的工具，适用于 AI 会议论文作者。</div><div class="i-title">解决什么问题</div><div class="i-body">P-Accept 解决了不同模型对相同论文评分差异大、原始评分忽略真实会议接受标准、缺乏对目标会议的相对定位等问题。</div><div class="i-title">核心机制</div><div class="i-body">P-Accept 通过盲同行锚定排名和本地 Web GUI 为论文提供评分结果。</div><div class="i-title">与竞品的关系</div><div class="i-body">与 llama.cpp、Ollama、LM Studio 相比，P-Accept 提供了更全面的论文接受概率与定位服务。</div><div class="i-title">值不值得跟进</div><div class="i-body">P-Accept 提供了详细的论文接受概率与定位服务，适合需要这些服务的 AI 会议论文作者。</div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>P-Accept 通过盲同行锚定排名和本地 Web GUI 为 AI 会议论文作者提供论文接受概率与定位服务。</div>
+<div class="field"><span class="key">关联/竞品：</span>llama.cpp、Ollama、LM Studio</div>
+<div class="action-box"><strong>建议动作：</strong>AI 会议论文作者，需要了解论文的接受概率和定位。</div>
+</div>
+<h2 class="section-title" id="cat-DevOps">DevOps</h2>
+<div class="card" id="card-mksglu-context-mode">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/mksglu/context-mode" target="_blank" rel="noopener">mksglu/context-mode</a></span>
+<span class="tag">趋势</span>
+<span class="tag">DevOps</span>
+<span class="tag tag-urg tag-l" title="跟进优先级：边缘/小众">低</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>context-mode 插件用于隔离工具输出，减少编码代理上下文窗口的负担</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">39812</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">JavaScript</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">NOASSERTION</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>本地插件 context-mode 保持工具输出不在编码代理上下文窗口中</div>
+<div class="kw"><span>context-mode</span><span>插件</span><span>编码代理</span><span>沙盒</span><span>SQLite</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">context-mode 是一个本地插件，用于隔离工具输出，以减少编码代理上下文窗口的负担。</div><div class="i-title">解决什么问题</div><div class="i-body">README 未披露</div><div class="i-title">核心机制</div><div class="i-body">context-mode 使用本地沙盒和 SQLite 索引来存储输出，并通过代理请求部分输出。</div><div class="i-title">与竞品的关系</div><div class="i-body">README 未披露</div><div class="i-title">值不值得跟进</div><div class="i-body">context-mode 适用于需要减少编码代理上下文窗口负担的场景</div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>context-mode 使用本地沙盒和 SQLite 索引来存储输出，减少上下文窗口的负担</div>
+<div class="action-box"><strong>建议动作：</strong>使用编码代理的工程师</div>
+</div>
+<div class="card" id="card-cloudflare-security-audit-skill">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/cloudflare/security-audit-skill" target="_blank" rel="noopener">cloudflare/security-audit-skill</a></span>
+<span class="tag">趋势</span>
+<span class="tag">DevOps</span>
+<span class="tag tag-urg tag-m" title="跟进优先级：值得关注">中</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>自动化代码库安全审计，适用于安全审计人员和开发者</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">87417</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">JavaScript</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>cloudflare 发布 security-audit-skill，自动化代码库安全审计</div>
+<div class="kw"><span>安全审计</span><span>代码库</span><span>自动化</span><span>CI</span><span>安全</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">cloudflare 发布的 security-audit-skill 是一款自动化代码库安全审计的工具，适用于安全审计人员和开发者。</div><div class="i-title">解决什么问题</div><div class="i-body">识别代码库中的安全缺陷，确保代码更改符合审计结果，在沙盒环境中重现发现。</div><div class="i-title">核心机制</div><div class="i-body">输入代码库进行审计，处理代码更改，并在沙盒中重现发现。</div><div class="i-title">与竞品的关系</div><div class="i-body">与 OpenCode、Claude Code 和 Codex 相比，具有更深入的六阶段工作流程。</div><div class="i-title">值不值得跟进</div><div class="i-body">适用于需要自动化代码库安全审计的场景。</div></div><div class="diagram"><div class="d-title">技术架构 / 数据流</div><div class="mermaid-box"><pre class="mermaid">sequenceDiagram
+    participant SecurityAuditSkill
+    participant CI
+    participant Sandbox
+SecurityAuditSkill --&gt; CI:
+CI --&gt; Sandbox:</pre></div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>将代理转变为安全审计员，支持六阶段工作流程</div>
+<div class="field"><span class="key">关联/竞品：</span>OpenCode、Claude Code、Codex</div>
+<div class="action-box"><strong>建议动作：</strong>安全审计人员和开发者在进行代码库安全审计时</div>
+</div>
+<h2 class="section-title" id="cat-前端">前端</h2>
+<div class="card" id="card-vitejs-vite">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/vitejs/vite/releases/tag/v8.4.3" target="_blank" rel="noopener">vitejs/vite</a></span>
+<span class="tag">新发布</span>
+<span class="tag">前端</span>
+<span class="tag tag-urg tag-m" title="跟进优先级：值得关注">中</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>Vite v8.4.3 提供了新的构建功能，支持 Rolldown。</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">84558</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">TypeScript</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
+<div class="metric" style="grid-column:1/-1"><div class="label">动态</div><div class="value" style="font-size:13px">vitejs/vite 发布 v8.4.3</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>Vite 发布 v8.4.3，支持新的构建功能。</div>
+<div class="kw"><span>Vite</span><span>构建工具</span><span>开发服务器</span><span>热模块替换</span><span>静态资产</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">Vite 是一个构建工具，旨在为现代前端项目提供更快、更轻的开发体验。它适用于现代前端开发者，属于前端技术路线。</div><div class="i-title">解决什么问题</div><div class="i-body">Vite 通过提供快速启动的开发服务器和热模块替换（HMR）来优化开发体验。</div><div class="i-title">核心机制</div><div class="i-body">Vite 通过启动开发服务器处理源代码，提供丰富的功能增强，支持热模块替换和 Rolldown 打包代码。</div><div class="i-title">与竞品的关系</div><div class="i-body">与 Webpack 和 Rollup 相比，Vite 专注于提供更快的开发体验和更轻量级的构建过程。</div><div class="i-title">值不值得跟进</div><div class="i-body">Vite v8.4.3 的新功能支持快速构建和优化静态资产，适合需要这些特性的现代前端开发者。</div></div><div class="diagram"><div class="d-title">技术架构 / 数据流</div><div class="mermaid-box"><pre class="mermaid">flowchart TD
+    A[源代码] --&gt; B[开发服务器]
+    B --&gt; C[丰富的功能增强]
+    A --&gt; D[热模块替换（HMR）]
+    D --&gt; E[更新后的模块]
+    F[构建命令] --&gt; G[Rolldown]
+    G --&gt; H[优化后的静态资产]</pre></div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>Vite v8.4.3 支持使用 Rolldown 打包代码，优化后的静态资产。</div>
+<div class="field"><span class="key">关联/竞品：</span>Webpack、Rollup</div>
+<div class="action-box"><strong>建议动作：</strong>现代前端开发者，需要快速启动开发服务器和优化静态资产。</div>
+</div>
+<div class="card" id="card-thesysdev-openui">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/thesysdev/openui" target="_blank" rel="noopener">thesysdev/openui</a></span>
+<span class="tag">趋势</span>
+<span class="tag">前端</span>
+<span class="tag tag-urg tag-m" title="跟进优先级：值得关注">中</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>适用于需要生成式 UI 框架的工程师。</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">23551</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">TypeScript</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>openui 是一个生成式 UI 框架，基于 OpenUI Lang 语言。</div>
+<div class="kw"><span>生成式UI</span><span>OpenUI Lang</span><span>组件库</span><span>流式渲染</span><span>聊天界面</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">openui 是一个生成式 UI 框架，适用于需要构建生成式用户界面的工程师。</div><div class="i-title">解决什么问题</div><div class="i-body">README 未披露具体问题。</div><div class="i-title">核心机制</div><div class="i-body">定义或重用组件库 → 生成系统提示 → 将提示发送到模型 → 模型生成 OpenUI Lang 输出 → 渲染器逐步渲染输出。</div><div class="i-title">与竞品的关系</div><div class="i-body">LangGraph、CrewAI 和 AutoGen 是其竞品，但它们提供的服务与 openui 有所不同。</div><div class="i-title">值不值得跟进</div><div class="i-body">未披露性能数据，但 OpenUI Lang 使用比 JSON 少 67% 的令牌，可能提高性能，适合对生成式 UI 框架感兴趣的工程师。</div></div><div class="diagram"><div class="d-title">技术架构 / 数据流</div><div class="mermaid-box"><pre class="mermaid">sequenceDiagram
+User-&gt;Component Library: 定义或重用组件
+Component Library-&gt;System Prompt: 生成提示
+System Prompt-&gt;LLM: 发送到模型
+LLM-&gt;OpenUI Lang Stream: 生成输出
+OpenUI Lang Stream-&gt;Renderer: 渲染输出
+Renderer-&gt;Live UI: 渲染到用户界面</pre></div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>OpenUI Lang 使用比 JSON 少 67% 的令牌。</div>
+<div class="field"><span class="key">关联/竞品：</span>LangGraph、CrewAI、AutoGen</div>
+<div class="action-box"><strong>建议动作：</strong>适用于需要生成式 UI 框架的工程师。</div>
+</div>
+<div class="card" id="card-VoltAgent-awesome-design-md">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener">VoltAgent/awesome-design-md</a></span>
+<span class="tag">趋势</span>
+<span class="tag">前端</span>
+<span class="tag tag-urg tag-l" title="跟进优先级：边缘/小众">低</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>通过DESIGN.md文件生成匹配的UI。</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">140382</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>VoltAgent/awesome-design-md是一个由流行品牌设计系统分析的设计.md文件集合。</div>
+<div class="kw"><span>DESIGN.md</span><span>设计系统</span><span>UI生成</span><span>Markdown</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">VoltAgent/awesome-design-md是一个设计.md文件集合，旨在帮助开发者通过AI代理生成匹配的UI。</div><div class="i-title">解决什么问题</div><div class="i-body">该工具解决了从设计规范生成一致UI的困难，并提供了读取和解释DESIGN.md文件的工具。</div><div class="i-title">核心机制</div><div class="i-body">通过将DESIGN.md文件放入项目中，并告诉AI代理生成页面，AI代理可以读取并生成高质量的UI。</div><div class="i-title">与竞品的关系</div><div class="i-body">未找到可比的同类项目。</div><div class="i-title">值不值得跟进</div><div class="i-body">对于需要自动UI生成工具的开发者、设计师和vibecoders来说，这是一个值得跟进的项目。</div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>DESIGN.md是一个纯文本设计系统文档，AI代理可以读取并生成一致的UI。</div>
+<div class="action-box"><strong>建议动作：</strong>对自动UI生成感兴趣的开发者、设计师和vibecoders。</div>
+</div>
+<h2 class="section-title" id="cat-安全">安全</h2>
+<div class="card" id="card-KeygraphHQ-shannon">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/KeygraphHQ/shannon" target="_blank" rel="noopener">KeygraphHQ/shannon</a></span>
+<span class="tag">趋势</span>
+<span class="tag">安全</span>
+<span class="tag tag-urg tag-m" title="跟进优先级：值得关注">中</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>适用于关注Web应用安全的团队和开发者</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">53747</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">TypeScript</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">AGPL-3.0</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>自动化AI渗透测试工具</div>
+<div class="kw"><span>AI渗透测试</span><span>Web应用安全</span><span>Shannon</span><span>渗透测试</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">Shannon是一个自动化AI渗透测试工具，适用于Security teams, developers, and organizations focusing on web application security，属于安全领域。</div><div class="i-title">解决什么问题</div><div class="i-body">Identifying attack vectors in source code, Executing real exploits to prove vulnerabilities, Ensuring vulnerabilities are addressed before reaching production。</div><div class="i-title">核心机制</div><div class="i-body">Shannon分析源代码以识别潜在攻击向量，使用browser automation和command-line tools执行实际攻击。</div><div class="i-title">与竞品的关系</div><div class="i-body">与OWASP ZAP和Burp Suite相比，Shannon提供自动化和AI驱动的渗透测试功能。</div><div class="i-title">值不值得跟进</div><div class="i-body">README未披露落地成本与风险。</div></div><div class="diagram"><div class="d-title">技术架构 / 数据流</div><div class="mermaid-box"><pre class="mermaid">sequenceDiagram
+    participant SourceCode
+    participant Shannon
+    participant Scanner
+    participant Exploiter
+    participant Reporter
+SourceCode --&gt; Shannon: Analyze source code
+Shannon --&gt; Scanner: Scan working tree
+Scanner --&gt; Exploiter: Execute real exploits
+Exploiter --&gt; Reporter: Generate report</pre></div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>Shannon分析Web应用的源代码以识别潜在攻击向量，并执行实际攻击以证明漏洞。</div>
+<div class="field"><span class="key">关联/竞品：</span>OWASP ZAP、Burp Suite</div>
+<div class="action-box"><strong>建议动作：</strong>适合关注Web应用安全的团队和开发者</div>
+</div>
+<div class="card" id="card-antoniaci-blackbird">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/antoniaci/blackbird" target="_blank" rel="noopener">antoniaci/blackbird</a></span>
+<span class="tag">趋势</span>
+<span class="tag">安全</span>
+<span class="tag tag-urg tag-l" title="跟进优先级：边缘/小众">低</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>用于搜索社交网络账户。</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">11145</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Python</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>Blackbird 是一个用于搜索社交网络账户的工具。</div>
+<div class="kw"><span>OSINT</span><span>社交网络</span><span>账户搜索</span><span>AI 分析</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">Blackbird 是一个用于搜索社交网络账户的 OSINT 工具，适用于网络安全专家。</div><div class="i-title">解决什么问题</div><div class="i-body">帮助用户在社交网络上快速找到账户信息。</div><div class="i-title">核心机制</div><div class="i-body">结合快速的用户名和电子邮件搜索以及免费的 AI 分析功能。</div><div class="i-title">与竞品的关系</div><div class="i-body">未找到可比的同类项目。</div><div class="i-title">值不值得跟进</div><div class="i-body">Blackbird 提供了强大的 OSINT 功能，适合进行账户搜索和渗透测试。</div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>Blackbird 是一个强大的 OSINT 工具，可以快速搜索超过 600 个平台的用户名和电子邮件，并提供免费的 AI 分析。</div>
+<div class="action-box"><strong>建议动作：</strong>网络安全专家，适合进行账户搜索和渗透测试。</div>
+</div>
+<div class="card" id="card-BitterSecurity-Decepticon">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener">BitterSecurity/Decepticon</a></span>
+<span class="tag">趋势</span>
+<span class="tag">安全</span>
+<span class="tag tag-urg tag-l" title="跟进优先级：边缘/小众">低</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>为网络安全团队提供自主黑客攻击代理。</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">12824</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Python</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">Apache-2.0</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>BitterSecurity/Decepticon 是一个自主黑客攻击代理工具。</div>
+<div class="kw"><span>autonomous-hacking</span><span>red-team</span><span>cybersecurity</span><span>ai-penetration-testing</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">BitterSecurity/Decepticon 是一个针对网络安全团队的工具，用于自主黑客攻击测试。</div><div class="i-title">解决什么问题</div><div class="i-body">README 未披露具体问题。</div><div class="i-title">核心机制</div><div class="i-body">README 未披露具体实现。</div><div class="i-title">与竞品的关系</div><div class="i-body">未找到可比的同类项目。</div><div class="i-title">值不值得跟进</div><div class="i-body">README 未披露落地成本与风险。</div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>提供自主黑客攻击代理工具，适用于网络安全团队。</div>
+<div class="action-box"><strong>建议动作：</strong>网络安全团队在需要自主黑客攻击代理时考虑。</div>
+</div>
+<div class="card" id="card-Infisical-infisical">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/Infisical/infisical" target="_blank" rel="noopener">Infisical/infisical</a></span>
+<span class="tag">趋势</span>
+<span class="tag">安全</span>
+<span class="tag tag-urg tag-m" title="跟进优先级：值得关注">中</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>一个开源平台，用于保护秘密、证书、访问和 AI 代理。</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">34063</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">TypeScript</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">NOASSERTION</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>Infisical 是一个开源平台，用于保护秘密、证书、访问和 AI 代理。</div>
+<div class="kw"><span>安全基础设施</span><span>秘密管理</span><span>证书管理</span><span>AI 代理</span><span>Kubernetes</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">Infisical 是一个安全基础设施平台，适用于需要集中管理应用程序秘密和配置的团队。</div><div class="i-title">解决什么问题</div><div class="i-body">Infisical 解决了现有安全工具对非安全团队不友好、需要集中管理应用程序的秘密和配置、防止秘密泄露、定期轮换秘密、生成动态秘密以及与外部平台同步秘密等问题。</div><div class="i-title">核心机制</div><div class="i-body">Infisical 通过 Dashboard 管理跨项目和环境的秘密，Secret Syncs 同步秘密到外部平台，Secret versioning 和 Secret Rotation 管理秘密版本和轮换，Dynamic Secrets 生成动态秘密，Secret Sharing 共享秘密，Infisical Kubernetes Operator 将秘密传递到 Kubernetes 工作负载，Infisical Agent 注入秘密到应用程序。</div><div class="i-title">与竞品的关系</div><div class="i-body">Infisical 与 HashiCorp Vault、AWS Secrets Manager 和 Azure Key Vault 等竞品相比，提供了更全面的秘密管理功能。</div><div class="i-title">值不值得跟进</div><div class="i-body">Infisical 适用于需要集中管理应用程序秘密和配置的团队，特别是那些需要秘密版本控制和轮换功能的团队。</div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>Infisical 提供集中管理应用程序的秘密和配置的功能，并支持秘密版本控制和轮换。</div>
+<div class="field"><span class="key">关联/竞品：</span>HashiCorp Vault、AWS Secrets Manager、Azure Key Vault</div>
+<div class="action-box"><strong>建议动作：</strong>对需要集中管理应用程序秘密和配置的团队推荐。</div>
+</div>
+<h2 class="section-title" id="cat-其他">其他</h2>
+<div class="card" id="card-DietrichGebert-ponytail">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/DietrichGebert/ponytail" target="_blank" rel="noopener">DietrichGebert/ponytail</a></span>
+<span class="tag">趋势</span>
+<span class="tag">其他</span>
+<span class="tag tag-urg tag-m" title="跟进优先级：值得关注">中</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>用于AI代理的代码优化工具，减少代码量，提高开发效率，但具体实现未披露。</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">212787</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">JavaScript</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>AI代理代码优化工具，旨在减少代码量并提高效率。</div>
+<div class="kw"><span>AI代理</span><span>代码优化</span><span>开发效率</span><span>Ponytail</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">AI代理代码优化工具</div><div class="i-title">它提供什么</div><div class="i-body">减少代码量，提高开发效率，提高测试覆盖率</div><div class="i-title">适合谁与风险</div><div class="i-body">适合寻求提高AI代理开发效率和代码质量的工程师，但具体实现细节未披露，可能存在兼容性问题。</div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>声称通过Ponytail，代码量减少53%，时间减少41%，成本减少26%，且测试覆盖率提高。</div>
+<div class="action-box"><strong>建议动作：</strong>适合寻求提高AI代理开发效率和代码质量的工程师。</div>
+</div>
+<div class="card" id="card-twobirdsfly-Hentai-Park">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/twobirdsfly/Hentai-Park" target="_blank" rel="noopener">twobirdsfly/Hentai-Park</a></span>
+<span class="tag">趋势</span>
+<span class="tag">其他</span>
+<span class="tag tag-urg tag-l" title="跟进优先级：边缘/小众">低</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>聚合多种成人内容，支持跨平台使用，但具体实现细节未披露。</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">13781</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">TypeScript</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">AGPL-3.0</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>跨平台成人内容聚合客户端，提供多种内容聚合和搜索功能。</div>
+<div class="kw"><span>成人内容</span><span>聚合</span><span>跨平台</span><span>搜索</span><span>阅读</span><span>播放</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">跨平台成人内容聚合客户端。</div><div class="i-title">它提供什么</div><div class="i-body">提供图集、视频、音声、小说与游戏资源的聚合搜索、阅读播放、订阅追更、离线下载和隐私保护等功能。</div><div class="i-title">适合谁与风险</div><div class="i-body">适合需要聚合多种成人内容的用户，但具体实现细节未披露，可能存在隐私和安全风险。</div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>支持图集、视频、音声、小说与游戏资源的聚合搜索和阅读播放。</div>
+<div class="action-box"><strong>建议动作：</strong>适合需要聚合多种成人内容的用户。</div>
+</div>
+<div class="card" id="card-koala73-worldmonitor">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/koala73/worldmonitor" target="_blank" rel="noopener">koala73/worldmonitor</a></span>
+<span class="tag">趋势</span>
+<span class="tag">其他</span>
+<span class="tag tag-urg tag-l" title="跟进优先级：边缘/小众">低</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>为对全球政治和基础设施跟踪感兴趣的用户提供实时情报。</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">94604</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">TypeScript</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">AGPL-3.0</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>WorldMonitor 是一个开源的实时全球情报仪表板。</div>
+<div class="kw"><span>全球情报</span><span>实时监控</span><span>REST API</span><span>MCP 服务器</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">WorldMonitor 是一个为用户提供实时全球情报的仪表板，适用于需要实时监控全球政治和基础设施的用户。</div><div class="i-title">解决什么问题</div><div class="i-body">README 未披露。</div><div class="i-title">核心机制</div><div class="i-body">README 未披露。</div><div class="i-title">与竞品的关系</div><div class="i-body">与 Palantir 相比，WorldMonitor 是一个开源项目，可能更注重实时性和社区支持。</div><div class="i-title">值不值得跟进</div><div class="i-body">适合需要实时全球情报的用户，但可能需要额外的资源来设置和配置。</div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>提供实时全球政治、冲突、航运瓶颈、市场和风险情报。</div>
+<div class="field"><span class="key">关联/竞品：</span>Palantir</div>
+<div class="action-box"><strong>建议动作：</strong>对全球政治和基础设施跟踪感兴趣的用户。</div>
+</div>
+<div class="card" id="card-abhinavxd-libredesk">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/abhinavxd/libredesk" target="_blank" rel="noopener">abhinavxd/libredesk</a></span>
+<span class="tag">趋势</span>
+<span class="tag">其他</span>
+<span class="tag tag-urg tag-m" title="跟进优先级：值得关注">中</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>libredesk提供电子邮件、实时聊天和WhatsApp的客户支持，是Intercom、Zendesk和Chatwoot的轻量级替代品</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">4550</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Go</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">AGPL-3.0</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>libredesk是一个轻量级的自托管客户支持平台</div>
+<div class="kw"><span>客户支持</span><span>自托管</span><span>电子邮件</span><span>实时聊天</span><span>WhatsApp</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">libredesk是一个面向企业、组织的客户支持软件，旨在提供多渠道的客户支持服务。</div><div class="i-title">解决什么问题</div><div class="i-body">libredesk解决了处理电子邮件、实时聊天和WhatsApp对话的复杂性，以及缺乏集中的客户支持解决方案的问题。</div><div class="i-title">核心机制</div><div class="i-body">libredesk的核心机制包括接收客户请求、通过电子邮件、实时聊天或WhatsApp响应客户、收集客户反馈、分析客户反馈、管理客户账户信息以及更新客户账户信息。</div><div class="i-title">与竞品的关系</div><div class="i-body">libredesk与Intercom、Zendesk和Chatwoot相比，是一个轻量级的替代品，适合那些不需要全面客户支持平台的企业和组织。</div><div class="i-title">值不值得跟进</div><div class="i-body">libredesk是一个易于部署和使用的客户支持解决方案，适合那些寻求一个简单且成本效益高的解决方案的企业和组织。</div></div><div class="diagram"><div class="d-title">技术架构 / 数据流</div><div class="mermaid-box"><pre class="mermaid">flowchart LR
+A[libredesk_app] --&gt; B[db]
+B --&gt; C[webserver]
+C --&gt; D[frontend]
+D --&gt; E[user]</pre></div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>libredesk通过电子邮件、实时聊天和WhatsApp处理客户请求，并提供可搜索的多语言知识库</div>
+<div class="field"><span class="key">关联/竞品：</span>Intercom、Zendesk、Chatwoot</div>
+<div class="action-box"><strong>建议动作：</strong>企业、组织在寻求一个轻量级且易于部署的客户支持解决方案时可以考虑</div>
+</div>
+<div class="card" id="card-RinDig-icm-architect">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/RinDig/icm-architect" target="_blank" rel="noopener">RinDig/icm-architect</a></span>
+<span class="tag">趋势</span>
+<span class="tag">其他</span>
+<span class="tag tag-urg tag-l" title="跟进优先级：边缘/小众">低</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>icm-architect将流程、想法或问题设计成ICM工作空间或重构现有文件夹</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">12150</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Python</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">MIT</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>icm-architect是一个用于设计ICM工作空间的工具</div>
+<div class="kw"><span>ICM</span><span>工作空间</span><span>文件夹结构</span><span>重构</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">icm-architect是一个面向流程设计师和软件开发者的工具，用于设计ICM工作空间或重构现有文件夹。</div><div class="i-title">解决什么问题</div><div class="i-body">icm-architect解决了将流程、想法或问题设计成工作空间或重构现有文件夹的难题。</div><div class="i-title">核心机制</div><div class="i-body">icm-architect的核心机制包括分析现有文件夹结构、提出重构方案、执行重构以及验证重构结果。</div><div class="i-title">与竞品的关系</div><div class="i-body">未找到可比的同类项目。</div><div class="i-title">值不值得跟进</div><div class="i-body">icm-architect是一个专注于ICM工作空间设计和重构的工具，适合那些需要这种特定功能的用户。</div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>icm-architect使用ICM（可解释上下文方法）将流程、想法或问题设计成工作空间，或重构现有文件夹</div>
+<div class="action-box"><strong>建议动作：</strong>流程设计师、软件开发者在需要设计或重构ICM工作空间时可以考虑</div>
+</div>
+<div class="card" id="card-jackwener-OpenCLI">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/jackwener/OpenCLI" target="_blank" rel="noopener">jackwener/OpenCLI</a></span>
+<span class="tag">趋势</span>
+<span class="tag">其他</span>
+<span class="tag tag-urg tag-m" title="跟进优先级：值得关注">中</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>OpenCLI 将网站和浏览器会话转换为可由人类和 AI 代理操作的确定接口。</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">33424</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">JavaScript</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">Apache-2.0</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>OpenCLI 将网站转换为 CLI。</div>
+<div class="kw"><span>网站自动化</span><span>CLI</span><span>AI 代理</span><span>浏览器自动化</span><span>Chrome 扩展</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">OpenCLI 是一个通用的浏览器自动化 CLI，适用于 AI 代理和开发者，属于浏览器自动化技术路线。</div><div class="i-title">解决什么问题</div><div class="i-body">解决网站自动化和与网站交互的挑战。</div><div class="i-title">核心机制</div><div class="i-body">OpenCLI 通过网站适配器和浏览器原语实现网站自动化，支持 AI 代理执行命令。</div><div class="i-title">与竞品的关系</div><div class="i-body">与 agent-browser 和 playwright 相比，OpenCLI 提供了更广泛的网站适配器。</div><div class="i-title">值不值得跟进</div><div class="i-body">OpenCLI 适用于需要自动化网站交互的场景，但可能需要编写新的适配器。</div></div><div class="diagram"><div class="d-title">技术架构 / 数据流</div><div class="mermaid-box"><pre class="mermaid">sequenceDiagram
+OpenCLI -&gt; opencli-browser: Navigate and interact with website
+opencli-browser -&gt; website: Automated actions
+OpenCLI -&gt; opencli-adapter-author: Write new adapter
+opencli-adapter-author -&gt; OpenCLI: New adapter for website automation</pre></div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>OpenCLI 支持超过 170 个内置网站适配器，并提供通用的浏览器原语。</div>
+<div class="field"><span class="key">关联/竞品：</span>agent-browser、browser-use、playwright</div>
+<div class="action-box"><strong>建议动作：</strong>AI 代理和开发者可在需要网站自动化的场景下考虑 OpenCLI。</div>
+</div>
+<div class="card" id="card-tt-a1i-archify">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/tt-a1i/archify" target="_blank" rel="noopener">tt-a1i/archify</a></span>
+<span class="tag">趋势</span>
+<span class="tag">其他</span>
+<span class="tag tag-urg tag-m" title="跟进优先级：值得关注">中</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>为AI代理提供将设计文件转换为代码的工具。</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">109957</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">JavaScript</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">Apache-2.0</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>将任何想法、计划或代码库转换为交互式图表或单页答案。</div>
+<div class="kw"><span>交互式图表</span><span>代码分析</span><span>设计协作</span><span>可视化</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">archify是一个将设计文件转换为代码的工具，适用于AI代理和开发者。它属于其他技术类别。</div><div class="i-title">解决什么问题</div><div class="i-body">帮助用户可视化复杂系统、分享想法或计划，并理解和分析代码库。</div><div class="i-title">核心机制</div><div class="i-body">通过archify.py、diagram_generator.py、video_converter.py和pr_lens.py等模块协同工作，将输入转换为交互式HTML、图表、视频和PR分析。</div><div class="i-title">与竞品的关系</div><div class="i-body">与Figma和Mermaid相比，archify提供更全面的代码分析功能。</div><div class="i-title">值不值得跟进</div><div class="i-body">支持多种图表类型和视频生成，适合需要这些功能的开发者。</div></div><div class="diagram"><div class="d-title">技术架构 / 数据流</div><div class="mermaid-box"><pre class="mermaid">sequenceDiagram
+
+device-&gt;archify.py: 输入
+archify.py-&gt;diagram_generator.py: 处理并转换为图表
+archify.py-&gt;video_converter.py: 转换为视频
+archify.py-&gt;pr_lens.py: 分析PR
+pr_lens.py-&gt;device: 输出视频</pre></div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>支持10种图表类型，包括架构诊断、故事视频和PR遍历。</div>
+<div class="field"><span class="key">关联/竞品：</span>Figma、Mermaid</div>
+<div class="action-box"><strong>建议动作：</strong>适合需要将设计文件转换为代码的AI代理。</div>
+</div>
+<div class="card" id="card-Misakago-banana-live2d-studio">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/Misakago/banana-live2d-studio" target="_blank" rel="noopener">Misakago/banana-live2d-studio</a></span>
+<span class="tag">趋势</span>
+<span class="tag">其他</span>
+<span class="tag tag-urg tag-l" title="跟进优先级：边缘/小众">低</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>Banana Live2D Studio 是一个用于制作动态角色的开源工具。</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">3179</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">TypeScript</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">AGPL-3.0</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>Banana Live2D Studio 是一个开源的 WebGL2 角色制作工具。</div>
+<div class="kw"><span>Banana Live2D Studio</span><span>2D 动画</span><span>角色制作</span><span>WebGL2</span><span>面部追踪</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">Banana Live2D Studio 是一个用于制作动态角色的开源工具，适用于 2D 动画制作者。</div><div class="i-title">解决什么问题</div><div class="i-body">Banana Live2D Studio 通过提供面部追踪和物理效果来制作动态角色。</div><div class="i-title">核心机制</div><div class="i-body">Banana Live2D Studio 使用摄像头驱动表情，调整物理效果，并导出动画。</div><div class="i-title">与竞品的关系</div><div class="i-body">未找到可比的同类项目。</div><div class="i-title">值不值得跟进</div><div class="i-body">Banana Live2D Studio 提供了独特的角色制作功能，适合需要这些特性的 2D 动画制作者。</div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>Banana Live2D Studio 支持使用摄像头驱动表情，调整发丝物理效果，并导出动画。</div>
+<div class="action-box"><strong>建议动作：</strong>2D 动画制作者，需要制作动态角色。</div>
+</div>
+<div class="card" id="card-ShintoKosei-Opusetta">
+<div class="card-head">
+<span class="repo-name"><a href="https://github.com/ShintoKosei/Opusetta" target="_blank" rel="noopener">ShintoKosei/Opusetta</a></span>
+<span class="tag">趋势</span>
+<span class="tag">其他</span>
+<span class="tag tag-urg tag-l" title="跟进优先级：边缘/小众">低</span>
+</div>
+<div class="tldr"><b>一句话结论：</b>适用于需要伪装设备信息的Android用户</div>
+<div class="metrics">
+<div class="metric"><div class="label">Stars</div><div class="value">860</div></div>
+<div class="metric"><div class="label">语言</div><div class="value" style="font-size:14px">Kotlin</div></div>
+<div class="metric"><div class="label">许可证</div><div class="value" style="font-size:14px">GPL-3.0</div></div>
+</div>
+<div class="field"><span class="key">定位：</span>提供Android设备地区与环境伪装模块</div>
+<div class="kw"><span>Android</span><span>设备伪装</span><span>LSPosed</span><span>libxposed</span><span>API 102</span></div>
+<details class="collapse" open>
+<summary>技术解读 + 架构图</summary>
+<div class="collapse-body"><div class="interp"><div class="i-title">项目定位</div><div class="i-body">面向 Android 的 LSPosed（API 102）设备地区与环境伪装模块，为 Android 设备用户提供设备信息伪装功能。</div><div class="i-title">解决什么问题</div><div class="i-body">README 未披露</div><div class="i-title">核心机制</div><div class="i-body">输入设备信息和应用信息，输出伪装后的设备信息和应用信息。使用 libxposed API 102 和 Build.* 属性进行伪装。</div><div class="i-title">与竞品的关系</div><div class="i-body">未找到可比的同类项目</div><div class="i-title">值不值得跟进</div><div class="i-body">README 未披露落地成本与风险</div></div></div>
+</details>
+<div class="field"><span class="key">亮点：</span>提供电信/SIM、语言与时区、GPS/融合定位（含微漂移）、设备型号（`Build.*`）等伪装功能</div>
+<div class="action-box"><strong>建议动作：</strong>Android设备用户在需要伪装设备信息时</div>
+</div>
+</main>
+</div>
+<script>
+mermaid.initialize({ startOnLoad: true, theme: 'default', flowchart: { curve: 'basis' } });
+window.addEventListener('scroll', function(){var links=document.querySelectorAll('.sidebar a'),cur=null;links.forEach(function(l){var id=l.getAttribute('href').slice(1);var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<120)cur=l;});links.forEach(function(l){l.classList.remove('active');});if(cur)cur.classList.add('active');});
+</script>
+</body>
+</html>
