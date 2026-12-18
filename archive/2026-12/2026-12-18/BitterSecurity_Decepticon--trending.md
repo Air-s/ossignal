@@ -27,7 +27,7 @@ Autonomous Hacking Agent for Red Team
 
 <h1 align="center">Decepticon — Autonomous Red Team Agent</h1>
 
-> **What you can install:** The [latest final OSS release](https://github.com/BitterSecurity/Decepticon/releases/latest) provides the terminal CLI and its Docker Compose stack. The Rust runtime is an opt-in source preview. The new native desktop app and upcoming self-hosted web workspace are not part of the current OSS installer.
+> **What you can install:** The [latest final OSS release](https://github.com/BitterSecurity/Decepticon/releases/latest) provides the terminal CLI and its Docker Compose stack. The Rust runtime is an opt-in source preview. The desktop app is not released, and there is no mobile app. Neither is part of the current OSS installer.
 
 <p align="center"><i>"Another AI hacker? Let us guess — it runs nmap and writes a report."</i></p>
 
@@ -89,4 +89,4 @@ Autonomous Hacking Agent for Red Team
 </a>
 <a href="https://docs.decepticon.red">
   <picture>
-    <source media="(prefers-color-schem
+    <source media="(prefers-color-scheme:
