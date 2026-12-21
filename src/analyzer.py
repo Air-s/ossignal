@@ -490,6 +490,23 @@ def _sanitize_mermaid(diagram: str) -> str:
     return diagram.strip()
 
 
+def _safe_participant_id(name: str) -> tuple[str, str]:
+    """把 participant 名规范成 mermaid 合法 id，返回 (id, 别名)。
+
+    mermaid 的 participant id 只允许字母/数字/下划线/中文/点/短横线；
+    `12+_Agents`、`Apple's_network` 这类含 `+`、`'` 的名字会直接导致解析 400。
+    处理策略：
+    - 非法字符替换成下划线；数字开头补前缀（mermaid 对纯数字开头较敏感）
+    - 若改名了，把原名作为 `as` 别名保留，图上显示不受影响
+    """
+    clean = re.sub(r"[^\w\u4e00-\u9fff.-]+", "_", name).strip("_")
+    if not clean:
+        clean = "P"
+    if clean[0].isdigit():
+        clean = f"P{clean}"
+    return clean, (name if clean != name else "")
+
+
 def _sanitize_sequence_diagram(lines: list[str]) -> str:
     """修复 sequenceDiagram：去掉 subgraph 块（含块内内容）、修正含空格的 participant 名。"""
     out: list[str] = []
@@ -509,20 +526,40 @@ def _sanitize_sequence_diagram(lines: list[str]) -> str:
         m = re.match(r"participant\s+(.+?)(?:\s+as\s+(.+))?$", s, re.IGNORECASE)
         if m:
             raw = m.group(1).strip()
+            alias = (m.group(2) or "").strip()
             # 被污染的 participant 声明：声明里混入了箭头/冒号（LLM 把 participant 声明
             # 与交互行拼成一行，如 `participant 开发者_->>_bitcoin: 文本`）。
             # 只保留第一个合法 participant 名（箭头/冒号前），丢弃污染部分。
-            if re.search(r"-+>+|\s*:\s*", raw):
+            polluted = bool(re.search(r"-+>+|\s*:\s*", raw))
+            if polluted:
                 raw = re.split(r"-+>+|\s*:\s*", raw)[0].strip().rstrip("_")
+                alias = ""  # 污染行里的别名不可信，一并丢弃
                 if not raw:
                     continue  # 提取不出合法名，丢弃该行
-            if " " in raw:
-                # 含空格：构造合法 id（空格→下划线），并用 as 保留显示名
-                safe_id = re.sub(r"\s+", "_", raw)
+            # 统一走规范化：无论是否含空格，都先转成合法 id，
+            # 再把「展示名」作为 as 别名保留（含空格的原名 / 显式 as / 原名本身）。
+            safe_id, _ = _safe_participant_id(raw)
+            if safe_id != raw:
                 alias_map[raw] = safe_id
-                out.append(f"    participant {safe_id} as {raw}")
+            display = alias or (raw if safe_id != raw else "")
+            if display and display != safe_id:
+                out.append(f"    participant {safe_id} as {display}")
             else:
-                out.append(f"    participant {raw}")
+                out.append(f"    participant {safe_id}")
+            continue
+        # `event X; 显示名`：`event` 不是 sequenceDiagram 的合法关键字（LLM 混入了
+        # 其他图型的语法），mermaid 直接报错。转成等价的 participant 声明。
+        m_event = re.match(r"event\s+([^;\n]+?)\s*(?:;\s*(.+))?$", s, re.IGNORECASE)
+        if m_event:
+            ident = m_event.group(1).strip().rstrip(";").strip()
+            label = (m_event.group(2) or "").strip()
+            if ident:
+                safe_id, _ = _safe_participant_id(ident)
+                display = label or (ident if safe_id != ident else "")
+                if display and display != safe_id:
+                    out.append(f"    participant {safe_id} as {display}")
+                else:
+                    out.append(f"    participant {safe_id}")
             continue
         # 裸写 "A: 文本"（缺少箭头）→ 转成自消息，避免整图解析失败
         m_step = re.match(r"^([\w\u4e00-\u9fff.-]+)\s*:\s*(.+)$", s)
@@ -533,10 +570,10 @@ def _sanitize_sequence_diagram(lines: list[str]) -> str:
         # 普通交互行，保留
         out.append(s)
 
-    if not any("participant" in o for o in out):
-        # 没有 participant 声明（LLM 直接写交互，sequenceDiagram 允许省略声明），
-        # 返回已去掉 subgraph 的 out（而非原始 lines，避免把 subgraph 又放回去）。
-        return "\n".join(out)
+    # 注意：这里不能因「没有 participant 声明」而提前返回。
+    # 第二遍修复里的「交互行缺冒号时补 `: `」是必需的——mermaid 对 `A->>B`
+    # （无 `: 文本`）直接报 400。曾经在此处提前 return 导致无 participant 声明的
+    # 图完全跳过修复，产出一批坏图。
 
     # 第二遍：修复交互行。
     # 1) 把交互行里出现的「含空格名」替换为别名（若存在映射）。
@@ -548,8 +585,15 @@ def _sanitize_sequence_diagram(lines: list[str]) -> str:
         if "participant" in o:
             final.append(o)
             continue
+        # 行首反斜杠（LLM 误用转义/路径写法，如 `\lifecycle: xx`）→ 去掉
+        o = re.sub(r"^\\+", "", o.strip())
         for raw, safe in alias_map.items():
             o = re.sub(rf"\b{re.escape(raw)}\b", safe, o)
+        # 箭头被截断缺目标（`A->: 文本`、`A-->>: 文本`）→ 转成自消息
+        m_trunc = re.match(r"^([\w\u4e00-\u9fff.-]+)\s*-+>+\s*:\s*(.*)$", o.strip())
+        if m_trunc:
+            actor, text = m_trunc.group(1), m_trunc.group(2).strip()
+            o = f"{actor}->>{actor}: {text}"
         # 交互行内 A[标签] 节点语法 → 提取标签作为 participant 名
         if "[" in o and "]" in o:
             def _repl(mobj: re.Match) -> str:
@@ -564,6 +608,14 @@ def _sanitize_sequence_diagram(lines: list[str]) -> str:
         # 交互行（含箭头）末尾缺 `: 消息` → 补上 `: `（sequenceDiagram 要求消息文本，否则解析报错）
         if re.search(r"(-+>+|--+>+)", o) and ":" not in o:
             o = o.rstrip() + ": "
+        # alias 替换后才浮现的「X: 文本」行（原本含非法字符，第一遍的 m_step 没匹配上）：
+        # 没有箭头就不是合法语句，mermaid 直接 400。转成自消息。
+        elif ":" in o and not re.search(r"(-+>+|--+>)", o):
+            m_self = re.match(r"^([\w\u4e00-\u9fff.-]+)\s*:\s*(.*)$", o.strip())
+            if m_self:
+                actor = m_self.group(1)
+                text = m_self.group(2).strip()
+                o = f"{actor}->>{actor}: {text}"
         final.append(o)
 
     # 为从 A[标签] 拆出来的 participant 补声明：插到所有 participant 声明行之后、首个交互行之前。
@@ -616,6 +668,59 @@ def _flowchart_safe_node(seg: str) -> str:
     return f'{slug}["{seg}"]'
 
 
+def _flowchart_fix_label_attr(s: str) -> str:
+    """把 Graphviz 风格的 `A [label="文字"]` 转成 mermaid 的 `A["文字"]`。
+
+    `[label="..."]` 是 dot 语法，mermaid 不认，会直接报解析错误。
+    """
+    return re.sub(
+        r"([\w\u4e00-\u9fff.-]+)\s*\[\s*label\s*=\s*\"([^\"]*)\"\s*\]",
+        lambda m: f'{m.group(1)}["{m.group(2)}"]',
+        s,
+    )
+
+
+def _flowchart_fix_nested_brackets(s: str) -> str:
+    """修复节点标签内的嵌套方括号：`G[praisonai[dashboard]]` → `G["praisonai[dashboard]"]`。
+
+    方括号在 mermaid 里是节点形状分隔符，嵌套会被解析成非法语法。
+    """
+    def _repl(m: re.Match) -> str:
+        node_id = m.group(1)
+        label = m.group(2)
+        if "[" not in label and "]" not in label:
+            return m.group(0)
+        if label.startswith('"') and label.endswith('"'):
+            return m.group(0)
+        # 内层方括号 → 用引号包裹整个标签
+        return f'{node_id}["{label}"]'
+
+    return re.sub(
+        r"([\w\u4e00-\u9fff.-]+)\s*\[((?:[^\[\]]|\[[^\[\]]*\])*)\]",
+        _repl,
+        s,
+    )
+
+
+def _flowchart_quote_risky_labels(s: str) -> str:
+    """给标签内含单引号等非法字符的 `id[...]` 加引号：`F[CompCert's X]` → `F["CompCert's X"]`。
+
+    mermaid 的 `[]` 标签遇到裸单引号会解析失败；用双引号包裹后单引号变成普通字符。
+    括号、空格本身在 `[]` 里是允许的，所以只在确有风险字符时才改写，避免无谓变动。
+    """
+    def _repl(m: re.Match) -> str:
+        node_id, label = m.group(1), m.group(2)
+        if label.startswith('"') and label.endswith('"'):
+            return m.group(0)
+        if "'" not in label:
+            return m.group(0)
+        # 标签内本身有双引号就先去掉，避免引号相互干扰
+        safe = label.replace('"', "")
+        return f'{node_id}["{safe}"]'
+
+    return re.sub(r"([\w\u4e00-\u9fff.-]+)\s*\[([^\[\]]*)\]", _repl, s)
+
+
 def _flowchart_fix_nodes(s: str) -> str:
     """逐段规范化节点名，保留原始空格与箭头写法，避免破坏已有合法语法。"""
     if "&" in s:  # `A & B --> C` 组合语法不处理，避免误伤
@@ -660,6 +765,26 @@ def _sanitize_flowchart(lines: list[str]) -> str:
             out.append(line.rstrip())
             continue
         indent = line[: len(line) - len(line.lstrip())]
+        # 救回旧版 sanitize 改坏的 subgraph / direction：
+        # 旧代码把 `subgraph PyTorch` 当节点改写成 `subgraph_PyTorch["subgraph PyTorch"]`，
+        # 缓存里若存了这种产物，新代码必须能反向还原，否则只能升 schema 强制重算。
+        m_broken_sg = re.match(r'^subgraph_\w+\[\s*"subgraph\s+(.+)"\s*\]\s*$', s, re.IGNORECASE)
+        if m_broken_sg:
+            out.append(f"{indent}subgraph {m_broken_sg.group(1).strip()}")
+            prev_node = None
+            continue
+        m_broken_dir = re.match(r'^direction_\w+\[\s*"direction\s+(.+)"\s*\]\s*$', s, re.IGNORECASE)
+        if m_broken_dir:
+            out.append(f"{indent}direction {m_broken_dir.group(1).strip()}")
+            continue
+        # subgraph / end：结构关键字，原样保留。
+        # 若交给下面的 _flowchart_fix_nodes，`subgraph Xbox Series` 会被当成
+        # 含空格的裸节点改写成 `subgraph_Xbox_Series["subgraph Xbox Series"]`，
+        # 直接把子图语法破坏成普通节点。
+        if re.match(r"^subgraph\b", s, re.IGNORECASE) or s.lower() == "end":
+            out.append(f"{indent}{s}")
+            prev_node = None
+            continue
         # 行首 |--> 节点：与前一个节点连成链
         m = re.match(r"^\|-->+\s*(.+)$", s)
         if m:
@@ -673,6 +798,9 @@ def _sanitize_flowchart(lines: list[str]) -> str:
             continue
         # 普通行：先统一箭头，再修标签写法与非法节点名
         fixed = re.sub(r"-+>+", "-->", s)
+        fixed = _flowchart_fix_label_attr(fixed)
+        fixed = _flowchart_fix_nested_brackets(fixed)
+        fixed = _flowchart_quote_risky_labels(fixed)
         fixed = _flowchart_label_from_colon(fixed)
         fixed = _flowchart_fix_nodes(fixed)
         out.append(f"{indent}{fixed}")

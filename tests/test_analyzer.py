@@ -1,4 +1,5 @@
 import json
+import re
 
 import pytest
 
@@ -731,6 +732,194 @@ bitcoin/bitcoin ->> 开发者: 提供集成和预发布功能
     assert "participant 开发者" in out
     # 交互行保留
     assert "bitcoin/bitcoin ->> 开发者" in out
+
+
+def test_sanitize_flowchart_keeps_subgraph_with_space():
+    """`subgraph Xbox Series` 这类带空格的子图名必须原样保留，不能被当节点改写。"""
+    d = """flowchart LR
+subgraph Xbox Series
+  Xbox Series -->|D3D12| Windows
+end
+subgraph Windows
+  Windows -->|兼容层| 游戏运行
+end
+"""
+    out = _sanitize_mermaid(d)
+    assert "subgraph Xbox Series" in out
+    assert "subgraph Windows" in out
+    assert 'subgraph_Xbox_Series["subgraph Xbox Series"]' not in out
+    # end 必须保留，否则块未闭合
+    assert out.count("end") >= 2
+
+
+def test_sanitize_sequence_fixes_invalid_participant_chars():
+    """participant 名含 `'` 或 `+` 等非法字符 → 替换为合法 id 并保留原名作别名。"""
+    d = """sequenceDiagram
+    participant 12+_Agents
+    participant Apple's_network
+12+_Agents->>Apple's_network: hi
+"""
+    out = _sanitize_mermaid(d)
+    # 不应再有裸的非法字符出现在 participant 声明里
+    for line in out.splitlines():
+        if line.strip().startswith("participant"):
+            ident = line.strip()[len("participant"):].split(" as ")[0].strip()
+            assert re.fullmatch(r"[\w\u4e00-\u9fff.-]+", ident), f"非法 participant id: {ident!r}"
+
+
+def test_sanitize_sequence_fixes_backslash_and_truncated_arrow():
+    """`\\lifecycle: x`（非法反斜杠）与 `lifecycle->: x`（箭头被截断、缺目标）都必须修好。"""
+    d = """sequenceDiagram
+\\lifecycle: Project Onboarding
+lifecycle->: Test Audit
+lifecycle->: Stabilization Review
+"""
+    out = _sanitize_mermaid(d)
+    for line in out.splitlines():
+        s = line.strip()
+        if not s or s.lower().startswith("sequencediagram"):
+            continue
+        assert "\\" not in s, f"残留反斜杠: {s!r}"
+        # 箭头必须带目标参与者
+        if "->" in s:
+            arrow_part = s.split(":", 1)[0]
+            assert not arrow_part.rstrip().endswith("->"), f"箭头缺目标: {s!r}"
+
+
+def test_sanitize_flowchart_restores_broken_subgraph():
+    """救回旧版 sanitize 改坏的 subgraph：`subgraph_PyTorch["subgraph PyTorch"]` → `subgraph PyTorch`。
+
+    这是历史遗留的损坏形态（旧代码把 subgraph 当节点改写），缓存里可能还存在，
+    需要能反向还原，否则只能靠升 schema 版本强制重算。
+    """
+    d = """flowchart TD
+subgraph_PyTorch["subgraph PyTorch"]
+  direction_LR["direction LR"]
+  node1 --> node2
+end
+"""
+    out = _sanitize_mermaid(d)
+    assert "subgraph_PyTorch" not in out
+    assert "subgraph PyTorch" in out
+    assert "direction LR" in out
+    assert "direction_LR" not in out
+
+
+def test_sanitize_flowchart_fixes_apostrophe_in_label():
+    """节点标签里的单引号 `F[CompCert's X]` 非法 → 需引号包裹或替换。"""
+    d = """flowchart TD
+A[Real code] --> B[breeze]
+E --> F[CompCert's formal C semantics (Csem)]
+"""
+    out = _sanitize_mermaid(d)
+    # 不允许裸的单引号出现在 [...] 标签里
+    for line in out.splitlines():
+        for m in re.finditer(r"\[([^\]]*)\]", line):
+            inner = m.group(1)
+            if "'" in inner:
+                assert inner.startswith('"') and inner.endswith('"'), f"裸单引号未修: {line!r}"
+
+
+def test_sanitize_flowchart_fixes_nested_bracket_node():
+    """`G[praisonai[dashboard]]` 嵌套方括号非法 → 内层方括号需用引号包裹成标签内容。"""
+    d = """flowchart TD
+A[PraisonAI] --> B[agents]
+A --> G[praisonai[dashboard]]
+"""
+    out = _sanitize_mermaid(d)
+    # 内层方括号必须被引号包裹（mermaid 里 `id["含[方括号]的标签"]` 是合法的）
+    assert 'G["praisonai[dashboard]"]' in out
+
+
+def test_sanitize_flowchart_fixes_label_attr_syntax():
+    """`node1 [label="torch"]`（Graphviz 风格 label 属性）不是 mermaid 语法 → 转成 `node1["torch"]`。"""
+    d = """flowchart TD
+  node1 [label="torch"]
+  node2 [label="torch.nn"]
+  node1 --> node2
+"""
+    out = _sanitize_mermaid(d)
+    assert 'label=' not in out
+    assert 'node1["torch"]' in out
+
+
+def test_sanitize_sequence_fixes_colon_without_arrow_after_alias():
+    """`X: 文本`（无箭头）且在 alias 替换后才变合法 → 也必须转成自消息。"""
+    d = """sequenceDiagram
+    participant Apple's_network
+    participant Apple's_servers
+Apple's_network: Upload location to Apple's_servers
+Apple's_servers: Store location data
+"""
+    out = _sanitize_mermaid(d)
+    for line in out.splitlines():
+        s = line.strip()
+        if not s or s.lower().startswith("sequencediagram") or s.startswith("participant"):
+            continue
+        # 既没有箭头，也不是合法语句 → 会造成 400
+        assert "-->>" in s or "->>" in s, f"缺箭头的行未修复: {s!r}"
+        assert s.count(":") >= 1
+
+
+def test_sanitize_sequence_keeps_valid_alias():
+    """`participant X as 显示名`（X 已合法）必须保留 as 别名，不能丢掉展示名。"""
+    d = """sequenceDiagram
+    participant Security_Engineer as Security Engineer
+    participant Claude-BugHunter
+Claude-BugHunter->>Security_Engineer: Scan
+"""
+    out = _sanitize_mermaid(d)
+    assert "participant Security_Engineer as Security Engineer" in out
+    assert "participant Claude-BugHunter" in out
+
+
+def test_sanitize_sequence_removes_invalid_event_keyword():
+    """sequenceDiagram 里的 `event X; Y` 是非法关键字（别的图型语法混入）→ 转成 participant 声明。"""
+    d = """sequenceDiagram
+    event agentServer; Agent Server
+    event client; Client
+    agentServer->>client: RunAgentInput
+"""
+    out = _sanitize_mermaid(d)
+    assert "event " not in out
+    assert "participant agentServer as Agent Server" in out
+    assert "participant client as Client" in out
+    assert "agentServer->>client: RunAgentInput" in out
+
+
+def test_sanitize_sequence_adds_colon_without_participant_decl():
+    """无 participant 声明时，缺冒号的交互行也必须补全（曾有提前返回跳过修复的 bug）。"""
+    d = """sequenceDiagram
+
+document->>gemini-api-dev: Gemini API request
+
+gemini-api-dev->>API response
+"""
+    out = _sanitize_mermaid(d)
+    # 缺冒号的行必须补上，否则 mermaid 解析 400
+    assert "gemini-api-dev->>API response:" in out
+    assert "gemini-api-dev->>API response\n" not in out + "\n"
+
+
+def test_sanitize_sequence_multiline_diagram_no_participant():
+    """完整复现今日坏图 #3：多行 + 空行 + 无 participant 声明 + 部分行缺冒号。"""
+    d = """sequenceDiagram
+
+document->>gemini-api-dev: Gemini API request
+
+gemini-api-dev->>API response
+
+document->>gemini-api-cli: Gemini API request
+
+gemini-api-cli->>Shell command output
+"""
+    out = _sanitize_mermaid(d)
+    for line in out.splitlines():
+        s = line.strip()
+        if not s or s.lower().startswith("sequencediagram"):
+            continue
+        # 每一条交互行都必须带 `: `（否则 mermaid 400）
+        assert ":" in s, f"交互行缺冒号: {s!r}"
 
 
 def test_sanitize_class_fixes_invalid_relation():
