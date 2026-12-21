@@ -1,38 +1,63 @@
 repos:
-  # —— 大模型推理 / 框架 ——
-  - vllm-project/vllm
-  - ollama/ollama
-  - langchain-ai/langchain
-  - huggingface/transformers
-  - modelscope/modelscope
-  - sgl-project/sglang
-  - ggml-org/llama.cpp
-  - lm-sys/FastChat
-  # —— 深度学习框架 ——
-  - pytorch/pytorch
-  - tensorflow/tensorflow
-  - apache/mxnet
-  - jax-ml/jax
-  # —— 基础设施 / 数据库 ——
-  - kubernetes/kubernetes
-  - envoyproxy/envoy
-  - istio/istio
-  - redis/redis
-  - valkey-io/valkey
-  - mongodb/mongo
-  - grafana/grafana
-  - prometheus/prometheus
-  - milvus-io/milvus
-  - pingcap/tidb
-  # —— 前端 / 工具链 ——
-  - facebook/react-native
-  - vuejs/core
-  - sveltejs/svelte
-  - vitejs/vite
-  - denoland/deno
-  - oven-sh/bun
-  - biomejs/biome
-  # —— 安全 / 其他 ——
-  - getsentry/sentry
-  - grafana/loki
-  - containerd/containerd
+- 51bodila/all-uncensored-ai
+- 51bodila/quant-trading-math
+- ACE-Music/ACE-Music-V1-Flash
+- Bndrwe/bob
+- ChipBeeRegister/Lossless-Scaling-2026
+- Misakago/langcore-live2d-studio
+- QwenLM/Qwen-SVG
+- RitOnchain/awesome-claude-trading
+- RitOnchain/awesome-free-ai-apis
+- SirilLM/siri-llm
+- anomalyco/blood
+- anomalyco/tear
+- anshpay/simbox
+- anthropics/rattle
+- apache/mxnet
+- azakhary/humanoit
+- biomejs/biome
+- containerd/containerd
+- denoland/deno
+- emberian/swarmholler
+- envoyproxy/envoy
+- erkamyaman/sleepytoken
+- facebook/react-native
+- facebookresearch/universal-brain
+- future-agi/omega
+- getsentry/sentry
+- ggml-org/llama.cpp
+- grafana/grafana
+- grafana/loki
+- huggingface/transformers
+- istio/istio
+- jax-ml/jax
+- jonathanmuller/NoModem
+- kubernetes/kubernetes
+- langchain-ai/langchain
+- lm-sys/FastChat
+- lostfnm/hotd0g
+- lymvista/DeskDive
+- milvus-io/milvus
+- modelscope/modelscope
+- mongodb/mongo
+- nexu-io/opentv
+- ollama/ollama
+- oven-sh/bun
+- petergpt/cpp-3d-styles
+- pingcap/tidb
+- prometheus/prometheus
+- pytorch/pytorch
+- redis/redis
+- saadkamal/opensky
+- sgl-project/sglang
+- stencil-hq/tern
+- sveltejs/svelte
+- tensorflow/tensorflow
+- the-shop/mitnc
+- tiann/iDroid
+- valkey-io/valkey
+- vitejs/vite
+- vllm-project/vllm
+- vuejs/core
+- walidboulanouar/freefall
+- warpdotdev/open-factory-spec
