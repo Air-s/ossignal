@@ -12,6 +12,7 @@ from .collector import (
     collect_slow_signals,
 )
 from .config_loader import load_orgs, load_repos, load_settings
+from .env_file import load_env_file
 from .notifier import build_summary, send_webhook
 from .reporter import (
     archive_docs,
@@ -155,6 +156,10 @@ def main() -> None:
     parser.add_argument("--signal", choices=["all", "fast", "slow"], default="all",
                         help="采集信号范围：all=全量，fast=快信号(精选仓库增量)，slow=慢信号(榜单/新仓库)")
     args = parser.parse_args()
+
+    # 本地开发便利：读取项目根 .env 注入凭据（不覆盖已有环境变量，
+    # 因此 GitHub Actions 里 secrets 注入的值优先级更高，CI 行为不变）。
+    load_env_file()
 
     if args.discover:
         raise SystemExit(run_discover(dry_run=args.dry_run))
