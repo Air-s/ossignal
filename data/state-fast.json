@@ -1,7 +1,7 @@
 {
   "http_cache": {
     "/repos/vllm-project/vllm?": {
-      "etag": "W/\"07ee5723965c63c3f44169ae8667fd7dddf609bc9af9603a5075a4b2d5dd8dcc\"",
+      "etag": "W/\"9400ddbc601c7ef7b79919606828197a47159a314aa75a927fcf74b375bf33ae\"",
       "json": {
         "id": 599547518,
         "node_id": "R_kgDOI7xefg",
@@ -70,16 +70,16 @@
         "releases_url": "https://api.github.com/repos/vllm-project/vllm/releases{/id}",
         "deployments_url": "https://api.github.com/repos/vllm-project/vllm/deployments",
         "created_at": "2023-02-09T11:23:20Z",
-        "updated_at": "2026-12-25T15:06:02Z",
+        "updated_at": "2026-12-25T15:36:05Z",
         "pushed_at": "2026-12-25T14:42:57Z",
         "git_url": "git://github.com/vllm-project/vllm.git",
         "ssh_url": "git@github.com:vllm-project/vllm.git",
         "clone_url": "https://github.com/vllm-project/vllm.git",
         "svn_url": "https://github.com/vllm-project/vllm",
         "homepage": "https://vllm.ai",
-        "size": 457649,
-        "stargazers_count": 99571,
-        "watchers_count": 99571,
+        "size": 457631,
+        "stargazers_count": 99572,
+        "watchers_count": 99572,
         "language": "Python",
         "has_issues": true,
         "has_projects": true,
@@ -87,11 +87,11 @@
         "has_wiki": false,
         "has_pages": false,
         "has_discussions": true,
-        "forks_count": 26810,
+        "forks_count": 26811,
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 14211,
+        "open_issues_count": 14223,
         "license": {
           "key": "apache-2.0",
           "name": "Apache License 2.0",
@@ -127,9 +127,9 @@
           "transformer"
         ],
         "visibility": "public",
-        "forks": 26810,
-        "open_issues": 14211,
-        "watchers": 99571,
+        "forks": 26811,
+        "open_issues": 14223,
+        "watchers": 99572,
         "default_branch": "main",
         "permissions": {
           "admin": false,
@@ -161,12 +161,12 @@
           "user_view_type": "public",
           "site_admin": false
         },
-        "network_count": 26810,
+        "network_count": 26811,
         "subscribers_count": 651
       }
     },
     "/repos/vllm-project/vllm/releases/latest?": {
-      "etag": "W/\"416132f2d53f866f2cbf62a5bc1e5f2e24805260b6b421de1b6a511a7cde8133\"",
+      "etag": "W/\"d05b36ea9abc78f69271a0ab3c177f789794689c8725878f2e2981a37d57f50a\"",
       "json": {
         "url": "https://api.github.com/repos/vllm-project/vllm/releases/497182840",
         "assets_url": "https://api.github.com/repos/vllm-project/vllm/releases/497182840/assets",
@@ -236,7 +236,7 @@
             "state": "uploaded",
             "size": 37898864,
             "digest": "sha256:8e8d2816e1f3f1b700988d7f63b3483f8e7cfea4c4c710a3448449ed56016df9",
-            "download_count": 10,
+            "download_count": 12,
             "created_at": "2026-12-25T10:18:21Z",
             "updated_at": "2026-12-25T10:18:43Z",
             "browser_download_url": "https://github.com/vllm-project/vllm/releases/download/v0.36.0/vllm-0.36.0%2Bcpu-cp311-abi3-macosx_11_0_arm64.whl"
@@ -272,7 +272,7 @@
             "state": "uploaded",
             "size": 165474655,
             "digest": "sha256:ddb07e3ec98225a8b881356a6639caffdd120e71107a6b38f5a6dd6f4ee5978e",
-            "download_count": 16,
+            "download_count": 18,
             "created_at": "2026-12-25T10:18:21Z",
             "updated_at": "2026-12-25T10:19:45Z",
             "browser_download_url": "https://github.com/vllm-project/vllm/releases/download/v0.36.0/vllm-0.36.0%2Bcpu-cp311-abi3-manylinux_2_39_aarch64.whl"
@@ -308,7 +308,7 @@
             "state": "uploaded",
             "size": 170885939,
             "digest": "sha256:e1e801079127b367afb9404728bc55ad78134ad55d0e1b0c463f64e72e08f083",
-            "download_count": 40,
+            "download_count": 44,
             "created_at": "2026-12-25T10:18:44Z",
             "updated_at": "2026-12-25T10:19:17Z",
             "browser_download_url": "https://github.com/vllm-project/vllm/releases/download/v0.36.0/vllm-0.36.0%2Bcpu-cp311-abi3-manylinux_2_39_x86_64.whl"
@@ -344,7 +344,7 @@
             "state": "uploaded",
             "size": 41931465,
             "digest": "sha256:a63fce0bacbe9f651882a6708cf0343daf573ed2534d0224a0a14a293683189d",
-            "download_count": 14,
+            "download_count": 16,
             "created_at": "2026-12-25T10:18:56Z",
             "updated_at": "2026-12-25T10:19:09Z",
             "browser_download_url": "https://github.com/vllm-project/vllm/releases/download/v0.36.0/vllm-0.36.0%2Bxpu-cp311-abi3-manylinux_2_34_x86_64.whl"
@@ -380,7 +380,7 @@
             "state": "uploaded",
             "size": 217917700,
             "digest": "sha256:e85d962c84a5b1187ff8521b716669be83b97e2d667bf01a5219c6e9b8559c45",
-            "download_count": 22,
+            "download_count": 24,
             "created_at": "2026-12-25T10:18:22Z",
             "updated_at": "2026-12-25T10:20:12Z",
             "browser_download_url": "https://github.com/vllm-project/vllm/releases/download/v0.36.0/vllm-0.36.0-cp311-abi3-manylinux_2_28_aarch64.whl"
@@ -416,7 +416,7 @@
             "state": "uploaded",
             "size": 217277719,
             "digest": "sha256:5c3646be753395bb16f0f393ff9d9c4b2200037fa76ecf3438d0cbc8d08ca675",
-            "download_count": 38,
+            "download_count": 41,
             "created_at": "2026-12-25T10:18:21Z",
             "updated_at": "2026-12-25T10:20:02Z",
             "browser_download_url": "https://github.com/vllm-project/vllm/releases/download/v0.36.0/vllm-0.36.0-cp311-abi3-manylinux_2_28_x86_64.whl"
@@ -452,7 +452,7 @@
             "state": "uploaded",
             "size": 58081054,
             "digest": "sha256:bed160ade6d9683b1001be352e5c8f23a32173185044aca96a8d0f23223f369a",
-            "download_count": 17,
+            "download_count": 20,
             "created_at": "2026-12-25T10:20:27Z",
             "updated_at": "2026-12-25T10:20:35Z",
             "browser_download_url": "https://github.com/vllm-project/vllm/releases/download/v0.36.0/vllm-0.36.0.tar.gz"
@@ -463,14 +463,14 @@
         "body": "# v0.36.0\r\n\r\n## Highlights\r\n\r\nThis release features 1,055 commits from 427 contributors (107 new)!\r\n\r\n* **New models & multimodal support**: Qwen4 MoE across NVIDIA, AMD ROCm, and Intel XPU with RedHat NVFP4 and DGX Spark recipes (#71659, #71866, #60650, #74366); Amazon-FMR Ergo on NVIDIA and AMD MI350X/MI355X with Hopper Humming MXFP4xBlockFP8, fused QK-norm/RoPE/KV-insert, and specialized decode (#71117, #71232, #72370, #72928, #72980, #73069); Molmo3 multimodal (#73788); Cohere Transcribe 2.0 and Sirocco-ASR-v1 (#73094, #71707); SigLIP2 NaFlex embeddings (#72034, #74548); Alpamayo 2 Edge (#67585); OmniEVIE-4B (#71616); Kanana-2-v-decide (#68878) and NemotronForDecision (#69723); Inkling 2 Small on ROCm (#67685); and Nemotron 3 Nano Omni on CPU (#74172).\r\n* **Attention, KV cache & speculative decoding**: Native FP8-KV attention on Hopper SM90 via FlashAttention 4 (#63139); NVFP4 KV cache for full attention paired with FP8 for sliding-window layers (#69031); `--attention-backend CAKE` (FlashInfer Cake FMHA) (#71023); Intel XPU `XPU_ATTN` backend and Extensible KV Cache (#69588, #65280); ZAYA1.5-8B-Diffusion self-speculative decoding (#73426), standalone Cohere DSpark drafts (#73757), hierarchical LM heads (#67300), and Nemotron-3.5-Transcribe ReplaySSM (#65520); plus KV cache sizing warmup writing to the null block (#72725, #75342) and bounded-chunk eager vision tower forward for MiniMax-M3 (#77106).\r\n* **Major NVIDIA performance wins**: GLM-5.3-Flash full specialized decode on Hopper (+11.8–12.0% E2E throughput, #70003) and grouped CuTeDSL MoE (+4.2% E2E throughput, #73101); Humming WNA16 linear replacing per-forward dequantization (1.1–3.4x E2E throughput, #69020) and replacing legacy `gptq_gemm`/`ExllamaLinearKernel` (#73517); ~3x faster exact Triton top-k/top-p sampler (#66792); Qwen4Exp skinny GEMM and hyperconnection kernels across SM80–SM121 (#71869, #71876, #72187, #73057); Nemotron Shortcut NVFP4 speedups and nonlocal expert skipping (#72056, #73933); Kimi K3 low-latency TP8×DCP8/DCP16 decode (#69998); and Qwen3 DFlash/DSpark fused QK-norm/RoPE/KV writes (#72349).\r\n* **AMD ROCm**: ROCm 10.1 image upgraded to PyTorch 2.14 (#62530), AITER v0.1.31.post1 (#72322), `amd-kernels v20261201.00` (#70981), and DeepEP intranode combine deadlock fix (#76844); HiSparse enabled on ROCm (#60358); faster DeepSeek-V4.1-Flash mono decode with FP8 KV cache, merged K2+K1, and DSpark draft fusions (#67560, #71677, #72023); Qwen4-35B-A3B persistent FlyDSL `--monokernel` decode/MTP and fused GDN prefill (#71973, #71992, #72099); MiniMax-M3.1-Flash native `nvfp4_per_token` and NVFP4 KV/index mono decode on MI350/MI355 (#70882, #69734); and RDNA3 W4A16 WMMA prefill + RDNA INT8 `lm_head` quantization (#72089, #63402).\r\n* **Rust frontend & API**: Anthropic `/v1/messages` and `/v1/messages/render` with disaggregated P/D forwarding and `tool_addition` (#64998, #71279, #71286, #73833); `/v1/responses/render` and client-executed tool search (#72236, #73782); native gpt-oss Harmony renderer & unified parser dropping `oss-harmony` (#71094, #71095); beam search (#64862), compressed request decoding (#73009), `vllm-rs frontend --dry-run` (#72400), and gRPC KV cache event streaming & `extra_args` forwarding (#69539, #74864, #71961).\r\n* **Packaging & build**: `cp311-abi3` wheel tagging (#61283), locked CUDA release runtime dependencies in sync with CI (#74256), CUDA 13 `nvidia-cublas` 13.8.2.12 override (#73986), NCCL 2.32.3 multi-segment VMM IPC fix (#73672), unified XPU wheel index without `--find-links` (#71211, #71720), and Rubin SM107-only build support (#71444).\r\n\r\n## Release Artifacts\r\n\r\n### Python Wheels\r\n\r\n| Platform | Install |\r\n|---|---|\r\n| PyPI (CUDA 13.2) | `pip install vllm` |\r\n| PyPI (CUDA 13.2, uv) | `uv pip install vllm --torch-backend=auto` |\r\n| ROCm 10.1 (Python 3.14) | `pip install vllm --extra-index-url https://wheels.vllm.ai/rocm/0.36.0/rocm101` |\r\n| XPU | `uv pip install vllm --extra-index-url https://wheels.vllm.ai/0.36.0/xpu --extra-index-url https://download.pytorch.org/whl/xpu --index-strategy unsafe-best-match` |\r\n\r\n### Docker Images\r\n\r\n| Platform | Docker Image | Short Alias |\r\n|---|---|---|\r\n| CUDA 13.2 (Default, Python 3.14) | `docker pull vllm/vllm-openai:v0.36.0` | `vllm/vllm:v0.36.0` |\r\n| CUDA 13.2 + AWS EFA | `docker pull vllm/vllm-openai:v0.36.0-efa` | `vllm/vllm:v0.36.0-efa` |\r\n| ROCm 10.1 | `docker pull vllm/vllm-openai-rocm:v0.36.0` | `vllm/vllm:v0.36.0-rocm` / `vllm/vllm-rocm:v0.36.0` |\r\n| CPU | `docker pull vllm/vllm-openai-cpu:v0.36.0` | `vllm/vllm:v0.36.0-cpu` |\r\n| XPU | `docker pull vllm/vllm-openai-xpu:v0.36.0` | `vllm/vllm:v0.36.0-xpu` / `vllm/vllm-xpu:v0.36.0` |\r\n\r\n`latest` tags work the same way (e.g. `vllm/vllm:latest`, `vllm/vllm:latest-rocm`, `vllm/vllm-rocm:latest`, `vllm/vllm-xpu:latest`).\r\n\r\n### Other Artifacts\r\n\r\nPre-built release artifacts are available in the **Assets** section at the bottom of this page, including:\r\n- Source distribution tarball\r\n- CUDA 13.2 Python wheels (`cp311-abi3`) for x86_64 and arm64\r\n\r\n## Model Support\r\n\r\n* **New text & MoE models**: Qwen4 MoE across CUDA, XPU, and ROCm with NVFP4, SlimQuant W8A8, and DGX Spark presets (#71659, #71866, #60650, #74366, #73519); Amazon-FMR Ergo on NVIDIA and AMD MI350X/MI355X (#71117, #71232); Alpamayo 2 Edge reasoning model (#67585); Inkling 2 Small on ROCm (#67685); Kanana-2-v-decide (#68878) and NemotronForDecision bidirectional decision reads (#69723); and ZAYA1.5-8B-Diffusion with single- and double-forward self-speculative decoding (#73426).\r\n* **New multimodal, audio & embedding models**: Molmo3 multimodal (#73788); Cohere Transcribe 2.0 (#73094); Sirocco-ASR-v1 in Cohere ASR (#71707); SigLIP2 NaFlex embedding models (#72034, #74548); OmniEVIE-4B (#71616); and Nemotron 3 Nano Omni on CPU (#74172).\r\n* **Multimodal & model enhancements**: `PyNvVideoCodec` 3.0.0 with in-memory video decoding (#74096); packed varlen audio encoders for Qwen2-Audio and GLM-ASR (#66820, #71298); batched Gemma 4 vision pooler with fused vision/audio RMSNorm and 2D RoPE (#60478); fused Triton kernels and zero-sync multi-request batching in DiffusionGemma (#60663); encoder CUDA graphs for Llama-3.1-Nemotron-Nano-VL (#72039); `mm_device_do_normalize` for CLIP, SigLIP, LLaVA-NeXT, and Cosmos3-Edge (#70974, #70985, #70615, #73561); MiniMax-M3 bounded-chunk eager vision tower forward (#77106); and direct weight reload for Inkling 2 (#73186).\r\n* **LoRA**: MoE LoRA with data parallelism (#73030); faster MoE LoRA alignment skipping non-local experts under EP (#73712) and per-bucket kernel sizing (#73980); absorbed MLA `kv_b_proj` routed through Punica (#69435); LoRA support for Kimi K2.5/K2.6 (#73274), Reflection Beam (#65764), and PaddleOCR-VL tower/connector (#70955); auto-enabling LoRA with `--enable-tower-connector-lora` (#73075); and fast-failing when EPLB and LoRA are combined (#72374).\r\n\r\n## Engine Core\r\n\r\n* **Attention & KV cache**: Native FP8-KV attention on Hopper SM90 via FlashAttention 4 (#63139); `--attention-backend CAKE` (FlashInfer Cake FMHA) (#71023); NVFP4 KV cache for full attention + FP8 for sliding-window layers (#69031) and Qwen4Exp NVFP4 KV cache across SM80–SM12x and XPU (#72087, #73459, #71939); KV cache sizing warmup writing to the null block (#72725, #75342); and `--release-weight-page-cache` to drop OS page cache after weight load (#58625).\r\n* **Speculative decoding**: ZAYA1.5-8B-Diffusion self-speculative decoding (#73426); standalone Cohere DSpark drafts (#73757); hierarchical LM head for drafters (#67300); draft temperature scaling (#72219); Nemotron-3.5-Transcribe ReplaySSM (#65520) and fp32-state GDN ReplaySSM (#71166); adaptive verification for HY4 Flash DFly (#71287); Nemotron Shortcut SDSA index reuse across MTP drafts (#72213); and Qwen3 DFlash/DSpark fused QK-norm/RoPE/KV writes (#72349).\r\n* **Scheduling, memory & startup**: `--enable-return-routed-experts` `compact_layers` returning MoE layers only (#74255); Mamba decode-state retention at common cache-block boundaries (#70838) and ReplaySSM ring trackers stored in Mamba pages (#65510); UVA grammar bitmask reads in MRV2 (#71717); Fast Start direct engine-to-engine model sharing (#73272); streaming `runai_streamer` weights directly to GPU (#71321); direct weight reload enabled by default in `VLLM_RELOAD_MODE=auto` (#71565); and Sleep Mode isolating post-load runtime state from the weights pool (#73765).\r\n\r\n## Large Scale Serving\r\n\r\n* **HiSparse & context parallelism**: HiSparse enabled on AMD ROCm (#60358); token-sharded sparse-MLA prefill under TP (#67510); models opting into DCP groups spanning KV heads (#72222); DCP ShardQ fix for DeepSeek-V3.2 / shared indexer layers (#69465); and sequence-parallel shard transfer between PP stages for DeepSeek-V3.2/V4/V4.1, MiniMax-M3, and Step5 (#72131).\r\n* **KV offloading & tiering**: Lazy CPU block allocation for the filesystem tier (#60128); background secondary-tier initialization (#69997); fine-grained CPU hits with lazy SimpleCPUOffload (#71032); opt-in preemption store trigger (#74021); Grace CPU pinned host memory for the P2P tier (#73113); releasing unused prefiller stores on local decoder hits (#70052); coalescing adjacent hit source ranges and avoiding unnecessary store fences (#68845, #68860); UMBP KV offloading for Qwen3.8-Flash-Next (#70114) and `O(1)` request ID lookups (#74171); and CPU cache resident/retained/hint/drop metrics (#71179, #73369, #73589, #73835).\r\n* **KV connectors & P/D disaggregation**: Connector-agnostic KV checksums for P/D disaggregation with Mamba, PCP, and DCP support (#72296, #72933, #72934, #73434); NIXL spec-driven TP slicing (#67559), checkpoint/restore hooks (#64371), Mamba/SSM push mode under PP and DCP (#69369), and compact EC transfer ACKs (#71317, #71498); Mooncake KV reuse across differing PP sizes/layer partitions (#67532) and Mamba prefix-cache cutoffs (#70941); LMCache MP connector synced to v0.5.8 (#68540) with Step5 Preview support (#72808); FlexKVConnectorV1 API update (#70788); and UCX `ze_ipc` for NIXL on Intel XPU (#60025).\r\n\r\n## Hardware & Performance\r\n\r\n* **NVIDIA CUDA**: GLM-5.3-Flash full specialized decode on Hopper (+11.8–12.0% E2E throughput, #70003) and grouped CuTeDSL MoE (+4.2% E2E throughput, #73101); Humming WNA16 linear (1.1–3.4x E2E throughput, #69020) replacing `gptq_gemm`/`ExllamaLinearKernel` (#73517); ~3x faster exact Triton top-k/top-p sampler (#66792); Ergo Hopper Humming MXFP4xBlockFP8, TRT-LLM/MegaMoE hybrid dispatch, fused TEP decode AR+norm+MXFP8, and specialized decode (#72158, #72238, #72649, #72928, #72980, #73069); Qwen4Exp skinny GEMM and hyperconnection kernels across SM80–SM121 (#71783, #71869, #71876, #71906, #71974, #72079, #72187, #73057, #73269); Kimi K3 TP8×DCP8/DCP16 decode (#69998); fused Qwen3.5 RMSNorm + FP8/INT8 input quant and attention-gating + FP8 quant (#70028, #72853, #72990); FlashInfer GDN in-place prefill and batch-invariant prefill (#72950, #74065); copy-engine sampled-token broadcast under PP (#70919); fused top-k MoE up to 512 experts (#68801); and vectorized GDN decode state load/store (#72290).\r\n* **AMD ROCm**: ROCm 10.1 upgraded to PyTorch 2.14 (#62530), AITER v0.1.31.post1 (#72322), `amd-kernels v20261201.00` (#70981), and DeepEP intranode combine deadlock fix (#76844); HiSparse on ROCm (#60358); faster DeepSeek-V4.1-Flash mono decode with FP8 KV, merged K2+K1 at TP4, DSpark context KV fusions, and gfx942 sparse MLA decode (#67560, #69090, #71581, #71677, #72023); Qwen4-35B-A3B persistent FlyDSL `--monokernel` decode/MTP, zero-JIT GDN/QSA, and fused GDN prefill (#71973, #71992, #72099); MiniMax-M3.1-Flash `nvfp4_per_token` and NVFP4 KV/index mono decode (#70882, #69734); AITER `mqa_logits`/`paged_mqa_logits` sparse indexer (#60294, #60042), FP8-query prefill FA (#67145), host-sync-free extend metadata (#69378), and Gemma 4 fused QK-norm+RoPE+KV (#53918); PCP/DCP on `ROCM_AITER_MLA_SPARSE` (#66322); MORI EPv2 on Quark MXFP4 MoE (#66733) and pre-dispatch MXFP8 quant (#61962); Muse Spark AITER PTPC FP8 MoE, online FP8 dense linears, and EPLB (#67392, #67381, #63729); and RDNA3 W4A16 WMMA prefill, RDNA INT8 `lm_head` quant, and gfx115x/gfx1250 optimizations (#63402, #65716, #69521, #72089).\r\n* **Intel XPU**: `XPU_ATTN` backend (#69588); Extensible KV Cache (#65280); Qwen4 MoE and NVFP4 KV cache (#71866, #71939); Sequence Parallel with fused AG+GEMM/GEMM-RS for dense BF16 and block FP8 (#61644, #70557); block-wise FP8 W8A8 batch invariance (#70488); FP8 and W4A16 MoE LoRA (#61310); `pyzes`-based `ZesXPUPlatform` with auto NUMA binding (#69845); per-sequence causal masking with FA2 (#57747); UCX `ze_ipc` for NIXL (#60025); Intel Arc Pro B70 recipe tooling (#69091); and `auto-round-lib 0.17.0` (#71046).\r\n* **CPU**: AMD Zen CPU MXFP4 serving via `zentorch` (#64429); Nemotron 3 Nano Omni CPU support (#74172); compressed-tensors W8A16 FP8 and MXFP4 W4A16 on CPU (#72418); exact x86 C++ top-k/top-p sampler (#70150); ARM SVE128/SVE256 vectorizer backend (#50573); Gated DeltaNet BF16 prefill checkpointing (#70714); and faster CPU penalty/bad-words paths (#70576, #70753).\r\n\r\n## Quantization\r\n\r\n* **New formats & kernels**: Compressed-tensors MXFP6 MoE experts via Humming (#73950); ModelOpt `W8A16_FP8` (#71875); pre-processed AutoRound MXFP8 weights (#71237); FP8 W8A16 dequant linear kernel and compressed-tensors MXFP4A16 weight-only on ROCm and CPU (#72164, #72165, #72418); ROCm `nvfp4_per_token` on MI350 (#70882) and RDNA INT8 `lm_head` quantization (#63402); and Triton W4A16 fallback for XPU WNA16 layers (#72563).\r\n* **Unified MXFP4 oracle & online quant**: Completed migration of packed MXFP4 methods and compressed-tensors MXFP4 W4A16 MoE to the MXFP4 oracle (#56523, #71570, #73179); `--quantization-config` applicable to unquantized checkpoints (#72763) with warnings when targets match no layer (#72753); Ergo online MXFP8 shared expert fused into MegaMoE (#73564); and MegaMoE NVFP4 per-scale RL weight loading (#65254).\r\n\r\n## API & Frontend\r\n\r\n* **Rust frontend**: Anthropic `/v1/messages` and `/v1/messages/render` with disaggregated P/D parameter forwarding, `tool_addition`, and Claude Code billing-header stripping (#64998, #71279, #71286, #71828, #73833); `/v1/responses/render`, streaming output logging, and client-executed tool search (#72236, #73590, #73782); native gpt-oss Harmony renderer and unified parser dropping `oss-harmony` (#71094, #71095); pre-v11 Mistral tool-calling parity (#72919) and incremental JSON tool-name streaming (#74122); beam search (`use_beam_search`, `length_penalty`) (#64862); compressed request body decoding (#73009); `vllm-rs frontend --dry-run` (#72400); gRPC KV cache event streaming (`SubscribeKvEvents`), `extra_args`, logprobs, stop strings, repetition detection, and prompt cache counts (#69539, #74864, #71961, #71527, #71599, #71631, #71663); unified `ModelRegistry`, `RendererRegistry`, and `MultimodalRegistry` (#72173, #72174, #72202); and Prometheus metrics for HiSparse, HF3FS, KVCR secondary tiers, dropped offload chunks, render duration, and process stats (#71156, #71596, #72792, #72795, #73311, #73589, #74399).\r\n* **OpenAI / Responses / Serving APIs**: `min_tokens`, `agent_message` inputs, and grammar-based/namespaced custom tools in Python Responses API (#71191, #73441, #74338); Azure Blob Storage support in `features.kwargs_refs` (#70913); multimodal options in offline pooling APIs (#69357); endpoint plugin startup/cleanup hooks (#65546); canonical KV cache group metadata exposure (#48121); faster ndarray `/pooling` serialization and direct Cohere base64 embedding encoding (#73112, #71734); and returning HTTP 422 on unreachable media URLs after retries (#63916).\r\n\r\n## Security\r\n\r\n* Replaced `orjson` with `meteorjson` (#73410).\r\n* Validated decoded scale-out multimodal features (#66237).\r\n* Bounded nested checkpoint name matching (#72188).\r\n* Encoded literal special-token spellings in DeepSeek-V4 client text as plain text in the Rust frontend (#71019) and bounded concurrent multimodal preparation with `--renderer-num-workers` (#74458).\r\n\r\n## Dependencies\r\n\r\n* **CUDA & Python**: `flashinfer-python==0.7.6.post1` (#71868); `NCCL 2.32.3` in Docker images for multi-segment VMM IPC (#73672); `nvidia-cublas==13.8.2.12` override in CUDA 13 Docker images (#73986); locked CUDA release runtime dependencies in sync with CI (#74256) and pinned `cuda-bindings`/`cuda-python` (#72956); `PyNvVideoCodec 3.0.0` (#74096); `vllm-flash-attn` updated to `cb32b881` (#72532); and updated `DeepGEMM` (#71810).\r\n* **Core Python & Rust**: `transformers 5.25.1` (#71120); `huggingface-hub 2.6.0` (#72515); `meteorjson` replacing `orjson` (#73410); and Rust `zeromq 0.7.0` (#74432).\r\n* **ROCm & XPU**: ROCm 10.1 image on `torch 2.14` (#62530), `AITER v0.1.31.post1` (#72322), `amd-kernels v20261201.00` (#70981), updated DeepEP (#76844); Intel XPU `auto-round-lib==0.17.0` (#71046).\r\n\r\n## Build\r\n\r\n* Wheels are now tagged `cp311-abi3` (#61283).\r\n* Release CUDA Docker images lock runtime dependencies against CI test requirements and search the CUDA PyTorch index before PyPI (#74256, #72916); `nixl-cu12` is dropped from CUDA 13 release images (#71639).\r\n* Intel XPU wheels now live in a unified index (`https://wheels.vllm.ai/0.36.0/xpu`) and no longer require `--find-links` for `vllm-xpu-kernels` (#71211, #71720).\r\n* SM107-only Rubin builds and per-compiler CUDA arch target lists are supported (#71444, #66095, #71625); ROCm `octave_rdna4` offload bundles are compressed for release arch verification (#74733).\r\n\r\n## Breaking Changes & Deprecations\r\n\r\n* **Deprecations**:\r\n  * `LLM(chat_template=...)` is deprecated in favor of `ChatTemplateConfig` (#73329).\r\n  * KV offload tiering lookup sync delay histogram is deprecated in favor of sync time counters (#67535).\r\n* **Removals**:\r\n  * The gRPC `Render` service is removed from the Rust frontend (#71801).\r\n  * Legacy `gptq_gemm` and `ExllamaLinearKernel` are replaced by Humming (#73517).\r\n  * `oss-harmony` dependency is dropped in favor of the native Rust Harmony parser (#71095); `nixl-cu12` is dropped from CUDA 13 release images (#71639).\r\n* **Behavior & validation changes**:\r\n  * `prefix_cache_retention_interval` is restricted to `0` or `None` for Mamba models (#72081).\r\n  * Mixed page sizes in a multi-group layer-compact KV layout are refused (#73321).\r\n  * Combining EPLB and LoRA now fails fast at startup (#72374).\r\n  * Unreachable media URLs now return HTTP 422 after retries (#63916); out-of-range `top_k` / `stream_interval` return HTTP 400 (#71061).\r\n  * The Rust frontend falls back to Python for Mistral tokenizers under `auto` (#73338), refuses positive `--video-pruning-rate` (#73036), and no longer auto-selects `nemotron_v3` solely because a model ID contains `\"nano\"` (#73696).\r\n* **Known caveats**:\r\n  * On Hopper SM90 with FP8 KV cache (`head_dim` in `{64,96,128,192,256}`), FlashAttention 4 (#63139) may trigger a one-time CuTeDSL JIT compilation on the first prefix-cached prefill.\r\n\r\n## New Contributors\r\n* @123123213weqw made their first contribution in https://github.com/vllm-project/vllm/pull/71234\r\n* @aaroncheng00 made their first contribution in https://github.com/vllm-project/vllm/pull/64862\r\n* @adithyaarvind-intel made their first contribution in https://github.com/vllm-project/vllm/pull/70446\r\n* @alexanderlzhu made their first contribution in https://github.com/vllm-project/vllm/pull/54478\r\n* @amanichopra made their first contribution in https://github.com/vllm-project/vllm/pull/71350\r\n* @amd-preetesh made their first contribution in https://github.com/vllm-project/vllm/pull/67327\r\n* @Ankit847234 made their first contribution in https://github.com/vllm-project/vllm/pull/68946\r\n* @anolbn made their first contribution in https://github.com/vllm-project/vllm/pull/71603\r\n* @Aravind0403 made their first contribution in https://github.com/vllm-project/vllm/pull/65159\r\n* @atakann made their first contribution in https://github.com/vllm-project/vllm/pull/68387\r\n* @Aureliohehe made their first contribution in https://github.com/vllm-project/vllm/pull/70276\r\n* @avesed made their first contribution in https://github.com/vllm-project/vllm/pull/73459\r\n* @bastianhagedorn made their first contribution in https://github.com/vllm-project/vllm/pull/72337\r\n* @bfoing made their first contribution in https://github.com/vllm-project/vllm/pull/69488\r\n* @billyae made their first contribution in https://github.com/vllm-project/vllm/pull/69393\r\n* @bwhe2000 made their first contribution in https://github.com/vllm-project/vllm/pull/72775\r\n* @Chenlitao1e made their first contribution in https://github.com/vllm-project/vllm/pull/71734\r\n* @chieh006 made their first contribution in https://github.com/vllm-project/vllm/pull/73777\r\n* @chizuchizu made their first contribution in https://github.com/vllm-project/vllm/pull/71308\r\n* @Cranshine made their first contribution in https://github.com/vllm-project/vllm/pull/73519\r\n* @Crzax made their first contribution in https://github.com/vllm-project/vllm/pull/71073\r\n* @CyberRik made their first contribution in https://github.com/vllm-project/vllm/pull/72911\r\n* @decajoin made their first contribution in https://github.com/vllm-project/vllm/pull/50677\r\n* @denelbjohn18 made their first contribution in https://github.com/vllm-project/vllm/pull/70304\r\n* @dev-jin made their first contribution in https://github.com/vllm-project/vllm/pull/71081\r\n* @djangoz-nv made their first contribution in https://github.com/vllm-project/vllm/pull/69317\r\n* @djsaunde made their first contribution in https://github.com/vllm-project/vllm/pull/72290\r\n* @dmerc31 made their first contribution in https://github.com/vllm-project/vllm/pull/71408\r\n* @dmitryryabkov made their first contribution in https://github.com/vllm-project/vllm/pull/69945\r\n* @edrethardo made their first contribution in https://github.com/vllm-project/vllm/pull/72846\r\n* @Esir98 made their first contribution in https://github.com/vllm-project/vllm/pull/71267\r\n* @evan7ang made their first contribution in https://github.com/vllm-project/vllm/pull/70251\r\n* @feichai0017 made their first contribution in https://github.com/vllm-project/vllm/pull/59410\r\n* @gtkrish85 made their first contribution in https://github.com/vllm-project/vllm/pull/72653\r\n* @Gwatermelon made their first contribution in https://github.com/vllm-project/vllm/pull/72380\r\n* @gwokhou made their first contribution in https://github.com/vllm-project/vllm/pull/69390\r\n* @haoshan98 made their first contribution in https://github.com/vllm-project/vllm/pull/70114\r\n* @heewonlee-ai made their first contribution in https://github.com/vllm-project/vllm/pull/73348\r\n* @hyudryu made their first contribution in https://github.com/vllm-project/vllm/pull/71869\r\n* @jiaji-huang made their first contribution in https://github.com/vllm-project/vllm/pull/67300\r\n* @jilay made their first contribution in https://github.com/vllm-project/vllm/pull/71137\r\n* @jlwass made their first contribution in https://github.com/vllm-project/vllm/pull/74432\r\n* @kihan-lee made their first contribution in https://github.com/vllm-project/vllm/pull/71760\r\n* @kiran-thumma made their first contribution in https://github.com/vllm-project/vllm/pull/67573\r\n* @kk-src made their first contribution in https://github.com/vllm-project/vllm/pull/71646\r\n* @KrystalRay made their first contribution in https://github.com/vllm-project/vllm/pull/71250\r\n* @kunal-prodigal made their first contribution in https://github.com/vllm-project/vllm/pull/65835\r\n* @laszkiewiczp made their first contribution in https://github.com/vllm-project/vllm/pull/69436\r\n* @LDD19 made their first contribution in https://github.com/vllm-project/vllm/pull/71748\r\n* @Lei-010 made their first contribution in https://github.com/vllm-project/vllm/pull/65527\r\n* @lhy-loveworld made their first contribution in https://github.com/vllm-project/vllm/pull/72296\r\n* @Lingbou made their first contribution in https://github.com/vllm-project/vllm/pull/61102\r\n* @lingxling made their first contribution in https://github.com/vllm-project/vllm/pull/68818\r\n* @linxiLIFE made their first contribution in https://github.com/vllm-project/vllm/pull/70743\r\n* @liteboy-bit made their first contribution in https://github.com/vllm-project/vllm/pull/71179\r\n* @littlebeanhp made their first contribution in https://github.com/vllm-project/vllm/pull/73784\r\n* @liufangqi made their first contribution in https://github.com/vllm-project/vllm/pull/71107\r\n* @llying-001 made their first contribution in https://github.com/vllm-project/vllm/pull/69616\r\n* @LUX-ETVERITAS made their first contribution in https://github.com/vllm-project/vllm/pull/71496\r\n* @Mayalevich made their first contribution in https://github.com/vllm-project/vllm/pull/71201\r\n* @meanwo made their first contribution in https://github.com/vllm-project/vllm/pull/73121\r\n* @michalmalka made their first contribution in https://github.com/vllm-project/vllm/pull/72834\r\n* @milakov made their first contribution in https://github.com/vllm-project/vllm/pull/68147\r\n* @NguyenNhuDi made their first contribution in https://github.com/vllm-project/vllm/pull/71357\r\n* @nodelike made their first contribution in https://github.com/vllm-project/vllm/pull/73244\r\n* @Ocean3tar made their first contribution in https://github.com/vllm-project/vllm/pull/73345\r\n* @OussamaZekri-cohere made their first contribution in https://github.com/vllm-project/vllm/pull/73757\r\n* @penghb2025 made their first contribution in https://github.com/vllm-project/vllm/pull/71244\r\n* @penguin-wwy made their first contribution in https://github.com/vllm-project/vllm/pull/60779\r\n* @PRANAV16181 made their first contribution in https://github.com/vllm-project/vllm/pull/72227\r\n* @PulkitRaju made their first contribution in https://github.com/vllm-project/vllm/pull/62951\r\n* @QAQtina made their first contribution in https://github.com/vllm-project/vllm/pull/72822\r\n* @rajJayakumar made their first contribution in https://github.com/vllm-project/vllm/pull/66621\r\n* @Ranoobaba made their first contribution in https://github.com/vllm-project/vllm/pull/66535\r\n* @recky-c made their first contribution in https://github.com/vllm-project/vllm/pull/70961\r\n* @rooty0 made their first contribution in https://github.com/vllm-project/vllm/pull/66157\r\n* @roydonsequeira made their first contribution in https://github.com/vllm-project/vllm/pull/61363\r\n* @rubenmarias made their first contribution in https://github.com/vllm-project/vllm/pull/69422\r\n* @runzhech made their first contribution in https://github.com/vllm-project/vllm/pull/54140\r\n* @ruoqianguo made their first contribution in https://github.com/vllm-project/vllm/pull/70564\r\n* @saikrn112 made their first contribution in https://github.com/vllm-project/vllm/pull/66944\r\n* @seokmo-yoo-dev made their first contribution in https://github.com/vllm-project/vllm/pull/72034\r\n* @Sjtale made their first contribution in https://github.com/vllm-project/vllm/pull/73003\r\n* @snivertynv made their first contribution in https://github.com/vllm-project/vllm/pull/67506\r\n* @Sravanjangam made their first contribution in https://github.com/vllm-project/vllm/pull/57153\r\n* @sunil1511 made their first contribution in https://github.com/vllm-project/vllm/pull/71039\r\n* @tamerrkanak made their first contribution in https://github.com/vllm-project/vllm/pull/61031\r\n* @Vaibhavtripathi7 made their first contribution in https://github.com/vllm-project/vllm/pull/72228\r\n* @wangxiaoteng888 made their first contribution in https://github.com/vllm-project/vllm/pull/71191\r\n* @Wh-tjsxi made their first contribution in https://github.com/vllm-project/vllm/pull/73919\r\n* @whitesscott made their first contribution in https://github.com/vllm-project/vllm/pull/67585\r\n* @wildwestoat made their first contribution in https://github.com/vllm-project/vllm/pull/65696\r\n* @WIVEB made their first contribution in https://github.com/vllm-project/vllm/pull/68471\r\n* @woong-a2sys made their first contribution in https://github.com/vllm-project/vllm/pull/68620\r\n* @Xiang-Wang-Panda made their first contribution in https://github.com/vllm-project/vllm/pull/71322\r\n* @xiaoba17 made their first contribution in https://github.com/vllm-project/vllm/pull/62160\r\n* @xie-tj made their first contribution in https://github.com/vllm-project/vllm/pull/64878\r\n* @xinxuxin made their first contribution in https://github.com/vllm-project/vllm/pull/72320\r\n* @xuhao77 made their first contribution in https://github.com/vllm-project/vllm/pull/70788\r\n* @Yiranwu made their first contribution in https://github.com/vllm-project/vllm/pull/66927\r\n* @Yogaraj-Alamenda made their first contribution in https://github.com/vllm-project/vllm/pull/65687\r\n* @ytknzw made their first contribution in https://github.com/vllm-project/vllm/pull/70955\r\n* @zealota made their first contribution in https://github.com/vllm-project/vllm/pull/68878\r\n* @Zhang9628 made their first contribution in https://github.com/vllm-project/vllm/pull/66820\r\n* @zhengfeihe made their first contribution in https://github.com/vllm-project/vllm/pull/72808\r\n* @Zinc-ion made their first contribution in https://github.com/vllm-project/vllm/pull/73269\r\n* @zozo123 made their first contribution in https://github.com/vllm-project/vllm/pull/73889\r\n\r\n## Contributors\r\n\r\n@123123213weqw, @14H034160212, @aagallo, @aarnphm, @aaroncheng00, @aarushjain29, @Abhayrkhot, @abmfy, @acisseJZhong, @adithyaarvind-intel, @AdvayMonga, @afierka-intel, @afriedri-amd, @ahsan-ca, @aijanai, @akaashrp, @akii96, @Akine-Ko, @albertoperdomo2, @Alex-ai-future, @alexanderlzhu, @alexbi29, @almayne, @almogtavor, @amanichopra, @amasin2111, @amd-dlimpus, @amd-fuweiy, @amd-mghanimi, @amd-preetesh, @amd-sriram, @amd-weisun, @amirfr3, @AmitEtelis, @AndreasKaratzas, @aniravich, @Ankit1478, @Ankit847234, @anolbn, @aoshen02, @Aravind0403, @arcusbuilds, @askliar, @atakann, @Aureliohehe, @avesed, @avininjamay8, @baichui2, @Baiiiiiiiiii, @bandham-manikanta, @bastianhagedorn, @BBAAAWWWEEK, @beanscrack, @bfoing, @bigPYJ1151, @billyae, @bnellnm, @bogdan-petkovic, @bojiang-li, @brandonpelfrey, @brucechen-ux, @BugenZhao, @bwhe2000, @bzsuni, @cagrikymk, @CAICAIIs, @chaojun-zhang, @charxwu, @chaunceyjiang, @ChengYM5685, @Chenlitao1e, @chenzl25, @chieh006, @Chinmay-Kulkarni-AMD, @chizuchizu, @christian-pinto, @Cranshine, @Crzax, @csahithi, @CyberRik, @czhu-cohere, @danielafrimi, @darshpatel1052, @davidjpyu, @deavgprime, @decajoin, @DemisEom, @denelbjohn18, @deng451e, @dev-jin, @devanshi-code18, @devshah-cohere, @devtyagi3909, @dilberx, @djangoz-nv, @djramic, @djsaunde, @dkrisman, @dmerc31, @dmitryryabkov, @DongjiGao, @dorado269, @dundysm, @EazyReal, @EdalatiAli, @edrethardo, @ekagra-ranjan, @Eliaaazzz, @elvircrn, @emmericp, @Esir98, @esmeetu, @Etelis, @evan7ang, @faaany, @fadara01, @fangchenli, @fangyuchu, @Fangzhou-Ai, @feichai0017, @frida-andersson, @fuhefei, @furionw, @fuscof-ibm, @fxmarty-amd, @galletas1712, @ganeshr10, @gau-nernst, @gc-fu, @gcanlin, @gchinora, @GCSimba, @gitbisector, @giuseppegrossi, @GodRishUniverse, @gordan12, @grYe99, @gtkrish85, @gty111, @guan404ming, @Gwatermelon, @gwokhou, @h-avsha, @haic0, @HangruiCao2000, @hao-aaron, @haoshan98, @Harry-Chen, @harshaladhav-amd, @HDCharles, @he-yufeng, @heachary, @heewonlee-ai, @Heisenberg-Yin, @Heman10x-NGU, @hickeyma, @hlin99, @hmellor, @hongxiayang, @hungnnvidia, @Huxc2020, @hyjuunn, @hyudryu, @ilyas-mallah, @imthomp, @indivats, @Isotr0py, @itayalroy, @ivanium, @Jaeyeong-CHOI, @JartX, @Jasen2201, @jatseng-ai, @javascript-jones, @jeejeelee, @Jeremiah-HL, @jhaotingc, @jiaji-huang, @JiayiYan2001, @jilay, @jlwass, @johncalesp, @Johnsonms, @johnsonshi, @jonahsamost, @josh-schell-amd, @jperezdealgaba, @jpvillam-amd, @JulienDarve, @karen-sy, @Kh4L, @khluu, @kihan-lee, @kiran-thumma, @kirillbilchenko, @kk-src, @KrystalRay, @kunal-prodigal, @kunpengW-code, @LantaoJin, @laszkiewiczp, @latioswang, @laviier, @LDD19, @Lei-010, @lhy-loveworld, @lidoraz, @lijipeng787, @Lingbou, @lingxling, @linitra24, @linxiLIFE, @liranschour, @LiRunGuo, @liteboy-bit, @littlebeanhp, @liufangqi, @lkhun9311, @llying-001, @LopezCastroRoberto, @louie-tsai, @lucamotz, @LucasWilkinson, @lucianommartins, @lunarwhite, @LUX-ETVERITAS, @maeehart, @maithilijoshi20, @maobaolong, @matteso1, @MatthewBonanni, @mawong-amd, @Mayalevich, @Mazukiri, @meanwo, @mgehre-amd, @mgoin, @micah-wil, @michalmalka, @Mike-AI-Agent, @milakov, @milesial, @mirza-halilcevic, @mispa-ms, @mjkvaak-amd, @mkhazraee, @mpashkovskii, @MRmast, @mrn3088, @nassarofficial, @netanel-haber, @NguyenNhuDi, @NickLucche, @nien-hui, @nitsingh2, @njhill, @nodelike, @noooop, @notch776, @Ocean3tar, @okorzh-amd, @olka-amd, @Ondre119, @orkhan-huseyn, @orozery, @OussamaZekri-cohere, @pdtgct, @peakcrosser7, @penghb2025, @penguin-wwy, @phambinhfin, @pisceskkk, @pkousha, @pmanczak, @PRANAV16181, @pst2154, @PulkitRaju, @pupeno, @puririshi98, @Pushkal-Gupta, @QAQtina, @qianlihuang, @QRMM, @R3hankhan123, @rajJayakumar, @Rakul-Chauhan, @Ranoobaba, @rasmith, @recky-c, @reidliu41, @rjrock, @roberteg16, @roborluo, @Rohan138, @roigarnettNvidia, @roikoren755, @Ronald1995, @rooty0, @roydonsequeira, @rubenmarias, @runzhech, @ruoqianguo, @rwtarpit, @RyanMa29, @sagearc, @Sahil170595, @saikrn112, @sawsa307, @schopde-nvidia, @seokmo-yoo-dev, @sfeng33, @shaunkotek, @shen-shanshan, @SherifWaly, @shimib, @shuoyue21, @SiluPanda, @simon-veitner-redhat, @simondanielsson, @Sjtale, @snivertynv, @sohom-cs, @specture724, @Sravanjangam, @sshlyapn, @sssqqeer, @stefankoncarevic, @stoivonen-amd, @stu-cao, @subhashpolisetti, @SumanthRH, @sunil1511, @SyaOtiLan, @tahsintunan, @tamerrkanak, @tangzzycc, @tanpinsiang, @tatimblin, @tc3oliver, @tedzhouhk, @tgghzyh, @Thangnguyenvn98, @theBestCastle97, @thegoldenflow, @TimRen01, @tjtanaa, @tlrmchlsmth, @tomasruizt, @tomeras91, @TomerBN-Nvidia, @TongLiu678, @TorinLi, @tuukkjs, @tzielinski-habana, @tzulingk, @UgaTheDev, @ultramancode, @UNIDY2002, @vadiklyutiy, @Vaibhavtripathi7, @vanshilshah97, @varun-sundar-rabindranath, @vcdlk, @viktorkou, @vineethsaivs, @vMaroon, @vorapolsiloai, @waizuichougou, @wangxiaoteng888, @wangyicong52, @waynehacking8, @weimin023, @Wh-tjsxi, @whitesscott, @whx-sjtu, @wildwestoat, @WIVEB, @wjinxu, @Woolgathererer, @woong-a2sys, @wtdcode, @wxsIcey, @xaguilar-amd, @xe69iqjU5D, @Xiang-Wang-Panda, @xiaoba17, @xie-tj, @xinxuxin, @xinyu-intel, @xsxszab, @xuhao77, @YannikHinteregger, @yarikama, @yassienashrafwasfy, @ydshieh, @yeshihai, @yewentao256, @yiminghub2024, @Yiranwu, @yiz-liu, @yma11, @Yogaraj-Alamenda, @ytknzw, @YueshenZ, @YukioZzz, @yzong-rh, @z-zanez, @zealota, @Zhang9628, @zhangyh596, @ZhanqiuHu, @zhengfeihe, @ZhengGong-amd, @zhenwei-intel, @zhenwenqi2024, @Zhenzhong1, @ZhouXiaoya25, @ziangit, @Zinc-ion, @ziruil-re, @zixi-qi, @ZJY0516, @zohaibm-amd, @zozo123, @zufangzhu, @zw-g, @zxd1997066\r\n\r\n**Full Changelog**: https://github.com/vllm-project/vllm/compare/v0.35.0...v0.36.0\r\n",
         "reactions": {
           "url": "https://api.github.com/repos/vllm-project/vllm/releases/497182840/reactions",
-          "total_count": 5,
+          "total_count": 6,
           "+1": 0,
           "-1": 0,
           "laugh": 0,
           "hooray": 0,
           "confused": 0,
           "heart": 0,
-          "rocket": 5,
+          "rocket": 6,
           "eyes": 0
         },
         "mentions_count": 200
@@ -498,7 +498,7 @@
       }
     },
     "/repos/ollama/ollama?": {
-      "etag": "W/\"d7742907e74bfe4a6bdd88169045be5dc6faa1136f1c17aa7d2c67c7178ef624\"",
+      "etag": "W/\"c87d9bf79de616f95d27db6d33b658c0ce7a4db35e5947295d88924deb5430f2\"",
       "json": {
         "id": 658928958,
         "node_id": "R_kgDOJ0Z1Pg",
@@ -567,16 +567,16 @@
         "releases_url": "https://api.github.com/repos/ollama/ollama/releases{/id}",
         "deployments_url": "https://api.github.com/repos/ollama/ollama/deployments",
         "created_at": "2023-06-26T19:39:32Z",
-        "updated_at": "2026-12-25T15:03:00Z",
-        "pushed_at": "2026-12-25T14:23:29Z",
+        "updated_at": "2026-12-25T15:51:37Z",
+        "pushed_at": "2026-12-25T15:39:26Z",
         "git_url": "git://github.com/ollama/ollama.git",
         "ssh_url": "git@github.com:ollama/ollama.git",
         "clone_url": "https://github.com/ollama/ollama.git",
         "svn_url": "https://github.com/ollama/ollama",
         "homepage": "https://ollama.com",
-        "size": 107063,
-        "stargazers_count": 191363,
-        "watchers_count": 191363,
+        "size": 106859,
+        "stargazers_count": 191366,
+        "watchers_count": 191366,
         "language": "Go",
         "has_issues": true,
         "has_projects": false,
@@ -588,7 +588,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 5363,
+        "open_issues_count": 5365,
         "license": {
           "key": "mit",
           "name": "MIT License",
@@ -619,8 +619,8 @@
         ],
         "visibility": "public",
         "forks": 19884,
-        "open_issues": 5363,
-        "watchers": 191363,
+        "open_issues": 5365,
+        "watchers": 191366,
         "default_branch": "main",
         "permissions": {
           "admin": false,
@@ -657,7 +657,7 @@
       }
     },
     "/repos/ollama/ollama/releases/latest?": {
-      "etag": "W/\"21db40eef5810d6e6d12dd571f9e8037b941bbf066b39a31fe06eed36894ba5c\"",
+      "etag": "W/\"1726f307ba7bfdf5c2980a30a9c01418dffc232ae0a535c1857ca43027846d7b\"",
       "json": {
         "url": "https://api.github.com/repos/ollama/ollama/releases/495605965",
         "assets_url": "https://api.github.com/repos/ollama/ollama/releases/495605965/assets",
@@ -727,7 +727,7 @@
             "state": "uploaded",
             "size": 23242,
             "digest": "sha256:1c84b0814a71a451c58de4835e1ad67f1a4052af4ca9e49958f8834b3dd29739",
-            "download_count": 10274,
+            "download_count": 10782,
             "created_at": "2026-12-24T22:05:54Z",
             "updated_at": "2026-12-24T22:05:54Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.26/install.ps1"
@@ -763,7 +763,7 @@
             "state": "uploaded",
             "size": 16010,
             "digest": "sha256:7ff5d54b5291233de8b689500e1b4507b489abf5878f349211bbe2e0210f4ca7",
-            "download_count": 21386,
+            "download_count": 22423,
             "created_at": "2026-12-24T22:05:55Z",
             "updated_at": "2026-12-24T22:05:55Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.26/install.sh"
@@ -799,7 +799,7 @@
             "state": "uploaded",
             "size": 199141603,
             "digest": "sha256:9398294c675959cbe0e01aa87682dc01efd36a38d307eaa7ce1ba4bae040ab3c",
-            "download_count": 2272,
+            "download_count": 2391,
             "created_at": "2026-12-24T22:05:46Z",
             "updated_at": "2026-12-24T22:06:07Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.26/ollama-darwin.tgz"
@@ -835,7 +835,7 @@
             "state": "uploaded",
             "size": 242325423,
             "digest": "sha256:307d687c55c9272cf3e67ed1cd5b66c8f567c10524e88bbcedccb5bd0fe0e2d6",
-            "download_count": 124250,
+            "download_count": 129427,
             "created_at": "2026-12-24T22:05:41Z",
             "updated_at": "2026-12-24T22:06:02Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.26/Ollama-darwin.zip"
@@ -871,7 +871,7 @@
             "state": "uploaded",
             "size": 1122354987,
             "digest": "sha256:a1d32efc21df189ee37894cc28da00815e4e8e9edc8c6739993bb44b63be44a7",
-            "download_count": 201,
+            "download_count": 231,
             "created_at": "2026-12-24T22:05:47Z",
             "updated_at": "2026-12-24T22:07:36Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.26/ollama-linux-amd64-mlx.tar.zst"
@@ -907,7 +907,7 @@
             "state": "uploaded",
             "size": 1089350042,
             "digest": "sha256:989e254f25f70c16662db7b0119b919900c4b1a693c8bc83de38e0fcf935ea30",
-            "download_count": 1228,
+            "download_count": 1283,
             "created_at": "2026-12-24T22:05:48Z",
             "updated_at": "2026-12-24T22:06:31Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.26/ollama-linux-amd64-rocm.tar.zst"
@@ -943,7 +943,7 @@
             "state": "uploaded",
             "size": 1757318934,
             "digest": "sha256:af4d3fd9162092b20626fcf1c28903d45fffe4b32a58a10343121467122a802d",
-            "download_count": 23211,
+            "download_count": 24292,
             "created_at": "2026-12-24T22:05:49Z",
             "updated_at": "2026-12-24T22:06:52Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.26/ollama-linux-amd64.tar.zst"
@@ -979,7 +979,7 @@
             "state": "uploaded",
             "size": 292242139,
             "digest": "sha256:d11ecd86d2b7c7a4690b0fb57e6ec124abdbe4c6c8cf1022dc5fbcac0a2dda48",
-            "download_count": 169,
+            "download_count": 173,
             "created_at": "2026-12-24T22:05:50Z",
             "updated_at": "2026-12-24T22:06:17Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.26/ollama-linux-arm64-jetpack6.tar.zst"
@@ -1015,7 +1015,7 @@
             "state": "uploaded",
             "size": 1822722683,
             "digest": "sha256:9be76f2e6c315b9d60b4a4bdcf6620e91bb742ab238f0daffb71a4c8e110aaaa",
-            "download_count": 2465,
+            "download_count": 2539,
             "created_at": "2026-12-24T22:05:51Z",
             "updated_at": "2026-12-24T22:06:54Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.26/ollama-linux-arm64.tar.zst"
@@ -1051,7 +1051,7 @@
             "state": "uploaded",
             "size": 927087636,
             "digest": "sha256:07c80ce8fa015187d916928a9209d7117aba2a3d3e78ad61713099c6d862a3eb",
-            "download_count": 246,
+            "download_count": 260,
             "created_at": "2026-12-24T22:05:42Z",
             "updated_at": "2026-12-24T22:06:27Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.26/ollama-windows-amd64-mlx.zip"
@@ -1087,7 +1087,7 @@
             "state": "uploaded",
             "size": 344537155,
             "digest": "sha256:8a02edbdb748f02c37d19e489bc9d2f014ef67a8461f40952a4076be0599ade6",
-            "download_count": 625,
+            "download_count": 648,
             "created_at": "2026-12-24T22:05:43Z",
             "updated_at": "2026-12-24T22:05:52Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.26/ollama-windows-amd64-rocm.zip"
@@ -1123,7 +1123,7 @@
             "state": "uploaded",
             "size": 1812044673,
             "digest": "sha256:29af00634c3e9122d0c48bc4973b96b5a1fd62ce359b0a25043c36c522bfc891",
-            "download_count": 13336,
+            "download_count": 14091,
             "created_at": "2026-12-24T22:05:44Z",
             "updated_at": "2026-12-24T22:06:49Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.26/ollama-windows-amd64.zip"
@@ -1159,7 +1159,7 @@
             "state": "uploaded",
             "size": 467698014,
             "digest": "sha256:fe1fd4d173883f2f4cc2dee2b33df05412afdc7ca4635690a3048aaa67687984",
-            "download_count": 777,
+            "download_count": 796,
             "created_at": "2026-12-24T22:05:45Z",
             "updated_at": "2026-12-24T22:06:13Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.26/ollama-windows-arm64.zip"
@@ -1195,7 +1195,7 @@
             "state": "uploaded",
             "size": 243099469,
             "digest": "sha256:41e75b01adc3a8623fd3005867eb8226158d2bcbdbe1312f90b99bfcb222b763",
-            "download_count": 4852,
+            "download_count": 5138,
             "created_at": "2026-12-24T22:05:53Z",
             "updated_at": "2026-12-24T22:06:02Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.26/Ollama.dmg"
@@ -1231,7 +1231,7 @@
             "state": "uploaded",
             "size": 2109369192,
             "digest": "sha256:c9863bd8abebee1edc956b10513ee80e553e8a9e23c23b3b2ba342e9d4ffcd66",
-            "download_count": 144877,
+            "download_count": 151803,
             "created_at": "2026-12-24T22:05:52Z",
             "updated_at": "2026-12-24T22:08:44Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.26/OllamaSetup.exe"
@@ -1267,7 +1267,7 @@
             "state": "uploaded",
             "size": 1368,
             "digest": "sha256:928afe13c223427aa36579712357dbee608f74cde2bc6f8efd99624bf6b54cd8",
-            "download_count": 3295,
+            "download_count": 3428,
             "created_at": "2026-12-24T22:08:45Z",
             "updated_at": "2026-12-24T22:08:46Z",
             "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.26/sha256sum.txt"
@@ -1313,7 +1313,7 @@
       }
     },
     "/repos/langchain-ai/langchain?": {
-      "etag": "W/\"76dc827c6e69ea7c0a5ce75e761ced4f3da157c45dcc3b0be573dee0b65f214f\"",
+      "etag": "W/\"13a2a950e6ec15aaeb2e8dbbe16db9dee1164984e32fd980009abf8c5931e173\"",
       "json": {
         "id": 552661142,
         "node_id": "R_kgDOIPDwlg",
@@ -1382,7 +1382,7 @@
         "releases_url": "https://api.github.com/repos/langchain-ai/langchain/releases{/id}",
         "deployments_url": "https://api.github.com/repos/langchain-ai/langchain/deployments",
         "created_at": "2022-10-17T02:58:36Z",
-        "updated_at": "2026-12-25T14:39:32Z",
+        "updated_at": "2026-12-25T15:47:11Z",
         "pushed_at": "2026-12-25T08:09:30Z",
         "git_url": "git://github.com/langchain-ai/langchain.git",
         "ssh_url": "git@github.com:langchain-ai/langchain.git",
@@ -1390,8 +1390,8 @@
         "svn_url": "https://github.com/langchain-ai/langchain",
         "homepage": "https://docs.langchain.com/langchain/",
         "size": 652749,
-        "stargazers_count": 151179,
-        "watchers_count": 151179,
+        "stargazers_count": 151178,
+        "watchers_count": 151178,
         "language": "Python",
         "has_issues": true,
         "has_projects": false,
@@ -1441,7 +1441,7 @@
         "visibility": "public",
         "forks": 25389,
         "open_issues": 877,
-        "watchers": 151179,
+        "watchers": 151178,
         "default_branch": "master",
         "permissions": {
           "admin": false,
@@ -1478,7 +1478,7 @@
       }
     },
     "/repos/langchain-ai/langchain/releases/latest?": {
-      "etag": "W/\"82534fb503c0a56e869b1f7760a29d2b53a213ed5d82722c8dec9959444a6952\"",
+      "etag": "W/\"37287a6441b4876502c9dc3aba8c27bb87b3bc66d5f818aa4a5b8687a3e45dbf\"",
       "json": {
         "url": "https://api.github.com/repos/langchain-ai/langchain/releases/490806065",
         "assets_url": "https://api.github.com/repos/langchain-ai/langchain/releases/490806065/assets",
@@ -1617,7 +1617,7 @@
       }
     },
     "/repos/huggingface/transformers?": {
-      "etag": "W/\"6f405df1c5e5bdc553c9a4550d1f5d7ac615d71c831a9cd501de35ba067bc62e\"",
+      "etag": "W/\"9110e1bd0eb426e810571c2380f26cbedc1a9b47a901b632c6fb27078f8a1a9b\"",
       "json": {
         "id": 155220641,
         "node_id": "MDEwOlJlcG9zaXRvcnkxNTUyMjA2NDE=",
@@ -1781,7 +1781,7 @@
       }
     },
     "/repos/huggingface/transformers/releases/latest?": {
-      "etag": "W/\"809341e604cf71968baeec00e5641d51edfb8ed4ba3000b3de89ce1b2b23a3bd\"",
+      "etag": "W/\"44f1cc3e820ed9c8be11614abca24c19aed51bfdbf23ba246965e4f86d6aba54\"",
       "json": {
         "url": "https://api.github.com/repos/huggingface/transformers/releases/478423417",
         "assets_url": "https://api.github.com/repos/huggingface/transformers/releases/478423417/assets",
@@ -1848,7 +1848,7 @@
       }
     },
     "/repos/modelscope/modelscope?": {
-      "etag": "W/\"4140da21a6910f626380270fca7fa3fb8e375e73f64784381830f89e6d777379\"",
+      "etag": "W/\"37fdec15b5ff446b40b1b4682b873e5364335ce24696c78c13702761315d264d\"",
       "json": {
         "id": 517552648,
         "node_id": "R_kgDOHtk6CA",
@@ -2001,7 +2001,7 @@
       }
     },
     "/repos/modelscope/modelscope/releases/latest?": {
-      "etag": "W/\"d6fc0069177d02edaf9cabfe15ae0adbfda054bb8f5b2265c0adcd83eb8abb23\"",
+      "etag": "W/\"184ea0510c72a383aa8f297a9cd90d6bce5df7b9f8e32e252ca833718178d6b7\"",
       "json": {
         "url": "https://api.github.com/repos/modelscope/modelscope/releases/438952240",
         "assets_url": "https://api.github.com/repos/modelscope/modelscope/releases/438952240/assets",
@@ -2124,7 +2124,7 @@
       "json": []
     },
     "/repos/sgl-project/sglang?": {
-      "etag": "W/\"b5d932aefbbb1f1bab51989bc2a996b3034b327c0488f9d488e481c9bd1ae165\"",
+      "etag": "W/\"328bc684b655629ab3ae31991c44809429183f55c9f0f6a76961b3db54d8c6bb\"",
       "json": {
         "id": 740303686,
         "node_id": "R_kgDOLCAjRg",
@@ -2194,13 +2194,13 @@
         "deployments_url": "https://api.github.com/repos/sgl-project/sglang/deployments",
         "created_at": "2024-01-08T04:15:52Z",
         "updated_at": "2026-12-25T15:02:07Z",
-        "pushed_at": "2026-12-25T15:09:58Z",
+        "pushed_at": "2026-12-25T15:26:08Z",
         "git_url": "git://github.com/sgl-project/sglang.git",
         "ssh_url": "git@github.com:sgl-project/sglang.git",
         "clone_url": "https://github.com/sgl-project/sglang.git",
         "svn_url": "https://github.com/sgl-project/sglang",
         "homepage": "https://sglang.io",
-        "size": 695460,
+        "size": 696717,
         "stargazers_count": 40204,
         "watchers_count": 40204,
         "language": "Python",
@@ -2214,7 +2214,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 9447,
+        "open_issues_count": 9454,
         "license": {
           "key": "apache-2.0",
           "name": "Apache License 2.0",
@@ -2249,7 +2249,7 @@
         ],
         "visibility": "public",
         "forks": 11975,
-        "open_issues": 9447,
+        "open_issues": 9454,
         "watchers": 40204,
         "default_branch": "main",
         "permissions": {
@@ -2287,7 +2287,7 @@
       }
     },
     "/repos/sgl-project/sglang/releases/latest?": {
-      "etag": "W/\"38480d2f0a0a6dd9c86e8f3de0b279e3b0cca5050a4f75cf4ce751273f6d98aa\"",
+      "etag": "W/\"e46a142e76942ccff4245279019e7477a901d2fabcfe5ed92756c86f123419bc\"",
       "json": {
         "url": "https://api.github.com/repos/sgl-project/sglang/releases/492285133",
         "assets_url": "https://api.github.com/repos/sgl-project/sglang/releases/492285133/assets",
@@ -2366,7 +2366,7 @@
       }
     },
     "/repos/ggml-org/llama.cpp?": {
-      "etag": "W/\"868a13960e5dfd6414aab74aca02210543bfbd90e2a02129dc978bc10d017d59\"",
+      "etag": "W/\"77c1df09d7374cf12c6c969cb95aee9c74d956d3b39c308b8d7309a53c458100\"",
       "json": {
         "id": 612354784,
         "node_id": "R_kgDOJH_K4A",
@@ -2435,16 +2435,16 @@
         "releases_url": "https://api.github.com/repos/ggml-org/llama.cpp/releases{/id}",
         "deployments_url": "https://api.github.com/repos/ggml-org/llama.cpp/deployments",
         "created_at": "2023-03-10T18:58:00Z",
-        "updated_at": "2026-12-25T15:11:27Z",
-        "pushed_at": "2026-12-25T14:47:47Z",
+        "updated_at": "2026-12-25T15:41:53Z",
+        "pushed_at": "2026-12-25T15:43:56Z",
         "git_url": "git://github.com/ggml-org/llama.cpp.git",
         "ssh_url": "git@github.com:ggml-org/llama.cpp.git",
         "clone_url": "https://github.com/ggml-org/llama.cpp.git",
         "svn_url": "https://github.com/ggml-org/llama.cpp",
         "homepage": "https://llama.app",
-        "size": 563938,
-        "stargazers_count": 140668,
-        "watchers_count": 140668,
+        "size": 563943,
+        "stargazers_count": 140673,
+        "watchers_count": 140673,
         "language": "C++",
         "has_issues": true,
         "has_projects": true,
@@ -2452,11 +2452,11 @@
         "has_wiki": true,
         "has_pages": false,
         "has_discussions": true,
-        "forks_count": 27836,
+        "forks_count": 27839,
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 3430,
+        "open_issues_count": 3431,
         "license": {
           "key": "mit",
           "name": "MIT License",
@@ -2473,9 +2473,9 @@
           "ggml"
         ],
         "visibility": "public",
-        "forks": 27836,
-        "open_issues": 3430,
-        "watchers": 140668,
+        "forks": 27839,
+        "open_issues": 3431,
+        "watchers": 140673,
         "default_branch": "master",
         "permissions": {
           "admin": false,
@@ -2507,12 +2507,12 @@
           "user_view_type": "public",
           "site_admin": false
         },
-        "network_count": 27836,
-        "subscribers_count": 936
+        "network_count": 27839,
+        "subscribers_count": 937
       }
     },
     "/repos/ggml-org/llama.cpp/releases/latest?": {
-      "etag": "W/\"d1071d858247c77d8fcde924d936112a53cf43202a2c195b2325a18fbbb0f534\"",
+      "etag": "W/\"0c33bca2a57209ab54c73362cf7230cac287b66231bf0567d1674ef7b4441fe8\"",
       "json": {
         "url": "https://api.github.com/repos/ggml-org/llama.cpp/releases/484646573",
         "assets_url": "https://api.github.com/repos/ggml-org/llama.cpp/releases/484646573/assets",
@@ -2582,7 +2582,7 @@
             "state": "uploaded",
             "size": 7,
             "digest": "sha256:751931f6bc040682f10b60f0878e94fb5b0d5d2f410098e70b830c18191aa755",
-            "download_count": 91271,
+            "download_count": 91585,
             "created_at": "2026-12-16T10:52:56Z",
             "updated_at": "2026-12-16T10:52:56Z",
             "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/v1.2.0/nightly-tag.txt"
@@ -2627,7 +2627,7 @@
       }
     },
     "/repos/lm-sys/FastChat?": {
-      "etag": "W/\"8728315262055bf4331b666159ad2d4e461b99da4b97f58c5e740d8550bda605\"",
+      "etag": "W/\"8bcd9e7e8196b680dbac8f065a79fb13d333bc7c0b6f6d78258e588e5a95de4f\"",
       "json": {
         "id": 615882673,
         "node_id": "R_kgDOJLWfsQ",
@@ -2771,7 +2771,7 @@
       }
     },
     "/repos/lm-sys/FastChat/releases/latest?": {
-      "etag": "W/\"cb648133c8cd0d849515aab2572c854bf19cf866021bd5f74f8c6132c6d7cfbe\"",
+      "etag": "W/\"f757a5bb15107f1c01905ffd189da70d874dfa458684cf03d2dc4a4dc0ed60e9\"",
       "json": {
         "url": "https://api.github.com/repos/lm-sys/FastChat/releases/141537910",
         "assets_url": "https://api.github.com/repos/lm-sys/FastChat/releases/141537910/assets",
@@ -2850,7 +2850,7 @@
       }
     },
     "/repos/pytorch/pytorch?": {
-      "etag": "W/\"0e17d19198579ab3c87f1e77ec49d3d27caedc89a04737eb8045f96488fefe93\"",
+      "etag": "W/\"931431e6ea77a50cf801213c0e6abe8c66995d96560f7b6731d4acc5483a2e78\"",
       "json": {
         "id": 65600975,
         "node_id": "MDEwOlJlcG9zaXRvcnk2NTYwMDk3NQ==",
@@ -2919,16 +2919,16 @@
         "releases_url": "https://api.github.com/repos/pytorch/pytorch/releases{/id}",
         "deployments_url": "https://api.github.com/repos/pytorch/pytorch/deployments",
         "created_at": "2016-08-13T05:26:41Z",
-        "updated_at": "2026-12-25T15:03:21Z",
-        "pushed_at": "2026-12-25T15:11:35Z",
+        "updated_at": "2026-12-25T15:28:49Z",
+        "pushed_at": "2026-12-25T15:50:01Z",
         "git_url": "git://github.com/pytorch/pytorch.git",
         "ssh_url": "org-21003710@github.com:pytorch/pytorch.git",
         "clone_url": "https://github.com/pytorch/pytorch.git",
         "svn_url": "https://github.com/pytorch/pytorch",
         "homepage": "https://pytorch.org",
-        "size": 1804928,
-        "stargazers_count": 106356,
-        "watchers_count": 106356,
+        "size": 1804920,
+        "stargazers_count": 106357,
+        "watchers_count": 106357,
         "language": "Python",
         "has_issues": true,
         "has_projects": true,
@@ -2936,7 +2936,7 @@
         "has_wiki": true,
         "has_pages": false,
         "has_discussions": false,
-        "forks_count": 30367,
+        "forks_count": 30369,
         "mirror_url": null,
         "archived": false,
         "disabled": false,
@@ -2964,9 +2964,9 @@
           "tensor"
         ],
         "visibility": "public",
-        "forks": 30367,
+        "forks": 30369,
         "open_issues": 19649,
-        "watchers": 106356,
+        "watchers": 106357,
         "default_branch": "main",
         "permissions": {
           "admin": false,
@@ -2998,12 +2998,12 @@
           "user_view_type": "public",
           "site_admin": false
         },
-        "network_count": 30367,
+        "network_count": 30369,
         "subscribers_count": 1833
       }
     },
     "/repos/pytorch/pytorch/releases/latest?": {
-      "etag": "W/\"4e82bece66eeb01429389a903e7348f566b0a4dd4dd40659564105f3a673d1b8\"",
+      "etag": "W/\"e30d1a7166e4ba7c823311d74e0c3e7978555053954a29cde11ff432833e2d6d\"",
       "json": {
         "url": "https://api.github.com/repos/pytorch/pytorch/releases/486737760",
         "assets_url": "https://api.github.com/repos/pytorch/pytorch/releases/486737760/assets",
@@ -3073,7 +3073,7 @@
             "state": "uploaded",
             "size": 833712763,
             "digest": "sha256:946cc8ab1c15a156f9721e0e6a627fce099284cce883aefe8d152706dccbb098",
-            "download_count": 930,
+            "download_count": 933,
             "created_at": "2026-12-17T17:17:07Z",
             "updated_at": "2026-12-17T17:18:08Z",
             "browser_download_url": "https://github.com/pytorch/pytorch/releases/download/v2.16.0/pytorch-v2.16.0.tar.gz"
@@ -3154,7 +3154,7 @@
       }
     },
     "/repos/tensorflow/tensorflow?": {
-      "etag": "W/\"1056ccc10b80294e25cb183e15ab5c73af6f1137ffa2f0e15fe14d116d9ee6b9\"",
+      "etag": "W/\"e9e41086f6b665078da91035fd1fa7873529f49e89b08fb53ed6f8a99c739efe\"",
       "json": {
         "id": 45717250,
         "node_id": "MDEwOlJlcG9zaXRvcnk0NTcxNzI1MA==",
@@ -3223,7 +3223,7 @@
         "releases_url": "https://api.github.com/repos/tensorflow/tensorflow/releases{/id}",
         "deployments_url": "https://api.github.com/repos/tensorflow/tensorflow/deployments",
         "created_at": "2015-11-07T01:19:20Z",
-        "updated_at": "2026-12-25T14:34:32Z",
+        "updated_at": "2026-12-25T15:20:07Z",
         "pushed_at": "2026-12-25T12:12:59Z",
         "git_url": "git://github.com/tensorflow/tensorflow.git",
         "ssh_url": "git@github.com:tensorflow/tensorflow.git",
@@ -3231,8 +3231,8 @@
         "svn_url": "https://github.com/tensorflow/tensorflow",
         "homepage": "https://tensorflow.org",
         "size": 1482179,
-        "stargazers_count": 200278,
-        "watchers_count": 200278,
+        "stargazers_count": 200279,
+        "watchers_count": 200279,
         "language": "C++",
         "has_issues": true,
         "has_projects": true,
@@ -3270,7 +3270,7 @@
         "visibility": "public",
         "forks": 76794,
         "open_issues": 3577,
-        "watchers": 200278,
+        "watchers": 200279,
         "default_branch": "master",
         "permissions": {
           "admin": false,
@@ -3316,7 +3316,7 @@
       }
     },
     "/repos/tensorflow/tensorflow/releases/latest?": {
-      "etag": "W/\"947ac468cacf3f20ca37f36a506cfc044cbb093b34bb16a2e1d7ff5150ef1ae9\"",
+      "etag": "W/\"4207dacbd1abda333617950b77eeade6dd34cdc617d4713299d3b8ea814152f0\"",
       "json": {
         "url": "https://api.github.com/repos/tensorflow/tensorflow/releases/492297525",
         "assets_url": "https://api.github.com/repos/tensorflow/tensorflow/releases/492297525/assets",
@@ -3382,7 +3382,7 @@
       }
     },
     "/repos/apache/mxnet?": {
-      "etag": "W/\"e59666aea55df85bd4fe29b9e512991a1f0781ff9a0f31bfceaff430ba4156ad\"",
+      "etag": "W/\"777571c0ede60d804bebdb616b89a9384e12acb7a7da1ccc6108cb0b9a098b29\"",
       "json": {
         "id": 34864402,
         "node_id": "MDEwOlJlcG9zaXRvcnkzNDg2NDQwMg==",
@@ -3528,7 +3528,7 @@
       }
     },
     "/repos/apache/mxnet/releases/latest?": {
-      "etag": "W/\"804f9a3b6afc1fd64336f6d0d9223ddea19baf280fd43872a71b0a3676c6c2d2\"",
+      "etag": "W/\"c41760980c68c9dbeda7154c215bed4e04b3e694dc2e36e4c71ecd637fea6d40\"",
       "json": {
         "url": "https://api.github.com/repos/apache/mxnet/releases/66513131",
         "assets_url": "https://api.github.com/repos/apache/mxnet/releases/66513131/assets",
@@ -3594,7 +3594,7 @@
       }
     },
     "/repos/jax-ml/jax?": {
-      "etag": "W/\"992189e21feda07f7b1d28fcc399e4b8378d42407e22ec9b6f403d349ef530ec\"",
+      "etag": "W/\"ff6112b29df7c3886a387b4d07f30924e777f880dd6f434d050aa7ed012bb83b\"",
       "json": {
         "id": 154739597,
         "node_id": "MDEwOlJlcG9zaXRvcnkxNTQ3Mzk1OTc=",
@@ -3746,7 +3746,7 @@
       }
     },
     "/repos/jax-ml/jax/releases/latest?": {
-      "etag": "W/\"b4f6638d826f582049d0221e1eb7f705f996069b89e92e756f62dffb3db55d5c\"",
+      "etag": "W/\"c9a51c8c785c78cb752bbcb6d313b2846cb07e17a9267b7e77e76261d15df1ca\"",
       "json": {
         "url": "https://api.github.com/repos/jax-ml/jax/releases/491173824",
         "assets_url": "https://api.github.com/repos/jax-ml/jax/releases/491173824/assets",
@@ -3824,7 +3824,7 @@
       }
     },
     "/repos/kubernetes/kubernetes?": {
-      "etag": "W/\"1f0057cfe0c12051b9d2bb0ba491da10cd020af08c3f7b7295c706b1973c5304\"",
+      "etag": "W/\"ef5831dee0ec37eec6c07551f041ae6a487596e10c9f2969e6f13ee82cd64bae\"",
       "json": {
         "id": 20580498,
         "node_id": "MDEwOlJlcG9zaXRvcnkyMDU4MDQ5OA==",
@@ -3893,7 +3893,7 @@
         "releases_url": "https://api.github.com/repos/kubernetes/kubernetes/releases{/id}",
         "deployments_url": "https://api.github.com/repos/kubernetes/kubernetes/deployments",
         "created_at": "2014-06-06T22:56:04Z",
-        "updated_at": "2026-12-25T14:48:58Z",
+        "updated_at": "2026-12-25T15:45:49Z",
         "pushed_at": "2026-12-25T09:04:05Z",
         "git_url": "git://github.com/kubernetes/kubernetes.git",
         "ssh_url": "git@github.com:kubernetes/kubernetes.git",
@@ -3901,8 +3901,8 @@
         "svn_url": "https://github.com/kubernetes/kubernetes",
         "homepage": "https://kubernetes.io",
         "size": 1573389,
-        "stargazers_count": 127844,
-        "watchers_count": 127844,
+        "stargazers_count": 127845,
+        "watchers_count": 127845,
         "language": "Go",
         "has_issues": true,
         "has_projects": true,
@@ -3936,7 +3936,7 @@
         "visibility": "public",
         "forks": 44605,
         "open_issues": 3298,
-        "watchers": 127844,
+        "watchers": 127845,
         "default_branch": "master",
         "permissions": {
           "admin": false,
@@ -3973,7 +3973,7 @@
       }
     },
     "/repos/kubernetes/kubernetes/releases/latest?": {
-      "etag": "W/\"1e26a0d340fffcf2d031e72c3ca402dc47936416836a16290ecca3c82f8783f4\"",
+      "etag": "W/\"d60209eec8d68f05bc2b51bb10ecea413aa0dab3698b0758c26bb14d12dbbe6f\"",
       "json": {
         "url": "https://api.github.com/repos/kubernetes/kubernetes/releases/485107642",
         "assets_url": "https://api.github.com/repos/kubernetes/kubernetes/releases/485107642/assets",
@@ -4051,7 +4051,7 @@
       }
     },
     "/repos/envoyproxy/envoy?": {
-      "etag": "W/\"fa36bccb1452227e1eab743b34a4059f6104c39800d5233fc9a262f6c6717c58\"",
+      "etag": "W/\"d8cd6b067fed4467cceaf1b3e243f3919dacf9d19ad071bb08b29a2d9e832bcd\"",
       "json": {
         "id": 65214191,
         "node_id": "MDEwOlJlcG9zaXRvcnk2NTIxNDE5MQ==",
@@ -4120,7 +4120,7 @@
         "releases_url": "https://api.github.com/repos/envoyproxy/envoy/releases{/id}",
         "deployments_url": "https://api.github.com/repos/envoyproxy/envoy/deployments",
         "created_at": "2016-08-08T15:07:24Z",
-        "updated_at": "2026-12-25T13:24:29Z",
+        "updated_at": "2026-12-25T15:46:13Z",
         "pushed_at": "2026-12-24T09:39:49Z",
         "git_url": "git://github.com/envoyproxy/envoy.git",
         "ssh_url": "git@github.com:envoyproxy/envoy.git",
@@ -4128,8 +4128,8 @@
         "svn_url": "https://github.com/envoyproxy/envoy",
         "homepage": "https://www.envoyproxy.io",
         "size": 415917,
-        "stargazers_count": 29454,
-        "watchers_count": 29454,
+        "stargazers_count": 29455,
+        "watchers_count": 29455,
         "language": "C++",
         "has_issues": true,
         "has_projects": true,
@@ -4137,11 +4137,11 @@
         "has_wiki": true,
         "has_pages": false,
         "has_discussions": true,
-        "forks_count": 5831,
+        "forks_count": 5833,
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 1966,
+        "open_issues_count": 1967,
         "license": {
           "key": "apache-2.0",
           "name": "Apache License 2.0",
@@ -4165,9 +4165,9 @@
           "rocket-ships"
         ],
         "visibility": "public",
-        "forks": 5831,
-        "open_issues": 1966,
-        "watchers": 29454,
+        "forks": 5833,
+        "open_issues": 1967,
+        "watchers": 29455,
         "default_branch": "main",
         "permissions": {
           "admin": false,
@@ -4199,12 +4199,12 @@
           "user_view_type": "public",
           "site_admin": false
         },
-        "network_count": 5831,
+        "network_count": 5833,
         "subscribers_count": 617
       }
     },
     "/repos/envoyproxy/envoy/releases/latest?": {
-      "etag": "W/\"b5fa339de949be8c4a2c39f51526be95eeec2337618f12ca19a1a2aaded97c51\"",
+      "etag": "W/\"7c5ff584b7be241e314e4149eb26ac3840bda721938276da65ec97b12f6101df\"",
       "json": {
         "url": "https://api.github.com/repos/envoyproxy/envoy/releases/424953653",
         "assets_url": "https://api.github.com/repos/envoyproxy/envoy/releases/424953653/assets",
@@ -4274,7 +4274,7 @@
             "state": "uploaded",
             "size": 1447,
             "digest": "sha256:f4f8c10ccca31a1e94db05bec1ee0b7e254a8b3b43b429bbfb8c4b2fe2e858d5",
-            "download_count": 9911,
+            "download_count": 9914,
             "created_at": "2026-10-27T01:51:59Z",
             "updated_at": "2026-10-27T01:51:59Z",
             "browser_download_url": "https://github.com/envoyproxy/envoy/releases/download/v1.40.2/checksums.txt.asc"
@@ -4346,7 +4346,7 @@
             "state": "uploaded",
             "size": 103837096,
             "digest": "sha256:b9d6d1e06dd5838a3506de9f4deebad3de9a2ce6cadb87cd76222ca286213baf",
-            "download_count": 30838,
+            "download_count": 30843,
             "created_at": "2026-10-27T01:51:59Z",
             "updated_at": "2026-10-27T01:52:03Z",
             "browser_download_url": "https://github.com/envoyproxy/envoy/releases/download/v1.40.2/envoy-1.40.2-linux-aarch_64"
@@ -4382,7 +4382,7 @@
             "state": "uploaded",
             "size": 106860504,
             "digest": "sha256:1d64506e25c1844f146162ddb2ece7010fa4e784faddb40a079021491f1f03cc",
-            "download_count": 160414,
+            "download_count": 160562,
             "created_at": "2026-10-27T01:52:00Z",
             "updated_at": "2026-10-27T01:52:05Z",
             "browser_download_url": "https://github.com/envoyproxy/envoy/releases/download/v1.40.2/envoy-1.40.2-linux-x86_64"
@@ -4499,7 +4499,7 @@
       }
     },
     "/repos/istio/istio?": {
-      "etag": "W/\"ce07b4faa0067562b68d0310f0217c081de0dafa6e6e6bd0e0536c780651cd44\"",
+      "etag": "W/\"91e740e7fa9ace931ced6ac6177a6cec0dc93677af7b3425a3cfd8d4600e4b80\"",
       "json": {
         "id": 74175805,
         "node_id": "MDEwOlJlcG9zaXRvcnk3NDE3NTgwNQ==",
@@ -4660,7 +4660,7 @@
       }
     },
     "/repos/istio/istio/releases/latest?": {
-      "etag": "W/\"2b43d2c79f86b498f1043543d238b7705b4b044068405096e0a8c5947e2d360e\"",
+      "etag": "W/\"8b3bcd374faa27abf36b3a7a5e3ac418cf9991b574bf2aa97fcb8ab30ad86c8f\"",
       "json": {
         "url": "https://api.github.com/repos/istio/istio/releases/486524223",
         "assets_url": "https://api.github.com/repos/istio/istio/releases/486524223/assets",
@@ -4730,7 +4730,7 @@
             "state": "uploaded",
             "size": 30903190,
             "digest": "sha256:a9aedb1cc3ba5fb70bad60cc18799711ef3d7f51ddd1ab4c89b7c15cc375ff11",
-            "download_count": 4530,
+            "download_count": 4535,
             "created_at": "2026-12-17T14:42:44Z",
             "updated_at": "2026-12-17T14:42:46Z",
             "browser_download_url": "https://github.com/istio/istio/releases/download/1.32.2/istio-1.32.2-linux-amd64.tar.gz"
@@ -4766,7 +4766,7 @@
             "state": "uploaded",
             "size": 97,
             "digest": "sha256:72651eb15fd58d93d4683b72262e35227046e4bff9a24054ea3402c0a771d637",
-            "download_count": 438,
+            "download_count": 440,
             "created_at": "2026-12-17T14:42:46Z",
             "updated_at": "2026-12-17T14:42:47Z",
             "browser_download_url": "https://github.com/istio/istio/releases/download/1.32.2/istio-1.32.2-linux-amd64.tar.gz.sha256"
@@ -5234,7 +5234,7 @@
             "state": "uploaded",
             "size": 34111520,
             "digest": "sha256:e9aacb7945d5353fb3b7f3a6d2989fa06842aae4b6a812541089e06564d2e46b",
-            "download_count": 179,
+            "download_count": 180,
             "created_at": "2026-12-17T14:43:06Z",
             "updated_at": "2026-12-17T14:43:07Z",
             "browser_download_url": "https://github.com/istio/istio/releases/download/1.32.2/istio-1.32.2-win.zip"
@@ -5378,7 +5378,7 @@
             "state": "uploaded",
             "size": 30521459,
             "digest": "sha256:c227513cc33f90c84c303d50642eee987c3a9081a1a07ed8a989625503abc9e1",
-            "download_count": 3825,
+            "download_count": 3839,
             "created_at": "2026-12-17T14:43:12Z",
             "updated_at": "2026-12-17T14:43:13Z",
             "browser_download_url": "https://github.com/istio/istio/releases/download/1.32.2/istioctl-1.32.2-linux-amd64.tar.gz"
@@ -5414,7 +5414,7 @@
             "state": "uploaded",
             "size": 100,
             "digest": "sha256:34047b40fac539756b97dc5bf4066340da6ddd5a179f3d5230df9524f7b5d76c",
-            "download_count": 798,
+            "download_count": 801,
             "created_at": "2026-12-17T14:43:14Z",
             "updated_at": "2026-12-17T14:43:14Z",
             "browser_download_url": "https://github.com/istio/istio/releases/download/1.32.2/istioctl-1.32.2-linux-amd64.tar.gz.sha256"
@@ -5450,7 +5450,7 @@
             "state": "uploaded",
             "size": 27040762,
             "digest": "sha256:6c264cd9f87c89d41caedaa42b36159ceebe7d41d8110ff140779311042258db",
-            "download_count": 404,
+            "download_count": 405,
             "created_at": "2026-12-17T14:43:15Z",
             "updated_at": "2026-12-17T14:43:16Z",
             "browser_download_url": "https://github.com/istio/istio/releases/download/1.32.2/istioctl-1.32.2-linux-arm64.tar.gz"
@@ -5594,7 +5594,7 @@
             "state": "uploaded",
             "size": 31257192,
             "digest": "sha256:f6fc2512ca1484c51ba559753b9269335b61751abdbba09a90c0173492c58ebc",
-            "download_count": 169,
+            "download_count": 170,
             "created_at": "2026-12-17T14:43:23Z",
             "updated_at": "2026-12-17T14:43:25Z",
             "browser_download_url": "https://github.com/istio/istio/releases/download/1.32.2/istioctl-1.32.2-osx-amd64.tar.gz"
@@ -5666,7 +5666,7 @@
             "state": "uploaded",
             "size": 28584381,
             "digest": "sha256:018e79f7fa9292a3e1e7b35e9234106e852ea1f7b461a41e0b584dad41c4cd3a",
-            "download_count": 545,
+            "download_count": 551,
             "created_at": "2026-12-17T14:43:26Z",
             "updated_at": "2026-12-17T14:43:28Z",
             "browser_download_url": "https://github.com/istio/istio/releases/download/1.32.2/istioctl-1.32.2-osx-arm64.tar.gz"
@@ -5882,7 +5882,7 @@
             "state": "uploaded",
             "size": 33459250,
             "digest": "sha256:b57d524f597c811acae0c69d092e47e7f2c2fe99a89171a0cdd315904e3abd1d",
-            "download_count": 305,
+            "download_count": 306,
             "created_at": "2026-12-17T14:43:35Z",
             "updated_at": "2026-12-17T14:43:42Z",
             "browser_download_url": "https://github.com/istio/istio/releases/download/1.32.2/istioctl-1.32.2-win.zip"
@@ -5951,7 +5951,7 @@
       }
     },
     "/repos/redis/redis?": {
-      "etag": "W/\"36df9704848b5918796381da2995e97607375ae5ad1cb30ca5a86a9d57c5b9a2\"",
+      "etag": "W/\"68a65f3d7b61e6b4811c462edf23d17d17888a2bfeb20431ef54e429aabb803a\"",
       "json": {
         "id": 156018,
         "node_id": "MDEwOlJlcG9zaXRvcnkxNTYwMTg=",
@@ -6020,7 +6020,7 @@
         "releases_url": "https://api.github.com/repos/redis/redis/releases{/id}",
         "deployments_url": "https://api.github.com/repos/redis/redis/deployments",
         "created_at": "2009-03-21T22:32:25Z",
-        "updated_at": "2026-12-25T14:57:16Z",
+        "updated_at": "2026-12-25T15:23:47Z",
         "pushed_at": "2026-12-25T07:04:32Z",
         "git_url": "git://github.com/redis/redis.git",
         "ssh_url": "git@github.com:redis/redis.git",
@@ -6028,8 +6028,8 @@
         "svn_url": "https://github.com/redis/redis",
         "homepage": "http://redis.io",
         "size": 224354,
-        "stargazers_count": 78057,
-        "watchers_count": 78057,
+        "stargazers_count": 78056,
+        "watchers_count": 78056,
         "language": "C",
         "has_issues": true,
         "has_projects": true,
@@ -6041,7 +6041,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 3231,
+        "open_issues_count": 3232,
         "license": {
           "key": "other",
           "name": "Other",
@@ -6078,8 +6078,8 @@
         ],
         "visibility": "public",
         "forks": 24993,
-        "open_issues": 3231,
-        "watchers": 78057,
+        "open_issues": 3232,
+        "watchers": 78056,
         "default_branch": "unstable",
         "permissions": {
           "admin": false,
@@ -6116,7 +6116,7 @@
       }
     },
     "/repos/redis/redis/releases/latest?": {
-      "etag": "W/\"d82d3dcc703477e7f50591e981758273873dce03e57bd515789a060c9826c0c2\"",
+      "etag": "W/\"d8a81d6a7006f253df10dfdfb4f7caf6c63a45d998b2a68eff7c55f80ab4986c\"",
       "json": {
         "url": "https://api.github.com/repos/redis/redis/releases/473368082",
         "assets_url": "https://api.github.com/repos/redis/redis/releases/473368082/assets",
@@ -6186,7 +6186,7 @@
             "state": "uploaded",
             "size": 24320933,
             "digest": "sha256:29541480b7c953f555e18f0405fa3444a4df60e0140fcbfb7064d151b528d29a",
-            "download_count": 2726,
+            "download_count": 2736,
             "created_at": "2026-12-08T07:25:33Z",
             "updated_at": "2026-12-08T07:25:34Z",
             "browser_download_url": "https://github.com/redis/redis/releases/download/8.12.2/redis-full-8.12.2.tar.gz"
@@ -6231,7 +6231,7 @@
       }
     },
     "/repos/valkey-io/valkey?": {
-      "etag": "W/\"2497605fd521b2df989aff098c2ffa707e38ceea404bab5c1fa19166d37e20e9\"",
+      "etag": "W/\"16b2af656279a54850d763c1585f7525c68e2c73da457d723c9eaaef587c0398\"",
       "json": {
         "id": 775743011,
         "node_id": "R_kgDOLjzmIw",
@@ -6321,7 +6321,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 1316,
+        "open_issues_count": 1317,
         "license": {
           "key": "bsd-3-clause",
           "name": "BSD 3-Clause \"New\" or \"Revised\" License",
@@ -6346,7 +6346,7 @@
         ],
         "visibility": "public",
         "forks": 1615,
-        "open_issues": 1316,
+        "open_issues": 1317,
         "watchers": 28161,
         "default_branch": "unstable",
         "permissions": {
@@ -6384,7 +6384,7 @@
       }
     },
     "/repos/valkey-io/valkey/releases/latest?": {
-      "etag": "W/\"90dc16ffe49878250efe8383ff49a3ac279281f34c387d8504cd3f4cf4c800dc\"",
+      "etag": "W/\"a6f371a14501aff769c59cae8fae4cb16cd7d1dc412e8cb4553f4ac3ee5513e0\"",
       "json": {
         "url": "https://api.github.com/repos/valkey-io/valkey/releases/474610064",
         "assets_url": "https://api.github.com/repos/valkey-io/valkey/releases/474610064/assets",
@@ -6463,7 +6463,7 @@
       }
     },
     "/repos/mongodb/mongo?": {
-      "etag": "W/\"1f67f761cfd51dc2360e263f20528fb400b91105c6cadb9926099ddf77abab49\"",
+      "etag": "W/\"920ddb12150cfd021f2f08aa34c290fdc3dff2b18069e59ed88b56f491e990ad\"",
       "json": {
         "id": 108110,
         "node_id": "MDEwOlJlcG9zaXRvcnkxMDgxMTA=",
@@ -6638,7 +6638,7 @@
       }
     },
     "/repos/grafana/grafana?": {
-      "etag": "W/\"2d50abb0b167aac2699fdbc273a4feac53a827028d5b350346fcca9f994e647f\"",
+      "etag": "W/\"6aad574cd2af5806114ebc29634bced9210d30f4f7ffd5582c3a45b846fbdb42\"",
       "json": {
         "id": 15111821,
         "node_id": "MDEwOlJlcG9zaXRvcnkxNTExMTgyMQ==",
@@ -6798,7 +6798,7 @@
       }
     },
     "/repos/grafana/grafana/releases/latest?": {
-      "etag": "W/\"b89c81f65054343ad249b9eb7ae83e21d6e287a44c295d9bbbea3044ac44c97f\"",
+      "etag": "W/\"ead5970a38fd3d104abc97ccb33a9ece21d68a6bb2e34bb8e0d30166e29cbab1\"",
       "json": {
         "url": "https://api.github.com/repos/grafana/grafana/releases/492995391",
         "assets_url": "https://api.github.com/repos/grafana/grafana/releases/492995391/assets",
@@ -6868,7 +6868,7 @@
             "state": "uploaded",
             "size": 392092636,
             "digest": "sha256:47180e03902539b6cd81c82d8c80d919b729ea1de750db9e7191a85de8282bec",
-            "download_count": 33,
+            "download_count": 37,
             "created_at": "2026-12-22T14:40:34Z",
             "updated_at": "2026-12-22T14:42:24Z",
             "browser_download_url": "https://github.com/grafana/grafana/releases/download/v13.4.1/grafana-enterprise-rpi_13.4.1_50820429376_linux_arm-6.deb"
@@ -7156,7 +7156,7 @@
             "state": "uploaded",
             "size": 410418444,
             "digest": "sha256:df7525dc6bb7b971cc2fda58c25b9ad1823daf71954e8c2f2a57f1b2c1529850",
-            "download_count": 336,
+            "download_count": 337,
             "created_at": "2026-12-22T14:40:04Z",
             "updated_at": "2026-12-22T14:40:24Z",
             "browser_download_url": "https://github.com/grafana/grafana/releases/download/v13.4.1/grafana_13.4.1_50820429376_linux_amd64.deb"
@@ -7264,7 +7264,7 @@
             "state": "uploaded",
             "size": 372317192,
             "digest": "sha256:245e57997a37839d6ce1f7ee2ffe992021d642025cfef657cb4c28a4337f0376",
-            "download_count": 41,
+            "download_count": 42,
             "created_at": "2026-12-22T14:40:04Z",
             "updated_at": "2026-12-22T14:40:23Z",
             "browser_download_url": "https://github.com/grafana/grafana/releases/download/v13.4.1/grafana_13.4.1_50820429376_linux_arm64.deb"
@@ -7300,7 +7300,7 @@
             "state": "uploaded",
             "size": 280340753,
             "digest": "sha256:540d66cca3cdae17911cffe8aba4814f3c2595299c3ec0af35d33cf47e28494e",
-            "download_count": 78,
+            "download_count": 79,
             "created_at": "2026-12-22T14:40:04Z",
             "updated_at": "2026-12-22T14:40:19Z",
             "browser_download_url": "https://github.com/grafana/grafana/releases/download/v13.4.1/grafana_13.4.1_50820429376_linux_arm64.rpm"
@@ -7345,7 +7345,7 @@
       }
     },
     "/repos/prometheus/prometheus?": {
-      "etag": "W/\"6c81e9bd536dec2d6a03689f52642fa9c0a8184bbc540a113c1823409a72c6cf\"",
+      "etag": "W/\"3a25b8fb36a0c854d884fe702544d49c4c1c1e1af59856fe76f4f6da0598efc6\"",
       "json": {
         "id": 6838921,
         "node_id": "MDEwOlJlcG9zaXRvcnk2ODM4OTIx",
@@ -7414,7 +7414,7 @@
         "releases_url": "https://api.github.com/repos/prometheus/prometheus/releases{/id}",
         "deployments_url": "https://api.github.com/repos/prometheus/prometheus/deployments",
         "created_at": "2012-11-24T11:14:12Z",
-        "updated_at": "2026-12-25T13:23:35Z",
+        "updated_at": "2026-12-25T15:32:53Z",
         "pushed_at": "2026-12-25T12:49:15Z",
         "git_url": "git://github.com/prometheus/prometheus.git",
         "ssh_url": "git@github.com:prometheus/prometheus.git",
@@ -7422,8 +7422,8 @@
         "svn_url": "https://github.com/prometheus/prometheus",
         "homepage": "https://prometheus.io/",
         "size": 300974,
-        "stargazers_count": 68439,
-        "watchers_count": 68439,
+        "stargazers_count": 68440,
+        "watchers_count": 68440,
         "language": "Go",
         "has_issues": true,
         "has_projects": true,
@@ -7435,7 +7435,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 1303,
+        "open_issues_count": 1304,
         "license": {
           "key": "apache-2.0",
           "name": "Apache License 2.0",
@@ -7459,8 +7459,8 @@
         ],
         "visibility": "public",
         "forks": 11190,
-        "open_issues": 1303,
-        "watchers": 68439,
+        "open_issues": 1304,
+        "watchers": 68440,
         "default_branch": "main",
         "permissions": {
           "admin": false,
@@ -7497,7 +7497,7 @@
       }
     },
     "/repos/prometheus/prometheus/releases/latest?": {
-      "etag": "W/\"0deb39826ddce3f9eea5ea59ae89b99780b5003502907198404c602dc239358f\"",
+      "etag": "W/\"e702eea4274904fb0f84f579029cb870ac21bbd75b186fa7852721c4a05d1538\"",
       "json": {
         "url": "https://api.github.com/repos/prometheus/prometheus/releases/477911082",
         "assets_url": "https://api.github.com/repos/prometheus/prometheus/releases/477911082/assets",
@@ -7603,7 +7603,7 @@
             "state": "uploaded",
             "size": 121912902,
             "digest": "sha256:4828ff9547ed628178fb21aa53f7325669cb131eeca77fda502e38b806578948",
-            "download_count": 1474,
+            "download_count": 1476,
             "created_at": "2026-12-11T08:51:52Z",
             "updated_at": "2026-12-11T08:51:56Z",
             "browser_download_url": "https://github.com/prometheus/prometheus/releases/download/v3.17.0/prometheus-3.17.0.darwin-amd64.tar.gz"
@@ -7639,7 +7639,7 @@
             "state": "uploaded",
             "size": 114355587,
             "digest": "sha256:9b104a44c145964e774e03a846a81a7021afc2647410a8d486119ca72e8523df",
-            "download_count": 9152,
+            "download_count": 9173,
             "created_at": "2026-12-11T08:51:57Z",
             "updated_at": "2026-12-11T08:52:01Z",
             "browser_download_url": "https://github.com/prometheus/prometheus/releases/download/v3.17.0/prometheus-3.17.0.darwin-arm64.tar.gz"
@@ -7963,7 +7963,7 @@
             "state": "uploaded",
             "size": 116601677,
             "digest": "sha256:9a73a05033c76ccec9dba2285eabdd897d347186908fa79417356f915fdb9427",
-            "download_count": 184673,
+            "download_count": 185246,
             "created_at": "2026-12-11T08:52:46Z",
             "updated_at": "2026-12-11T08:52:50Z",
             "browser_download_url": "https://github.com/prometheus/prometheus/releases/download/v3.17.0/prometheus-3.17.0.linux-amd64.tar.gz"
@@ -7999,7 +7999,7 @@
             "state": "uploaded",
             "size": 106473632,
             "digest": "sha256:149efa3659ecb9b656f49ed1c3f6527e5d069730a0f7f54e072afa8f2377ae04",
-            "download_count": 9198,
+            "download_count": 9217,
             "created_at": "2026-12-11T08:52:50Z",
             "updated_at": "2026-12-11T08:52:54Z",
             "browser_download_url": "https://github.com/prometheus/prometheus/releases/download/v3.17.0/prometheus-3.17.0.linux-arm64.tar.gz"
@@ -8359,7 +8359,7 @@
             "state": "uploaded",
             "size": 111699875,
             "digest": "sha256:a19004dc4ee9c22f5df3a530fcbc57caadc46f6e1273ee54cc4887e207a52aad",
-            "download_count": 118,
+            "download_count": 120,
             "created_at": "2026-12-11T08:53:38Z",
             "updated_at": "2026-12-11T08:53:42Z",
             "browser_download_url": "https://github.com/prometheus/prometheus/releases/download/v3.17.0/prometheus-3.17.0.linux-riscv64.tar.gz"
@@ -8647,7 +8647,7 @@
             "state": "uploaded",
             "size": 115487283,
             "digest": "sha256:d73b7c8cd7ccebb2eefdb737a4b9a1516a84eabb1dd881524358b523c90fa6d4",
-            "download_count": 192,
+            "download_count": 193,
             "created_at": "2026-12-11T08:54:38Z",
             "updated_at": "2026-12-11T08:54:46Z",
             "browser_download_url": "https://github.com/prometheus/prometheus/releases/download/v3.17.0/prometheus-3.17.0.windows-386.zip"
@@ -8683,7 +8683,7 @@
             "state": "uploaded",
             "size": 117513905,
             "digest": "sha256:08fe5229eb2feb58c0ae898c96b6fa74288924ae3f92db139fecbe3bd47c7e19",
-            "download_count": 1302,
+            "download_count": 1305,
             "created_at": "2026-12-11T08:54:47Z",
             "updated_at": "2026-12-11T08:54:52Z",
             "browser_download_url": "https://github.com/prometheus/prometheus/releases/download/v3.17.0/prometheus-3.17.0.windows-amd64.tar.gz"
@@ -8719,7 +8719,7 @@
             "state": "uploaded",
             "size": 119792064,
             "digest": "sha256:855e5b8faef5b332da9ee49dd18cb14eaa8e215cdccf0a7e54c3f24cec39f3d9",
-            "download_count": 7230,
+            "download_count": 7237,
             "created_at": "2026-12-11T08:54:53Z",
             "updated_at": "2026-12-11T08:54:59Z",
             "browser_download_url": "https://github.com/prometheus/prometheus/releases/download/v3.17.0/prometheus-3.17.0.windows-amd64.zip"
@@ -8755,7 +8755,7 @@
             "state": "uploaded",
             "size": 106565738,
             "digest": "sha256:aca59a2702df78225f64b685fda6c5b6be2d09e751340fa272433d5b7bfc4677",
-            "download_count": 532,
+            "download_count": 533,
             "created_at": "2026-12-11T08:55:00Z",
             "updated_at": "2026-12-11T08:55:05Z",
             "browser_download_url": "https://github.com/prometheus/prometheus/releases/download/v3.17.0/prometheus-3.17.0.windows-arm64.tar.gz"
@@ -8827,7 +8827,7 @@
             "state": "uploaded",
             "size": 3387373,
             "digest": "sha256:7ccce00ce1179e1b9efb28c82b63b6bed11b6503be9a371cb364f6be9cb84d01",
-            "download_count": 2223,
+            "download_count": 2229,
             "created_at": "2026-12-11T08:55:14Z",
             "updated_at": "2026-12-11T08:55:15Z",
             "browser_download_url": "https://github.com/prometheus/prometheus/releases/download/v3.17.0/prometheus-web-ui-3.17.0.tar.gz"
@@ -8863,7 +8863,7 @@
             "state": "uploaded",
             "size": 3725,
             "digest": "sha256:6ec0c01e990ea104f050ad74ccb2802e539f38bdf88b8cd2b0240384bc79bbe4",
-            "download_count": 38367,
+            "download_count": 38472,
             "created_at": "2026-12-11T08:55:16Z",
             "updated_at": "2026-12-11T08:55:16Z",
             "browser_download_url": "https://github.com/prometheus/prometheus/releases/download/v3.17.0/sha256sums.txt"
@@ -8909,7 +8909,7 @@
       }
     },
     "/repos/milvus-io/milvus?": {
-      "etag": "W/\"b5dc5413390a513fa36da539eda10a17a9861e5a4d8d278f3047377b552b36b5\"",
+      "etag": "W/\"79d5e3117de916f374123571b63287bd16b3f5643892f8c0993f7b5a20bb0f38\"",
       "json": {
         "id": 208728772,
         "node_id": "MDEwOlJlcG9zaXRvcnkyMDg3Mjg3NzI=",
@@ -8979,7 +8979,7 @@
         "deployments_url": "https://api.github.com/repos/milvus-io/milvus/deployments",
         "created_at": "2019-09-16T06:43:43Z",
         "updated_at": "2026-12-25T15:02:58Z",
-        "pushed_at": "2026-12-25T15:04:20Z",
+        "pushed_at": "2026-12-25T15:36:20Z",
         "git_url": "git://github.com/milvus-io/milvus.git",
         "ssh_url": "git@github.com:milvus-io/milvus.git",
         "clone_url": "https://github.com/milvus-io/milvus.git",
@@ -8999,7 +8999,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 1843,
+        "open_issues_count": 1842,
         "license": {
           "key": "apache-2.0",
           "name": "Apache License 2.0",
@@ -9034,7 +9034,7 @@
         ],
         "visibility": "public",
         "forks": 4380,
-        "open_issues": 1843,
+        "open_issues": 1842,
         "watchers": 46952,
         "default_branch": "master",
         "permissions": {
@@ -9072,7 +9072,7 @@
       }
     },
     "/repos/milvus-io/milvus/releases/latest?": {
-      "etag": "W/\"2fc1a59258edbf47d4f221d7158fcc37e0ba55ac0562fe3079b3760f507006a7\"",
+      "etag": "W/\"38eea3a2e6ee084b57eed061637cbdedd59a8b8ec662afbd69749a9b254f32d7\"",
       "json": {
         "url": "https://api.github.com/repos/milvus-io/milvus/releases/484245709",
         "assets_url": "https://api.github.com/repos/milvus-io/milvus/releases/484245709/assets",
@@ -9142,7 +9142,7 @@
             "state": "uploaded",
             "size": 2743,
             "digest": "sha256:404417a936c5133c0c1e0344601b9cb3a12a6ef34263e488f26de45f363270de",
-            "download_count": 8,
+            "download_count": 10,
             "created_at": "2026-12-25T08:56:23Z",
             "updated_at": "2026-12-25T08:56:24Z",
             "browser_download_url": "https://github.com/milvus-io/milvus/releases/download/v3.0.8/milvus-standalone-docker-compose-gpu.yaml"
@@ -9178,7 +9178,7 @@
             "state": "uploaded",
             "size": 2764,
             "digest": "sha256:6fe5650437c50b9cbe8cdbcf231454a736b916f67bce11042d9eeca15a28bbb0",
-            "download_count": 49,
+            "download_count": 50,
             "created_at": "2026-12-25T08:56:24Z",
             "updated_at": "2026-12-25T08:56:25Z",
             "browser_download_url": "https://github.com/milvus-io/milvus/releases/download/v3.0.8/milvus-standalone-docker-compose.yaml"
@@ -9211,7 +9211,7 @@
       }
     },
     "/repos/pingcap/tidb?": {
-      "etag": "W/\"4a10915069e8ff987508b735304ba2ddf60cca7fb8eefddf1ec5f1dcdc30c0b0\"",
+      "etag": "W/\"c22657824556790162b0aade7425509f360374557908f496d3e48b634c32cc58\"",
       "json": {
         "id": 41986369,
         "node_id": "MDEwOlJlcG9zaXRvcnk0MTk4NjM2OQ==",
@@ -9301,7 +9301,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 8657,
+        "open_issues_count": 8658,
         "license": {
           "key": "apache-2.0",
           "name": "Apache License 2.0",
@@ -9337,7 +9337,7 @@
         ],
         "visibility": "public",
         "forks": 6372,
-        "open_issues": 8657,
+        "open_issues": 8658,
         "watchers": 40888,
         "default_branch": "master",
         "permissions": {
@@ -9375,7 +9375,7 @@
       }
     },
     "/repos/pingcap/tidb/releases/latest?": {
-      "etag": "W/\"9c5704855ddbdc42ff126dcf73a0856f474019fe0b43caab853a7e1ccf2d4e7f\"",
+      "etag": "W/\"8f28f6ca78024711b174e4b9d6b4f0cbab5fd63e61b73076cd07acf542765bb4\"",
       "json": {
         "url": "https://api.github.com/repos/pingcap/tidb/releases/390466527",
         "assets_url": "https://api.github.com/repos/pingcap/tidb/releases/390466527/assets",
@@ -9441,7 +9441,7 @@
       }
     },
     "/repos/facebook/react-native?": {
-      "etag": "W/\"549a99a37c27d544b670866bf75817a5c877cfc85de4074580b57d1e4923bdde\"",
+      "etag": "W/\"f6b61b642b2dbee6b52749e1f0057aee9eb717b1ff83c6866b752ed0c8064234\"",
       "json": {
         "id": 29028775,
         "node_id": "MDEwOlJlcG9zaXRvcnkyOTAyODc3NQ==",
@@ -9531,7 +9531,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 1777,
+        "open_issues_count": 1778,
         "license": {
           "key": "mit",
           "name": "MIT License",
@@ -9556,7 +9556,7 @@
         ],
         "visibility": "public",
         "forks": 25516,
-        "open_issues": 1777,
+        "open_issues": 1778,
         "watchers": 127234,
         "default_branch": "main",
         "permissions": {
@@ -9594,7 +9594,7 @@
       }
     },
     "/repos/facebook/react-native/releases/latest?": {
-      "etag": "W/\"93950fcf2c47e60205e9fa4f1baa3c0094ffa906da7656a82c508f240d4ab8fc\"",
+      "etag": "W/\"b4c15582b952b76ddc9b185919cbc5a47d521fbf3f59a71427ea321e244a45d0\"",
       "json": {
         "url": "https://api.github.com/repos/react/react-native/releases/483240164",
         "assets_url": "https://api.github.com/repos/react/react-native/releases/483240164/assets",
@@ -9700,7 +9700,7 @@
             "state": "uploaded",
             "size": 127311320,
             "digest": "sha256:4af76056c201c30ad45ebea9c5bb780dd92ef1a3f631d9d11d1c8073ae832b90",
-            "download_count": 3967,
+            "download_count": 3995,
             "created_at": "2026-12-15T13:05:10Z",
             "updated_at": "2026-12-15T13:05:15Z",
             "browser_download_url": "https://github.com/react/react-native/releases/download/v0.89.1/React.Native.DevTools-linux-x86_64.tar.gz"
@@ -9736,7 +9736,7 @@
             "state": "uploaded",
             "size": 122263946,
             "digest": "sha256:1095ad058e99f949a9cbed4b7492d7bab9464a9aa64e456cd9c9cbbde3a22cd2",
-            "download_count": 4467,
+            "download_count": 4475,
             "created_at": "2026-12-15T13:05:18Z",
             "updated_at": "2026-12-15T13:05:22Z",
             "browser_download_url": "https://github.com/react/react-native/releases/download/v0.89.1/React.Native.DevTools-macos-aarch64.tar.gz"
@@ -9772,7 +9772,7 @@
             "state": "uploaded",
             "size": 127287926,
             "digest": "sha256:ecb4268ce9509306e4a8d436b10d41ca506dd65994c903e13087a0c652b71af3",
-            "download_count": 411,
+            "download_count": 413,
             "created_at": "2026-12-15T13:05:25Z",
             "updated_at": "2026-12-15T13:05:29Z",
             "browser_download_url": "https://github.com/react/react-native/releases/download/v0.89.1/React.Native.DevTools-macos-x86_64.tar.gz"
@@ -9808,7 +9808,7 @@
             "state": "uploaded",
             "size": 151770092,
             "digest": "sha256:837be702d93d6787c7707b871af0e71e13c18796542a93e4c96ada74fa82fe50",
-            "download_count": 2972,
+            "download_count": 2977,
             "created_at": "2026-12-15T13:05:33Z",
             "updated_at": "2026-12-15T13:05:37Z",
             "browser_download_url": "https://github.com/react/react-native/releases/download/v0.89.1/React.Native.DevTools-windows-x86_64.tar.gz"
@@ -9853,7 +9853,7 @@
       }
     },
     "/repos/vuejs/core?": {
-      "etag": "W/\"4f59be2a0b3d2aad1c13c6b4d3b7db71920ba971e08112d3c7be32baad3a00ad\"",
+      "etag": "W/\"2448373873c43dd5255dceb7b4c7d758e4d727d3df03125125028a8319be8e58\"",
       "json": {
         "id": 137078487,
         "node_id": "MDEwOlJlcG9zaXRvcnkxMzcwNzg0ODc=",
@@ -9997,7 +9997,7 @@
       }
     },
     "/repos/vuejs/core/releases/latest?": {
-      "etag": "W/\"a8790206ef0a862fe16a5af8d46610c5fe63cb16b206e50a091faf47a1698549\"",
+      "etag": "W/\"df58d4f2ec84c681beb630bc1e8110746df52d520d7e7e727dac74539759667a\"",
       "json": {
         "url": "https://api.github.com/repos/vuejs/core/releases/487494219",
         "assets_url": "https://api.github.com/repos/vuejs/core/releases/487494219/assets",
@@ -10075,7 +10075,7 @@
       }
     },
     "/repos/sveltejs/svelte?": {
-      "etag": "W/\"cc42b813d14c2a96c989063b54d7337847c620c32fcdd9a0086d2d92a8e51fc2\"",
+      "etag": "W/\"0ddcfef330021aa7872648df322c27767c972704a6e35ee8c201abf13239ad09\"",
       "json": {
         "id": 74293321,
         "node_id": "MDEwOlJlcG9zaXRvcnk3NDI5MzMyMQ==",
@@ -10161,11 +10161,11 @@
         "has_wiki": true,
         "has_pages": false,
         "has_discussions": true,
-        "forks_count": 5451,
+        "forks_count": 5452,
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 976,
+        "open_issues_count": 977,
         "license": {
           "key": "mit",
           "name": "MIT License",
@@ -10184,8 +10184,8 @@
           "ui"
         ],
         "visibility": "public",
-        "forks": 5451,
-        "open_issues": 976,
+        "forks": 5452,
+        "open_issues": 977,
         "watchers": 90383,
         "default_branch": "main",
         "permissions": {
@@ -10218,12 +10218,12 @@
           "user_view_type": "public",
           "site_admin": false
         },
-        "network_count": 5451,
+        "network_count": 5452,
         "subscribers_count": 938
       }
     },
     "/repos/sveltejs/svelte/releases/latest?": {
-      "etag": "W/\"661e2bc303c86a49683e128cab201b7b496dca1c7f521b2ad52f97b7fdd0790d\"",
+      "etag": "W/\"c2675ac5e16ec8aa906e2436ec9c00f174431e3fccdd768dac8eb659f108e059\"",
       "json": {
         "url": "https://api.github.com/repos/sveltejs/svelte/releases/490226894",
         "assets_url": "https://api.github.com/repos/sveltejs/svelte/releases/490226894/assets",
@@ -10301,7 +10301,7 @@
       }
     },
     "/repos/vitejs/vite?": {
-      "etag": "W/\"687b0c174381a075903218249b76bc75de7f449f6d37cb9357bc1d173efe2eab\"",
+      "etag": "W/\"ca352b61e9dec543ea4583d734bc30ebb432013c8d787eff9bd8e88cea5403b8\"",
       "json": {
         "id": 257485422,
         "node_id": "MDEwOlJlcG9zaXRvcnkyNTc0ODU0MjI=",
@@ -10370,7 +10370,7 @@
         "releases_url": "https://api.github.com/repos/vitejs/vite/releases{/id}",
         "deployments_url": "https://api.github.com/repos/vitejs/vite/deployments",
         "created_at": "2020-04-21T05:03:57Z",
-        "updated_at": "2026-12-25T13:33:37Z",
+        "updated_at": "2026-12-25T15:27:42Z",
         "pushed_at": "2026-12-25T03:02:33Z",
         "git_url": "git://github.com/vitejs/vite.git",
         "ssh_url": "git@github.com:vitejs/vite.git",
@@ -10378,8 +10378,8 @@
         "svn_url": "https://github.com/vitejs/vite",
         "homepage": "http://vite.dev",
         "size": 79767,
-        "stargazers_count": 85035,
-        "watchers_count": 85035,
+        "stargazers_count": 85036,
+        "watchers_count": 85036,
         "language": "TypeScript",
         "has_issues": true,
         "has_projects": true,
@@ -10414,7 +10414,7 @@
         "visibility": "public",
         "forks": 9340,
         "open_issues": 874,
-        "watchers": 85035,
+        "watchers": 85036,
         "default_branch": "main",
         "permissions": {
           "admin": false,
@@ -10451,7 +10451,7 @@
       }
     },
     "/repos/vitejs/vite/releases/latest?": {
-      "etag": "W/\"e0521d4f4f95d9b9cc66552b8f27ab54a56eaf9ff26d57ab462e6c56be4b5592\"",
+      "etag": "W/\"b5d4d9b2ae349c8a88710d3165f13fa95f4ee8cb8d4f9c9be7da89d0917de615\"",
       "json": {
         "url": "https://api.github.com/repos/vitejs/vite/releases/495653496",
         "assets_url": "https://api.github.com/repos/vitejs/vite/releases/495653496/assets",
@@ -10529,7 +10529,7 @@
       }
     },
     "/repos/denoland/deno?": {
-      "etag": "W/\"08711ceb50e41682a5b0b54cc320174373007a1701c51ded2fdb814409d20644\"",
+      "etag": "W/\"8d1cda176892ec06b8cb8c390b75e42757218f0ac550d2a35d6b8847e073e130\"",
       "json": {
         "id": 133442384,
         "node_id": "MDEwOlJlcG9zaXRvcnkxMzM0NDIzODQ=",
@@ -10598,7 +10598,7 @@
         "releases_url": "https://api.github.com/repos/denoland/deno/releases{/id}",
         "deployments_url": "https://api.github.com/repos/denoland/deno/deployments",
         "created_at": "2018-05-15T01:34:26Z",
-        "updated_at": "2026-12-25T13:00:07Z",
+        "updated_at": "2026-12-25T15:40:57Z",
         "pushed_at": "2026-12-23T14:26:11Z",
         "git_url": "git://github.com/denoland/deno.git",
         "ssh_url": "git@github.com:denoland/deno.git",
@@ -10678,7 +10678,7 @@
       }
     },
     "/repos/denoland/deno/releases/latest?": {
-      "etag": "W/\"bbd0f631399cdaeadba38193442a97a34b062cca0d68647a3504aa6a6f71cca1\"",
+      "etag": "W/\"6a3f8251274bf70d595b03cafda5d9283fe639093305ab6723ae51bf1dce1bae\"",
       "json": {
         "url": "https://api.github.com/repos/denoland/deno/releases/492840249",
         "assets_url": "https://api.github.com/repos/denoland/deno/releases/492840249/assets",
@@ -10784,7 +10784,7 @@
             "state": "uploaded",
             "size": 110,
             "digest": "sha256:9f6ea45ef46516a4aade62d12db342bdac27934e462d42b6dabbce7975726e55",
-            "download_count": 323,
+            "download_count": 324,
             "created_at": "2026-12-22T14:58:03Z",
             "updated_at": "2026-12-22T14:58:04Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-aarch64-apple-darwin.from-2.9.9.bsdiff.sha256sum"
@@ -10856,7 +10856,7 @@
             "state": "uploaded",
             "size": 39611127,
             "digest": "sha256:ca251cc3a3e5372d6e3e45fe897f618b85b810996d23397d5c07c2581e7d0b85",
-            "download_count": 15860,
+            "download_count": 15990,
             "created_at": "2026-12-22T14:58:03Z",
             "updated_at": "2026-12-22T14:58:06Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-aarch64-apple-darwin.zip"
@@ -10892,7 +10892,7 @@
             "state": "uploaded",
             "size": 96,
             "digest": "sha256:aacbbb9004d1fbdb1b3eda543f68c7da617d16d5917cf3df834054c6fa7e9bc8",
-            "download_count": 3869,
+            "download_count": 3911,
             "created_at": "2026-12-22T14:58:03Z",
             "updated_at": "2026-12-22T14:58:04Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-aarch64-apple-darwin.zip.sha256sum"
@@ -11036,7 +11036,7 @@
             "state": "uploaded",
             "size": 41973695,
             "digest": "sha256:e596785f62cff5b634258f31b09bb13dc4ed5d545e8a6daad387d48821ca009f",
-            "download_count": 1469,
+            "download_count": 1482,
             "created_at": "2026-12-22T13:31:40Z",
             "updated_at": "2026-12-22T13:31:44Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-aarch64-pc-windows-msvc.zip"
@@ -11072,7 +11072,7 @@
             "state": "uploaded",
             "size": 178,
             "digest": "sha256:705787e5cde7e95962b0f9db073ea2926c52e9f1fe3901453feaa4c167cff6c8",
-            "download_count": 535,
+            "download_count": 539,
             "created_at": "2026-12-22T13:31:41Z",
             "updated_at": "2026-12-22T13:31:41Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-aarch64-pc-windows-msvc.zip.sha256sum"
@@ -11108,7 +11108,7 @@
             "state": "uploaded",
             "size": 6335670,
             "digest": "sha256:41887b3cd72e4279ac745ff7ab4e803f94f87d63d10fa9561940eba27f786c55",
-            "download_count": 240,
+            "download_count": 241,
             "created_at": "2026-12-22T12:53:42Z",
             "updated_at": "2026-12-22T12:53:44Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-aarch64-unknown-linux-gnu.from-2.9.9.bsdiff"
@@ -11144,7 +11144,7 @@
             "state": "uploaded",
             "size": 115,
             "digest": "sha256:bed79e079ce642be398b3b6406ed028005b95f7fb503de5ac39fe3e690cdb20a",
-            "download_count": 270,
+            "download_count": 271,
             "created_at": "2026-12-22T12:53:42Z",
             "updated_at": "2026-12-22T12:53:43Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-aarch64-unknown-linux-gnu.from-2.9.9.bsdiff.sha256sum"
@@ -11180,7 +11180,7 @@
             "state": "uploaded",
             "size": 71,
             "digest": "sha256:70acb17f8d0de910abeecfc60ee3c6b344d9d91a36dcd6ac66fe3bcb8954b696",
-            "download_count": 342,
+            "download_count": 343,
             "created_at": "2026-12-22T12:53:42Z",
             "updated_at": "2026-12-22T12:53:43Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-aarch64-unknown-linux-gnu.sha256sum"
@@ -11216,7 +11216,7 @@
             "state": "uploaded",
             "size": 40843093,
             "digest": "sha256:1bd35139f9c0834e9b79d251584109cbe645954262f6378de313dae527d98e2c",
-            "download_count": 23204,
+            "download_count": 23451,
             "created_at": "2026-12-22T12:53:42Z",
             "updated_at": "2026-12-22T12:53:45Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-aarch64-unknown-linux-gnu.zip"
@@ -11252,7 +11252,7 @@
             "state": "uploaded",
             "size": 101,
             "digest": "sha256:f069e4f9dbc9e09a2fd4e171b8fdfb95999242e237bb3d306927bfbcf6e7a26d",
-            "download_count": 1358,
+            "download_count": 1364,
             "created_at": "2026-12-22T12:53:42Z",
             "updated_at": "2026-12-22T12:53:43Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-aarch64-unknown-linux-gnu.zip.sha256sum"
@@ -11288,7 +11288,7 @@
             "state": "uploaded",
             "size": 5158232,
             "digest": "sha256:f23523da732948fb5c52fe35476c1d579294d1a6f38823811b54ce2c4776be08",
-            "download_count": 112,
+            "download_count": 113,
             "created_at": "2026-12-22T14:27:28Z",
             "updated_at": "2026-12-22T14:27:29Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-x86_64-apple-darwin.from-2.9.9.bsdiff"
@@ -11324,7 +11324,7 @@
             "state": "uploaded",
             "size": 109,
             "digest": "sha256:0746bd6731bf705e7ac8290bb91752c036dd17b58ccba394f9ef2e5c38c6f998",
-            "download_count": 149,
+            "download_count": 150,
             "created_at": "2026-12-22T14:27:28Z",
             "updated_at": "2026-12-22T14:27:28Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-x86_64-apple-darwin.from-2.9.9.bsdiff.sha256sum"
@@ -11360,7 +11360,7 @@
             "state": "uploaded",
             "size": 71,
             "digest": "sha256:d76381094a68ad386363d1c6cc07fca67e97f51aeebe2e8951d23ab3de0a5685",
-            "download_count": 155,
+            "download_count": 156,
             "created_at": "2026-12-22T14:27:28Z",
             "updated_at": "2026-12-22T14:27:28Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-x86_64-apple-darwin.sha256sum"
@@ -11396,7 +11396,7 @@
             "state": "uploaded",
             "size": 44117220,
             "digest": "sha256:23cf3f22b41bed39eb3b417f75420125241a6813f82d2e13c582b3d7da54f26c",
-            "download_count": 2801,
+            "download_count": 2827,
             "created_at": "2026-12-22T14:27:28Z",
             "updated_at": "2026-12-22T14:27:32Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-x86_64-apple-darwin.zip"
@@ -11432,7 +11432,7 @@
             "state": "uploaded",
             "size": 95,
             "digest": "sha256:9a2c317ccdbef36e6d818c8bebe8d19180196e93ff2439644fed32b2e6afe70a",
-            "download_count": 1115,
+            "download_count": 1123,
             "created_at": "2026-12-22T14:27:28Z",
             "updated_at": "2026-12-22T14:27:28Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-x86_64-apple-darwin.zip.sha256sum"
@@ -11540,7 +11540,7 @@
             "state": "uploaded",
             "size": 154,
             "digest": "sha256:2f75ebae9dc5eb2ac0af28edebdcb500fbf926a72695b7df348efb8f0817f70c",
-            "download_count": 163,
+            "download_count": 164,
             "created_at": "2026-12-22T13:18:30Z",
             "updated_at": "2026-12-22T13:18:30Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-x86_64-pc-windows-msvc.sha256sum"
@@ -11576,7 +11576,7 @@
             "state": "uploaded",
             "size": 44231544,
             "digest": "sha256:a450f28de01bcad49005eb4a1963883e871c19a0a1f642292882e5d079f3482d",
-            "download_count": 132356,
+            "download_count": 133559,
             "created_at": "2026-12-22T13:18:30Z",
             "updated_at": "2026-12-22T13:18:32Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-x86_64-pc-windows-msvc.zip"
@@ -11612,7 +11612,7 @@
             "state": "uploaded",
             "size": 177,
             "digest": "sha256:fef0dd64ae2e3b28386e38e0c44016e02d629a677695b384b3d56745477a9d84",
-            "download_count": 24267,
+            "download_count": 24565,
             "created_at": "2026-12-22T13:18:30Z",
             "updated_at": "2026-12-22T13:18:30Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-x86_64-pc-windows-msvc.zip.sha256sum"
@@ -11648,7 +11648,7 @@
             "state": "uploaded",
             "size": 4912490,
             "digest": "sha256:cd50442b149005d0f76ca958a0b1943116a982fd8907d5be2407017ed77ce0d3",
-            "download_count": 2320,
+            "download_count": 2325,
             "created_at": "2026-12-22T13:49:56Z",
             "updated_at": "2026-12-22T13:49:57Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-x86_64-unknown-linux-gnu.from-2.9.9.bsdiff"
@@ -11684,7 +11684,7 @@
             "state": "uploaded",
             "size": 114,
             "digest": "sha256:127d94f370a2c331b5113b6c0d3be5f750bd07aa87352b06b1febc2bf2d878a2",
-            "download_count": 2337,
+            "download_count": 2342,
             "created_at": "2026-12-22T13:49:56Z",
             "updated_at": "2026-12-22T13:49:57Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-x86_64-unknown-linux-gnu.from-2.9.9.bsdiff.sha256sum"
@@ -11720,7 +11720,7 @@
             "state": "uploaded",
             "size": 71,
             "digest": "sha256:41e7c7dd142a49b2d6373666f6c309f1cec1b1ea08df5ef9da648b920cdc27b4",
-            "download_count": 2395,
+            "download_count": 2400,
             "created_at": "2026-12-22T13:49:56Z",
             "updated_at": "2026-12-22T13:49:57Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-x86_64-unknown-linux-gnu.sha256sum"
@@ -11756,7 +11756,7 @@
             "state": "uploaded",
             "size": 43006120,
             "digest": "sha256:8ce63c0f2940d01c56d01c24669876398f2308ace98791f0648e882e09cb2b63",
-            "download_count": 194483,
+            "download_count": 196281,
             "created_at": "2026-12-22T13:49:57Z",
             "updated_at": "2026-12-22T13:49:59Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-x86_64-unknown-linux-gnu.zip"
@@ -11792,7 +11792,7 @@
             "state": "uploaded",
             "size": 100,
             "digest": "sha256:552aadf60b7000e3f96e445d2d639853d9ae0b7b224d6c8c2f88c7eede085af6",
-            "download_count": 11545,
+            "download_count": 11640,
             "created_at": "2026-12-22T13:49:56Z",
             "updated_at": "2026-12-22T13:49:57Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-x86_64-unknown-linux-gnu.zip.sha256sum"
@@ -12116,7 +12116,7 @@
             "state": "uploaded",
             "size": 34394513,
             "digest": "sha256:018ebe83f58f6d8d28db780028574524e1e64818958acb08d684a26282d96dfc",
-            "download_count": 248,
+            "download_count": 249,
             "created_at": "2026-12-22T13:18:30Z",
             "updated_at": "2026-12-22T13:18:32Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.10/denort-x86_64-pc-windows-msvc.zip"
@@ -12260,7 +12260,7 @@
             "state": "uploaded",
             "size": 36986715,
             "digest": "sha256:f8ab66f54dd4f559e97223da758146e2a6223adc69cefa340f2345db7d345110",
-            "download_count": 1105,
+            "download_count": 1112,
             "created_at": "2026-12-22T13:49:56Z",
             "updated_at": "2026-12-22T13:50:00Z",
             "browser_download_url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno_src.tar.gz"
@@ -12773,7 +12773,7 @@
       }
     },
     "/repos/oven-sh/bun?": {
-      "etag": "W/\"d1d2e7972bccaa8d85ea05a7de8c8a9656b19f2324d24dbe88983c3539db34c8\"",
+      "etag": "W/\"ca642b2e0f211514eb597cbb8bf3a9e6bfaf494f79cb2250b7b327245cf64b7a\"",
       "json": {
         "id": 357728969,
         "node_id": "MDEwOlJlcG9zaXRvcnkzNTc3Mjg5Njk=",
@@ -12863,7 +12863,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 4412,
+        "open_issues_count": 4415,
         "license": {
           "key": "other",
           "name": "Other",
@@ -12892,7 +12892,7 @@
         ],
         "visibility": "public",
         "forks": 5290,
-        "open_issues": 4412,
+        "open_issues": 4415,
         "watchers": 97536,
         "default_branch": "main",
         "permissions": {
@@ -12930,7 +12930,7 @@
       }
     },
     "/repos/oven-sh/bun/releases/latest?": {
-      "etag": "W/\"73e80df573f8610a7d55d5ae3c76cf01e16a27257579c8ef4f3a63839c453687\"",
+      "etag": "W/\"f3b9a905df946b541f90da6d8112c516d56d46fa97727015544e72a7d6604ffb\"",
       "json": {
         "url": "https://api.github.com/repos/oven-sh/bun/releases/487847234",
         "assets_url": "https://api.github.com/repos/oven-sh/bun/releases/487847234/assets",
@@ -13000,7 +13000,7 @@
             "state": "uploaded",
             "size": 286237535,
             "digest": "sha256:9e55270b061f2982277aa692066ef0318ecb5915d181194403578c5fd169c144",
-            "download_count": 134,
+            "download_count": 136,
             "created_at": "2026-12-18T12:16:41Z",
             "updated_at": "2026-12-18T12:16:51Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-darwin-aarch64-profile.zip"
@@ -13036,7 +13036,7 @@
             "state": "uploaded",
             "size": 67869248,
             "digest": "sha256:f194c2c97c18cf3b1e55b5be86bcc6f31d8fb614e196da266986df44027e6e67",
-            "download_count": 168837,
+            "download_count": 169450,
             "created_at": "2026-12-18T12:16:41Z",
             "updated_at": "2026-12-18T12:16:45Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-darwin-aarch64.zip"
@@ -13072,7 +13072,7 @@
             "state": "uploaded",
             "size": 300094568,
             "digest": "sha256:edcd21b2bf8ffd319cff17a31bcd570f124d00db1e60f28b5138c6afa04a7f94",
-            "download_count": 79,
+            "download_count": 81,
             "created_at": "2026-12-18T12:17:19Z",
             "updated_at": "2026-12-18T12:17:33Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-darwin-x64-baseline-profile.zip"
@@ -13108,7 +13108,7 @@
             "state": "uploaded",
             "size": 72715989,
             "digest": "sha256:4a680c67c2534ead464546ef32f541a74de6559790ff9876e029e937d0dfc4ec",
-            "download_count": 840,
+            "download_count": 843,
             "created_at": "2026-12-18T12:17:19Z",
             "updated_at": "2026-12-18T12:17:23Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-darwin-x64-baseline.zip"
@@ -13144,7 +13144,7 @@
             "state": "uploaded",
             "size": 300093974,
             "digest": "sha256:15bdf4de935672f5f3bdcf964bf8f4f98f21d1b4d244923762cba2e1c3a3e23d",
-            "download_count": 70,
+            "download_count": 72,
             "created_at": "2026-12-18T12:16:41Z",
             "updated_at": "2026-12-18T12:16:55Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-darwin-x64-profile.zip"
@@ -13180,7 +13180,7 @@
             "state": "uploaded",
             "size": 72715881,
             "digest": "sha256:02fc11bf84ae4fc0ff8b63e744f4e25599a277109e144f65b0e2f491bc9e29d5",
-            "download_count": 16963,
+            "download_count": 17084,
             "created_at": "2026-12-18T12:16:41Z",
             "updated_at": "2026-12-18T12:16:44Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-darwin-x64.zip"
@@ -13216,7 +13216,7 @@
             "state": "uploaded",
             "size": 270761087,
             "digest": "sha256:aeadb75eeb1037fbbcd32be7197b14d6ef867a1f40397cf4bbd0c876dd8c1cd2",
-            "download_count": 64,
+            "download_count": 66,
             "created_at": "2026-12-18T12:17:04Z",
             "updated_at": "2026-12-18T12:17:12Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-freebsd-aarch64-profile.zip"
@@ -13252,7 +13252,7 @@
             "state": "uploaded",
             "size": 74884258,
             "digest": "sha256:579e897e05230736e1b74655f124f5590b5ae9eb345593ec398ac6e8211eecde",
-            "download_count": 542,
+            "download_count": 544,
             "created_at": "2026-12-18T12:17:00Z",
             "updated_at": "2026-12-18T12:17:04Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-freebsd-aarch64.zip"
@@ -13288,7 +13288,7 @@
             "state": "uploaded",
             "size": 275907746,
             "digest": "sha256:bd577b4bb674b8469370e9252a783c90362e6cf58734bdc8731f7a041359d467",
-            "download_count": 65,
+            "download_count": 67,
             "created_at": "2026-12-18T12:17:34Z",
             "updated_at": "2026-12-18T12:17:43Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-freebsd-x64-baseline-profile.zip"
@@ -13324,7 +13324,7 @@
             "state": "uploaded",
             "size": 78745379,
             "digest": "sha256:79aae822e0083712e1f8cf428d8691744df3c80df9a7458a6d9cfc4ce2f31325",
-            "download_count": 498,
+            "download_count": 500,
             "created_at": "2026-12-18T12:17:32Z",
             "updated_at": "2026-12-18T12:17:35Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-freebsd-x64-baseline.zip"
@@ -13360,7 +13360,7 @@
             "state": "uploaded",
             "size": 275907566,
             "digest": "sha256:bcb68f343cdc804444a3fcffdc9c8845fe29dfab87d2e070eb43eba43d087e7a",
-            "download_count": 62,
+            "download_count": 64,
             "created_at": "2026-12-18T12:17:06Z",
             "updated_at": "2026-12-18T12:17:18Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-freebsd-x64-profile.zip"
@@ -13396,7 +13396,7 @@
             "state": "uploaded",
             "size": 78745343,
             "digest": "sha256:b517fe6947529d3fc9e0711022a0b74e068e4d0db1e2d53e2a7afa371652c74a",
-            "download_count": 558,
+            "download_count": 560,
             "created_at": "2026-12-18T12:17:05Z",
             "updated_at": "2026-12-18T12:17:08Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-freebsd-x64.zip"
@@ -13432,7 +13432,7 @@
             "state": "uploaded",
             "size": 271592958,
             "digest": "sha256:28d16945638227b6ab94bf1727eecfd38d8c4a1047b474d512e730385654329b",
-            "download_count": 52,
+            "download_count": 54,
             "created_at": "2026-12-18T12:16:55Z",
             "updated_at": "2026-12-18T12:17:05Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-aarch64-android-profile.zip"
@@ -13468,7 +13468,7 @@
             "state": "uploaded",
             "size": 76160369,
             "digest": "sha256:9610f78e357d65578f6ce79f0737c8b7ac9e4f0388df43f9986da330b58552df",
-            "download_count": 1707,
+            "download_count": 1719,
             "created_at": "2026-12-18T12:16:55Z",
             "updated_at": "2026-12-18T12:17:00Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-aarch64-android.zip"
@@ -13504,7 +13504,7 @@
             "state": "uploaded",
             "size": 255817092,
             "digest": "sha256:1eab99fdcecd6bc935da8412fb0be0542a5e01015684227df7743d21c01e73e8",
-            "download_count": 58,
+            "download_count": 60,
             "created_at": "2026-12-18T12:16:51Z",
             "updated_at": "2026-12-18T12:17:29Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-aarch64-musl-profile.zip"
@@ -13540,7 +13540,7 @@
             "state": "uploaded",
             "size": 69555354,
             "digest": "sha256:b5f0ded586b0df8b01e6ed6747c7e34fe3deed2f3e2a5600c5c43172b2af2d43",
-            "download_count": 3189,
+            "download_count": 3203,
             "created_at": "2026-12-18T12:16:50Z",
             "updated_at": "2026-12-18T12:16:52Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-aarch64-musl.zip"
@@ -13576,7 +13576,7 @@
             "state": "uploaded",
             "size": 277407130,
             "digest": "sha256:62c223c76b70d017e5e48952a3e14838b540b7ea175b91cfee2278f704ce5dab",
-            "download_count": 89,
+            "download_count": 91,
             "created_at": "2026-12-18T12:16:45Z",
             "updated_at": "2026-12-18T12:16:54Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-aarch64-profile.zip"
@@ -13612,7 +13612,7 @@
             "state": "uploaded",
             "size": 76281633,
             "digest": "sha256:24f0230bcb70747cf48920197a22ba4e057d67636381a3a764b6a77f7062f159",
-            "download_count": 223586,
+            "download_count": 224539,
             "created_at": "2026-12-18T12:16:41Z",
             "updated_at": "2026-12-18T12:16:45Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-aarch64.zip"
@@ -13648,7 +13648,7 @@
             "state": "uploaded",
             "size": 278572478,
             "digest": "sha256:55d7fe3ef77007a86f7e29568605065269f65900ab9797c53866a92fb8b6193c",
-            "download_count": 83,
+            "download_count": 85,
             "created_at": "2026-12-18T12:17:30Z",
             "updated_at": "2026-12-18T12:17:40Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-x64-android-baseline-profile.zip"
@@ -13684,7 +13684,7 @@
             "state": "uploaded",
             "size": 80662364,
             "digest": "sha256:3f2dd66e873a68f19608068669e6c40d8da73d66e3b84e63bf7353d1151bce41",
-            "download_count": 267,
+            "download_count": 270,
             "created_at": "2026-12-18T12:17:29Z",
             "updated_at": "2026-12-18T12:17:32Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-x64-android-baseline.zip"
@@ -13720,7 +13720,7 @@
             "state": "uploaded",
             "size": 278572298,
             "digest": "sha256:e0904c70c271c0196f28e26161914289d7c3b866c12a0d59068829fdffe5d7d6",
-            "download_count": 69,
+            "download_count": 71,
             "created_at": "2026-12-18T12:17:00Z",
             "updated_at": "2026-12-18T12:17:08Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-x64-android-profile.zip"
@@ -13756,7 +13756,7 @@
             "state": "uploaded",
             "size": 80662328,
             "digest": "sha256:b9c02ffaefa0b98a419893582462437c4d2fd5b40e1b87db9ff63ce2987d6e6c",
-            "download_count": 159,
+            "download_count": 161,
             "created_at": "2026-12-18T12:16:56Z",
             "updated_at": "2026-12-18T12:16:59Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-x64-android.zip"
@@ -13792,7 +13792,7 @@
             "state": "uploaded",
             "size": 281340530,
             "digest": "sha256:dd337507699f62da339947546374ba327870303755499db3f452009146ae766b",
-            "download_count": 101,
+            "download_count": 103,
             "created_at": "2026-12-18T12:17:23Z",
             "updated_at": "2026-12-18T12:17:35Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-x64-baseline-profile.zip"
@@ -13828,7 +13828,7 @@
             "state": "uploaded",
             "size": 79855524,
             "digest": "sha256:95e57eecbe15d4570b0353bad0e9eee33656c8a4e533aee867781adbe2da701d",
-            "download_count": 176632,
+            "download_count": 177382,
             "created_at": "2026-12-18T12:17:19Z",
             "updated_at": "2026-12-18T12:17:25Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-x64-baseline.zip"
@@ -13864,7 +13864,7 @@
             "state": "uploaded",
             "size": 256115706,
             "digest": "sha256:d35c1a1a4eb71af5f4c6b1a21e05aeb6d26ef8d0cd29996b7bb15a477214a56a",
-            "download_count": 80,
+            "download_count": 81,
             "created_at": "2026-12-18T12:17:26Z",
             "updated_at": "2026-12-18T12:17:40Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-x64-musl-baseline-profile.zip"
@@ -13900,7 +13900,7 @@
             "state": "uploaded",
             "size": 72399004,
             "digest": "sha256:a68553da0160d45be95d8eca6d4a34320877edf6e5b81286d69080cd956bfa74",
-            "download_count": 6148,
+            "download_count": 6164,
             "created_at": "2026-12-18T12:17:25Z",
             "updated_at": "2026-12-18T12:17:28Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-x64-musl-baseline.zip"
@@ -13936,7 +13936,7 @@
             "state": "uploaded",
             "size": 256115526,
             "digest": "sha256:27bb0985b7cf7f1964f3522a4584dff479021c0df28811b511e531f456f54435",
-            "download_count": 109,
+            "download_count": 111,
             "created_at": "2026-12-18T12:16:55Z",
             "updated_at": "2026-12-18T12:17:05Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-x64-musl-profile.zip"
@@ -13972,7 +13972,7 @@
             "state": "uploaded",
             "size": 72398968,
             "digest": "sha256:f8fbc2b0bdb495733e70306a627e4ea86d82ae6d4193b7f0a1c941a7c33f7d71",
-            "download_count": 10373,
+            "download_count": 10418,
             "created_at": "2026-12-18T12:16:53Z",
             "updated_at": "2026-12-18T12:16:56Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-x64-musl.zip"
@@ -14008,7 +14008,7 @@
             "state": "uploaded",
             "size": 281340332,
             "digest": "sha256:0abfb206bd9874c747f9276c94d212d501f04bc2c91e29df9bd1f54b555f9386",
-            "download_count": 172,
+            "download_count": 175,
             "created_at": "2026-12-18T12:16:46Z",
             "updated_at": "2026-12-18T12:16:55Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-x64-profile.zip"
@@ -14044,7 +14044,7 @@
             "state": "uploaded",
             "size": 79855488,
             "digest": "sha256:a88270d43012c3dd0bf41f1977af753851c383b179c889ae1dba822c43533b8e",
-            "download_count": 789018,
+            "download_count": 792557,
             "created_at": "2026-12-18T12:16:46Z",
             "updated_at": "2026-12-18T12:16:49Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-x64.zip"
@@ -14080,7 +14080,7 @@
             "state": "uploaded",
             "size": 308062804,
             "digest": "sha256:7c6b7e524050e5145e4909e306cf0affdaac7b13003b1943f33891ee6c2bcd34",
-            "download_count": 82,
+            "download_count": 84,
             "created_at": "2026-12-18T12:17:13Z",
             "updated_at": "2026-12-18T12:17:25Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-windows-aarch64-profile.zip"
@@ -14116,7 +14116,7 @@
             "state": "uploaded",
             "size": 77585480,
             "digest": "sha256:57487677cf4310a3770b6eab8758611cb267a40b50df5f13eefd0bcdff2e42c5",
-            "download_count": 8126,
+            "download_count": 8162,
             "created_at": "2026-12-18T12:17:12Z",
             "updated_at": "2026-12-18T12:17:18Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-windows-aarch64.zip"
@@ -14152,7 +14152,7 @@
             "state": "uploaded",
             "size": 320116908,
             "digest": "sha256:1d7ace5b89b768681bd29f02460a88af484d35ebfefdf16ca0fecafdfa7a99b3",
-            "download_count": 214,
+            "download_count": 217,
             "created_at": "2026-12-18T12:17:36Z",
             "updated_at": "2026-12-18T12:17:47Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-windows-x64-baseline-profile.zip"
@@ -14188,7 +14188,7 @@
             "state": "uploaded",
             "size": 81664491,
             "digest": "sha256:b6f2774ac46a886adfc51882b1246fb2bc7ea54eda23de045877c09c65990238",
-            "download_count": 69771,
+            "download_count": 70123,
             "created_at": "2026-12-18T12:17:35Z",
             "updated_at": "2026-12-18T12:17:38Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-windows-x64-baseline.zip"
@@ -14224,7 +14224,7 @@
             "state": "uploaded",
             "size": 320116570,
             "digest": "sha256:dcd197b96756328542a13bab3c7ef76e15e80c557f413be34c69d4973b6e9a08",
-            "download_count": 229,
+            "download_count": 232,
             "created_at": "2026-12-18T12:17:09Z",
             "updated_at": "2026-12-18T12:17:19Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-windows-x64-profile.zip"
@@ -14260,7 +14260,7 @@
             "state": "uploaded",
             "size": 81664439,
             "digest": "sha256:a0d14cdac6a3b97cb232fa0786fd371f2634241067e3e6b7f0ed73dcb3054511",
-            "download_count": 155455,
+            "download_count": 156300,
             "created_at": "2026-12-18T12:17:09Z",
             "updated_at": "2026-12-18T12:17:12Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-windows-x64.zip"
@@ -14296,7 +14296,7 @@
             "state": "uploaded",
             "size": 3431,
             "digest": "sha256:f25043933b8bc3d1410db5723d95f394b42cbbab3c77d79ad72210bed50dcb0a",
-            "download_count": 223220,
+            "download_count": 223988,
             "created_at": "2026-12-18T22:06:02Z",
             "updated_at": "2026-12-18T22:06:03Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/SHASUMS256.txt"
@@ -14332,7 +14332,7 @@
             "state": "uploaded",
             "size": 3709,
             "digest": "sha256:144b37d16608a8b6e819333651b598f3ded8f5af722f5ade4cd8233cf8dd0fbe",
-            "download_count": 22437,
+            "download_count": 22474,
             "created_at": "2026-12-18T22:06:03Z",
             "updated_at": "2026-12-18T22:06:04Z",
             "browser_download_url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/SHASUMS256.txt.asc"
@@ -14377,7 +14377,7 @@
       }
     },
     "/repos/biomejs/biome?": {
-      "etag": "W/\"8ffbc27e7a0ba33b1d3c10c6668c1fb30ddead6d6d33e4a6a9229f88e3f57231\"",
+      "etag": "W/\"7e51bb6de76a7e1e886f01b282446d9e7f566aac8c32242df355ca47fd520c54\"",
       "json": {
         "id": 671654508,
         "node_id": "R_kgDOKAiibA",
@@ -14446,16 +14446,16 @@
         "releases_url": "https://api.github.com/repos/biomejs/biome/releases{/id}",
         "deployments_url": "https://api.github.com/repos/biomejs/biome/deployments",
         "created_at": "2023-07-27T20:30:22Z",
-        "updated_at": "2026-12-25T13:28:16Z",
-        "pushed_at": "2026-12-25T09:52:20Z",
+        "updated_at": "2026-12-25T15:39:01Z",
+        "pushed_at": "2026-12-25T15:39:33Z",
         "git_url": "git://github.com/biomejs/biome.git",
         "ssh_url": "git@github.com:biomejs/biome.git",
         "clone_url": "https://github.com/biomejs/biome.git",
         "svn_url": "https://github.com/biomejs/biome",
         "homepage": "https://biomejs.dev",
         "size": 315926,
-        "stargazers_count": 26538,
-        "watchers_count": 26538,
+        "stargazers_count": 26540,
+        "watchers_count": 26540,
         "language": "Rust",
         "has_issues": true,
         "has_projects": true,
@@ -14467,7 +14467,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 566,
+        "open_issues_count": 567,
         "license": {
           "key": "apache-2.0",
           "name": "Apache License 2.0",
@@ -14493,8 +14493,8 @@
         ],
         "visibility": "public",
         "forks": 1430,
-        "open_issues": 566,
-        "watchers": 26538,
+        "open_issues": 567,
+        "watchers": 26540,
         "default_branch": "main",
         "permissions": {
           "admin": false,
@@ -14531,7 +14531,7 @@
       }
     },
     "/repos/biomejs/biome/releases/latest?": {
-      "etag": "W/\"318ae3839b18148de0f92417ec3f8f99ac10958206233522742e4f98130457b7\"",
+      "etag": "W/\"5a9dce89029be9e582b16f4b4b6b46e0c7ae6558e342a47892e228e529823ed1\"",
       "json": {
         "url": "https://api.github.com/repos/biomejs/biome/releases/493462619",
         "assets_url": "https://api.github.com/repos/biomejs/biome/releases/493462619/assets",
@@ -14601,7 +14601,7 @@
             "state": "uploaded",
             "size": 75425232,
             "digest": "sha256:5cbf5433d99a00f836d6082067acd1d39a973a12fb726617e4e28756ad0d93ff",
-            "download_count": 940,
+            "download_count": 952,
             "created_at": "2026-12-22T20:08:59Z",
             "updated_at": "2026-12-22T20:09:02Z",
             "browser_download_url": "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.12/biome-darwin-arm64"
@@ -14637,7 +14637,7 @@
             "state": "uploaded",
             "size": 78674216,
             "digest": "sha256:1212a6891e8437f231862df52036447e2e91315cfa2adc8e6f8905205bdd7c5d",
-            "download_count": 175,
+            "download_count": 176,
             "created_at": "2026-12-22T20:08:59Z",
             "updated_at": "2026-12-22T20:09:02Z",
             "browser_download_url": "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.12/biome-darwin-x64"
@@ -14673,7 +14673,7 @@
             "state": "uploaded",
             "size": 78978336,
             "digest": "sha256:2fa8e850408874cdc01302f49d5951273be076521e4d5e0872ac8d455bf9c703",
-            "download_count": 268,
+            "download_count": 271,
             "created_at": "2026-12-22T20:08:59Z",
             "updated_at": "2026-12-22T20:09:03Z",
             "browser_download_url": "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.12/biome-linux-arm64"
@@ -14709,7 +14709,7 @@
             "state": "uploaded",
             "size": 74000432,
             "digest": "sha256:2007083abcbb83453f8c3c9c9e31441741863b1f5167588e542b92425a9f1af7",
-            "download_count": 350,
+            "download_count": 357,
             "created_at": "2026-12-22T20:08:59Z",
             "updated_at": "2026-12-22T20:09:02Z",
             "browser_download_url": "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.12/biome-linux-arm64-musl"
@@ -14745,7 +14745,7 @@
             "state": "uploaded",
             "size": 86375768,
             "digest": "sha256:d28f1c467655b1e1dd0a90e3459d6f954c50a9e9f463838042fd82ddb2dee400",
-            "download_count": 6594,
+            "download_count": 6673,
             "created_at": "2026-12-22T20:08:59Z",
             "updated_at": "2026-12-22T20:09:02Z",
             "browser_download_url": "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.12/biome-linux-x64"
@@ -14781,7 +14781,7 @@
             "state": "uploaded",
             "size": 82374248,
             "digest": "sha256:dea43130fb7ac4e1e9621b1d351b24eaf3edd2d93ead8ed0f979a829495404aa",
-            "download_count": 636,
+            "download_count": 645,
             "created_at": "2026-12-22T20:08:59Z",
             "updated_at": "2026-12-22T20:09:03Z",
             "browser_download_url": "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.12/biome-linux-x64-musl"
@@ -14853,7 +14853,7 @@
             "state": "uploaded",
             "size": 104993792,
             "digest": "sha256:4079a3bdc2b0eac898ac626831b779bd8547236a10cbbbe2138a005b2e9f3ecd",
-            "download_count": 1041,
+            "download_count": 1048,
             "created_at": "2026-12-22T20:08:59Z",
             "updated_at": "2026-12-22T20:09:03Z",
             "browser_download_url": "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.12/biome-win32-x64.exe"
@@ -14899,7 +14899,7 @@
       }
     },
     "/repos/getsentry/sentry?": {
-      "etag": "W/\"758516540abededc26d485aca204d7aeff78c6c4d904d9cfa14c01274cd355a8\"",
+      "etag": "W/\"f8368ee267feca4057e70b0707524ed1fe63ceea09b1f3c447a92aa54e252afa\"",
       "json": {
         "id": 873328,
         "node_id": "MDEwOlJlcG9zaXRvcnk4NzMzMjg=",
@@ -14969,7 +14969,7 @@
         "deployments_url": "https://api.github.com/repos/getsentry/sentry/deployments",
         "created_at": "2010-08-30T22:06:41Z",
         "updated_at": "2026-12-25T12:26:39Z",
-        "pushed_at": "2026-12-25T12:12:48Z",
+        "pushed_at": "2026-12-25T15:45:47Z",
         "git_url": "git://github.com/getsentry/sentry.git",
         "ssh_url": "git@github.com:getsentry/sentry.git",
         "clone_url": "https://github.com/getsentry/sentry.git",
@@ -14989,7 +14989,7 @@
         "mirror_url": null,
         "archived": false,
         "disabled": false,
-        "open_issues_count": 1934,
+        "open_issues_count": 1935,
         "license": {
           "key": "other",
           "name": "Other",
@@ -15021,7 +15021,7 @@
         ],
         "visibility": "public",
         "forks": 5023,
-        "open_issues": 1934,
+        "open_issues": 1935,
         "watchers": 46049,
         "default_branch": "master",
         "permissions": {
@@ -15062,7 +15062,7 @@
       }
     },
     "/repos/getsentry/sentry/releases/latest?": {
-      "etag": "W/\"b8767a3cc60a07389a98b0554f135c6fd3cd493cc387a3b163a57138538ef534\"",
+      "etag": "W/\"e8ba3b1463515418252b6c0988e17cf4c6e7c8b42ff76538cdfdc0d8f28a36ed\"",
       "json": {
         "url": "https://api.github.com/repos/getsentry/sentry/releases/494351819",
         "assets_url": "https://api.github.com/repos/getsentry/sentry/releases/494351819/assets",
@@ -15129,7 +15129,7 @@
       }
     },
     "/repos/grafana/loki?": {
-      "etag": "W/\"90b04542494b657ef34ecad381c3484bf1aa781eed7d7c31873694aca4fbb122\"",
+      "etag": "W/\"4c41686a1a9250149f8e156671b192752b13b1b7c0cc47e16aa0e8e09f37bdc3\"",
       "json": {
         "id": 129717717,
         "node_id": "MDEwOlJlcG9zaXRvcnkxMjk3MTc3MTc=",
@@ -15198,7 +15198,7 @@
         "releases_url": "https://api.github.com/repos/grafana/loki/releases{/id}",
         "deployments_url": "https://api.github.com/repos/grafana/loki/deployments",
         "created_at": "2018-04-16T09:22:48Z",
-        "updated_at": "2026-12-25T14:06:52Z",
+        "updated_at": "2026-12-25T15:19:31Z",
         "pushed_at": "2026-12-25T10:17:31Z",
         "git_url": "git://github.com/grafana/loki.git",
         "ssh_url": "git@github.com:grafana/loki.git",
@@ -15206,8 +15206,8 @@
         "svn_url": "https://github.com/grafana/loki",
         "homepage": "https://grafana.com/oss/loki",
         "size": 596842,
-        "stargazers_count": 29680,
-        "watchers_count": 29680,
+        "stargazers_count": 29681,
+        "watchers_count": 29681,
         "language": "Go",
         "has_issues": true,
         "has_projects": true,
@@ -15243,7 +15243,7 @@
         "visibility": "public",
         "forks": 4266,
         "open_issues": 1102,
-        "watchers": 29680,
+        "watchers": 29681,
         "default_branch": "main",
         "permissions": {
           "admin": false,
@@ -15280,7 +15280,7 @@
       }
     },
     "/repos/grafana/loki/releases/latest?": {
-      "etag": "W/\"d9add8560429231a2594d13a2801f8ba9185ee8a1e2f1ab9176fb8a4c397cd34\"",
+      "etag": "W/\"ad848eac87faedb083c72cf9715c475ca38d4f74b0bbc0cdf6f34584c33f6791\"",
       "json": {
         "url": "https://api.github.com/repos/grafana/loki/releases/460731924",
         "assets_url": "https://api.github.com/repos/grafana/loki/releases/460731924/assets",
@@ -15350,7 +15350,7 @@
             "state": "uploaded",
             "size": 35243461,
             "digest": "sha256:63c048f5e38300f144d37f8e5a40a403203c8705445ea9ceaa01de13c4a9490e",
-            "download_count": 69,
+            "download_count": 73,
             "created_at": "2026-11-27T14:51:30Z",
             "updated_at": "2026-11-27T14:51:31Z",
             "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/logcli-3.7.11-1.aarch64.rpm"
@@ -15458,7 +15458,7 @@
             "state": "uploaded",
             "size": 39935944,
             "digest": "sha256:56bb6d22feaf03ef54e41f276e4524355d761c49b21bbf898e610d07efa64001",
-            "download_count": 282,
+            "download_count": 283,
             "created_at": "2026-11-27T14:51:30Z",
             "updated_at": "2026-11-27T14:51:32Z",
             "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/logcli-darwin-amd64.zip"
@@ -15494,7 +15494,7 @@
             "state": "uploaded",
             "size": 36200514,
             "digest": "sha256:751a84ea454bd68ce80333c867622758be569139a3daea73687c7e5eb537dd20",
-            "download_count": 795,
+            "download_count": 800,
             "created_at": "2026-11-27T14:51:30Z",
             "updated_at": "2026-11-27T14:51:32Z",
             "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/logcli-darwin-arm64.zip"
@@ -15566,7 +15566,7 @@
             "state": "uploaded",
             "size": 39229608,
             "digest": "sha256:105e26da6cc476a204fc7f5e65d81f9f3b8e8da15ae58da14e2b45cc5514aae9",
-            "download_count": 13688,
+            "download_count": 13692,
             "created_at": "2026-11-27T14:51:32Z",
             "updated_at": "2026-11-27T14:51:34Z",
             "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/logcli-linux-amd64.zip"
@@ -15638,7 +15638,7 @@
             "state": "uploaded",
             "size": 34460688,
             "digest": "sha256:94b4126170dd99e48a6a141c551ccd26c3d4ffebd8afa450d9debd9818817cca",
-            "download_count": 1251,
+            "download_count": 1253,
             "created_at": "2026-11-27T14:51:32Z",
             "updated_at": "2026-11-27T14:51:34Z",
             "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/logcli-linux-arm64.zip"
@@ -15674,7 +15674,7 @@
             "state": "uploaded",
             "size": 39891712,
             "digest": "sha256:d413fffb9f7bf9103dc96b18bfb7899fdbb34ba4f7d8d761c7208bde00871a4b",
-            "download_count": 1237,
+            "download_count": 1238,
             "created_at": "2026-11-27T14:51:33Z",
             "updated_at": "2026-11-27T14:51:34Z",
             "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/logcli-windows-amd64.exe.zip"
@@ -15710,7 +15710,7 @@
             "state": "uploaded",
             "size": 39838686,
             "digest": "sha256:d4f0e76f77bc00b6cf65d7ee0bf619de1f6b95ec08f17cfb4121ad319ff7da2e",
-            "download_count": 6198,
+            "download_count": 6204,
             "created_at": "2026-11-27T14:51:34Z",
             "updated_at": "2026-11-27T14:51:36Z",
             "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/logcli_3.7.11_amd64.deb"
@@ -16034,7 +16034,7 @@
             "state": "uploaded",
             "size": 13582085,
             "digest": "sha256:cac321422d442458cffd1a7f7ce844bd8a8bf04184da5ece9ca21fc4f056487c",
-            "download_count": 79,
+            "download_count": 80,
             "created_at": "2026-11-27T14:51:37Z",
             "updated_at": "2026-11-27T14:51:38Z",
             "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/loki-canary-darwin-amd64.zip"
@@ -16430,7 +16430,7 @@
             "state": "uploaded",
             "size": 44670969,
             "digest": "sha256:2d5330e71528e27b05e455f1436692f1619cffd5e66945c02c8c4a6c2e9b7c41",
-            "download_count": 1663,
+            "download_count": 1666,
             "created_at": "2026-11-27T14:51:40Z",
             "updated_at": "2026-11-27T14:51:43Z",
             "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/loki-darwin-arm64.zip"
@@ -16502,7 +16502,7 @@
             "state": "uploaded",
             "size": 48290618,
             "digest": "sha256:85063c20203a7c1f24c2eaab3b057ae088a849118a1ee7828351785ce195af79",
-            "download_count": 52541,
+            "download_count": 52641,
             "created_at": "2026-11-27T14:51:41Z",
             "updated_at": "2026-11-27T14:51:43Z",
             "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/loki-linux-amd64.zip"
@@ -16574,7 +16574,7 @@
             "state": "uploaded",
             "size": 42566280,
             "digest": "sha256:d298898ecc1452337db75a5eef71250a541d1d18b8277730ce5987920ec8d1e3",
-            "download_count": 2505,
+            "download_count": 2506,
             "created_at": "2026-11-27T14:51:42Z",
             "updated_at": "2026-11-27T14:51:44Z",
             "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/loki-linux-arm64.zip"
@@ -16790,7 +16790,7 @@
             "state": "uploaded",
             "size": 31100963,
             "digest": "sha256:7d16c5dc159b412ea5d460cba5623e50f2120152cc508e3e02a724fa057cc079",
-            "download_count": 35291,
+            "download_count": 35324,
             "created_at": "2026-11-27T14:51:46Z",
             "updated_at": "2026-11-27T14:51:47Z",
             "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/lokitool-linux-amd64.zip"
@@ -16934,7 +16934,7 @@
             "state": "uploaded",
             "size": 49038690,
             "digest": "sha256:c7800fe406675de252c5673b0813f67577d8498aa3806fd14a4536a11be52212",
-            "download_count": 984,
+            "download_count": 985,
             "created_at": "2026-11-27T14:51:43Z",
             "updated_at": "2026-11-27T14:51:45Z",
             "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/loki_3.7.11_amd64.deb"
@@ -17042,7 +17042,7 @@
             "state": "uploaded",
             "size": 2559,
             "digest": "sha256:d90ccd535425d462fd646ca871e4d815708956d49157e832b40e937a684552d1",
-            "download_count": 18489,
+            "download_count": 18525,
             "created_at": "2026-11-27T14:51:30Z",
             "updated_at": "2026-11-27T14:51:30Z",
             "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/SHA256SUMS"
@@ -17087,7 +17087,7 @@
       }
     },
     "/repos/containerd/containerd?": {
-      "etag": "W/\"9c265fa0e141066c7918acecd0729a84316299471963a982a551f47d3179efd9\"",
+      "etag": "W/\"d51aadd724916641be73ce62ffa96444a1bd194710c53e234f71ba4fb8c9df7f\"",
       "json": {
         "id": 46089560,
         "node_id": "MDEwOlJlcG9zaXRvcnk0NjA4OTU2MA==",
@@ -17240,7 +17240,7 @@
       }
     },
     "/repos/containerd/containerd/releases/latest?": {
-      "etag": "W/\"0b5e0ebe7813d7c65003a7c6ae9ccf085f5b3cd6cfad9b1ce667a8529a40d79a\"",
+      "etag": "W/\"3d8436210258d6921a9f77531157d970f021838e4f215d0a23b858dbda95ce83\"",
       "json": {
         "url": "https://api.github.com/repos/containerd/containerd/releases/493566587",
         "assets_url": "https://api.github.com/repos/containerd/containerd/releases/493566587/assets",
@@ -17310,7 +17310,7 @@
             "state": "uploaded",
             "size": 12239,
             "digest": "sha256:cbac637e61ef815191ee60e1864d6af72b7383d5a20bf56606896b61267201c4",
-            "download_count": 48,
+            "download_count": 49,
             "created_at": "2026-12-22T21:31:10Z",
             "updated_at": "2026-12-22T21:31:10Z",
             "browser_download_url": "https://github.com/containerd/containerd/releases/download/v2.4.4/containerd-2.4.4-attestation.intoto.jsonl"
@@ -17346,7 +17346,7 @@
             "state": "uploaded",
             "size": 36415237,
             "digest": "sha256:303459653ef8ca12ed05e636a7c0e320e5b801d71db10f66cb65e01add55c39b",
-            "download_count": 3141,
+            "download_count": 3164,
             "created_at": "2026-12-22T21:31:10Z",
             "updated_at": "2026-12-22T21:31:14Z",
             "browser_download_url": "https://github.com/containerd/containerd/releases/download/v2.4.4/containerd-2.4.4-linux-amd64.tar.gz"
@@ -17382,7 +17382,7 @@
             "state": "uploaded",
             "size": 102,
             "digest": "sha256:7be68d29c611c475b7e6ce59a63fe04a967f07fcbc7fb3c3ee13226f601105ba",
-            "download_count": 672,
+            "download_count": 674,
             "created_at": "2026-12-22T21:31:10Z",
             "updated_at": "2026-12-22T21:31:10Z",
             "browser_download_url": "https://github.com/containerd/containerd/releases/download/v2.4.4/containerd-2.4.4-linux-amd64.tar.gz.sha256sum"
@@ -17418,7 +17418,7 @@
             "state": "uploaded",
             "size": 32863893,
             "digest": "sha256:e103a31bb430f621cab5491fae107446de4692ca4e4324e12f316a6169c63ed1",
-            "download_count": 536,
+            "download_count": 548,
             "created_at": "2026-12-22T21:31:10Z",
             "updated_at": "2026-12-22T21:31:13Z",
             "browser_download_url": "https://github.com/containerd/containerd/releases/download/v2.4.4/containerd-2.4.4-linux-arm64.tar.gz"
@@ -17454,7 +17454,7 @@
             "state": "uploaded",
             "size": 102,
             "digest": "sha256:aca887edc34450d55e8a147b8a955a5fd0ca1fe8fb44fe179af12fcbbc871d18",
-            "download_count": 136,
+            "download_count": 140,
             "created_at": "2026-12-22T21:31:10Z",
             "updated_at": "2026-12-22T21:31:10Z",
             "browser_download_url": "https://github.com/containerd/containerd/releases/download/v2.4.4/containerd-2.4.4-linux-arm64.tar.gz.sha256sum"
@@ -17490,7 +17490,7 @@
             "state": "uploaded",
             "size": 33197371,
             "digest": "sha256:0148bcf62f8e8f85b572777b004c3a880688e2f7bb2e2d9b8c2d296167a589c0",
-            "download_count": 325,
+            "download_count": 328,
             "created_at": "2026-12-22T21:31:10Z",
             "updated_at": "2026-12-22T21:31:13Z",
             "browser_download_url": "https://github.com/containerd/containerd/releases/download/v2.4.4/containerd-2.4.4-linux-ppc64le.tar.gz"
@@ -17562,7 +17562,7 @@
             "state": "uploaded",
             "size": 33764681,
             "digest": "sha256:6620b29788fe3da844885a8f207eb57017f8c1cc760453c1671da095c654f27c",
-            "download_count": 275,
+            "download_count": 278,
             "created_at": "2026-12-22T21:31:10Z",
             "updated_at": "2026-12-22T21:31:14Z",
             "browser_download_url": "https://github.com/containerd/containerd/releases/download/v2.4.4/containerd-2.4.4-linux-riscv64.tar.gz"
@@ -17634,7 +17634,7 @@
             "state": "uploaded",
             "size": 35624198,
             "digest": "sha256:8551c0130348e79001406d7f2a526b56f555b92dfcb613d162148dc9ecd8bf00",
-            "download_count": 346,
+            "download_count": 349,
             "created_at": "2026-12-22T21:31:10Z",
             "updated_at": "2026-12-22T21:31:13Z",
             "browser_download_url": "https://github.com/containerd/containerd/releases/download/v2.4.4/containerd-2.4.4-linux-s390x.tar.gz"
@@ -17706,7 +17706,7 @@
             "state": "uploaded",
             "size": 42577879,
             "digest": "sha256:be874d11ee46a19f2e839dc73f5b49c6acc19a7674964226e6ca91ce7c8a247b",
-            "download_count": 858,
+            "download_count": 863,
             "created_at": "2026-12-22T21:31:10Z",
             "updated_at": "2026-12-22T21:31:14Z",
             "browser_download_url": "https://github.com/containerd/containerd/releases/download/v2.4.4/containerd-2.4.4-windows-amd64.tar.gz"
@@ -17778,7 +17778,7 @@
             "state": "uploaded",
             "size": 34914516,
             "digest": "sha256:5524fcfb7c16530df6f1301a721dad58755c1bde9101a636bfa2faaab4ecc7cc",
-            "download_count": 2069,
+            "download_count": 2091,
             "created_at": "2026-12-22T21:31:10Z",
             "updated_at": "2026-12-22T21:31:13Z",
             "browser_download_url": "https://github.com/containerd/containerd/releases/download/v2.4.4/containerd-static-2.4.4-linux-amd64.tar.gz"
@@ -17814,7 +17814,7 @@
             "state": "uploaded",
             "size": 109,
             "digest": "sha256:fdf3e7c8c97a186e4753322b110c2d844f2dde8d742dc723b352f1440fea0f38",
-            "download_count": 204,
+            "download_count": 205,
             "created_at": "2026-12-22T21:31:10Z",
             "updated_at": "2026-12-22T21:31:10Z",
             "browser_download_url": "https://github.com/containerd/containerd/releases/download/v2.4.4/containerd-static-2.4.4-linux-amd64.tar.gz.sha256sum"
@@ -17850,7 +17850,7 @@
             "state": "uploaded",
             "size": 31270465,
             "digest": "sha256:be896bc722befedcc2bf825680611aebc9ba4624830652965cc391b4b3fb2f9e",
-            "download_count": 528,
+            "download_count": 531,
             "created_at": "2026-12-22T21:31:10Z",
             "updated_at": "2026-12-22T21:31:13Z",
             "browser_download_url": "https://github.com/containerd/containerd/releases/download/v2.4.4/containerd-static-2.4.4-linux-arm64.tar.gz"
@@ -17922,7 +17922,7 @@
             "state": "uploaded",
             "size": 31379702,
             "digest": "sha256:dacd7cf7008fc2e418d30602d6ca836cf648f6a83f74fa34c8a18a9f26d10032",
-            "download_count": 278,
+            "download_count": 281,
             "created_at": "2026-12-22T21:31:10Z",
             "updated_at": "2026-12-22T21:31:13Z",
             "browser_download_url": "https://github.com/containerd/containerd/releases/download/v2.4.4/containerd-static-2.4.4-linux-ppc64le.tar.gz"
@@ -17994,7 +17994,7 @@
             "state": "uploaded",
             "size": 32349544,
             "digest": "sha256:0a13252bcec27851dd4cca6369666b11e3f0bd85e6da9205f9dd298a2810f410",
-            "download_count": 273,
+            "download_count": 276,
             "created_at": "2026-12-22T21:31:10Z",
             "updated_at": "2026-12-22T21:31:13Z",
             "browser_download_url": "https://github.com/containerd/containerd/releases/download/v2.4.4/containerd-static-2.4.4-linux-riscv64.tar.gz"
@@ -18066,7 +18066,7 @@
             "state": "uploaded",
             "size": 33725922,
             "digest": "sha256:a6bd51cb5ba5ba704a3d39f51c2de1407af5e891108a65c4cd2cf135fa01326a",
-            "download_count": 274,
+            "download_count": 277,
             "created_at": "2026-12-22T21:31:10Z",
             "updated_at": "2026-12-22T21:31:15Z",
             "browser_download_url": "https://github.com/containerd/containerd/releases/download/v2.4.4/containerd-static-2.4.4-linux-s390x.tar.gz"
@@ -57601,20 +57601,20 @@
       "_v": 11
     }
   },
-  "last_run": "2026-12-25T15:18:19.136831+00:00",
+  "last_run": "2026-12-25T15:52:05.517898+00:00",
   "repos": {
     "vllm-project/vllm": {
-      "stars": 99571,
+      "stars": 99572,
       "last_release": "v0.36.0",
       "readme_sha": "d01261427d0535d9e8f2494f1fc6704e6488bbf4"
     },
     "ollama/ollama": {
-      "stars": 191363,
+      "stars": 191366,
       "last_release": "v0.40.26",
       "readme_sha": "2a7dd787dc04fad1536797c7a64f9c3d85fa0782"
     },
     "langchain-ai/langchain": {
-      "stars": 151179,
+      "stars": 151178,
       "last_release": "langchain-core==1.9.6",
       "readme_sha": "aeea8c38765f4a33c777e8755ac2f439132ffbb0"
     },
@@ -57634,7 +57634,7 @@
       "readme_sha": "7f36e85d2fca385c8a71b4850c160c4e05a9fa44"
     },
     "ggml-org/llama.cpp": {
-      "stars": 140668,
+      "stars": 140673,
       "last_release": "v1.2.0",
       "readme_sha": "17ffae0d9b421a0f5242858a124d14b3f90095e0"
     },
@@ -57644,12 +57644,12 @@
       "readme_sha": "6510b8ab70acc61e2bf23ff826a7f6f4ad53b71a"
     },
     "pytorch/pytorch": {
-      "stars": 106356,
+      "stars": 106357,
       "last_release": "v2.16.0",
       "readme_sha": "ae6c0f4638064efc6d4b5e2223fa5ec06ad292a4"
     },
     "tensorflow/tensorflow": {
-      "stars": 200278,
+      "stars": 200279,
       "last_release": "v2.22.1",
       "readme_sha": "2ada91b134b2bc6daa60ca6265f1290f38a748c1"
     },
@@ -57664,12 +57664,12 @@
       "readme_sha": "bac7ffa43b5916a4df3960bc884d90083f3ba6fd"
     },
     "kubernetes/kubernetes": {
-      "stars": 127844,
+      "stars": 127845,
       "last_release": "v1.38.0",
       "readme_sha": "2f65932027c466109f0e4a9a88de792585a6c7a0"
     },
     "envoyproxy/envoy": {
-      "stars": 29454,
+      "stars": 29455,
       "last_release": "v1.40.2",
       "readme_sha": "6737dc80b0c7ac2f63be8354fdd87d15ae154b94"
     },
@@ -57679,7 +57679,7 @@
       "readme_sha": "b661e415aeefb569a3ea002ce9b29e226df2bfdb"
     },
     "redis/redis": {
-      "stars": 78057,
+      "stars": 78056,
       "last_release": "8.12.2",
       "readme_sha": "e94a32462c78a79fec5acf50af36567db072e2d2"
     },
@@ -57699,7 +57699,7 @@
       "readme_sha": "7b768e029f8ad89feae45d31bce9a57d42d9cf5c"
     },
     "prometheus/prometheus": {
-      "stars": 68439,
+      "stars": 68440,
       "last_release": "v3.17.0",
       "readme_sha": "a3aca0783c2aa0ee679234c86e74fc934da08f9d"
     },
@@ -57729,7 +57729,7 @@
       "readme_sha": "7ea71647521ae850fd0933665f94760806ac5b29"
     },
     "vitejs/vite": {
-      "stars": 85035,
+      "stars": 85036,
       "last_release": "v8.4.6",
       "readme_sha": "069c468a98123f873f4626f6fb5a666389cdfb45"
     },
@@ -57744,7 +57744,7 @@
       "readme_sha": "59c54adabd9da252b7bd9959680bc08592202092"
     },
     "biomejs/biome": {
-      "stars": 26538,
+      "stars": 26540,
       "last_release": "@biomejs/biome@2.6.12",
       "readme_sha": "93f7af050a222cceba6657178710921f9cdca80c"
     },
@@ -57754,7 +57754,7 @@
       "readme_sha": "0ec9c2b65d4612c3a9c70eaca316ee870570c905"
     },
     "grafana/loki": {
-      "stars": 29680,
+      "stars": 29681,
       "last_release": "v3.7.11",
       "readme_sha": "32e1eedc9a9fb2d26b731ce5ae5214a52e289207"
     },
