@@ -4,17 +4,40 @@
 
 ---
 
-UI motion agent, a library of 66+ crafted transitions, skills that fits your workflow.
+UI motion agent, a library of 66 crafted transitions, and skills that fit your workflow.
 
 ## README 摘录
 
 # Transitions.dev
 
-Transitions.dev is an interactive collection of reusable CSS transitions. Each card on the index page demonstrates a different interaction pattern and ships a copy-ready, portable CSS snippet for each.
+**UI motion for coding agents.** An AI Motion Agent, a library of 66 crafted transitions, and skills that teach your coding agent to use them.
 
-[Live library](https://transitions.dev/library.html) · [Reference for coding agents](https://transitions.dev/llms.txt) · [Agent skill](https://transitions.dev/skill.html) · [Motion Agent](https://transitions.dev/agent.html) · [Report an issue](https://github.com/Jakubantalik/transitions.dev/issues)
+[Website](https://transitions.dev) · [Library](https://transitions.dev/library.html) · [Motion Agent](https://transitions.dev/agent.html) · [Skills](https://transitions.dev/skill.html) · [Builder](https://transitions.dev/builder.html) · [Docs](https://transitions.dev/detail.html?doc=introduction) · [Reference for coding agents](https://transitions.dev/llms.txt)
 
-## Transitions
+| | What it does | Start |
+|---|---|---|
+| **[Motion Agent](#motion-agent)** | Scans your codebase, scores its motion 0 to 100 and fixes it as diffs or pull requests. | `npx transitions-agent` |
+| **[Library](#library)** | 66 transitions (51 free, 15 Pro) as copy-ready CSS and React, with motion tokens and a reduced-motion guard. | `npx transitions-dev add card-resize` |
+| **[Skills](#skills)** | Teach Claude Code, Cursor, Codex, GitHub Copilot and Gemini CLI the transitions and the motion rules. | `npx skills add Jakubantalik/transitions.dev` |
+| **[Builder](https://transitions.dev/builder.html)** | Builds interactive UI components with AI from a prompt, a screenshot or a library transition. | [Open the Builder](https://transitions.dev/builder.html) |
+| **[MCP](https://transitions.dev/mcp.html)** | The Builder's agent inside your coding agent (Pro and Business). | [Set it up](https://transitions.dev/mcp.html) |
+
+Every piece works from the same scale of motion tokens (duration, easing, distance, blur and scale), so everything moves the same way.
+
+## Motion Agent
+
+One command scores your motion and maps every finding to the recipe that fixes it. The scan is local and deterministic: no AI, no account.
+
+```bash
+npx transitions-agent                     # scan: motion score, findings and recipes
+npx transitions-agent fix                 # propose fixes as diffs, confirm, apply
+npx transitions-agent fix --pr            # the same, opened as a pull request
+npx transitions-agent init-ci             # score every pull request on GitHub
+```
+
+Polish, the default, keeps diffs small. `--mode revamp` (Business) installs the real library recipes. Nothing lands without your yes. Full guide: [`agent/README.md`](./agent/README.md).
+
+## Library
 
 | # | Name | What it shows |
 |---|------|---------------|
@@ -33,37 +56,27 @@ Transitions.dev is an interactive collection of reusable CSS transitions. Each c
 
 These are the first 12. The library has 66 transitions (51 free, 15 Pro): [see them all](https://transitions.dev/transitions/).
 
-Each card has a copy button that emits a self-contained CSS snippet: semantic CSS custom properties on `:root`, the transition rules namespaced under `t-*` classes, and a `@media (prefers-reduced-motion: reduce)` guard — so you can paste the snippet into any project and apply it to any component without pulling in demo-specific markup or sizing.
+Each one is a self-contained snippet: motion tokens as CSS custom properties on `:root`, rules namespaced under `t-*` classes, and a `@media (prefers-reduced-motion: reduce)` guard. Paste it into any project and apply it to any component.
 
-## Install with the CLI (npm)
-
-Pull any transition into your project from the terminal — no manual copy:
+Copy it from the site, or pull it in from the terminal:
 
 ```bash
-npx transitions-dev add card-resize      # free, no account needed
-npx transitions-dev add --free           # every free transition at once
-npx transitions-dev list                 # see everything available
+npx transitions-dev list                  # see everything available
+npx transitions-dev add card-resize       # one free transition, no account needed
+npx transitions-dev add --free            # every free transition at once
+npx transitions-dev add --pro             # every Pro transition (signs you in through the browser)
 ```
 
-Pro transitions unlock after a passwordless browser sign-in (device flow — no API key in your terminal):
+CLI source: [`cli/`](./cli), published as [`transitions-dev`](https://www.npmjs.com/package/transitions-dev). It holds no Pro source; Pro recipes come from the authenticated API.
 
-```bash
-npx transitions-dev login                # opens the browser to confirm a code
-npx transitions-dev add confetti-burst    # pulls the Pro CSS + React
-```
-
-CLI source: [`cli/`](./cli) (published as the public `transitions-dev` package; `transitions-pro` is the old name and forwards to it — it holds no premium source; Pro recipes are fetched from the authenticated API).
-
-## Use as an agent skill
-
-The same transitions are packaged as an installable agent skill so AI coding tools (Cursor, Claude Code, Codex, …) can apply them directly inside your project.
+## Skills
 
 ```bash
 npx skills add Jakubantalik/transitions.dev
 ```
 
-Skill source lives in [`skills/transitions-dev/`](./skills/transitions-dev) — `SKILL.md`, 54 per-transition reference files (`01-card-resize.md` … `54-table-sort-reorder.md`), and `_root.css` (the universal install block on its own).
+Add `-s <skill>` to install just one:
 
-The same command also installs [`skills/transitions-ui-generation/`](./skills/transitions-ui-generation): it makes any UI appear as if an agent is generating it. A dotted wireframe is drawn from the element's own structure, then the real UI is revealed. It has two modes, `skeleton` and `skeleton-texts` (with an agent log, the motion CSS being written and a step line), and one dependency-free runtime for any framework. Preview it with [`demo.html`](./skills/transitions-ui-generation/demo.html).
-
-Besides components (`ui`, the default), it has variants for big type and photos: `text` (every glyph of a headline traced along its real outline in dots, then fading in), `small-text` (a dotted line through each line), `image` (a sketch of the photo's tones, a halftone of its own pixels, colour dots, then the photo) and `auto` (all of them in one block). Preview them with [`demo-text.html`](./skills/transitions-ui-generation/demo-text.html) and [`demo-editorial.html`](./skills/transitions-ui-generation/demo-editorial.html). And `transform` morphs one version of a UI into a new one (every part moves and resizes into its
+| Skill | What it teaches your agent |
+|---|---|
+| **[transitions-dev](./skills/transitions-dev)

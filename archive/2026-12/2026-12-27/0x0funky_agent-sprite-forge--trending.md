@@ -39,11 +39,14 @@ Languages: [English](./README.md) | [繁體中文](./README.zh-TW.md) | [简体�
   <img src="./src/playable/painter-day.webp" alt="A little painter with a straw hat and a big brush crosses a wooden bridge below a waterfall, paints a trail along a meadow path and wades through tall grass that gives way to her" width="410" />
   <img src="./src/playable/painter-night.webp" alt="In a dark forest the painter draws light at the feet of lantern flowers; they open and glow, and the colours come back round them" width="410" />
   <br />
+  <em><strong>New in v1.1: moves from words, things that turn, eight directions.</strong> Say what happens and the image model designs the move, without a video clip. <a href="#new-in-v11-moves-from-words-things-that-turn-eight-directions">See how</a></em>
+  <br />
   <em><strong>New in v1.0: from one hero to a playable game.</strong> Three kinds of games, made from paintings and played in the browser: an HD-2D boss battle, a side-scroller with real depth, a living map to walk through. <a href="#new-in-v10-from-one-hero-to-a-playable-game">See how</a> · <a href="https://github.com/0x0funky/agent-sprite-forge/releases/tag/v1.0.0">▶ Watch the film</a></em>
 </p>
 
 <p align="center">
   <a href="#quickstart">Quickstart</a> ·
+  <a href="#new-in-v11-moves-from-words-things-that-turn-eight-directions">Painted moves</a> ·
   <a href="#new-in-v10-from-one-hero-to-a-playable-game">Playable games</a> ·
   <a href="#new-in-v07-real-pixels-from-ai-pictures-better-than-v06">Real pixels</a> ·
   <a href="#new-in-v06-pixel-looks-1x-sprites-that-follow-a-reference">Pixel looks</a> ·
@@ -78,13 +81,4 @@ Languages: [English](./README.md) | [繁體中文](./README.zh-TW.md) | [简体�
     </td>
     <td align="center" width="70%">
       <img src="./src/v040/aria-set.gif" alt="Aria's six actions at real timing: idle, walk and run loops; attack, jump and hurt one-shots" width="600" />
-      <br />
-      <strong>2. Six actions, one image-to-video clip each</strong>
-      <br />
-      <sub>Grok image-to-video (local CLI), soft-matte keyed, registered, loops picked by measurement, one-shots retimed to game speed, HD finish with the colour lock. Real timing.</sub>
-    </td>
-  </tr>
-</table>
-
-<p align="center">
-  <img src="./src/v040/aria-in-scene.g
+     
