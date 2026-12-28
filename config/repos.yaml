@@ -1,38 +1,63 @@
 repos:
-  # —— 大模型推理 / 框架 ——
-  - vllm-project/vllm
-  - ollama/ollama
-  - langchain-ai/langchain
-  - huggingface/transformers
-  - modelscope/modelscope
-  - sgl-project/sglang
-  - ggml-org/llama.cpp
-  - lm-sys/FastChat
-  # —— 深度学习框架 ——
-  - pytorch/pytorch
-  - tensorflow/tensorflow
-  - apache/mxnet
-  - jax-ml/jax
-  # —— 基础设施 / 数据库 ——
-  - kubernetes/kubernetes
-  - envoyproxy/envoy
-  - istio/istio
-  - redis/redis
-  - valkey-io/valkey
-  - mongodb/mongo
-  - grafana/grafana
-  - prometheus/prometheus
-  - milvus-io/milvus
-  - pingcap/tidb
-  # —— 前端 / 工具链 ——
-  - facebook/react-native
-  - vuejs/core
-  - sveltejs/svelte
-  - vitejs/vite
-  - denoland/deno
-  - oven-sh/bun
-  - biomejs/biome
-  # —— 安全 / 其他 ——
-  - getsentry/sentry
-  - grafana/loki
-  - containerd/containerd
+- 21ar/open-ui
+- Bndrwe/bob
+- Cosmo/pectin
+- GuangYiDing/OPPO-Pad-Mini-macOS-Release
+- PycKamil/skyfall
+- RitOnchain/opentick
+- SirilLM/siri-llm
+- Sudhendra/pretrain-index
+- Taichu-AI/ZDTaichu5.1-4B
+- TiElixir/blender-anything
+- User-fpj/-NSFW-AI-Image-Video-Generator
+- anomalyco/bloodshot
+- anthropics/rattle
+- apache/mxnet
+- arezoumarita2-spec/ai-image-video-generators-no-filter
+- azakhary/humanoit
+- biomejs/biome
+- containerd/containerd
+- context-dot-dev/blood-browser
+- denoland/deno
+- emberian/swarmholler
+- envoyproxy/envoy
+- facebook/react-native
+- fursonek/smooth
+- getsentry/sentry
+- ggml-org/llama.cpp
+- grafana/grafana
+- grafana/loki
+- huggingface/transformers
+- istio/istio
+- jasersandi/AI-Girlfriend-Photo-Video-Generator
+- jax-ml/jax
+- jonathanmuller/NoModem
+- jualatikah/rob
+- julianpatrick73/Anime-AI-Image-Video-Generator
+- kesnsandi/Uncensored-AI-Image-Video-Generator
+- khanhduytran0/3uFPSync
+- kubernetes/kubernetes
+- langchain-ai/langchain
+- lm-sys/FastChat
+- lymvista/DeskDive
+- milvus-io/milvus
+- modelscope/modelscope
+- mongodb/mongo
+- ollama/ollama
+- oven-sh/bun
+- pingcap/tidb
+- prometheus/prometheus
+- pytorch/pytorch
+- redis/redis
+- sgl-project/sglang
+- superdesk-one/superdesk
+- sveltejs/svelte
+- tensorflow/tensorflow
+- the-shop/mitnc
+- valkey-io/valkey
+- vitejs/vite
+- vllm-project/vllm
+- vuejs/core
+- walidboulanouar/freefall
+- yetone/alma
+- yushu-ing/MacOverseas
