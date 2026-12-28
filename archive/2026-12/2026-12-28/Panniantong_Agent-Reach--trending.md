@@ -29,6 +29,7 @@ Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddi
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="MIT License"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10+-green.svg?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+"></a>
   <a href="https://github.com/Panniantong/agent-reach/stargazers"><img src="https://img.shields.io/github/stars/Panniantong/agent-reach?style=for-the-badge" alt="GitHub Stars"></a>
+  <a href="https://x.com/iamneopan"><img src="https://img.shields.io/badge/Follow-@iamneopan-000000?style=for-the-badge&amp;logo=x&amp;logoColor=white" alt="Follow @iamneopan on X"></a>
 </p>
 
 <p align="center">
@@ -53,7 +54,7 @@ Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddi
 
 ## ❤️赞助商
 
-> [想出现在这里？](mailto:pnt01@foxmail.com)
+> [想出现在这里？](mailto:neo@agent-reach.ai)
 
 <details>
 <summary>点击展开</summary>
@@ -105,5 +106,4 @@ Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddi
 | **适合谁** | 用本机 Agent、不介意自己登录平台账号 | 想免安装、免维护小号，或用网页/手机/云端 Agent |
 | **怎么跑** | 装在你自己电脑上 | 由 Agent Reach 作者团队托管运行 |
 | **平台覆盖** | 14 个渠道（见下表） | 包含主流平台，另支持抖音、TikTok、微信公众号/视频号等 60+ 数据源（[完整清单](https://agent-reach.ai/zh/guide?utm_source=github&utm_medium=readme&utm_content=two_ways#tools)） |
-| **账号与隐私** | 只读不发帖；登录态只留本机，不上传、不读密码库 | **完全不碰你的任何平台账号** |
-| **费用** | 完全免费（MIT 开源） | 按量计费、无订阅，按需充值且余额长期有效；只在调用成功时扣费，空结果、报错及 24 小时缓存复用均免费（[计费说明](https://agent-reach.ai/zh/guide?utm_source=github&utm_medium=readme&utm_content=two_ways#bil
+| **账号与隐私** | 只读不发帖；登录态只留本机，不上传、不读密码库 | **完全不碰你的任
