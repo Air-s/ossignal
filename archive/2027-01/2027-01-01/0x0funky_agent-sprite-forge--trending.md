@@ -18,6 +18,7 @@ Languages: [English](./README.md) | [繁體中文](./README.zh-TW.md) | [简体�
 
 <p align="center">
   <a href="https://trendshift.io/repositories/42911?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-42911" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/42911" alt="0x0funky%2Fagent-sprite-forge | Trendshift" width="250" height="55"/></a>
+  <img src="./src/trending/week-1.svg" alt="GitHub Trending: #1 repository of the week (1 January 2027)" width="250" height="55"/>
 </p>
 
 <p align="center">
@@ -44,6 +45,14 @@ https://github.com/user-attachments/assets/bb634632-095b-49b0-a449-2b556d8c60c4
   The scenes, the heroine, the bosses, the gear and the effects in this film were made with ASF (1:52, with sound).
   <br />
   Claude directs, Codex paints, some moves follow a Grok clip.
+</p>
+
+<p align="center">
+  <a href="https://www.spritefusion.com/claude-pixel-art-skill?utm_source=github&amp;utm_medium=display&amp;utm_campaign=agent-sprite-forge">
+    <img src="./src/sponsors/spritefusion.png" width="720" alt="Sprite Fusion: pixel art models for sprites and animations" />
+  </a>
+  <br />
+  <sub>Sponsored · <a href="https://www.spritefusion.com/claude-pixel-art-skill?utm_source=github&amp;utm_medium=display&amp;utm_campaign=agent-sprite-forge">Sprite Fusion</a></sub>
 </p>
 
 <p align="center">
@@ -79,16 +88,4 @@ Say which style your game should have, or show a picture of it. Here the same hu
   <br />
   <strong>8-bit and 16-bit</strong>
   <br />
-  The 8-bit hunter is 29 pixels tall and has 8 colours. The 16-bit one is 48 pixels tall and has 44.
-</p>
-
-<p align="center">
-  <img src="./src/styles/handheld.webp" alt="The same fight for a small screen: the hunter has a big head, the beast is round and cream-coloured" width="410" />
-  <img src="./src/styles/hi-bit.webp" alt="The same fight in big, quiet pixels; the light of the camp fire moves over rock, snow and figures" width="410" />
-  <br />
-  <strong>Cute handheld, and hi-bit</strong>
-  <br />
-  A big head and fresh colours, easy to read on a small screen. Then big, quiet pixels in firelight that moves.
-</p>
-
-<p align="c
+  The 8-bit h
